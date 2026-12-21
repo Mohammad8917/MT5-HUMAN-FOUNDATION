@@ -1,8 +1,8 @@
 # Architecture and Boundaries Standard
 
 **Document ID:** MT5HF-STD-ARCH-001  
-**Version:** 1.0.2  
-**Status:** Accepted — approved as part of Master Policy v1.3.0 on 2026-12-22  
+**Version:** 1.0.3  
+**Status:** Aligned with Master Policy v1.3.3; approval and merge authority remain governed by Master Policy §21.3  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
@@ -26,7 +26,9 @@ Every maintained module/package MUST have:
 - Side effects, lifecycle, and resource ownership where applicable.
 - A test boundary and evidence location.
 
-A module MUST NOT have ambiguous shared ownership. Two modules MUST NOT own the same business rule or authoritative state. Shared utilities require a defined owner and stable scope; generic dumping-ground packages are prohibited. Responsibilities MUST be cohesive and sufficiently narrow to permit independent testing and change.
+A module MUST NOT have ambiguous shared ownership. Two modules MUST NOT own the same business rule or authoritative state. Shared utilities require a defined owner and stable scope; generic dumping-ground packages are prohibited. Responsibilities MUST be cohesive and sufficiently narrow to permit independent testing and change. A module, package, class, function, method, service, or adapter MUST have one primary responsibility and one accountable owner at its declared ownership level. A component MUST NOT combine unrelated reasons to change. A file MUST NOT become a catch-all for unrelated capabilities. Shared behavior MUST have one canonical implementation owner; consumers MUST depend on its published contract rather than duplicate its logic. A component that cannot be described by one concise responsibility statement MUST be decomposed before acceptance.
+
+3.1 **Single-responsibility acceptance gate.** Every maintained source file and public component MUST have a documented responsibility statement, owner, public/private boundary, allowed dependencies, and test boundary. Review MUST verify cohesion, not merely the presence of a header. Functions and methods MUST perform one coherent operation; classes MUST encapsulate one cohesive concept; modules MUST own one related capability. Splitting MUST preserve semantic cohesion and MUST NOT create trivial wrapper layers. A change that introduces mixed responsibilities, duplicate authoritative logic, or ambiguous ownership MUST be rejected.
 
 ## 4. Dependency direction
 

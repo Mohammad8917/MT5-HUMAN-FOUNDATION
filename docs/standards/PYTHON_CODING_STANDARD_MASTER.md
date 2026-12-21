@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.2  
+**Version:** 1.3.3  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -104,9 +104,9 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 ## 6. Functions, classes, and design quality
 
-6.1 Each function and method SHOULD perform one coherent task at one level of abstraction. Split logic when doing so improves clarity, testability, or reuse; do not split code mechanically into trivial wrappers.
+6.1 Each function and method MUST have one cohesive responsibility and one clear level of abstraction. Split logic when doing so improves clarity, testability, or reuse; MUST NOT split code mechanically into trivial wrappers.
 
-6.2 Classes MUST have a cohesive responsibility and a clear lifecycle. God objects, unbounded service classes, and classes used only as namespaces SHOULD be avoided.
+6.2 Classes MUST have one cohesive responsibility, one clear lifecycle, and a narrowly defined public contract. God objects, unbounded service classes, and classes used only as namespaces SHOULD be avoided.
 
 6.3 Prefer composition over inheritance unless a genuine substitutable “is-a” relationship exists. Inheritance MUST preserve behavioral substitutability.
 
@@ -121,6 +121,8 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 6.8 Constants with domain significance MUST be named and centralized at the narrowest appropriate scope. Do not create a global constants module that becomes an unrelated dumping ground.
 
 6.9 Complexity MUST be controlled. Deep nesting, excessive branching, very long functions, and high cyclomatic complexity MUST trigger review. Thresholds SHOULD be enforced with automated tooling and tuned to the codebase rather than treated as substitutes for judgment.
+
+6.10 The project MUST maintain a strong engineering foundation: explicit module boundaries and ownership, dependency inversion at external boundaries, strict typing, deterministic behavior where practical, validated inputs, explicit errors and side effects, secure resource lifecycle, reproducible tooling, and tests tied to observable requirements. New abstractions MUST have a demonstrated requirement; speculative frameworks and duplicate infrastructure MUST NOT be introduced.
 
 ## 7. Error handling and resource management
 

@@ -1,8 +1,8 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.0.2  
-**Status:** Accepted — approved as part of Master Policy v1.3.0 on 2026-12-22  
+**Version:** 1.0.3  
+**Status:** Aligned with Master Policy v1.3.3; approval and merge authority remain governed by Master Policy §21.3  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
@@ -49,9 +49,13 @@ Real-terminal tests MUST be isolated, explicitly enabled, documented, and perfor
 
 ## 6. Coverage and mutation
 
-Coverage MUST be published, with branch coverage considered for critical decision paths. Thresholds MUST be risk-based and must not be achieved through meaningless assertions, broad exclusions, or test-only code paths.
+Coverage MUST be published and enforced at 100% for both executable line coverage and branch coverage across all maintained, project-owned production code. The gate MUST run on every supported CPython version in the required CI matrix and MUST fail if either metric is below 100.0%. Coverage MUST be measured with branch analysis enabled and include all in-scope production modules; silently omitting files, packages, error handlers, adapters, or platform-specific code is prohibited. The only out-of-scope files are generated artifacts and vendored/third-party code not authored or maintained by the project; each exclusion MUST be explicitly enumerated, justified, reviewed, and checked so project-owned logic cannot be hidden behind it. There are no discretionary coverage waivers for project-owned production code: untestable design MUST be refactored behind testable boundaries. Coverage MUST NOT be achieved through meaningless assertions, implementation-mirroring tests, broad exclusions, or test-only execution paths. A 100% line-and-branch result proves execution coverage only; it does not prove correctness or all possible path combinations.
 
 Mutation testing SHOULD be applied to high-risk algorithms and decision logic. Mutation score thresholds MUST be selected by criticality and mutation operator relevance; equivalent mutants and tool limitations MUST be recorded. A mutation score is evidence of test sensitivity, not a correctness guarantee.
+
+6.1 **Coverage gate mechanics.** The canonical coverage tool MUST enable branch measurement, fail-under 100 for line and branch coverage, and emit machine-readable and human-readable reports. CI MUST verify that the report covers the complete source inventory and MUST fail on missing files, empty/missing reports, untracked exclusions, or stale artifacts. Coverage MUST be evaluated against the exact commit under review. Changed-line coverage alone is insufficient.
+
+6.2 Every requirement MUST map to one or more tests or an explicitly justified non-test verification method; every public behavior and error contract MUST have positive and negative tests. Critical decision logic MUST additionally receive mutation testing with surviving mutants reviewed and resolved or explicitly classified as equivalent with evidence.
 
 ## 7. Test data and fixtures
 
