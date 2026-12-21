@@ -15,7 +15,7 @@ Dependency changes MUST include purpose, alternatives considered where material,
 
 ## 2. Python compatibility matrix
 
-Python 3.13 is the minimum. CI MUST test every supported stable CPython feature series in the declared support range, not merely the oldest and newest. Each new stable CPython release MUST trigger a tracked compatibility review and a CI matrix update. A version is supported only after successful evidence on the relevant operating systems and dependency set.
+The current policy floor is Python 3.13. CI MUST test every supported stable CPython feature series in the declared support range, not merely the oldest and newest. Each new stable CPython release MUST trigger a tracked compatibility review and a CI matrix update. A version is supported only after successful evidence on the relevant operating systems and dependency set. When an interpreter reaches upstream end-of-life, the floor and matrix MUST be maintained under Master Policy §§3.3 and 21.4; this standard MUST NOT freeze the minimum at an end-of-life release.
 
 The project MUST distinguish supported, experimental, unsupported and end-of-life runtimes. Prerelease interpreter testing MAY be used as an early-warning job but MUST NOT replace stable-version evidence.
 
