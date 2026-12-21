@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.2.0  
+**Version:** 1.3.0  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
 **Normative language:** MUST / MUST NOT are mandatory; SHOULD / SHOULD NOT are strong recommendations requiring a documented reason to deviate; MAY is optional.
@@ -80,7 +80,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 5.1 Public functions, methods, classes, and module-level APIs MUST have type annotations. Function parameters and return values MUST be annotated. Internal code SHOULD be annotated wherever doing so improves correctness or reviewability.
 
-5.2 The project MUST use one primary static type checker in CI. The initial policy is **Pyright in strict mode** for maintained application and test code. If the repository later selects Mypy instead, that change MUST be recorded as a policy decision; running two checkers is not required unless a demonstrated gap justifies it.
+5.2 The project MUST use **Mypy in strict mode** as its canonical static type checker for maintained application and test code. The canonical configuration MUST set `strict = true`; CI MUST run the configured Mypy check against all maintained Python code. Pyright MUST NOT be added as a second mandatory checker unless a documented gap analysis demonstrates material value and the policy owner approves the added maintenance cost.
 
 5.3 Unrestricted `Any`, untyped public APIs, broad type ignores, and blanket checker suppressions MUST NOT be introduced. Each suppression MUST be narrow, include a reason, and be removable when the underlying limitation is resolved.
 
@@ -244,13 +244,13 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 ## 14. Required automated quality toolchain
 
-The repository SHOULD standardize on the following initial toolchain. Exact versions MUST be pinned or locked and updated through review.
+The following toolchain is the repository baseline. Exact versions MUST be pinned or locked and updated through review. Mandatory CI gates are MUST requirements, not optional recommendations.
 
 | Concern | Required/selected tool | Policy |
 |---|---|---|
 | Formatting | Ruff Formatter | Canonical formatter; CI check |
-| Lint and import rules | Ruff | CI blocking for configured rules |
-| Static typing | Pyright strict | CI blocking; narrow justified suppressions only |
+| Lint and import rules | Ruff | CI blocking; explicit rule families E, W, F, I, B, C4, UP, ARG, SIM, TCH, S, RUF; suppressions require rationale |
+| Static typing | Mypy strict (`strict = true`) | Canonical checker; CI blocking; narrow justified suppressions only |
 | Tests | pytest | Standard test runner |
 | Property testing | Hypothesis | Use for suitable invariants and input spaces |
 | Coverage | coverage.py / pytest-cov | Publish reports; risk-based thresholds |
@@ -345,7 +345,7 @@ Use the current applicable editions and official guidance:
 - Python official documentation: language reference, standard library, typing, asyncio, and packaging guidance.
 - pytest documentation.
 - Ruff documentation.
-- Pyright documentation.
+- Mypy documentation.
 - Hypothesis documentation.
 - Bandit and pip-audit documentation.
 - OWASP Secure Coding Practices guidance.
@@ -398,3 +398,61 @@ A missing implementation or missing evidence MUST be reported as **Not assessed*
 
 21.7 Any discovered violation of this policy MUST be recorded as non-compliance. It MUST block acceptance of the affected change until corrected or until a narrowly scoped, time-limited exception is formally approved under Section 18. Exceptions MUST NOT be used to waive the Python 3.13 minimum or latest-stable support obligation.
 
+
+
+## 22. Specialist standards and architecture hierarchy
+
+22.1 This master policy establishes mandatory outcomes and authority. The following specialist standards define implementation-level requirements and are normative extensions of this policy:
+
+| Standard | Scope | Required evidence |
+|---|---|---|
+| [Architecture and Boundaries](ARCHITECTURE_AND_BOUNDARIES.md) | Module ownership, dependency direction, layering, interfaces, cycles, architecture decisions | Ownership register, dependency graph, architecture tests |
+| [Quality and Typing](QUALITY_AND_TYPING.md) | Ruff, Mypy strict, typing discipline, maintainability, prohibited patterns | Versioned tool configuration and CI reports |
+| [Testing and Verification](TESTING_AND_VERIFICATION.md) | Test strategy, test quality, mutation, property, contract, integration and E2E | Test matrix, reports, mutation evidence for critical logic |
+| [Security and Supply Chain](SECURITY_AND_SUPPLY_CHAIN.md) | Threat modeling, secrets, input validation, dependencies, serialization and secure defaults | Threat model, scan reports, SBOM, remediation records |
+| [Reliability, Concurrency and Observability](RELIABILITY_CONCURRENCY_OBSERVABILITY.md) | Timeouts, cancellation, retry, lifecycle, structured logs, metrics and traces | Failure-mode tests, lifecycle evidence, telemetry checks |
+| [Performance and Numerical Correctness](PERFORMANCE_AND_NUMERICAL_CORRECTNESS.md) | Benchmarks, profiling, memory, precision, time and market-data integrity | Reproducible benchmark baselines and numerical tests |
+| [Dependency, Build, Release and CI](DEPENDENCY_BUILD_RELEASE_CI.md) | uv, reproducible builds, supported Python matrix, CI gates, artifact and release integrity | Lockfile, CI runs, build attestations and release records |
+| [Governance and Compliance Evidence](ENGINEERING_GOVERNANCE_AND_EVIDENCE.md) | Requirement traceability, waivers, change control, evidence and enforcement | Compliance matrix, approvals, audit trail and verified repository settings |
+| [Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY.md) | Stable requirement IDs, acceptance criteria, enforcement classification and evidence status | Requirement register with exact commit/run references |
+
+22.2 These documents MUST be read together with this master policy. In case of conflict, the master policy prevails until an approved amendment explicitly resolves the conflict. A specialist standard MAY be stricter, but MUST NOT weaken a master requirement.
+
+22.3 Each standard MUST define scope, normative requirements, prohibited states, acceptance criteria, verification method, evidence artifact, owner, and change history. A document that merely lists tool names or aspirational principles is not a complete standard.
+
+22.4 Cross-document references MUST use stable document IDs and versioned links. The standards index and every referenced path MUST be checked in CI or an equivalent repository validation step.
+
+22.5 Each detailed requirement and responsibility MUST have one canonical owner. Other documents MUST reference that owner rather than duplicate normative text or define competing acceptance criteria.
+
+## 23. Single ownership and non-overlapping requirements
+
+23.1 Every architectural component, module, package, business rule, authoritative state, interface contract, policy requirement, and normative document MUST have one clearly identified canonical owner. Shared ownership without a defined decision authority is prohibited.
+
+23.2 A responsibility MUST NOT be implemented in multiple components as competing or duplicate sources of truth. Common behavior MUST be owned by one component and exposed through an explicit contract. Consumers MUST depend on that contract rather than copying or reimplementing the same rule.
+
+23.3 Each detailed normative requirement MUST have one canonical source clause and one stable requirement ID. Other documents MAY reference that requirement but MUST NOT independently restate it with a second acceptance criterion, alternate threshold, or conflicting interpretation. If repetition is unavoidable for readability, the repeated text MUST be explicitly marked as a non-normative summary and link to the canonical clause.
+
+23.4 The master policy owns repository-wide principles, authority, precedence, and mandatory outcomes. Each specialist standard owns implementation-level requirements only within its declared scope. The governance standard owns the document-ownership map, canonical requirement register, overlap review, and conflict-resolution procedure.
+
+23.5 Before adding a file, module, standard, API, abstraction, or requirement, the author MUST search the existing repository for an equivalent responsibility or requirement. The change MUST explain why the existing owner cannot satisfy the need. Creating a second owner merely to avoid modifying an existing contract is prohibited.
+
+23.6 A change that modifies responsibility boundaries MUST update the ownership register, dependency graph, contracts, and traceability matrix in the same change. Review MUST verify both direct and transitive overlap.
+
+23.7 Where two existing components or standards overlap, the change MUST identify the canonical owner, migration path, affected consumers, compatibility impact, and removal/deprecation plan for the duplicate. The overlap MUST NOT be declared resolved merely by renaming or moving the duplicate.
+
+## 24. Acceptance model: requirement, enforcement, evidence
+
+24.1 Every MUST requirement in the master or a normative specialist standard MUST map to:
+- A stable requirement identifier.
+- One or more implementation controls or review controls.
+- A deterministic acceptance criterion.
+- An evidence source (CI job, test report, configuration, review record, or audit artifact).
+- An accountable owner.
+
+24.2 A requirement without a technical enforcement mechanism MUST be explicitly classified as review-enforced or process-enforced. It MUST NOT be represented as automatically enforced.
+
+24.3 A control that is configured but not executed in CI is not a passing control. A successful CI run proves only the checks actually executed against the exact commit and environment.
+
+24.4 Compliance status MUST use the vocabulary in Appendix B. Missing configuration, missing run evidence, inaccessible repository settings, or unverified behavior MUST be reported as Not assessed, not Compliant.
+
+24.5 The repository MUST maintain the [Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY.md), linking every mandatory requirement to its implementation and evidence. The matrix MUST identify gaps and MUST NOT use aggregate percentages to hide critical unimplemented controls. Its initial grouped rows MUST be decomposed into atomic IDs before claiming complete compliance.
