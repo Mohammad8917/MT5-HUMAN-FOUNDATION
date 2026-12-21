@@ -93,3 +93,24 @@ The following map assigns the single canonical document owner for each specialis
 ## 10. Acceptance evidence for non-overlap
 
 Evidence MUST include the current document ownership map, stable requirement IDs, a duplicate/overlap review, and where software components exist, the module ownership register and dependency graph. Any unresolved overlap MUST be marked Non-compliant or Not assessed and MUST block claims of complete architecture compliance.
+
+
+## 11. 100% controlled execution and owner escalation
+
+11.1 All repository work MUST proceed through a controlled, evidence-gated lifecycle. The lifecycle MUST define, as applicable: request and scope; requirement IDs; owner and reviewers; impact and overlap analysis; design and contracts; implementation; automated and manual verification; independent review; acceptance; release; and post-change monitoring.
+
+11.2 Work MUST be divided into explicit, reviewable stages with entry criteria, exit criteria, accountable owner, required evidence, and a recorded status. A stage MUST NOT be marked complete merely because its files or tasks exist. Completion requires evidence that every applicable acceptance criterion passed.
+
+11.3 The next dependent stage MUST NOT start while a blocking defect, unresolved ownership conflict, unapproved scope change, failed mandatory check, missing required evidence, or unassessed critical risk remains. The item MUST be marked BLOCKED, its impact recorded, and work limited to safe diagnosis or remediation until the exit criteria are met.
+
+11.4 "100% controlled" means 100% of in-scope mandatory requirements are individually accounted for and have a verified status; it does NOT mean claiming zero risk or guaranteeing perfection. No aggregate percentage may conceal a missing, failed, waived, or Not assessed blocking requirement. Any waiver must follow Section 5 and remain visible in the evidence register.
+
+11.5 The accountable work owner MUST keep the repository/project owner informed of material blockers, failed gates, scope changes, security or data-integrity risks, overdue actions, and any attempt to bypass required controls. Notification MUST be timely, explicit, and recorded in the relevant issue, pull request, audit record, or approved project channel. Silence MUST NOT be treated as approval.
+
+11.6 The repository/project owner MUST review such warnings, issue a clear instruction or corrective warning to the responsible person/team when non-compliance or process deviation is found, assign an accountable remediation owner and due date, and verify closure using evidence. The owner MUST NOT waive or suppress a warning merely to keep progress moving.
+
+11.7 If the project owner is responsible for the deviation, unavailable, or has a conflict of interest, the matter MUST be escalated to the designated independent maintainer/reviewer or governance authority. A person MUST NOT be the sole approver of their own exception to a blocking control.
+
+11.8 Automated alerts SHOULD be used for CI failures, security findings, stale approvals, expired waivers, and blocked gates where the repository platform supports them. If automation is unavailable, the accountable owner MUST create a recorded manual notification and follow-up action. An unconfigured alert MUST NOT be represented as operational.
+
+11.9 Every stage transition MUST retain evidence: commit SHA, changed paths, requirement IDs, review decision, CI/test run references, unresolved risks, owner, timestamp, and explicit pass/block decision. Re-audit is required after a material change or failed control.
