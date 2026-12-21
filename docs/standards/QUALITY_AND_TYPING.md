@@ -2,7 +2,7 @@
 
 **Document ID:** MT5HF-STD-QUAL-001  
 **Version:** 1.0.0  
-**Status:** Proposed with master-policy amendment v1.3.0  
+**Status:** Accepted — approved as part of Master Policy v1.3.0 on 2026-12-22  
 **Authority:** Normative extension of the master policy
 
 ## 1. Canonical toolchain
