@@ -10,9 +10,9 @@
 
 ## 1. Purpose and authority
 
-This document is the parent coding policy for Python in MT5-HUMAN-FOUNDATION. It defines how code is written, reviewed, tested, secured, and maintained. It is intentionally a coding standard: it does not define product features, trading strategy, MT5 operational permissions, or the system architecture.
+This document is the authoritative parent policy for Python coding in MT5-HUMAN-FOUNDATION. Its authority is limited to Python coding and the repository-wide engineering principles that it explicitly states. It does not define product features, trading strategy, MT5 operational permissions, or the product/system architecture; those subjects remain with their designated specialist or product-governance owners.
 
-More specific domain standards MAY add stricter rules. They MUST NOT weaken this policy silently. If two rules conflict, the owner MUST record the conflict, identify the affected code, and obtain an approved decision before implementation. A local convention or tool default does not override this document.
+Specialist standards are authoritative for detailed requirements within their declared domains and MAY impose stricter controls. They MUST NOT weaken an applicable master-policy requirement. A specialist standard does not lose domain ownership merely because this master policy has higher precedence for a genuine Python-policy conflict. If requirements appear inconsistent, the owners MUST record the exact clauses, determine whether the difference is a valid domain-specific control or a true conflict, and obtain an approved resolution before implementation. No requirement may be silently weakened or bypassed.
 
 This policy applies to new code and to existing code when it is materially changed. Legacy exceptions MUST be tracked and MUST NOT be used as precedent for new code.
 
@@ -416,7 +416,7 @@ A missing implementation or missing evidence MUST be reported as **Not assessed*
 | [Governance and Compliance Evidence](ENGINEERING_GOVERNANCE_AND_EVIDENCE.md) | Requirement traceability, waivers, change control, evidence and enforcement | Compliance matrix, approvals, audit trail and verified repository settings |
 | [Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY.md) | Stable requirement IDs, acceptance criteria, enforcement classification and evidence status | Requirement register with exact commit/run references |
 
-22.2 These documents MUST be read together with this master policy. In case of conflict, the master policy prevails until an approved amendment explicitly resolves the conflict. A specialist standard MAY be stricter, but MUST NOT weaken a master requirement.
+22.2 These documents MUST be read together. This master policy prevails only for Python-coding requirements and repository-wide principles explicitly within its scope. The designated specialist standard remains the canonical authority for detailed requirements in its domain. A true conflict MUST be recorded and resolved through Governance before implementation; neither document may silently override or weaken the other. A specialist standard MAY add stricter domain controls.
 
 22.3 Each standard MUST define scope, normative requirements, prohibited states, acceptance criteria, verification method, evidence artifact, owner, and change history. A document that merely lists tool names or aspirational principles is not a complete standard.
 
@@ -432,7 +432,7 @@ A missing implementation or missing evidence MUST be reported as **Not assessed*
 
 23.3 Each detailed normative requirement MUST have one canonical source clause and one stable requirement ID. Other documents MAY reference that requirement but MUST NOT independently restate it with a second acceptance criterion, alternate threshold, or conflicting interpretation. If repetition is unavoidable for readability, the repeated text MUST be explicitly marked as a non-normative summary and link to the canonical clause.
 
-23.4 The master policy owns repository-wide principles, authority, precedence, and mandatory outcomes. Each specialist standard owns implementation-level requirements only within its declared scope. The governance standard owns the document-ownership map, canonical requirement register, overlap review, and conflict-resolution procedure.
+23.4 The master policy owns Python-coding policy and the repository-wide engineering principles expressly stated in it. Each specialist standard owns detailed normative requirements and acceptance criteria within its declared domain. The Governance standard owns role definitions, policy lifecycle, approvals, waivers, ownership-map maintenance, overlap review, and conflict-resolution process. The Requirements Traceability Matrix is the sole canonical register for requirement IDs, source-clause mapping, enforcement classification, compliance status, and evidence references.
 
 23.5 Before adding a file, module, standard, API, abstraction, or requirement, the author MUST search the existing repository for an equivalent responsibility or requirement. The change MUST explain why the existing owner cannot satisfy the need. Creating a second owner merely to avoid modifying an existing contract is prohibited.
 
