@@ -64,7 +64,16 @@ Evidence MUST be attributable, current, reproducible, scoped to the exact commit
 
 ## 9. Canonical ownership map and non-overlap control
 
-The following map assigns the single canonical document owner for each specialist subject. The master policy remains the superior authority for repository-wide principles and precedence; these specialist documents own the detailed acceptance criteria within their assigned scope.
+### 9.0 Governance roles and decision rights
+
+- **Repository/Project Owner:** accountable for repository-level policy approval, resourcing, and receiving material escalation. This role does not replace specialist technical ownership.
+- **Document Owner:** accountable for the accuracy, scope, review date, and controlled change history of one document. The Repository/Project Owner remains the owner unless delegation is explicitly recorded here or in the document metadata.
+- **Requirement Owner:** accountable for the interpretation, implementation path, and evidence of one requirement. Each requirement has exactly one accountable owner recorded in the traceability register.
+- **Independent Approver:** reviews a decision when independence is required, especially a waiver or exception affecting the approver's own work. A person MUST NOT solely approve their own exception.
+
+Roles MAY be held by the same person where no independence rule is violated. Accountability MUST remain explicit; role overlap MUST NOT create shared or ambiguous canonical ownership.
+
+The following map assigns one canonical document owner for each specialist subject. The master policy governs Python coding and the repository-wide principles expressly stated in it; specialist standards retain authority for detailed acceptance criteria within their assigned scope. The traceability register owns requirement/evidence records, while this Governance standard owns the process and decision rights.
 
 | Subject / detailed requirement | Canonical owner | Other documents may do |
 |---|---|---|
@@ -76,7 +85,8 @@ The following map assigns the single canonical document owner for each specialis
 | Timeouts, cancellation, retries, lifecycle, concurrency and telemetry | Reliability, Concurrency and Observability | Reference reliability contracts; do not create competing lifecycle policy |
 | Benchmarking, performance budgets and numerical correctness | Performance and Numerical Correctness | Reference numeric/performance constraints; do not redefine numeric policy |
 | uv, dependency locking, Python CI matrix, build, packaging and release | Dependency, Build, Release and CI | Reference delivery evidence; do not define competing build/release controls |
-| Requirement IDs, canonical document ownership, waivers, compliance status and audit evidence | Governance and Compliance Evidence + Requirements Traceability Matrix | Reference IDs and statuses; do not create parallel registers |
+| Governance policy, role definitions, approvals, waivers, ownership-map process, audits and conflict resolution | Governance and Compliance Evidence | Define process and decision authority; reference register records |
+| Requirement IDs, source mappings, enforcement classes, compliance statuses and evidence references | Requirements Traceability Matrix | Maintain the sole canonical requirement/evidence register; reference Governance process |
 
 9.1 Every standard MUST declare its scope and canonical owner. A detailed requirement MUST be defined once, assigned one stable ID, and mapped to one canonical source clause. References elsewhere MUST use that ID and link to its canonical definition.
 
