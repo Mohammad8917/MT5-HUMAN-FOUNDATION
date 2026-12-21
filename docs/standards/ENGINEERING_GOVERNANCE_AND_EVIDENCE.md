@@ -1,0 +1,95 @@
+# Engineering Governance and Compliance Evidence Standard
+
+**Document ID:** MT5HF-STD-GOV-001  
+**Version:** 1.0.0  
+**Status:** Proposed with master-policy amendment v1.3.0  
+**Authority:** Normative extension of the master policy
+
+## 1. Governance model
+
+Every normative requirement MUST have a stable identifier, source clause, accountable owner, applicability, enforcement classification, acceptance criterion, verification method and evidence reference. Requirements MUST be traceable from policy to implementation and from implementation back to policy.
+
+The project MUST distinguish policy authority from technical enforcement. A written requirement is not technically enforced merely because it exists in a document. A CI workflow is not a required gate unless repository settings require it. A passing test does not prove requirements the test does not exercise.
+
+## 2. Enforcement classes
+
+Each requirement MUST be classified as one or more of:
+- Automated: enforced by deterministic tooling or CI.
+- Architecture-enforced: constrained by module/interface structure and fitness tests.
+- Review-enforced: assessed by required human review.
+- Operational: verified in controlled runtime or deployment procedure.
+- Evidence-only: requires a documented artifact or audit result.
+
+A requirement without a verified enforcement mechanism MUST be reported as not technically enforced.
+
+## 3. Compliance register
+
+Maintain a machine-readable or otherwise consistently auditable register containing:
+- Requirement ID and exact source.
+- Mandatory/optional classification.
+- Scope and affected components.
+- Owner.
+- Acceptance criterion.
+- Enforcement class and control.
+- Evidence location and commit/run identity.
+- Status: Compliant, Non-compliant, Not assessed, Not applicable, or Waived.
+- Last verified date and next review date.
+
+Aggregate percentages MUST NOT obscure critical gaps. Report counts by severity and identify all blocking requirements.
+
+## 4. Change and review governance
+
+Each change MUST state scope, changed files, purpose, design decisions, assumptions, constraints, contracts affected, risks, tests, evidence and known limitations. Architectural or security-sensitive changes require the relevant specialist review.
+
+Policy amendments MUST identify clauses, compatibility impact, migration, affected standards and enforcement changes. The previous accepted policy remains authoritative until the amendment is approved and merged. History MUST remain auditable.
+
+## 5. Waivers
+
+A waiver MUST be specific, time-limited, owned, approved by the correct authority, and include rationale, risk, compensating controls, evidence and expiry. Expired waivers automatically become non-compliance. Waivers MUST NOT silently become permanent design decisions.
+
+## 6. GitHub governance
+
+The target branch MUST use verified branch protection or rulesets with pull requests, required reviews, required status checks, restricted bypass, and appropriate restrictions on force-push/deletion. CODEOWNERS SHOULD be used for sensitive policy and architecture paths. Settings MUST be inspected and evidence retained; documentation alone is not proof.
+
+If the integration cannot inspect or modify a setting, status MUST remain Not assessed. Never claim a protection is enabled without reading the effective repository settings.
+
+## 7. Acceptance and audit
+
+A release or implementation phase MUST NOT be declared complete while mandatory blocking requirements are Non-compliant or Not assessed. The audit MUST identify the exact commit, workflow run, configuration version and evidence source. Re-audit is required after material policy, toolchain, runtime, architecture or security changes.
+
+## 8. Evidence quality
+
+Evidence MUST be attributable, current, reproducible, scoped to the exact commit and resistant to accidental modification. Screenshots alone SHOULD NOT replace machine-readable reports where the latter are available. Logs and artifacts MUST be redacted and retained according to sensitivity and retention policy.
+
+
+## 9. Canonical ownership map and non-overlap control
+
+The following map assigns the single canonical document owner for each specialist subject. The master policy remains the superior authority for repository-wide principles and precedence; these specialist documents own the detailed acceptance criteria within their assigned scope.
+
+| Subject / detailed requirement | Canonical owner | Other documents may do |
+|---|---|---|
+| Repository-wide authority, mandatory principles and precedence | Python Coding Standard — Master Policy | Reference only; do not redefine precedence |
+| Module responsibility, architecture, boundaries and dependency direction | Architecture and Boundaries | Reference architecture contracts; do not assign duplicate ownership |
+| Ruff, Mypy, typing and code-quality configuration | Quality and Typing | Reference tool gates; do not redefine checker policy |
+| Test layers, test quality, coverage and mutation strategy | Testing and Verification | State required evidence only; do not define a second test strategy |
+| Threat models, secrets, injection, unsafe execution and supply chain security | Security and Supply Chain | Reference security requirements; do not duplicate security controls |
+| Timeouts, cancellation, retries, lifecycle, concurrency and telemetry | Reliability, Concurrency and Observability | Reference reliability contracts; do not create competing lifecycle policy |
+| Benchmarking, performance budgets and numerical correctness | Performance and Numerical Correctness | Reference numeric/performance constraints; do not redefine numeric policy |
+| uv, dependency locking, Python CI matrix, build, packaging and release | Dependency, Build, Release and CI | Reference delivery evidence; do not define competing build/release controls |
+| Requirement IDs, canonical document ownership, waivers, compliance status and audit evidence | Governance and Compliance Evidence + Requirements Traceability Matrix | Reference IDs and statuses; do not create parallel registers |
+
+9.1 Every standard MUST declare its scope and canonical owner. A detailed requirement MUST be defined once, assigned one stable ID, and mapped to one canonical source clause. References elsewhere MUST use that ID and link to its canonical definition.
+
+9.2 Before adding a requirement or document, reviewers MUST search for an existing requirement with equivalent intent, scope, control, or acceptance test. Similar wording with different IDs MUST be treated as a potential duplicate until proven distinct.
+
+9.3 A requirement that legitimately spans domains MUST have one lead owner. Supporting standards may define their own domain-specific control only when the controls are genuinely distinct; the traceability matrix MUST identify the relationship and prevent conflicting acceptance criteria.
+
+9.4 Overlap review MUST compare responsibility, inputs, outputs, state ownership, side effects, dependencies, acceptance criteria, and evidence—not just filenames or headings.
+
+9.5 A detected duplicate MUST be resolved by choosing a canonical owner, migrating consumers and evidence, and deprecating the duplicate. Simply adding cross-links or renaming files does not resolve duplicate responsibility.
+
+9.6 The ownership map and traceability matrix MUST be updated in the same change as any change to document scope, requirement ownership, or responsibility boundaries.
+
+## 10. Acceptance evidence for non-overlap
+
+Evidence MUST include the current document ownership map, stable requirement IDs, a duplicate/overlap review, and where software components exist, the module ownership register and dependency graph. Any unresolved overlap MUST be marked Non-compliant or Not assessed and MUST block claims of complete architecture compliance.
