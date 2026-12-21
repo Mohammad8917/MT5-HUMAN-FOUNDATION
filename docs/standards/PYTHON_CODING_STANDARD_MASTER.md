@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.0.0  
+**Version:** 1.1.0  
 **Status:** Proposed — pending review and acceptance  
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
 **Normative language:** MUST / MUST NOT are mandatory; SHOULD / SHOULD NOT are strong recommendations requiring a documented reason to deviate; MAY is optional.
@@ -31,17 +31,29 @@ Code MUST be:
 
 Prefer the simplest design that satisfies verified requirements. Do not add abstractions, frameworks, generic layers, or speculative extension points without a concrete need.
 
-## 3. Python runtime and language compatibility
+## 3. Python runtime and language compatibility — mandatory baseline
 
-3.1 The supported Python implementation and version range MUST be declared centrally in project metadata and developer documentation. The range MUST be selected from Python versions that are actively supported by the Python release lifecycle at the time of approval.
+This section is a non-optional repository-wide compatibility rule. It is not a suggestion or a per-module preference.
 
-3.2 The project MUST test every declared supported minor version in CI. A version MUST NOT be advertised as supported merely because the code appears syntactically compatible.
+3.1 **Python 3.13 is the absolute minimum supported Python version.** The project MUST NOT support, target, advertise, test as supported, or introduce compatibility workarounds for Python versions below 3.13. Python 3.12 and every earlier release are outside the support policy.
 
-3.3 The minimum version MUST be an explicit engineering decision. New syntax and standard-library APIs MUST NOT be used if they exceed that minimum.
+3.2 **The project MUST support the latest stable CPython release in addition to Python 3.13.** “Latest stable” means the newest non-prerelease CPython feature release officially published by Python.org. This requirement is rolling: when a newer stable minor release becomes available, the project MUST evaluate it promptly, complete compatibility work, and add it to the supported matrix. The project MUST NOT remain permanently pinned to 3.13 or to any other former latest release.
 
-3.4 Runtime upgrades MUST be reviewed for language, standard-library, dependency, typing, and platform compatibility. Upgrade decisions MUST include CI evidence.
+3.3 The supported range MUST include every CPython minor release from 3.13 through the latest stable release that remains within the upstream Python security-support lifecycle. A release that has reached end-of-life MAY leave the supported matrix only through a documented policy maintenance change; Python 3.13 remains the minimum floor unless this master policy is formally amended.
 
-3.5 CPython is the default runtime unless another implementation is explicitly approved and tested.
+3.4 The canonical project metadata field requires-python and all runtime/deployment metadata MUST declare a range consistent with this policy (for example, a lower bound of >=3.13 and an upper bound that does not exclude the current latest stable release). No package metadata, runtime guard, deployment manifest, developer guide, test configuration, or subproject may silently declare a lower minimum or narrower maximum that contradicts the master policy.
+
+3.5 CI MUST run the complete applicable quality gate on Python 3.13 and the latest stable CPython release, and MUST test each supported intermediate minor release. The matrix MUST be updated as part of each new CPython stable release adoption. A green result on one Python version does not prove compatibility with the full declared range.
+
+3.6 New syntax, standard-library APIs, typing features, and dependencies MUST be compatible with the declared minimum of Python 3.13. Code MUST NOT use features introduced after 3.13 unless the feature is isolated behind a deliberate compatibility boundary and the project metadata and CI prove the supported behavior on every declared version.
+
+3.7 A new stable CPython release MUST trigger a tracked compatibility review. The review MUST assess language/runtime changes, standard-library behavior, dependency wheels and support, typing/tooling, platform support, performance, and regression risk. The project MUST add the new release to CI and resolve incompatibilities before claiming support. The latest stable release MUST NOT be excluded indefinitely for convenience.
+
+3.8 The project MUST document the exact supported interpreter matrix and the date it was last verified. A version MUST NOT be advertised as supported merely because the code appears syntactically compatible.
+
+3.9 CPython is the required reference implementation. Supporting PyPy or another implementation requires an explicit policy amendment and independent CI evidence; it MUST NOT replace CPython coverage.
+
+3.10 No component owner, contributor, branch, or downstream project within this repository may lower the Python 3.13 minimum, omit the latest stable release, or weaken the version matrix through a local configuration. Any conflict MUST be treated as a policy violation and block acceptance until resolved.
 
 ## 4. Formatting, layout, and naming
 
@@ -369,3 +381,20 @@ A Python change is ready for review only when the author can answer “yes” to
 - **Waived:** A valid approved exception exists and has not expired.
 
 A missing implementation or missing evidence MUST be reported as **Not assessed**, not as compliant.
+
+## 21. Policy lock, authority, and change control
+
+21.1 This master standard is the **mandatory, authoritative, repository-wide Python coding policy**. Compliance is a condition of accepting, merging, releasing, or maintaining Python code in this repository. It is not optional guidance.
+
+21.2 This policy is **locked against informal replacement, silent weakening, local override, or circumvention**. No individual file, module, package, branch, pull request, team convention, tool configuration, or contributor instruction may supersede or reduce its requirements.
+
+21.3 A proposed amendment MUST be handled as a formal, reviewable policy change. It MUST identify the exact clauses changed, the reason, affected files and components, compatibility impact, risks, migration plan, and evidence that the change does not silently weaken safety or quality. The change MUST receive explicit approval from the repository's designated policy owner(s) before it is accepted. Until approval and merge, the existing approved policy remains in force.
+
+21.4 No amendment may lower the Python minimum below 3.13 or remove the obligation to support the latest stable CPython release unless the policy owner explicitly approves a clearly identified exceptional constitutional revision. Such a proposal MUST be treated as a breaking policy change, not an ordinary maintenance edit, and MUST include a documented impact assessment and migration decision.
+
+21.5 A replacement document MUST NOT be substituted by overwriting history or deleting this policy without an approved successor, a traceable change record, and explicit policy-owner approval. The prior version and its approval/change history MUST remain auditable.
+
+21.6 Repository enforcement SHOULD use GitHub rulesets or branch protection, required pull-request review, required status checks, and restricted bypass permissions. These controls MUST be verified in repository settings; a statement in this document alone does not technically prevent an authorized GitHub administrator from editing repository content.
+
+21.7 Any discovered violation of this policy MUST be recorded as non-compliance. It MUST block acceptance of the affected change until corrected or until a narrowly scoped, time-limited exception is formally approved under Section 18. Exceptions MUST NOT be used to waive the Python 3.13 minimum or latest-stable support obligation.
+
