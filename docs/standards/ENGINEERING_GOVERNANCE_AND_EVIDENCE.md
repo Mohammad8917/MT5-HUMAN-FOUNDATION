@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.0.3  
+**Version:** 1.0.4  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
@@ -29,7 +29,7 @@ The register MUST store multiple applicable classes as a semicolon-delimited set
 
 The Requirements Traceability Matrix is the sole canonical register and MUST contain, for every requirement:
 - Stable Requirement ID and exact canonical source clause.
-- Normative classification (`Mandatory` or `Optional`).
+- Normative classification (`Mandatory`, `Recommended`, or `Optional`). `Mandatory` maps to MUST/MUST NOT; `Recommended` maps to SHOULD/SHOULD NOT; `Optional` maps to MAY. The classification MUST preserve the force of the canonical source clause.
 - Applicability and scope, including affected components or an explicit `All repository` scope.
 - Exactly one accountable Requirement Owner.
 - Acceptance criterion.
