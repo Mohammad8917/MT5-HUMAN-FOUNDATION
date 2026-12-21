@@ -413,7 +413,7 @@ A missing implementation or missing evidence MUST be reported as **Not assessed*
 | [Reliability, Concurrency and Observability](RELIABILITY_CONCURRENCY_OBSERVABILITY.md) | Timeouts, cancellation, retry, lifecycle, structured logs, metrics and traces | Failure-mode tests, lifecycle evidence, telemetry checks |
 | [Performance and Numerical Correctness](PERFORMANCE_AND_NUMERICAL_CORRECTNESS.md) | Benchmarks, profiling, memory, precision, time and market-data integrity | Reproducible benchmark baselines and numerical tests |
 | [Dependency, Build, Release and CI](DEPENDENCY_BUILD_RELEASE_CI.md) | uv, reproducible builds, supported Python matrix, CI gates, artifact and release integrity | Lockfile, CI runs, build attestations and release records |
-| [Governance and Compliance Evidence](ENGINEERING_GOVERNANCE_AND_EVIDENCE.md) | Requirement traceability, waivers, change control, evidence and enforcement | Compliance matrix, approvals, audit trail and verified repository settings |
+| [Governance and Compliance Evidence](ENGINEERING_GOVERNANCE_AND_EVIDENCE.md) | Requirement traceability, waivers, change control, evidence and enforcement | Compliance matrix, approvals, audit trail and verified repository settings |\n| [Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY.md) | Stable requirement IDs, acceptance criteria, enforcement classification and evidence status | Requirement register with exact commit/run references |
 
 22.2 These documents MUST be read together with this master policy. In case of conflict, the master policy prevails until an approved amendment explicitly resolves the conflict. A specialist standard MAY be stricter, but MUST NOT weaken a master requirement.
 
@@ -458,4 +458,4 @@ A missing implementation or missing evidence MUST be reported as **Not assessed*
 
 24.4 Compliance status MUST use the vocabulary in Appendix B. Missing configuration, missing run evidence, inaccessible repository settings, or unverified behavior MUST be reported as Not assessed, not Compliant.
 
-24.5 The repository MUST maintain a traceability matrix linking every mandatory requirement to its implementation and evidence. The matrix MUST identify gaps and MUST NOT use aggregate percentages to hide critical unimplemented controls.
+24.5 The repository MUST maintain the [Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY.md), linking every mandatory requirement to its implementation and evidence. The matrix MUST identify gaps and MUST NOT use aggregate percentages to hide critical unimplemented controls. Its initial grouped rows MUST be decomposed into atomic IDs before claiming complete compliance.
