@@ -1,9 +1,9 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.0.1  
-**Status:** Accepted — approved as part of Master Policy v1.3.0 on 2026-12-22  
-**Authority:** Normative extension of the master policy
+**Version:** 1.0.2  
+**Status:** Aligned with Master Policy v1.3.2; approval and merge authority remain governed by Master Policy §21.3  
+**Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 
@@ -15,29 +15,31 @@ The project MUST distinguish policy authority from technical enforcement. A writ
 
 ## 2. Enforcement classes
 
-Each requirement MUST be classified as one or more of:
-- Automated: enforced by deterministic tooling or CI.
-- Architecture-enforced: constrained by module/interface structure and fitness tests.
-- Review-enforced: assessed by required human review.
-- Operational: verified in controlled runtime or deployment procedure.
-- Evidence-only: requires a documented artifact or audit result.
+Each requirement MUST be classified using one or more exact values from this closed set (case-sensitive; no synonyms or combined labels):
+- `Automated`: enforced by deterministic tooling or CI.
+- `Architecture-enforced`: constrained by module/interface structure and fitness tests.
+- `Review-enforced`: assessed by required human review.
+- `Operational`: verified in a controlled runtime or deployment procedure.
+- `Evidence-only`: requires a documented artifact or audit result.
 
-A requirement without a verified enforcement mechanism MUST be reported as not technically enforced.
+The register MUST store multiple applicable classes as a semicolon-delimited set of exact enum values. `Review`, `Governance`, `Manual`, and other aliases are invalid values. Governance is an ownership/process domain, not an enforcement class. A requirement without a verified enforcement mechanism MUST be reported as not technically enforced.
 
 ## 3. Compliance register
 
-Maintain a machine-readable or otherwise consistently auditable register containing:
-- Requirement ID and exact source.
-- Mandatory/optional classification.
-- Scope and affected components.
-- Owner.
+The Requirements Traceability Matrix is the sole canonical register and MUST contain, for every requirement:
+- Stable Requirement ID and exact canonical source clause.
+- Normative classification (`Mandatory` or `Optional`).
+- Applicability and scope, including affected components or an explicit `All repository` scope.
+- Exactly one accountable Requirement Owner.
 - Acceptance criterion.
-- Enforcement class and control.
-- Evidence location and commit/run identity.
+- One or more exact enforcement classes and the specific control for each class.
+- Evidence reference/location and exact commit/run identity, or `Not yet recorded`.
 - Status: Compliant, Non-compliant, Not assessed, Not applicable, or Waived.
-- Last verified date and next review date.
+- Last verified date and next review date; unverified records MUST say `Not yet verified` and state the event/date that triggers the next review.
 
 Aggregate percentages MUST NOT obscure critical gaps. Report counts by severity and identify all blocking requirements.
+
+A grouped/family row is provisional only. Before implementation readiness or compliance can be claimed, every independently testable obligation MUST have its own atomic requirement ID, acceptance criterion, verification control and accountable owner. A grouped row MUST be explicitly marked `Family — decomposition pending` and MUST remain Not assessed.
 
 ## 4. Change and review governance
 

@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.1  
+**Version:** 1.3.2  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -15,6 +15,12 @@
 This document is the authoritative parent policy for Python coding in MT5-HUMAN-FOUNDATION. Its authority is limited to Python coding and the repository-wide engineering principles that it explicitly states. It does not define product features, trading strategy, MT5 operational permissions, or the product/system architecture; those subjects remain with their designated specialist or product-governance owners.
 
 Specialist standards are authoritative for detailed requirements within their declared domains and MAY impose stricter controls. They MUST NOT weaken an applicable master-policy requirement. A specialist standard does not lose domain ownership merely because this master policy has higher precedence for a genuine Python-policy conflict. If requirements appear inconsistent, the owners MUST record the exact clauses, determine whether the difference is a valid domain-specific control or a true conflict, and obtain an approved resolution before implementation. No requirement may be silently weakened or bypassed.
+
+### 1.1 Normative wording and interpretation
+
+All binding requirements in this policy and its specialist standards MUST use the defined normative terms: MUST / MUST NOT for mandatory controls, SHOULD / SHOULD NOT for recommendations requiring a documented reason to deviate, and MAY for permitted options. A sentence written as an unmodalized imperative is a drafting defect and MUST NOT create a separate or stronger obligation than the canonical requirement it supports. The document owner MUST correct such wording during the next controlled revision. Explanatory examples and descriptive text are non-normative unless explicitly linked to a requirement ID. Specialist standards MUST NOT introduce a different meaning for these terms.
+
+Each detailed requirement MUST have one canonical source clause and one accountable owner. A parent-policy principle and a specialist implementation control are compatible only when the parent states the required outcome and the specialist owns the detailed control and acceptance criteria. Where both clauses prescribe the same detailed control, the traceability register MUST identify the canonical clause; the other clause MUST be reduced to a non-normative reference or summary.
 
 This policy applies to new code and to existing code when it is materially changed. Legacy exceptions MUST be tracked and MUST NOT be used as precedent for new code.
 
