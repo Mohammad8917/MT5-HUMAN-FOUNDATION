@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.1.0  
+**Version:** 1.2.0  
 **Status:** Proposed — pending review and acceptance  
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
 **Normative language:** MUST / MUST NOT are mandatory; SHOULD / SHOULD NOT are strong recommendations requiring a documented reason to deviate; MAY is optional.
@@ -39,11 +39,11 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 3.2 **The project MUST support the latest stable CPython release in addition to Python 3.13.** “Latest stable” means the newest non-prerelease CPython feature release officially published by Python.org. This requirement is rolling: when a newer stable minor release becomes available, the project MUST evaluate it promptly, complete compatibility work, and add it to the supported matrix. The project MUST NOT remain permanently pinned to 3.13 or to any other former latest release.
 
-3.3 The supported range MUST include every CPython minor release from 3.13 through the latest stable release that remains within the upstream Python security-support lifecycle. A release that has reached end-of-life MAY leave the supported matrix only through a documented policy maintenance change; Python 3.13 remains the minimum floor unless this master policy is formally amended.
+3.3 The supported range MUST include **each successive stable CPython feature series beginning with 3.13**: 3.13, 3.14, 3.15, 3.16, 3.17, and every later stable series as it is officially released. This is a continuous support obligation, not a choice between 3.13 and whichever version happens to be newest. For example, when 3.16 becomes stable, the required supported set expands to include 3.16 while retaining 3.13, 3.14, 3.15, and any other series still within the upstream support lifecycle. A series that has reached official end-of-life MAY leave the active support matrix only through a documented policy maintenance change; Python 3.13 remains the minimum floor unless this master policy is formally amended.
 
 3.4 The canonical project metadata field requires-python and all runtime/deployment metadata MUST declare a range consistent with this policy (for example, a lower bound of >=3.13 and an upper bound that does not exclude the current latest stable release). No package metadata, runtime guard, deployment manifest, developer guide, test configuration, or subproject may silently declare a lower minimum or narrower maximum that contradicts the master policy.
 
-3.5 CI MUST run the complete applicable quality gate on Python 3.13 and the latest stable CPython release, and MUST test each supported intermediate minor release. The matrix MUST be updated as part of each new CPython stable release adoption. A green result on one Python version does not prove compatibility with the full declared range.
+3.5 CI MUST run the complete applicable quality gate on every supported stable CPython feature series, including Python 3.13, 3.14, 3.15, and all later stable series as they are adopted. CI MUST include the oldest supported series and the latest stable series; testing only those two endpoints is insufficient when intermediate supported series exist. The matrix MUST be updated as part of each new CPython stable release adoption. A green result on one Python version does not prove compatibility with the full declared range.
 
 3.6 New syntax, standard-library APIs, typing features, and dependencies MUST be compatible with the declared minimum of Python 3.13. Code MUST NOT use features introduced after 3.13 unless the feature is isolated behind a deliberate compatibility boundary and the project metadata and CI prove the supported behavior on every declared version.
 
