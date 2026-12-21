@@ -1,8 +1,8 @@
 # Code Quality and Type Safety Standard
 
 **Document ID:** MT5HF-STD-QUAL-001  
-**Version:** 1.0.3  
-**Status:** Aligned with Master Policy v1.3.3; approval and merge authority remain governed by Master Policy §21.3  
+**Version:** 1.0.4  
+**Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
@@ -69,7 +69,7 @@ Complexity, function size, duplication, public API surface, and dependency count
 
 ## 7. Strong code-foundation gate
 
-New and changed production code MUST be cohesive, strictly typed, explicit about dependencies and side effects, deterministic where practical, and independently testable. Each file and public component MUST state one responsibility and have one accountable owner as defined by the Architecture and Boundaries Standard. Code MUST NOT contain duplicate sources of truth, hidden global service graphs, catch-all modules, speculative abstraction layers, or unbounded public APIs. Complexity, public API growth, dependency count, suppressions, and duplication MUST be visible in review and measured where deterministic tooling exists. A quality gate MUST fail on unapproved type-check/lint suppressions and on violations of the single-responsibility architecture rules.
+New and changed production code MUST be cohesive, strictly typed, explicit about dependencies and side effects, deterministic where practical, and independently testable. Responsibility statements, exclusive ownership, module cohesion, and the corresponding acceptance gate are owned exclusively by the Architecture and Boundaries Standard §§3–3.1; this paragraph creates no separate responsibility or ownership acceptance criterion. Code MUST NOT contain duplicate sources of truth, hidden global service graphs, catch-all modules, speculative abstraction layers, or unbounded public APIs. Complexity, public API growth, dependency count, suppressions, and duplication MUST be visible in review and measured where deterministic tooling exists. A quality gate MUST fail on unapproved type-check/lint suppressions and on violations of the single-responsibility architecture rules.
 
 ## 8. Acceptance evidence
 
