@@ -1,0 +1,59 @@
+# Testing and Verification Standard
+
+**Document ID:** MT5HF-STD-TEST-001  
+**Version:** 1.0.0  
+**Status:** Proposed with master-policy amendment v1.3.0  
+**Authority:** Normative extension of the master policy
+
+## 1. Test strategy
+
+Tests MUST be derived from requirements, contracts, invariants, failure modes, and risk. The project MUST maintain a test strategy that maps component criticality to test layers and evidence. Test count and line coverage alone are not proof of correctness.
+
+## 2. Required layers
+
+Use the layers that match the component boundary:
+- Unit: deterministic isolated behavior.
+- Component/integration: real collaboration among owned components.
+- Contract: compatibility at ports, adapters, schemas and external boundaries.
+- End-to-end: critical user-visible or operational workflows.
+- Regression: a test reproducing each fixed defect where practical.
+- Property-based: invariants across broad input spaces.
+- Mutation: effectiveness of tests for critical decision logic.
+- Performance: latency, throughput and resource budgets for critical paths.
+- Security: authorization, validation, isolation and abuse cases.
+
+Tests MUST state which layer they represent and MUST NOT pretend a mocked test proves external integration.
+
+## 3. Test quality
+
+Every test MUST have an observable assertion tied to intended behavior. Tests MUST fail when the contract is violated. Tests that merely repeat the implementation's output, mirror private implementation steps, or assert that a mock was called without verifying a meaningful outcome are insufficient unless the interaction itself is the contract.
+
+Test names MUST express behavior and condition. Fixtures MUST remain explicit and understandable. Hidden global state and broad autouse fixtures SHOULD be avoided.
+
+## 4. Boundary and negative testing
+
+For every relevant input domain, consider empty, zero, negative, None, malformed, out-of-range, duplicate, stale, reordered, oversized and adversarial values. Not every value applies to every operation: the contract defines the meaningful boundaries. Critical operations MUST test expected failures, timeout, cancellation, partial completion, retry and recovery behavior.
+
+Property-based tests SHOULD express invariants, not just generate random examples. Hypothesis strategies MUST be constrained to meaningful domains and include invalid-domain strategies where relevant.
+
+## 5. Determinism and isolation
+
+Unit tests MUST be deterministic and MUST NOT require a live MT5 terminal, real account, uncontrolled network, or interactive desktop. Use fakes and adapters at external boundaries. Time, randomness, environment variables and external responses MUST be controlled.
+
+No arbitrary sleep may be used as synchronization. Concurrency tests MUST use explicit synchronization primitives or deterministic harnesses. Tests MUST clean up resources even after failure.
+
+Real-terminal tests MUST be isolated, explicitly enabled, documented, and performed only in a controlled environment. They MUST NOT send trades or destructive commands unless a separately approved procedure authorizes the exact action.
+
+## 6. Coverage and mutation
+
+Coverage MUST be published, with branch coverage considered for critical decision paths. Thresholds MUST be risk-based and must not be achieved through meaningless assertions, broad exclusions, or test-only code paths.
+
+Mutation testing SHOULD be applied to high-risk algorithms and decision logic. Mutation score thresholds MUST be selected by criticality and mutation operator relevance; equivalent mutants and tool limitations MUST be recorded. A mutation score is evidence of test sensitivity, not a correctness guarantee.
+
+## 7. Test data and fixtures
+
+Test data MUST be synthetic, minimized, deterministic, and free of real credentials or account-identifying data. Golden files MUST have provenance and update review. Tests MUST not depend on a developer's local filesystem or current working directory.
+
+## 8. Acceptance evidence
+
+Evidence includes requirement-to-test mapping, test reports by layer, coverage reports, mutation reports for selected critical paths, flaky-test tracking, and explicit records of excluded tests. A skipped or quarantined test MUST have an owner, reason, and review/expiry date.
