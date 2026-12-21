@@ -107,7 +107,7 @@ The current rows are provisional mappings; any row marked Family — decompositi
 
 ## 3. Required evidence record
 
-For each atomic requirement row, record applicability and rationale, exactly one accountable owner, normative class, exact enforcement enum value(s), control owner, verification method, evidence reference/location, last verified date and next review trigger. Family-level provisional rows MUST remain `NOT ASSESSED` until decomposition is complete.
+For every requirement row, record applicability and rationale, exactly one accountable owner, normative class, exact enforcement enum value(s), control owner, verification method, evidence reference/location, last verified date and next review trigger. Family-level rows MUST remain `NOT ASSESSED` until each independently testable obligation has been decomposed into an atomic requirement with its own stable ID, owner, acceptance criterion and verification control.
 
 For each row that changes from NOT ASSESSED, also record:
 - Exact repository commit SHA.
