@@ -1,9 +1,11 @@
 # Reliability, Concurrency and Observability Standard
 
 **Document ID:** MT5HF-STD-REL-001  
-**Version:** 1.0.0  
+**Version:** 1.0.1  
 **Status:** Accepted — approved as part of Master Policy v1.3.0 on 2026-12-22  
 **Authority:** Normative extension of the master policy
+**Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
+**Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 
 ## 1. Reliability objectives
 
