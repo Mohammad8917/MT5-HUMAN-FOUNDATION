@@ -2,7 +2,7 @@
 
 **Document ID:** MT5HF-STD-PY-001  
 **Version:** 1.2.0  
-**Status:** Proposed — pending review and acceptance  
+**Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
 **Normative language:** MUST / MUST NOT are mandatory; SHOULD / SHOULD NOT are strong recommendations requiring a documented reason to deviate; MAY is optional.
 
