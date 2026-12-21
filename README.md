@@ -15,6 +15,6 @@
 
 ## Authority and non-overlap
 
-The master policy is the repository-wide authority. Each specialist standard owns detailed requirements only within its declared scope. Every responsibility and detailed requirement MUST have one canonical owner and stable ID; other documents and components MUST reference that owner rather than duplicate its rules, state, or acceptance criteria.
+The Python Master Policy is authoritative for Python coding and the repository-wide engineering principles expressly stated in it; it does not supersede specialist ownership of detailed architecture, quality, testing, security, reliability, performance, or delivery requirements. Each specialist standard is authoritative within its declared domain. Governance owns approval, waiver, ownership and conflict-resolution processes. The Requirements Traceability Matrix is the sole canonical register for requirement IDs, source clauses, enforcement classes, statuses and evidence. Every detailed requirement and responsibility MUST have one canonical owner; other documents MUST reference it rather than create duplicate rules, state, or acceptance criteria.
 
 The existence of a standard defines policy, not proof of implementation. Automated enforcement, runtime behavior, CI execution, and GitHub repository protections require separate evidence.
