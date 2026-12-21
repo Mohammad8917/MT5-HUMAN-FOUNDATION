@@ -456,3 +456,5 @@ A missing implementation or missing evidence MUST be reported as **Not assessed*
 24.4 Compliance status MUST use the vocabulary in Appendix B. Missing configuration, missing run evidence, inaccessible repository settings, or unverified behavior MUST be reported as Not assessed, not Compliant.
 
 24.5 The repository MUST maintain the [Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY.md), linking every mandatory requirement to its implementation and evidence. The matrix MUST identify gaps and MUST NOT use aggregate percentages to hide critical unimplemented controls. Its initial grouped rows MUST be decomposed into atomic IDs before claiming complete compliance.
+
+24.6 All work MUST follow the evidence-gated, stage-by-stage execution and owner-escalation controls defined in the Governance and Compliance Evidence Standard. No dependent stage may proceed through a blocking failure or missing evidence; the repository/project owner MUST be notified and MUST issue and track corrective warnings for deviations.
