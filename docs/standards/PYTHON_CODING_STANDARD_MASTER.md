@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.3  
+**Version:** 1.3.4  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -33,11 +33,15 @@ Code MUST be:
 3. Small in scope, cohesive, and low in unnecessary coupling.
 4. Typed at public boundaries and validated at untrusted boundaries.
 5. Safe in its handling of errors, resources, concurrency, data, and secrets.
-6. Covered by tests proportionate to risk.
+6. Covered by tests proportionate to risk, with the mandatory 100% executable-line and branch-coverage gate for all maintained project-owned production code defined in §2.1.
 7. Reproducible to install, lint, type-check, test, and build.
 8. Documented where behavior, constraints, side effects, or public contracts are not self-evident.
 
 Prefer the simplest design that satisfies verified requirements. Do not add abstractions, frameworks, generic layers, or speculative extension points without a concrete need.
+
+## 2.1 Mandatory production-code coverage baseline
+
+All maintained, project-owned production code MUST achieve 100.0% executable-line coverage and 100.0% branch coverage, measured with branch analysis enabled. The Testing and Verification Standard owns the detailed measurement, source-inventory, exclusion, and CI enforcement rules. This threshold is mandatory on every supported CPython series and every required CI run. A 100% coverage result is execution evidence only; it MUST NOT be represented as proof of correctness, exhaustive path combinations, or test effectiveness.
 
 ## 3. Python runtime and language compatibility — mandatory baseline
 
