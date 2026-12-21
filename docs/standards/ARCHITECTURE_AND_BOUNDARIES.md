@@ -1,0 +1,79 @@
+# Architecture and Boundaries Standard
+
+**Document ID:** MT5HF-STD-ARCH-001  
+**Version:** 1.0.0  
+**Status:** Proposed with master-policy amendment v1.3.0  
+**Authority:** Normative extension of `PYTHON_CODING_STANDARD_MASTER.md`
+
+## 1. Purpose and scope
+
+This standard governs software structure, module boundaries, dependency direction, ownership, interfaces, and architectural change. It applies before implementation as well as during refactoring. It does not prescribe a fashionable architecture by default; architecture MUST follow verified product requirements, risk, deployment constraints, and team capability.
+
+## 2. Architecture decision record
+
+Every material architectural choice MUST have an ADR containing: context, problem, constraints, considered options, decision, positive and negative consequences, security/reliability implications, migration plan, and review trigger. Rejected options SHOULD be recorded when their trade-offs matter. An ADR MUST identify its status (proposed, accepted, superseded, or rejected) and decision owner.
+
+## 3. Module responsibility and ownership
+
+Every maintained module/package MUST have:
+- One concise primary responsibility.
+- One accountable owner (individual or explicitly named role/team).
+- Explicit public interfaces and supported consumers.
+- Declared upstream dependencies and prohibited dependencies.
+- Side effects, lifecycle, and resource ownership where applicable.
+- A test boundary and evidence location.
+
+A module MUST NOT have ambiguous shared ownership. Two modules MUST NOT own the same business rule or authoritative state. Shared utilities require a defined owner and stable scope; generic dumping-ground packages are prohibited. Responsibilities MUST be cohesive and sufficiently narrow to permit independent testing and change.
+
+## 4. Dependency direction
+
+The architecture MUST define allowed dependency directions as a graph. Dependencies MUST point toward stable policy/domain abstractions rather than from core domain logic into volatile delivery, GUI, terminal, network, or persistence details. Boundary adapters implement interfaces owned by the appropriate policy/domain layer where that ownership is coherent.
+
+Each dependency edge MUST state why it exists and which contract it uses. Transitive reachability MUST be reviewed, not only direct imports. Cycles in the static import/dependency graph are prohibited unless a formally approved exceptional design proves they are unavoidable; runtime event-flow cycles MUST be modeled separately from import cycles.
+
+## 5. Interfaces and contracts
+
+A boundary contract MUST define, as applicable:
+- Input schema, units, encoding, identity and validation rules.
+- Output schema and invariants.
+- Error taxonomy and retryability.
+- Side effects and state transitions.
+- Timeout, cancellation and idempotency behavior.
+- Thread/process/event-loop affinity.
+- Versioning and compatibility guarantees.
+- Security and authorization requirements.
+
+Use function signatures for simple contracts; dataclasses, TypedDict, or validated schema models for data; Protocol or ABC for behavioral interfaces. These mechanisms are not interchangeable and MUST be selected by semantics, not habit.
+
+## 6. Layering and isolation
+
+Domain logic MUST remain independent of infrastructure-specific APIs unless the architecture explicitly identifies that integration as the domain's responsibility. Adapters MUST isolate third-party, operating-system, GUI, terminal, and network behavior. Composition roots own construction and wiring; modules MUST NOT secretly instantiate global service graphs.
+
+Importing a module MUST NOT start applications, connect to terminals, access networks, mutate persistent state, or launch background work.
+
+## 7. State, events and lifecycle
+
+Every authoritative state MUST have one owner. State transitions MUST be explicit and validated. Event schemas MUST be versioned where they cross independently deployed or persisted boundaries. Event ordering, duplicate delivery, stale events, and replay semantics MUST be defined when relevant.
+
+Lifecycle ownership MUST cover startup, readiness, operation, degraded state, shutdown, cancellation, and recovery. No component may leave background work or external resources without an owner.
+
+## 8. Architecture fitness functions
+
+Architecture rules SHOULD be executable. Use import-linter or equivalent dependency checks, package-level tests, schema/contract tests, and graph validation where applicable. CI MUST fail on prohibited dependency edges, cycles, missing ownership metadata, or invalid boundary imports once the corresponding architecture is implemented.
+
+A manually maintained diagram is not proof of actual imports. Generated dependency graphs and source-based checks MUST be used to validate implementation.
+
+## 9. Acceptance criteria
+
+A component is architecture-ready only when:
+1. Responsibility and owner are unambiguous.
+2. Allowed and forbidden dependencies are declared.
+3. Public contracts and side effects are documented.
+4. No prohibited cycle or dependency inversion violation exists.
+5. Construction and lifecycle ownership are explicit.
+6. Architecture tests or an approved manual evidence method validate the design.
+7. ADRs exist for material decisions.
+
+## 10. Evidence and exceptions
+
+Evidence includes an ownership register, dependency matrix/graph, ADRs, contract definitions, architecture-test results, and review records. Exceptions MUST identify affected edges/components, risk, compensating controls, owner, approval, and expiry.
