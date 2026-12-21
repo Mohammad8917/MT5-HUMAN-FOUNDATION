@@ -3,11 +3,11 @@
 **Document ID:** MT5HF-REG-001  
 **Version:** 1.0.0  
 **Status:** Initial traceability baseline — implementation evidence not yet assessed  
-**Authority:** Required register under Master Policy Sections 22 and 24
+**Authority:** Sole canonical register for requirement IDs, source mappings, enforcement classes, compliance statuses, and evidence references under Master Policy §§23–24 and Governance §9. Governance owns the process and approval decisions, not a parallel copy of these records.
 
 ## 1. Purpose and status semantics
 
-This register maps mandatory policy requirement families to source clauses, acceptance criteria, enforcement class and evidence. It is a starting control register, not proof of compliance.
+This register is the single source of truth for mandatory requirement IDs, canonical source clauses, acceptance criteria, enforcement classification, status, and evidence references. Governance defines how these records are approved and audited but MUST NOT maintain a competing requirement or status register. This register is a control record, not proof of implementation or compliance.
 
 **Current status for all rows: NOT ASSESSED.** The existence of a policy clause or this register does not prove implementation, CI execution, runtime behavior or GitHub protection.
 
