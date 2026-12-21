@@ -1,7 +1,7 @@
 # Engineering Requirements Traceability Matrix
 
 **Document ID:** MT5HF-REG-001  
-**Version:** 1.0.6  
+**Version:** 1.0.7  
 **Status:** Alignment revision against Master Policy v1.3.5 — implementation evidence not yet assessed  
 **Authority:** Sole canonical register for requirement IDs, source mappings, applicability, accountable requirement owners, normative classifications, enforcement classes, compliance statuses, verification controls and evidence references under Master Policy §§22–24 and Governance §§2–3, 9. Governance owns the process and approval decisions, not a parallel copy of these records.
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
@@ -14,7 +14,9 @@ This register is the single source of truth for all normative requirement IDs, c
 
 **Current status for all rows: NOT ASSESSED.** The existence of a policy clause or this register does not prove implementation, CI execution, runtime behavior or GitHub protection.
 
-The current rows are provisional mappings; any row marked Family — decomposition pending is not an atomic requirement and cannot support an implementation-readiness or full-compliance claim. Each row MUST be marked `Family — decomposition pending` until independently testable obligations have separate stable IDs, owners, acceptance criteria and verification controls. No implementation-readiness or full-compliance claim is permitted while a mandatory family remains composite or Not assessed. No aggregate percentage may replace review of blocking rows.
+The current rows are provisional mappings; any row marked Family — decomposition pending is not an atomic requirement and cannot support an implementation-readiness or full-compliance claim.
+
+**Source-inventory completeness gate:** Even when every listed row is atomic, the register MUST NOT be treated as exhaustive until every normative clause (`MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT`, and `MAY`) in the Master Policy and all specialist standards has been inventoried, mapped to exactly one canonical requirement ID (or explicitly classified as non-requirement explanatory text), and independently checked for omissions, duplicates and conflicting acceptance criteria. The present register has not yet passed that exhaustive source-inventory audit. Each row MUST be marked `Family — decomposition pending` until independently testable obligations have separate stable IDs, owners, acceptance criteria and verification controls. No implementation-readiness or full-compliance claim is permitted while a mandatory family remains composite or Not assessed. No aggregate percentage may replace review of blocking rows.
 
 ## 2. Traceability register
 
