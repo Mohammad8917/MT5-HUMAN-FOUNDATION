@@ -5,7 +5,8 @@
 **Status:** Initial traceability baseline — implementation evidence not yet assessed  
 **Authority:** Sole canonical register for requirement IDs, source mappings, applicability, accountable requirement owners, normative classifications, enforcement classes, compliance statuses, verification controls and evidence references under Master Policy §§22–24 and Governance §§2–3, 9. Governance owns the process and approval decisions, not a parallel copy of these records.
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
-**Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
+**Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
+**Normative language:** Register statuses, enforcement enums and required fields are governed by this register and Governance §§2–3; requirement force is inherited from the canonical source clause.
 
 ## 1. Purpose and status semantics
 

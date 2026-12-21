@@ -5,7 +5,8 @@
 **Status:** Aligned with Master Policy v1.3.2; approval and merge authority remain governed by Master Policy §21.3  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
-**Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
+**Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
+**Normative language:** MUST / MUST NOT are mandatory; SHOULD / SHOULD NOT are recommendations requiring a documented reason to deviate; MAY is optional. Unmodalized imperatives are interpreted as SHOULD unless the canonical requirement ID establishes a mandatory control.
 
 ## 1. Governance model
 
