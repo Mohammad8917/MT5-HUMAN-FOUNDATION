@@ -1,11 +1,12 @@
 # Code Quality and Type Safety Standard
 
 **Document ID:** MT5HF-STD-QUAL-001  
-**Version:** 1.0.1  
+**Version:** 1.0.2  
 **Status:** Accepted — approved as part of Master Policy v1.3.0 on 2026-12-22  
-**Authority:** Normative extension of the master policy
+**Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
-**Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
+**Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
+**Normative language:** MUST / MUST NOT are mandatory; SHOULD / SHOULD NOT are recommendations requiring a documented reason to deviate; MAY is optional. Unmodalized imperatives are interpreted as SHOULD unless the canonical requirement ID establishes a mandatory control.
 
 ## 1. Canonical toolchain
 
@@ -35,15 +36,15 @@ A type suppression MUST identify the exact limitation and a reason. Suppressions
 
 ## 4. Language and API patterns
 
-- Prefer pathlib for filesystem path manipulation.
-- Prefer f-strings for ordinary interpolation; never interpolate untrusted values into SQL or commands.
-- Use dataclasses for suitable data containers, with frozen/slots choices made deliberately.
-- Use Protocol for behavioral structural interfaces.
-- Use TypedDict for dictionary-shaped typed contracts.
-- Use Enum for shared finite symbolic sets; Literal for small local closed sets.
-- Use context managers for deterministic resource lifecycle.
-- Use explicit keyword-only parameters for complex public APIs where they improve call clarity.
-- Prefer immutable values and explicit dependencies where practical.
+- The project SHOULD prefer pathlib for filesystem path manipulation.
+- The project SHOULD prefer f-strings for ordinary interpolation; it MUST NOT interpolate untrusted values into SQL or commands.
+- The project SHOULD use dataclasses for suitable data containers, with frozen/slots choices made deliberately.
+- The project SHOULD use Protocol for behavioral structural interfaces.
+- The project SHOULD use TypedDict for dictionary-shaped typed contracts.
+- The project SHOULD use Enum for shared finite symbolic sets and Literal for small local closed sets.
+- The project SHOULD use context managers for deterministic resource lifecycle.
+- The project SHOULD use explicit keyword-only parameters for complex public APIs where they improve call clarity.
+- The project SHOULD prefer immutable values and explicit dependencies where practical.
 
 These are semantic defaults, not mechanical transformations. A documented technical exception is appropriate where localization, deferred logging, serialization, ORM behavior, specialized validation, or library interoperability requires another construct.
 

@@ -1,11 +1,12 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.0.1  
+**Version:** 1.0.2  
 **Status:** Accepted — approved as part of Master Policy v1.3.0 on 2026-12-22  
-**Authority:** Normative extension of the master policy
+**Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
-**Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
+**Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
+**Normative language:** MUST / MUST NOT are mandatory; SHOULD / SHOULD NOT are recommendations requiring a documented reason to deviate; MAY is optional. Unmodalized imperatives are interpreted as SHOULD unless the canonical requirement ID establishes a mandatory control.
 
 ## 1. Test strategy
 
@@ -13,7 +14,7 @@ Tests MUST be derived from requirements, contracts, invariants, failure modes, a
 
 ## 2. Required layers
 
-Use the layers that match the component boundary:
+The project MUST select test layers that match the component boundary:
 - Unit: deterministic isolated behavior.
 - Component/integration: real collaboration among owned components.
 - Contract: compatibility at ports, adapters, schemas and external boundaries.
@@ -40,7 +41,7 @@ Property-based tests SHOULD express invariants, not just generate random example
 
 ## 5. Determinism and isolation
 
-Unit tests MUST be deterministic and MUST NOT require a live MT5 terminal, real account, uncontrolled network, or interactive desktop. Use fakes and adapters at external boundaries. Time, randomness, environment variables and external responses MUST be controlled.
+Unit tests MUST be deterministic and MUST NOT require a live MT5 terminal, real account, uncontrolled network, or interactive desktop. The project MUST use fakes and adapters at external boundaries for isolated unit tests. Time, randomness, environment variables and external responses MUST be controlled.
 
 No arbitrary sleep may be used as synchronization. Concurrency tests MUST use explicit synchronization primitives or deterministic harnesses. Tests MUST clean up resources even after failure.
 

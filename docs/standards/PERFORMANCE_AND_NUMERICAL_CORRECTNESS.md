@@ -1,17 +1,18 @@
 # Performance and Numerical Correctness Standard
 
 **Document ID:** MT5HF-STD-PERF-001  
-**Version:** 1.0.1  
+**Version:** 1.0.2  
 **Status:** Accepted — approved as part of Master Policy v1.3.0 on 2026-12-22  
-**Authority:** Normative extension of the master policy
+**Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
-**Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
+**Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
+**Normative language:** MUST / MUST NOT are mandatory; SHOULD / SHOULD NOT are recommendations requiring a documented reason to deviate; MAY is optional. Unmodalized imperatives are interpreted as SHOULD unless the canonical requirement ID establishes a mandatory control.
 
 ## 1. Performance engineering
 
 Performance requirements MUST be stated as measurable workloads and budgets before optimization. Relevant measures may include latency percentiles, throughput, memory, CPU, startup time, queue delay and data freshness. Each benchmark MUST document environment, Python version, dependencies, input distribution, warm-up, repetitions and measurement method.
 
-Do not optimize based solely on intuition. Profile representative workloads before material optimization. Benchmark results MUST be reproducible enough to compare changes; noisy environments and confidence limitations MUST be recorded.
+The project MUST NOT optimize based solely on intuition. Profile representative workloads before material optimization. Benchmark results MUST be reproducible enough to compare changes; noisy environments and confidence limitations MUST be recorded.
 
 ## 2. Regression control
 
