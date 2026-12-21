@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.4  
+**Version:** 1.3.5  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -224,7 +224,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 11.7 Tests MUST be deterministic. Control clocks, randomness, external responses, and concurrency where needed. Do not use arbitrary sleeps as synchronization.
 
-11.8 Coverage is a diagnostic, not proof of correctness. CI MUST publish coverage. Coverage thresholds MUST be risk-based and MUST NOT be met by adding meaningless assertions or excluding difficult code without justification.
+11.8 Coverage is a diagnostic, not proof of correctness. CI MUST publish coverage. All maintained, project-owned production code MUST meet the mandatory 100.0% executable-line and 100.0% branch-coverage baseline in §2.1 and the detailed controls in the Testing and Verification Standard §§6–6.1. Risk-based test selection and test depth MUST NOT lower either coverage threshold. Coverage MUST NOT be met through meaningless assertions or unjustified exclusions.
 
 11.9 Test names and organization MUST communicate the behavior and condition being verified. Tests MUST NOT rely on private implementation details unless testing a deliberately internal invariant.
 
@@ -267,7 +267,7 @@ The following toolchain is the repository baseline. Exact versions MUST be pinne
 | Static typing | Mypy strict (`strict = true`) | Canonical checker; CI blocking; narrow justified suppressions only |
 | Tests | pytest | Standard test runner |
 | Property testing | Hypothesis | Use for suitable invariants and input spaces |
-| Coverage | coverage.py / pytest-cov | Publish reports; risk-based thresholds |
+| Coverage | coverage.py / pytest-cov | Branch analysis; 100.0% executable-line and branch gates; complete source inventory |
 | Security lint | Bandit | Scan maintained Python code; triage findings |
 | Dependency audit | pip-audit | Audit resolved dependencies in CI |
 | Environment/lock | uv | Reproducible dependency management |
@@ -283,7 +283,7 @@ Every pull request that changes Python code MUST pass, as applicable:
 2. Ruff lint and import checks.
 3. Strict static type checking.
 4. Unit and relevant integration/contract tests.
-5. Coverage report and configured risk-based thresholds.
+5. Exact-commit coverage report proving 100.0% executable-line and 100.0% branch coverage across the complete in-scope production source inventory.
 6. Dependency and security scans.
 7. Build/package validation.
 8. Supported Python-version and OS matrix checks.
