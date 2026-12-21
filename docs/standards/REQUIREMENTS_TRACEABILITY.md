@@ -48,6 +48,7 @@ The initial rows group closely related clauses. Before an implementation phase i
 | MT5HF-GOV-002 | Governance §4–5; Master §18, §21 | Changes and waivers have traceable approval, scope, risk, expiry and audit history | PR/ADR/waiver records | Governance | NOT ASSESSED |
 | MT5HF-GOV-003 | Governance §6; Master §21.6 | Required reviews/checks and restricted bypass are enabled and verified | Effective repository settings snapshot | Governance | NOT ASSESSED |
 | MT5HF-GOV-004 | Governance §7–8; Master §24.4 | Completion claims cite exact commit, run, configuration and evidence; unknowns remain Not assessed | Audit report and immutable evidence references | Governance | NOT ASSESSED |
+| MT5HF-GOV-005 | Governance §11; Master §24.6 | Every stage is evidence-gated; blockers halt dependent work; accountable owner notifies the project owner; project owner issues, assigns and verifies corrective warnings, with independent escalation for owner conflicts | Stage-gate records, blocker log, dated notifications, corrective-action records and closure evidence | Governance + Operational | NOT ASSESSED |
 
 ## 3. Required evidence record
 
