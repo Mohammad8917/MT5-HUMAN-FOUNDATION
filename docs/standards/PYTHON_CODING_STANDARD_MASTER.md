@@ -1,0 +1,400 @@
+# Python Coding Standard — Master Policy
+
+**Document ID:** MT5HF-STD-PY-001  
+**Version:** 1.2.0  
+**Status:** Proposed — pending review and acceptance  
+**Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
+**Normative language:** MUST / MUST NOT are mandatory; SHOULD / SHOULD NOT are strong recommendations requiring a documented reason to deviate; MAY is optional.
+
+---
+
+## 1. Purpose and authority
+
+This document is the parent coding policy for Python in MT5-HUMAN-FOUNDATION. It defines how code is written, reviewed, tested, secured, and maintained. It is intentionally a coding standard: it does not define product features, trading strategy, MT5 operational permissions, or the system architecture.
+
+More specific domain standards MAY add stricter rules. They MUST NOT weaken this policy silently. If two rules conflict, the owner MUST record the conflict, identify the affected code, and obtain an approved decision before implementation. A local convention or tool default does not override this document.
+
+This policy applies to new code and to existing code when it is materially changed. Legacy exceptions MUST be tracked and MUST NOT be used as precedent for new code.
+
+## 2. Baseline principles
+
+Code MUST be:
+
+1. Correct, explicit, deterministic where practical, and testable.
+2. Readable by another engineer without relying on undocumented author knowledge.
+3. Small in scope, cohesive, and low in unnecessary coupling.
+4. Typed at public boundaries and validated at untrusted boundaries.
+5. Safe in its handling of errors, resources, concurrency, data, and secrets.
+6. Covered by tests proportionate to risk.
+7. Reproducible to install, lint, type-check, test, and build.
+8. Documented where behavior, constraints, side effects, or public contracts are not self-evident.
+
+Prefer the simplest design that satisfies verified requirements. Do not add abstractions, frameworks, generic layers, or speculative extension points without a concrete need.
+
+## 3. Python runtime and language compatibility — mandatory baseline
+
+This section is a non-optional repository-wide compatibility rule. It is not a suggestion or a per-module preference.
+
+3.1 **Python 3.13 is the absolute minimum supported Python version.** The project MUST NOT support, target, advertise, test as supported, or introduce compatibility workarounds for Python versions below 3.13. Python 3.12 and every earlier release are outside the support policy.
+
+3.2 **The project MUST support the latest stable CPython release in addition to Python 3.13.** “Latest stable” means the newest non-prerelease CPython feature release officially published by Python.org. This requirement is rolling: when a newer stable minor release becomes available, the project MUST evaluate it promptly, complete compatibility work, and add it to the supported matrix. The project MUST NOT remain permanently pinned to 3.13 or to any other former latest release.
+
+3.3 The supported range MUST include **each successive stable CPython feature series beginning with 3.13**: 3.13, 3.14, 3.15, 3.16, 3.17, and every later stable series as it is officially released. This is a continuous support obligation, not a choice between 3.13 and whichever version happens to be newest. For example, when 3.16 becomes stable, the required supported set expands to include 3.16 while retaining 3.13, 3.14, 3.15, and any other series still within the upstream support lifecycle. A series that has reached official end-of-life MAY leave the active support matrix only through a documented policy maintenance change; Python 3.13 remains the minimum floor unless this master policy is formally amended.
+
+3.4 The canonical project metadata field requires-python and all runtime/deployment metadata MUST declare a range consistent with this policy (for example, a lower bound of >=3.13 and an upper bound that does not exclude the current latest stable release). No package metadata, runtime guard, deployment manifest, developer guide, test configuration, or subproject may silently declare a lower minimum or narrower maximum that contradicts the master policy.
+
+3.5 CI MUST run the complete applicable quality gate on every supported stable CPython feature series, including Python 3.13, 3.14, 3.15, and all later stable series as they are adopted. CI MUST include the oldest supported series and the latest stable series; testing only those two endpoints is insufficient when intermediate supported series exist. The matrix MUST be updated as part of each new CPython stable release adoption. A green result on one Python version does not prove compatibility with the full declared range.
+
+3.6 New syntax, standard-library APIs, typing features, and dependencies MUST be compatible with the declared minimum of Python 3.13. Code MUST NOT use features introduced after 3.13 unless the feature is isolated behind a deliberate compatibility boundary and the project metadata and CI prove the supported behavior on every declared version.
+
+3.7 A new stable CPython release MUST trigger a tracked compatibility review. The review MUST assess language/runtime changes, standard-library behavior, dependency wheels and support, typing/tooling, platform support, performance, and regression risk. The project MUST add the new release to CI and resolve incompatibilities before claiming support. The latest stable release MUST NOT be excluded indefinitely for convenience.
+
+3.8 The project MUST document the exact supported interpreter matrix and the date it was last verified. A version MUST NOT be advertised as supported merely because the code appears syntactically compatible.
+
+3.9 CPython is the required reference implementation. Supporting PyPy or another implementation requires an explicit policy amendment and independent CI evidence; it MUST NOT replace CPython coverage.
+
+3.10 No component owner, contributor, branch, or downstream project within this repository may lower the Python 3.13 minimum, omit the latest stable release, or weaken the version matrix through a local configuration. Any conflict MUST be treated as a policy violation and block acceptance until resolved.
+
+## 4. Formatting, layout, and naming
+
+4.1 Use four spaces per indentation level. Tabs MUST NOT be used for Python indentation.
+
+4.2 Ruff Formatter MUST be the canonical formatter. Formatting MUST be automated; reviewers SHOULD NOT spend review time on mechanically fixable formatting.
+
+4.3 The default maximum line length is 88 characters unless a repository-wide configuration explicitly selects another consistent limit. Long URLs, literals, and generated data MAY exceed the limit when wrapping would reduce clarity.
+
+4.4 Follow PEP 8 naming conventions:
+- `snake_case` for modules, packages, functions, methods, and variables.
+- `PascalCase` for classes and exception types.
+- `UPPER_SNAKE_CASE` for module-level constants.
+- Leading underscore for non-public implementation details.
+- Names MUST communicate domain meaning; unexplained abbreviations are prohibited.
+
+4.5 Imports MUST be grouped as standard library, third-party, and local application imports. Ruff's import sorting MUST enforce a stable order. Wildcard imports MUST NOT be used in application code.
+
+4.6 A module MUST NOT perform meaningful work merely because it is imported. Runtime startup, I/O, terminal connections, thread creation, and user interaction MUST occur through explicit entry points or explicit lifecycle methods.
+
+4.7 Files MUST use UTF-8. Newline and end-of-file conventions MUST be consistent and automatically checked.
+
+## 5. Type system and API contracts
+
+5.1 Public functions, methods, classes, and module-level APIs MUST have type annotations. Function parameters and return values MUST be annotated. Internal code SHOULD be annotated wherever doing so improves correctness or reviewability.
+
+5.2 The project MUST use one primary static type checker in CI. The initial policy is **Pyright in strict mode** for maintained application and test code. If the repository later selects Mypy instead, that change MUST be recorded as a policy decision; running two checkers is not required unless a demonstrated gap justifies it.
+
+5.3 Unrestricted `Any`, untyped public APIs, broad type ignores, and blanket checker suppressions MUST NOT be introduced. Each suppression MUST be narrow, include a reason, and be removable when the underlying limitation is resolved.
+
+5.4 Use the narrowest useful type. Prefer concrete types, `Protocol` for structural interfaces, `TypedDict` for dictionary-shaped contracts, `Enum` for finite symbolic values, and dataclasses for suitable data containers.
+
+5.5 Use `None` and optional types explicitly. Code MUST distinguish “missing”, “unknown”, “empty”, and “invalid” where those states have different meanings.
+
+5.6 Values crossing process, plugin, file, network, GUI, or MT5 boundaries MUST be validated at the boundary. A type annotation alone is not runtime validation.
+
+5.7 Public contracts MUST document meaningful preconditions, postconditions, failure modes, side effects, and cancellation/timeout behavior where applicable.
+
+5.8 Avoid boolean parameters that obscure call intent. Prefer named options, enums, or distinct operations when they make the API clearer.
+
+## 6. Functions, classes, and design quality
+
+6.1 Each function and method SHOULD perform one coherent task at one level of abstraction. Split logic when doing so improves clarity, testability, or reuse; do not split code mechanically into trivial wrappers.
+
+6.2 Classes MUST have a cohesive responsibility and a clear lifecycle. God objects, unbounded service classes, and classes used only as namespaces SHOULD be avoided.
+
+6.3 Prefer composition over inheritance unless a genuine substitutable “is-a” relationship exists. Inheritance MUST preserve behavioral substitutability.
+
+6.4 Apply SOLID, DRY, KISS, and YAGNI as design heuristics, not as excuses for excessive indirection. Duplication SHOULD be removed when the duplicated behavior is genuinely the same and likely to change together.
+
+6.5 Side effects MUST be visible in the API or documentation. Pure calculation logic SHOULD be separated from I/O and external system interaction when practical.
+
+6.6 Mutable shared state MUST be minimized. Prefer immutable value objects where appropriate; use frozen dataclasses when their semantics fit. Immutability MUST NOT be simulated where the underlying data is inherently mutable.
+
+6.7 Avoid hidden global state, service locators, import-time registration with side effects, and implicit dependencies. Dependencies SHOULD be passed explicitly.
+
+6.8 Constants with domain significance MUST be named and centralized at the narrowest appropriate scope. Do not create a global constants module that becomes an unrelated dumping ground.
+
+6.9 Complexity MUST be controlled. Deep nesting, excessive branching, very long functions, and high cyclomatic complexity MUST trigger review. Thresholds SHOULD be enforced with automated tooling and tuned to the codebase rather than treated as substitutes for judgment.
+
+## 7. Error handling and resource management
+
+7.1 Expected failure modes MUST be represented deliberately. Define domain-specific exception types when callers need to distinguish failure categories or recovery actions.
+
+7.2 Catch the narrowest exception type that can be handled. Bare `except:` MUST NOT be used in application code. Catching `Exception` is allowed only at a deliberate process, task, or plugin boundary where the error is logged and converted into a controlled failure.
+
+7.3 Exceptions MUST NOT be swallowed. If an exception is translated, preserve its cause using exception chaining where useful.
+
+7.4 Do not use exceptions for ordinary branching when a normal return type expresses the outcome more clearly.
+
+7.5 Retry MUST be bounded, selective, and observable. Retry only operations known to be safe to repeat or protected by idempotency. Use backoff and jitter where repeated remote or external attempts could synchronize.
+
+7.6 Timeouts MUST be explicit for operations that can block on external systems. Cancellation MUST be propagated rather than silently ignored.
+
+7.7 Files, sockets, locks, subprocesses, and other acquired resources MUST have deterministic cleanup. Prefer context managers and `try/finally` where appropriate.
+
+7.8 Error messages MUST provide actionable context without exposing credentials, tokens, account secrets, or unnecessary personal data.
+
+## 8. Concurrency and asynchronous programming
+
+8.1 Choose synchronous code, threads, processes, or asyncio based on measured workload and the actual behavior of dependencies. Do not introduce concurrency merely to appear modern.
+
+8.2 An event loop MUST NOT be blocked by synchronous, long-running I/O or CPU-heavy work. Use an appropriate executor or process boundary when necessary.
+
+8.3 Shared mutable state MUST have an explicit synchronization/ownership model. Race conditions, deadlocks, lost updates, and unsafe cross-thread GUI calls MUST be considered and tested.
+
+8.4 Locks MUST protect the smallest necessary critical section. Lock ordering and ownership MUST be documented when deadlock risk is non-trivial.
+
+8.5 Tasks, threads, and processes MUST have explicit owners, cancellation behavior, shutdown behavior, and failure propagation. Fire-and-forget work without lifecycle management is prohibited.
+
+8.6 Do not mix asyncio and thread/process models casually. Cross-model communication MUST use documented, thread-safe mechanisms.
+
+8.7 Tests MUST not depend on execution order or timing luck. Concurrency-sensitive behavior MUST have dedicated tests.
+
+## 9. Numeric, time, and market-data correctness
+
+9.1 Binary floating-point MUST NOT be used where exact decimal or tick-level equality is required. For monetary/accounting values and exact price-step representation, use an explicitly selected decimal or integer-tick representation with documented conversion rules.
+
+9.2 Floating-point values MAY be used for statistical, signal-processing, and numerical analysis when their precision limits are understood. Comparisons MUST use justified tolerances; arbitrary epsilon constants are prohibited.
+
+9.3 Price, volume, point, tick size, tick value, and precision MUST retain their units and symbol-specific meaning. Do not compare or combine values with incompatible units.
+
+9.4 Timestamps MUST be timezone-aware at system boundaries. UTC SHOULD be the canonical storage and interchange timezone. Naive datetimes MUST NOT silently cross public boundaries.
+
+9.5 Use a monotonic clock for elapsed-time measurement and timeout logic. Wall-clock time MUST NOT be used to measure durations.
+
+9.6 Market data MUST preserve provenance and relevant context, including symbol, timeframe, source, event/receive time where available, and data validity. Missing, stale, delayed, and out-of-order data MUST be handled explicitly.
+
+9.7 Algorithms MUST distinguish unavailable data from zero-valued data. Look-ahead bias and accidental use of future information MUST be prevented and tested in historical analysis.
+
+9.8 Numerical algorithms SHOULD include tests for boundary values, precision, overflow, NaN, infinity, and malformed inputs where relevant.
+
+## 10. Security and safe coding
+
+10.1 Treat files, configuration, IPC, plugin output, terminal data, user input, and external responses as untrusted until validated.
+
+10.2 Secrets MUST NOT be committed to source control, embedded in tests, written to logs, or placed in ordinary configuration files. Use approved secret injection mechanisms.
+
+10.3 `eval`, `exec`, unsafe dynamic imports, and shell command construction from untrusted input MUST NOT be used. Any exceptional use requires security review and a documented justification.
+
+10.4 Subprocesses SHOULD be invoked with argument arrays and `shell=False`. Validate executable paths and arguments.
+
+10.5 Unsafe deserialization of untrusted data is prohibited. In particular, never load untrusted pickle data. Use explicit, schema-validated formats.
+
+10.6 File operations MUST account for path traversal, symlinks, permissions, partial writes, and atomic replacement where integrity matters.
+
+10.7 Logs MUST redact secrets and sensitive account or user data. Log access and retention MUST be appropriate to the sensitivity of the evidence.
+
+10.8 Dependencies MUST be checked for known vulnerabilities and license compatibility. Security findings MUST be triaged, not silently ignored.
+
+10.9 Security-sensitive operations MUST fail closed when authorization, identity, or validation cannot be established.
+
+## 11. Testing requirements
+
+11.1 Tests MUST be automated and repeatable. A test MUST have a clear assertion and MUST fail when the behavior under test is incorrect.
+
+11.2 Use pytest as the standard test runner. Use fixtures deliberately; avoid hidden fixture behavior and excessive global autouse fixtures.
+
+11.3 Required test layers, selected according to the component's risk:
+- Unit tests for isolated logic.
+- Integration tests for real component interactions.
+- Contract tests for boundaries and adapters.
+- End-to-end tests for critical user-visible workflows.
+- Regression tests for fixed defects.
+- Property-based tests for invariants and broad input spaces where useful.
+- Performance tests for latency, throughput, and resource-sensitive paths.
+- Security tests for trust boundaries and sensitive operations.
+
+11.4 Unit tests MUST NOT require a live MT5 terminal, real account, network service, or interactive desktop. Use fakes, stubs, or deterministic adapters for isolated tests.
+
+11.5 Real-terminal tests MUST be separately identified, explicitly enabled, isolated from production accounts, and run only in a controlled Windows environment. They MUST NOT place trades or perform destructive actions unless a separately approved test procedure explicitly permits them.
+
+11.6 Tests MUST cover success, invalid input, boundary conditions, expected failures, timeout/cancellation, and recovery for critical operations.
+
+11.7 Tests MUST be deterministic. Control clocks, randomness, external responses, and concurrency where needed. Do not use arbitrary sleeps as synchronization.
+
+11.8 Coverage is a diagnostic, not proof of correctness. CI MUST publish coverage. Coverage thresholds MUST be risk-based and MUST NOT be met by adding meaningless assertions or excluding difficult code without justification.
+
+11.9 Test names and organization MUST communicate the behavior and condition being verified. Tests MUST NOT rely on private implementation details unless testing a deliberately internal invariant.
+
+## 12. Documentation and comments
+
+12.1 Public modules, classes, and functions MUST have useful docstrings. Follow PEP 257 and use one consistent docstring convention.
+
+12.2 Docstrings SHOULD explain purpose, contract, important parameters, return values, raised exceptions, side effects, and concurrency guarantees where relevant.
+
+12.3 Comments MUST explain intent, constraints, or non-obvious reasoning. Comments that merely restate the code SHOULD be removed.
+
+12.4 TODO/FIXME comments MUST include a tracking issue or an owner and a clear removal condition. Untracked permanent TODOs are prohibited.
+
+12.5 Examples in documentation MUST be executable or clearly labeled as illustrative. Documentation MUST be updated with behavior and API changes.
+
+## 13. Dependencies, packaging, and reproducibility
+
+13.1 Use `pyproject.toml` as the canonical project/tool configuration where supported.
+
+13.2 Use uv for environment and dependency management unless an approved repository decision selects another tool. Commit the lockfile. CI and documented developer workflows MUST use the same dependency resolution policy.
+
+13.3 Runtime dependencies MUST be justified. Prefer the standard library when it is sufficient and maintainable. Development/test dependencies MUST be separated from runtime dependencies.
+
+13.4 Dependency versions MUST be constrained through project metadata and a committed lockfile. Updates MUST be reviewable and tested.
+
+13.5 Package imports MUST be stable and package-relative where appropriate. Code MUST NOT depend on the current working directory or a developer-specific absolute path.
+
+13.6 Installation, test, lint, type-check, and build commands MUST be documented and reproducible from a clean environment.
+
+13.7 License and maintenance health MUST be reviewed before adopting a dependency. Abandoned, unmaintained, or high-risk dependencies require explicit approval.
+
+## 14. Required automated quality toolchain
+
+The repository SHOULD standardize on the following initial toolchain. Exact versions MUST be pinned or locked and updated through review.
+
+| Concern | Required/selected tool | Policy |
+|---|---|---|
+| Formatting | Ruff Formatter | Canonical formatter; CI check |
+| Lint and import rules | Ruff | CI blocking for configured rules |
+| Static typing | Pyright strict | CI blocking; narrow justified suppressions only |
+| Tests | pytest | Standard test runner |
+| Property testing | Hypothesis | Use for suitable invariants and input spaces |
+| Coverage | coverage.py / pytest-cov | Publish reports; risk-based thresholds |
+| Security lint | Bandit | Scan maintained Python code; triage findings |
+| Dependency audit | pip-audit | Audit resolved dependencies in CI |
+| Environment/lock | uv | Reproducible dependency management |
+| Commit hooks | pre-commit | Run agreed fast checks locally |
+
+A tool MUST NOT be treated as proof of overall quality. Tool configuration, enabled rules, ignored paths, suppressions, and exclusions MUST be reviewed.
+
+## 15. Continuous integration quality gates
+
+Every pull request that changes Python code MUST pass, as applicable:
+
+1. Formatting check.
+2. Ruff lint and import checks.
+3. Strict static type checking.
+4. Unit and relevant integration/contract tests.
+5. Coverage report and configured risk-based thresholds.
+6. Dependency and security scans.
+7. Build/package validation.
+8. Supported Python-version and OS matrix checks.
+
+A failed mandatory check MUST block acceptance. Skips and exclusions MUST be visible, justified, scoped, and reviewed. “Green” CI is valid evidence only for the exact commit and configuration tested.
+
+## 16. Code review standard
+
+Reviewers MUST evaluate correctness, readability, API compatibility, error handling, security, concurrency, data integrity, test quality, and operational side effects.
+
+Reviewers SHOULD ask:
+- Is the behavior correct for normal, boundary, and failure cases?
+- Is each function and class cohesive?
+- Are types and runtime validation adequate?
+- Are side effects and dependencies explicit?
+- Can an operation be repeated safely?
+- Are timeout, cancellation, and cleanup correct?
+- Are time, units, precision, and data provenance preserved?
+- Are tests meaningful and deterministic?
+- Does the change introduce unnecessary complexity or dependency?
+- Is documentation consistent with the implementation?
+
+Approval MUST NOT be based solely on passing tests or formatting.
+
+## 17. Prohibited practices
+
+Unless an approved, documented exception exists, the following are prohibited:
+
+- Committing secrets, credentials, private keys, or real account data.
+- Bare `except:`, silently ignored exceptions, or unbounded retries.
+- Unjustified `Any`, broad type ignores, or disabled checks.
+- Wildcard imports in application code.
+- Import-time external I/O or application startup side effects.
+- Untrusted `pickle` deserialization, unsafe `eval`/`exec`, or shell interpolation.
+- Blocking calls inside an event loop.
+- Unmanaged background threads, tasks, or processes.
+- Naive datetimes crossing public boundaries.
+- Exact financial/tick comparisons based on binary float equality.
+- Tests that depend on live accounts or perform uncontrolled real-world actions.
+- Suppressing failing tests or security findings merely to obtain a green pipeline.
+- Large unrelated refactors bundled with a behavior change without a clear reason.
+
+## 18. Exceptions and waivers
+
+A deviation MUST be recorded with:
+- Standard clause and affected file/path.
+- Technical reason and alternatives considered.
+- Risk and impact.
+- Compensating controls or tests.
+- Responsible owner.
+- Approval authority.
+- Expiry or review date.
+
+Waivers MUST be narrow and time-bounded. A waiver for one file or component does not authorize repository-wide deviation.
+
+## 19. Adoption and compliance
+
+19.1 This document is the parent policy. Domain-specific coding guides MAY define stricter conventions for numerical analysis, GUI interaction, MT5 adapters, persistence, or other areas.
+
+19.2 Each new Python component MUST identify the applicable rules, tests, and any approved deviations in its implementation/review evidence.
+
+19.3 Existing code MUST be brought into compliance incrementally. Do not perform a repository-wide mechanical rewrite solely to claim compliance; prioritize changed code, security-sensitive paths, public APIs, and high-risk components.
+
+19.4 The project MUST maintain automated configuration that enforces the applicable rules. A written standard without enforceable checks and review evidence is not sufficient.
+
+19.5 This standard MUST be reviewed when the supported Python baseline, toolchain, security posture, or project requirements materially change.
+
+## 20. Normative references
+
+Use the current applicable editions and official guidance:
+
+- Python Enhancement Proposals: PEP 8 (Style Guide), PEP 257 (Docstrings), PEP 484 (Type Hints), PEP 526 (Variable Annotations), PEP 544 (Protocols), PEP 561 (Typing Support), PEP 585 (Built-in Generics), PEP 604 (Union Syntax), and PEP 695 (Type Parameter Syntax).
+- Python official documentation: language reference, standard library, typing, asyncio, and packaging guidance.
+- pytest documentation.
+- Ruff documentation.
+- Pyright documentation.
+- Hypothesis documentation.
+- Bandit and pip-audit documentation.
+- OWASP Secure Coding Practices guidance.
+
+This list is a reference set, not a claim that every PEP or tool is mandatory in every file. Applicability is determined by the project's declared Python baseline and the relevant code.
+
+---
+
+## Appendix A — Minimum per-change checklist
+
+A Python change is ready for review only when the author can answer “yes” to all applicable items:
+
+- [ ] The change solves a stated requirement and stays within its scope.
+- [ ] Names, formatting, imports, and structure comply with this policy.
+- [ ] Public APIs have accurate type annotations and useful docstrings.
+- [ ] External and untrusted inputs are validated.
+- [ ] Errors are handled explicitly; no failures are silently swallowed.
+- [ ] Resources and background work have deterministic lifecycle handling.
+- [ ] Timezones, units, numeric precision, and data provenance are correct where relevant.
+- [ ] Security and sensitive-data implications have been considered.
+- [ ] Unit and boundary tests cover the behavior and important failure modes.
+- [ ] No live MT5 account or uncontrolled external action is required by ordinary unit tests.
+- [ ] Lint, format, type checks, tests, and applicable scans pass on the exact change.
+- [ ] Documentation and examples are updated.
+- [ ] Any deviation has an approved, traceable, time-bounded waiver.
+
+## Appendix B — Compliance status vocabulary
+
+- **Compliant:** Evidence shows the applicable requirement is met.
+- **Non-compliant:** Evidence shows the requirement is violated.
+- **Not assessed:** No adequate review or execution evidence exists.
+- **Not applicable:** The rule does not apply, with a recorded rationale.
+- **Waived:** A valid approved exception exists and has not expired.
+
+A missing implementation or missing evidence MUST be reported as **Not assessed**, not as compliant.
+
+## 21. Policy lock, authority, and change control
+
+21.1 This master standard is the **mandatory, authoritative, repository-wide Python coding policy**. Compliance is a condition of accepting, merging, releasing, or maintaining Python code in this repository. It is not optional guidance.
+
+21.2 This policy is **locked against informal replacement, silent weakening, local override, or circumvention**. No individual file, module, package, branch, pull request, team convention, tool configuration, or contributor instruction may supersede or reduce its requirements.
+
+21.3 A proposed amendment MUST be handled as a formal, reviewable policy change. It MUST identify the exact clauses changed, the reason, affected files and components, compatibility impact, risks, migration plan, and evidence that the change does not silently weaken safety or quality. The change MUST receive explicit approval from the repository's designated policy owner(s) before it is accepted. Until approval and merge, the existing approved policy remains in force.
+
+21.4 No amendment may lower the Python minimum below 3.13 or remove the obligation to support the latest stable CPython release unless the policy owner explicitly approves a clearly identified exceptional constitutional revision. Such a proposal MUST be treated as a breaking policy change, not an ordinary maintenance edit, and MUST include a documented impact assessment and migration decision.
+
+21.5 A replacement document MUST NOT be substituted by overwriting history or deleting this policy without an approved successor, a traceable change record, and explicit policy-owner approval. The prior version and its approval/change history MUST remain auditable.
+
+21.6 Repository enforcement SHOULD use GitHub rulesets or branch protection, required pull-request review, required status checks, and restricted bypass permissions. These controls MUST be verified in repository settings; a statement in this document alone does not technically prevent an authorized GitHub administrator from editing repository content.
+
+21.7 Any discovered violation of this policy MUST be recorded as non-compliance. It MUST block acceptance of the affected change until corrected or until a narrowly scoped, time-limited exception is formally approved under Section 18. Exceptions MUST NOT be used to waive the Python 3.13 minimum or latest-stable support obligation.
+
