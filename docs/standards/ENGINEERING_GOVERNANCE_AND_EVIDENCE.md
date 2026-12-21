@@ -15,7 +15,7 @@ The project MUST distinguish policy authority from technical enforcement. A writ
 
 ## 2. Enforcement classes
 
-Each requirement MUST be classified using one or more exact values from this closed set (case-sensitive; no synonyms or combined labels):
+Each requirement MUST be classified using one or more exact values from this closed set (case-sensitive; no synonyms or free-form compound labels):
 - `Automated`: enforced by deterministic tooling or CI.
 - `Architecture-enforced`: constrained by module/interface structure and fitness tests.
 - `Review-enforced`: assessed by required human review.
