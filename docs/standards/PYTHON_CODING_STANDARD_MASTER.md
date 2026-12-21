@@ -1,8 +1,8 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.2.0  
-**Status:** Accepted — approved by the repository owner on 2026-12-22  
+**Version:** 1.3.0  
+**Status:** Proposed amendment — v1.3.0; v1.2.0 remains authoritative until this amendment is approved and merged  
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
 **Normative language:** MUST / MUST NOT are mandatory; SHOULD / SHOULD NOT are strong recommendations requiring a documented reason to deviate; MAY is optional.
 
@@ -80,7 +80,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 5.1 Public functions, methods, classes, and module-level APIs MUST have type annotations. Function parameters and return values MUST be annotated. Internal code SHOULD be annotated wherever doing so improves correctness or reviewability.
 
-5.2 The project MUST use one primary static type checker in CI. The initial policy is **Pyright in strict mode** for maintained application and test code. If the repository later selects Mypy instead, that change MUST be recorded as a policy decision; running two checkers is not required unless a demonstrated gap justifies it.
+5.2 The project MUST use **Mypy in strict mode** as its canonical static type checker for maintained application and test code. The canonical configuration MUST set `strict = true`; CI MUST run the configured Mypy check against all maintained Python code. Pyright MUST NOT be added as a second mandatory checker unless a documented gap analysis demonstrates material value and the policy owner approves the added maintenance cost.
 
 5.3 Unrestricted `Any`, untyped public APIs, broad type ignores, and blanket checker suppressions MUST NOT be introduced. Each suppression MUST be narrow, include a reason, and be removable when the underlying limitation is resolved.
 
@@ -244,13 +244,13 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 ## 14. Required automated quality toolchain
 
-The repository SHOULD standardize on the following initial toolchain. Exact versions MUST be pinned or locked and updated through review.
+The following toolchain is the repository baseline. Exact versions MUST be pinned or locked and updated through review. Mandatory CI gates are MUST requirements, not optional recommendations.
 
 | Concern | Required/selected tool | Policy |
 |---|---|---|
 | Formatting | Ruff Formatter | Canonical formatter; CI check |
-| Lint and import rules | Ruff | CI blocking for configured rules |
-| Static typing | Pyright strict | CI blocking; narrow justified suppressions only |
+| Lint and import rules | Ruff | CI blocking; explicit rule families E, W, F, I, B, C4, UP, ARG, SIM, TCH, S, RUF; suppressions require rationale |
+| Static typing | Mypy strict (`strict = true`) | Canonical checker; CI blocking; narrow justified suppressions only |
 | Tests | pytest | Standard test runner |
 | Property testing | Hypothesis | Use for suitable invariants and input spaces |
 | Coverage | coverage.py / pytest-cov | Publish reports; risk-based thresholds |
@@ -345,7 +345,7 @@ Use the current applicable editions and official guidance:
 - Python official documentation: language reference, standard library, typing, asyncio, and packaging guidance.
 - pytest documentation.
 - Ruff documentation.
-- Pyright documentation.
+- Mypy documentation.
 - Hypothesis documentation.
 - Bandit and pip-audit documentation.
 - OWASP Secure Coding Practices guidance.
@@ -398,3 +398,64 @@ A missing implementation or missing evidence MUST be reported as **Not assessed*
 
 21.7 Any discovered violation of this policy MUST be recorded as non-compliance. It MUST block acceptance of the affected change until corrected or until a narrowly scoped, time-limited exception is formally approved under Section 18. Exceptions MUST NOT be used to waive the Python 3.13 minimum or latest-stable support obligation.
 
+
+
+## 22. Specialist standards and architecture hierarchy
+
+22.1 This master policy establishes mandatory outcomes and authority. The following specialist standards define implementation-level requirements and are normative extensions of this policy:
+
+| Standard | Scope | Required evidence |
+|---|---|---|
+| [Architecture and Boundaries](ARCHITECTURE_AND_BOUNDARIES.md) | Module ownership, dependency direction, layering, interfaces, cycles, architecture decisions | Ownership register, dependency graph, architecture tests |
+| [Quality and Typing](QUALITY_AND_TYPING.md) | Ruff, Mypy strict, typing discipline, maintainability, prohibited patterns | Versioned tool configuration and CI reports |
+| [Testing and Verification](TESTING_AND_VERIFICATION.md) | Test strategy, test quality, mutation, property, contract, integration and E2E | Test matrix, reports, mutation evidence for critical logic |
+| [Security and Supply Chain](SECURITY_AND_SUPPLY_CHAIN.md) | Threat modeling, secrets, input validation, dependencies, serialization and secure defaults | Threat model, scan reports, SBOM, remediation records |
+| [Reliability, Concurrency and Observability](RELIABILITY_CONCURRENCY_OBSERVABILITY.md) | Timeouts, cancellation, retry, lifecycle, structured logs, metrics and traces | Failure-mode tests, lifecycle evidence, telemetry checks |
+| [Performance and Numerical Correctness](PERFORMANCE_AND_NUMERICAL_CORRECTNESS.md) | Benchmarks, profiling, memory, precision, time and market-data integrity | Reproducible benchmark baselines and numerical tests |
+| [Dependency, Build, Release and CI](DEPENDENCY_BUILD_RELEASE_CI.md) | uv, reproducible builds, supported Python matrix, CI gates, artifact and release integrity | Lockfile, CI runs, build attestations and release records |
+| [Governance and Compliance Evidence](ENGINEERING_GOVERNANCE_AND_EVIDENCE.md) | Requirement traceability, waivers, change control, evidence and enforcement | Compliance matrix, approvals, audit trail and verified repository settings |
+
+22.2 These documents MUST be read together with this master policy. In case of conflict, the master policy prevails until an approved amendment explicitly resolves the conflict. A specialist standard MAY be stricter, but MUST NOT weaken a master requirement.
+
+22.3 Each standard MUST define scope, normative requirements, prohibited states, acceptance criteria, verification method, evidence artifact, owner, and change history. A document that merely lists tool names or aspirational principles is not a complete standard.
+
+22.4 Cross-document references MUST use stable document IDs and versioned links. The standards index and every referenced path MUST be checked in CI or an equivalent repository validation step.
+
+## 23. Mandatory engineering patterns and prohibited anti-patterns
+
+23.1 Prefer `pathlib.Path` for filesystem path composition and manipulation. Use `os` only for operating-system interfaces that pathlib does not replace. Prefer f-strings for ordinary string interpolation; do not use interpolation to construct SQL, shell commands, or other executable expressions. Use parameterized APIs.
+
+23.2 Use dataclasses for suitable typed data containers, especially immutable value objects where appropriate. Do not force dataclasses onto entities requiring validation, lifecycle behavior, ORM semantics, or specialized serialization. Use `Protocol` for behavioral contracts, `TypedDict` for dictionary-shaped contracts, and `Enum` or `Literal` for closed value sets according to scale and semantics.
+
+23.3 Mutable defaults, wildcard imports, bare exception handlers, silent exception swallowing, equality comparison to `None`, and unbounded retry loops are prohibited. Use immutable defaults or `None` with explicit initialization. Catch the narrowest exception that can be handled; `except Exception` is not a blanket substitute for a bare except and MUST have a defined handling purpose.
+
+23.4 Use truthiness for emptiness checks only when the object's truthiness semantics are known to represent emptiness. Do not mechanically replace `len(x) == 0` where the type's truthiness has different semantics or is ambiguous.
+
+23.5 Resource acquisition MUST be paired with deterministic cleanup using context managers or equivalent lifecycle constructs.
+
+23.6 `eval`, `exec`, `os.system`, and shell-based command construction MUST NOT be used in maintained application code. Subprocess use MUST prefer argument arrays and `shell=False`. Any exceptional need requires prior security review, a documented threat analysis, and an approved narrow waiver. Untrusted YAML MUST be loaded only through safe parsing APIs such as `yaml.safe_load`, followed by schema validation.
+
+23.7 Use the `secrets` module for security-sensitive tokens and random values. The `random` module is not a cryptographic source and MUST NOT be used for secrets, authentication tokens, security challenges, or unpredictable identifiers.
+
+23.8 Boundary validation MUST be context-specific and performed at trust boundaries. Validation does not replace parameterized queries, safe path APIs, authorization, output encoding, or least privilege.
+
+23.9 Tests MUST exercise contract-relevant boundaries such as empty values, zero, negative values, `None`, malformed data, extreme sizes, timeout, cancellation, and failure recovery where those cases are meaningful for the declared input domain. This is not a mechanical requirement to test irrelevant values for every function.
+
+23.10 A change that generates or modifies code MUST include a changed-file inventory, design rationale, assumptions, constraints, contract changes, test evidence, and known limitations in its pull request or accompanying engineering record.
+
+## 24. Acceptance model: requirement, enforcement, evidence
+
+24.1 Every MUST requirement in the master or a normative specialist standard MUST map to:
+- A stable requirement identifier.
+- One or more implementation controls or review controls.
+- A deterministic acceptance criterion.
+- An evidence source (CI job, test report, configuration, review record, or audit artifact).
+- An accountable owner.
+
+24.2 A requirement without a technical enforcement mechanism MUST be explicitly classified as review-enforced or process-enforced. It MUST NOT be represented as automatically enforced.
+
+24.3 A control that is configured but not executed in CI is not a passing control. A successful CI run proves only the checks actually executed against the exact commit and environment.
+
+24.4 Compliance status MUST use the vocabulary in Appendix B. Missing configuration, missing run evidence, inaccessible repository settings, or unverified behavior MUST be reported as Not assessed, not Compliant.
+
+24.5 The repository MUST maintain a traceability matrix linking every mandatory requirement to its implementation and evidence. The matrix MUST identify gaps and MUST NOT use aggregate percentages to hide critical unimplemented controls.
