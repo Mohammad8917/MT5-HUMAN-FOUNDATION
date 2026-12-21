@@ -1,9 +1,11 @@
 # Engineering Requirements Traceability Matrix
 
 **Document ID:** MT5HF-REG-001  
-**Version:** 1.0.0  
+**Version:** 1.0.1  
 **Status:** Initial traceability baseline — implementation evidence not yet assessed  
 **Authority:** Sole canonical register for requirement IDs, source mappings, enforcement classes, compliance statuses, and evidence references under Master Policy §§23–24 and Governance §9. Governance owns the process and approval decisions, not a parallel copy of these records.
+**Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
+**Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 
 ## 1. Purpose and status semantics
 
