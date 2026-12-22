@@ -1,7 +1,7 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.0.5  
+**Version:** 1.0.6  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -25,7 +25,9 @@ The project MUST select test layers that match the component boundary:
 - Performance: latency, throughput and resource budgets for critical paths.
 - Security: authorization, validation, isolation and abuse cases.
 
-Tests MUST state which layer they represent and MUST NOT pretend a mocked test proves external integration.
+2.1 Every test MUST state which test layer it represents.
+
+2.2 A mocked test MUST NOT be presented as proof of a real external integration.
 
 ## 3. Test quality
 
