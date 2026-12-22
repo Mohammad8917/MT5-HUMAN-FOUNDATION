@@ -1,7 +1,7 @@
 # Engineering Requirements Traceability Matrix
 
 **Document ID:** MT5HF-REG-001  
-**Version:** 1.3.5  
+**Version:** 1.3.6  
 **Status:** Alignment revision against Master Policy v1.3.5 — implementation evidence not yet assessed  
 **Authority:** Sole canonical register for requirement IDs, source mappings, applicability, accountable requirement owners, normative classifications, enforcement classes, compliance statuses, verification controls and evidence references under Master Policy §§22–24 and Governance §§2–3, 9. Governance owns the process and approval decisions, not a parallel copy of these records.
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
@@ -307,7 +307,7 @@ The current rows are provisional mappings; any row marked Family — decompositi
 | MT5HF-PERF-034 | Performance §7 (critical-path profiler evidence) | Every critical performance path | Mandatory | Atomic | Repository/Project Owner (acting Performance and Numerical Correctness Domain Owner until delegated) | Acceptance evidence includes profiler output for critical paths | Evidence-only | Profiler artifacts tied to representative workload and exact commit | Not yet recorded | NOT ASSESSED | Not yet verified | Every critical-path change or performance acceptance |
 | MT5HF-PERF-035 | Performance §7 (precision and rounding evidence) | Every precision-sensitive numerical contract | Mandatory | Atomic | Repository/Project Owner (acting Performance and Numerical Correctness Domain Owner until delegated) | Acceptance evidence includes precision and rounding tests | Evidence-only; Automated | Precision/rounding test reports tied to the numerical contract | Not yet recorded | NOT ASSESSED | Not yet verified | Every numeric representation, tolerance or rounding change |
 | MT5HF-PERF-036 | Performance §7 (data-freshness evidence) | Every market-data boundary and freshness-sensitive flow | Mandatory | Atomic | Repository/Project Owner (acting Performance and Numerical Correctness Domain Owner until delegated) | Acceptance evidence includes data-freshness tests for each applicable market-data contract | Evidence-only; Automated | Stale/delayed/out-of-order data test reports tied to exact commit | Not yet recorded | NOT ASSESSED | Not yet verified | Every market-data schema or freshness-policy change |
-| MT5HF-PERF-037 | Performance §7 (unit metadata evidence) | Every market-data and numeric boundary contract | Mandatory | Atomic | Repository/Project Owner (acting Performance and Numerical Correctness Domain Owner until delegated) | Acceptance evidence includes unit metadata for each applicable market-data or numeric contract | Evidence-only; Automated | Unit metadata validation and contract artifacts | Not yet recorded | NOT ASSESSED | Not yet verified | Every unit, precision or market-data schema change |
+| MT5HF-PERF-037 | Performance §7 (market-data evidence bundle) | Every market-data and numeric boundary contract | Mandatory | Family — decomposition pending | Repository/Project Owner (acting Performance and Numerical Correctness Domain Owner until delegated) | The acceptance evidence bundle for each applicable market-data contract includes both unit metadata and data-freshness test results | Evidence-only; Automated | Unit metadata validation and contract artifacts | Not yet recorded | NOT ASSESSED | Not yet verified | Every unit, precision or market-data schema change |
 
 ## 3. Required evidence record
 
