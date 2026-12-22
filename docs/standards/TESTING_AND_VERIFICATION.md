@@ -1,7 +1,7 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.0.7  
+**Version:** 1.0.8  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -51,9 +51,39 @@ Real-terminal tests MUST be isolated, explicitly enabled, documented, and perfor
 
 ## 6. Coverage and mutation
 
-6.1 **Coverage baseline.** Coverage MUST be published and enforced at 100% for both executable line coverage and branch coverage across all maintained, project-owned production code. The gate MUST run on every supported CPython version in the required CI matrix and MUST fail if either metric is below 100.0%. Coverage MUST be measured with branch analysis enabled and include all in-scope production modules; silently omitting files, packages, error handlers, adapters, or platform-specific code is prohibited. The only out-of-scope files are generated artifacts and vendored/third-party code not authored or maintained by the project; each exclusion MUST be explicitly enumerated, justified, reviewed, and checked so project-owned logic cannot be hidden behind it. There are no discretionary coverage waivers for project-owned production code: untestable design MUST be refactored behind testable boundaries. Coverage MUST NOT be achieved through meaningless assertions, implementation-mirroring tests, broad exclusions, or test-only execution paths. A 100% line-and-branch result proves execution coverage only; it does not prove correctness or all possible path combinations.
+6.1 **Coverage baseline**
 
-6.2 **Coverage gate mechanics.** The canonical coverage tool MUST enable branch measurement, fail-under 100 for line and branch coverage, and emit machine-readable and human-readable reports. CI MUST verify that the report covers the complete source inventory and MUST fail on missing files, empty/missing reports, untracked exclusions, or stale artifacts. Coverage MUST be evaluated against the exact commit under review. Changed-line coverage alone is insufficient.
+6.1.1 **Threshold.** Every coverage evaluation for maintained, project-owned production code MUST report at least 100.0% executable-line coverage and at least 100.0% branch coverage. Both thresholds are mandatory and independent; meeting one MUST NOT compensate for missing the other.
+
+6.1.2 **Production-code scope.** The coverage scope MUST include all maintained, project-owned production code and every in-scope production module, including packages, error handlers, adapters, and platform-specific code. No in-scope project-owned production module may be silently omitted.
+
+6.1.3 **Interpreter matrix.** The required coverage gate MUST execute on every supported CPython version in the required CI matrix. A result from one interpreter MUST NOT substitute for results from another supported interpreter.
+
+6.1.4 **Permitted exclusions.** The only files eligible to be outside the production-code coverage scope are generated artifacts and vendored/third-party code that the project neither authors nor maintains. Project-owned production logic MUST NOT be classified as generated or vendored merely to avoid measurement.
+
+6.1.5 **Exclusion register.** Every eligible exclusion MUST be individually enumerated, justified, and reviewed. The exclusion controls MUST be checked against the source inventory so project-owned logic cannot be hidden behind an exclusion.
+
+6.1.6 **No coverage waivers.** No discretionary coverage waiver is permitted for maintained, project-owned production code. A waiver, suppression, or threshold reduction MUST NOT be used to accept uncovered project-owned production code.
+
+6.1.7 **Testable design.** If maintained, project-owned production code cannot be covered through a valid test, its design MUST be refactored behind testable boundaries rather than excluded or waived.
+
+6.1.8 **Anti-gaming.** Coverage MUST NOT be achieved through meaningless assertions, implementation-mirroring tests, broad exclusions, or test-only execution paths.
+
+6.1.9 **Interpretation.** A 100% executable-line and branch-coverage result proves execution coverage only. It MUST NOT be represented as proof of correctness or of all possible path combinations.
+
+6.2 **Coverage gate mechanics**
+
+6.2.1 **Tool configuration.** The canonical coverage tool MUST enable branch measurement and enforce fail-under thresholds of 100.0% for executable-line coverage and 100.0% for branch coverage.
+
+6.2.2 **Reports.** The coverage gate MUST emit both machine-readable and human-readable reports.
+
+6.2.3 **Source-inventory validation.** CI MUST verify that each coverage report accounts for the complete in-scope production source inventory.
+
+6.2.4 **Invalid evidence rejection.** CI MUST fail when source files are missing from coverage evidence, reports are empty or missing, exclusions are untracked, or coverage artifacts are stale.
+
+6.2.5 **Exact-commit evidence.** Coverage MUST be evaluated against the exact commit under review. Evidence generated for another commit MUST NOT satisfy the gate.
+
+6.2.6 **Whole-source requirement.** Changed-line coverage alone is insufficient and MUST NOT replace the complete production-code coverage gate.
 
 6.3 **Mutation-testing controls.**
 - 6.3.1 Mutation testing SHOULD be applied to high-risk algorithms and decision logic.
