@@ -45,6 +45,10 @@
 
 3.6 Hidden global state and broad autouse fixtures SHOULD be avoided.
 
+3.7 Tests MUST be automated.
+
+3.8 Tests MUST be repeatable.
+
 ## 4. Boundary and negative testing
 
 4.1 Test design SHOULD consider meaningful boundary values for each relevant input domain, including empty, zero, negative, None, malformed, out-of-range, duplicate, stale, reordered, oversized and adversarial values. Not every value applies to every operation; the applicable contract defines meaningful boundaries.
