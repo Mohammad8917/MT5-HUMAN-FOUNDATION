@@ -1,7 +1,7 @@
 # Architecture and Boundaries Standard
 
 **Document ID:** MT5HF-STD-ARCH-001  
-**Version:** 1.0.6  
+**Version:** 1.0.7  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -18,35 +18,53 @@ Every material architectural choice MUST have an ADR containing: context, proble
 
 ## 3. Module responsibility and ownership
 
-Every maintained module/package MUST have:
-- One concise primary responsibility.
-- One accountable owner (individual or explicitly named role/team).
-- Explicit public interfaces and supported consumers.
-- Declared upstream dependencies and prohibited dependencies.
-- Side effects, lifecycle, and resource ownership where applicable.
-- A test boundary and evidence location.
+### 3.1 Module/package ownership metadata
 
-Modules and packages MUST NOT have ambiguous shared ownership. Two modules or packages MUST NOT own the same business rule or authoritative state. Shared utilities MUST have a defined owner and stable scope; generic dumping-ground packages are prohibited. Module/package responsibilities MUST be cohesive and sufficiently narrow to permit independent testing and change. Shared behavior MUST have one canonical implementation owner; consumers MUST depend on its published contract rather than duplicate its logic. A module or package that cannot be described by one concise responsibility statement MUST be decomposed before acceptance.
+3.1.1 Every maintained module/package MUST have one concise primary responsibility.
 
-3.1.1 Every maintained class, function, method, service, and adapter MUST have one documented primary responsibility.
+3.1.2 Every maintained module/package MUST have exactly one accountable owner, recorded as an individual or explicitly named role/team.
 
-3.1.2 Every maintained class, function, method, service, and adapter MUST have exactly one accountable owner. Module/package ownership is governed separately by §3.
+3.1.3 Every maintained module/package MUST declare its explicit public interfaces.
 
-3.1.3 Every function and method MUST perform one coherent operation at one clear level of abstraction.
+3.1.4 Every maintained module/package MUST declare its supported consumers.
 
-3.1.4 Every class, service, and adapter MUST encapsulate one cohesive concept, have a clear lifecycle, and expose a narrow public contract.
+3.1.5 Every maintained module/package MUST declare its upstream dependencies and prohibited dependencies.
 
-3.1.5 Architecture review MUST verify actual component cohesion; the presence of a responsibility header alone is insufficient.
+3.1.6 Every maintained module/package MUST document its side effects where applicable.
 
-3.1.6 A component split MUST preserve semantic cohesion and MUST NOT create trivial wrapper layers.
+3.1.7 Every maintained module/package MUST document lifecycle ownership where applicable.
 
-3.1.7 A change that introduces mixed responsibilities in a class, function, method, service, or adapter MUST be rejected.
+3.1.8 Every maintained module/package MUST document resource ownership where applicable.
 
-3.1.8 A change that duplicates authoritative logic in a class, function, method, service, or adapter MUST be rejected.
+3.1.9 Every maintained module/package MUST declare its test boundary.
 
-3.1.9 A change that creates ambiguous ownership for a class, function, method, service, or adapter MUST be rejected.
+3.1.10 Every maintained module/package MUST declare the location of its architecture and verification evidence.
 
-3.1.10 A component that cannot be described by one concise responsibility statement MUST be decomposed before acceptance.
+3.1.11 Module/package responsibilities MUST be cohesive and sufficiently narrow to permit independent testing and change.
+
+### 3.2 Component responsibility and cohesion
+
+3.2.1 Every maintained class, function, method, service, and adapter MUST have one documented primary responsibility.
+
+3.2.2 Every maintained class, function, method, service, and adapter MUST have exactly one accountable owner. Module/package ownership is governed separately by §3.1.
+
+3.2.3 Every function and method MUST perform one coherent operation at one clear level of abstraction.
+
+3.2.4 Every class, service, and adapter MUST encapsulate one cohesive concept, have a clear lifecycle, and expose a narrow public contract.
+
+3.2.5 Architecture review MUST verify actual component cohesion; the presence of a responsibility header alone is insufficient.
+
+3.2.6 A component split MUST preserve semantic cohesion and MUST NOT create trivial wrapper layers.
+
+3.2.7 A change that introduces mixed responsibilities in a class, function, method, service, or adapter MUST be rejected.
+
+3.2.8 A change that duplicates authoritative logic in a class, function, method, service, or adapter MUST be rejected.
+
+3.2.9 A change that creates ambiguous ownership for a class, function, method, service, or adapter MUST be rejected.
+
+3.2.10 A component that cannot be described by one concise responsibility statement MUST be decomposed before acceptance.
+
+Exclusive ownership, duplicate authoritative logic, shared-library boundaries, and overlap consolidation are governed by §11 and Master Policy §23. This sentence is an explanatory navigation summary and creates no additional acceptance criterion.
 
 ## 4. Dependency direction
 
