@@ -1,7 +1,7 @@
 # Performance and Numerical Correctness Standard
 
 **Document ID:** MT5HF-STD-PERF-001  
-**Version:** 1.0.5  
+**Version:** 1.0.6  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -95,7 +95,7 @@
 
 6.2 UTC SHOULD be the canonical storage and interchange timezone where suitable.
 
-6.3 Monotonic clocks SHOULD be used for measuring durations.
+6.3 Monotonic clocks MUST be used for measuring durations.
 
 6.4 Market-data contracts MUST preserve event time and receive time as distinct values where they differ.
 
