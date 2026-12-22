@@ -1,7 +1,7 @@
 # Security and Software Supply Chain Standard
 
 **Document ID:** MT5HF-STD-SEC-001  
-**Version:** 1.0.4  
+**Version:** 1.0.5  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -10,27 +10,83 @@
 
 ## 1. Security model
 
-Security MUST be designed into requirements, architecture, implementation, testing, deployment and operations. Each externally reachable or privileged boundary MUST have an identified threat model proportionate to its risk. Threat models MUST identify assets, trust boundaries, actors, attack paths, mitigations, residual risks and owners.
+1.1 Security MUST be designed into requirements, architecture, implementation, testing, deployment and operations.
+
+1.2 Each externally reachable or privileged boundary MUST have an identified threat model proportionate to its risk. Threat models MUST identify assets, trust boundaries, actors, attack paths, mitigations, residual risks and owners.
 
 ## 2. Secure defaults and trust boundaries
 
-The project MUST treat user input, files, environment values, IPC, plugin responses, terminal data, network payloads and persisted records as untrusted. Validate structure, type, size, encoding, range, identity and authorization at the boundary. Validation MUST be context-specific and MUST NOT be mistaken for output encoding, authorization or safe query construction.
+2.1 The project MUST treat user input, files, environment values, IPC, plugin responses, terminal data, network payloads and persisted records as untrusted until validated.
 
-Default to deny, least privilege, explicit allowlists, minimal permissions, bounded resource consumption and fail-closed behavior for security-sensitive operations.
+2.2 Untrusted input MUST be validated at each applicable boundary for structure, type and size.
+
+2.3 Untrusted input MUST be validated at each applicable boundary for encoding and range.
+
+2.4 Identity and authorization MUST be validated at each applicable boundary before data or actions are accepted.
+
+2.5 Validation MUST be context-specific and MUST NOT be mistaken for output encoding, authorization or safe query construction.
+
+2.6 Security-sensitive operations MUST default to deny and enforce least privilege.
+
+2.7 Security-sensitive operations MUST use explicit allowlists and minimal permissions.
+
+2.8 Security-sensitive operations MUST enforce bounded resource consumption.
+
+2.9 Security-sensitive operations MUST fail closed when authorization, identity, validation or required security context cannot be established.
 
 ## 3. Secrets and sensitive data
 
-Secrets MUST be injected through an approved secret-management mechanism. They MUST NOT appear in source, committed test fixtures, logs, screenshots, crash reports, documentation or build artifacts. Secret rotation, access scope and revocation MUST be defined for deployed systems. Synthetic test credentials MUST be used in tests.
+3.1 Secrets MUST be injected through an approved secret-management mechanism.
 
-Sensitive data MUST be classified, minimized, redacted, access-controlled and retained only as long as justified. Evidence artifacts MUST be checked for accidental account IDs, tokens, personal data and proprietary payloads before publication.
+3.2 Secrets MUST NOT appear in source code.
+
+3.3 Secrets MUST NOT appear in committed test fixtures.
+
+3.4 Secrets MUST NOT appear in logs.
+
+3.5 Secrets MUST NOT appear in screenshots.
+
+3.6 Secrets MUST NOT appear in crash reports.
+
+3.7 Secrets MUST NOT appear in documentation.
+
+3.8 Secrets MUST NOT appear in build or release artifacts.
+
+3.9 Secret rotation, access scope and revocation MUST be defined for deployed systems.
+
+3.10 Synthetic test credentials MUST be used in tests.
+
+3.11 Sensitive data MUST be classified.
+
+3.12 Sensitive data MUST be minimized to what the documented purpose requires.
+
+3.13 Sensitive data MUST be redacted before it is exposed in outputs or evidence where disclosure is not authorized.
+
+3.14 Access to sensitive data MUST be controlled.
+
+3.15 Sensitive data MUST be retained only for a documented and justified period.
+
+3.16 Evidence artifacts MUST be checked for accidental account IDs, tokens, personal data and proprietary payloads before publication.
 
 ## 4. Dangerous execution and deserialization
 
-Maintained application code MUST NOT use `eval`, `exec`, `os.system`, or `shell=True`. Subprocess invocation MUST use a fixed executable and argument array with `shell=False`; user-controlled arguments require strict validation and allowlisting. Any exceptional requirement needs a security-reviewed waiver before implementation.
+4.1 Maintained application code MUST NOT use `eval`, `exec`, `os.system`, or `shell=True`.
 
-Untrusted YAML MUST use safe parsing such as `yaml.safe_load` and schema validation. Untrusted pickle, marshal, unsafe object hooks and equivalent executable deserialization are prohibited. Prefer explicit data formats and validated schemas.
+4.2 Subprocess invocation MUST use a fixed executable and argument array with `shell=False`.
 
-Use `secrets`, not `random`, for cryptographic tokens, authentication material, security challenges or unpredictable security identifiers.
+4.3 User-controlled subprocess arguments MUST require strict validation and allowlisting.
+
+4.4 Any exceptional requirement for prohibited execution behavior MUST receive a security-reviewed waiver before implementation.
+
+4.5 Untrusted YAML MUST use safe parsing such as `yaml.safe_load`.
+
+4.6 Untrusted YAML MUST be validated against an explicit schema.
+
+4.7 Untrusted pickle, marshal, unsafe object hooks and equivalent executable deserialization are prohibited.
+
+4.8 Explicit data formats and validated schemas SHOULD be preferred over executable or implicit object serialization.
+
+4.9 The `secrets` module MUST be used, not `random`, for cryptographic tokens, authentication material, security challenges or unpredictable security identifiers.
 
 ## 5. Injection and path safety
 
