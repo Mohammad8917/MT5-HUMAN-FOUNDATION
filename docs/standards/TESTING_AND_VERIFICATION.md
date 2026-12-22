@@ -1,7 +1,7 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.0.9  
+**Version:** 1.1.0  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -101,9 +101,13 @@ A mutation score is evidence of test sensitivity, not a correctness guarantee.
 
 ## 7. Test data and fixtures
 
-Test data MUST be synthetic, minimized, deterministic, and free of real credentials or account-identifying data. 7.1 Every golden file MUST have recorded provenance.
+7.1 Test data MUST be synthetic, minimized, deterministic, and free of real credentials or account-identifying data.
 
-7.2 Every golden-file update MUST receive review. Tests MUST not depend on a developer's local filesystem or current working directory.
+7.2 Every golden file MUST have recorded provenance.
+
+7.3 Every golden-file update MUST receive review.
+
+7.4 Tests MUST NOT depend on a developer's local filesystem layout or the process current working directory.
 
 ## 8. Acceptance evidence
 
