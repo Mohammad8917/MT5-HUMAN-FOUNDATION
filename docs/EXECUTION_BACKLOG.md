@@ -1,8 +1,8 @@
 # Controlled Execution Backlog
 
 **Register ID:** MT5HF-OPS-BACKLOG-001  
-**Version:** 1.0.0  
-**Status:** Active operational register — baseline captured from `main` at `c202ffd12709bbe320d0d51473b72301af860787` (2026-12-22).  
+**Version:** 1.0.1  
+**Status:** Active operational register — baseline refreshed from `main` at `4fc9d57deca823c1211c372f238b25a304ef683d` (2026-12-22).  
 **Accountable owner:** Repository/Project Owner. A named delivery owner MUST be recorded before an item enters `IN_PROGRESS`.  
 **Authority boundary:** This file schedules and tracks remediation work. It is not a requirements register, compliance register, waiver register, or substitute for the Governance Standard. Requirement IDs, compliance status and evidence remain canonical in `docs/standards/REQUIREMENTS_TRACEABILITY.md`; process and approval authority remain in `docs/standards/ENGINEERING_GOVERNANCE_AND_EVIDENCE.md`.
 
@@ -48,24 +48,31 @@ A status change MUST be evidence-based. `DONE` requires a commit or artifact ref
 
 ## 4. Ordered remediation queue
 
-The initial order below is based on the baseline commit above and the live repository configuration inspected for this revision. `UNASSIGNED` is intentional: no individual delivery owner or due date is fabricated. The Repository/Project Owner remains the accountable acting owner until delegation is recorded.
+The order below is based on the baseline commit above and the live repository configuration inspected for this revision. WB-001 is the only active item. For this bounded remediation batch, execution is delegated to the ChatGPT-assisted maintenance session at the repository owner's request; the Repository/Project Owner remains accountable and must independently accept the resulting evidence. The target review checkpoint is 2026-12-22; this is not a promise that all remaining work will be completed by that date.
 
 | Work ID | Priority | Status | Scope / expected outcome | Canonical links | Dependencies | Delivery owner | Next action / exit evidence |
 |---|---|---|---|---|---|---|---|
-| WB-001 | P0 | READY | Complete the normative source inventory across the Master Policy and all specialist standards; map every normative clause exactly once; resolve omissions/duplicates/conflicts; decompose all composite families into independently testable atomic requirements with stable IDs, owners, acceptance criteria and verification controls. | Traceability Matrix; Master Policy; all specialist standards | None | UNASSIGNED — Repository/Project Owner acting owner | Start this as the sole WIP item. Exit only with a reproducible clause-to-requirement inventory, independently checked completeness, zero unexplained duplicates/omissions, and updated matrix. |
+| WB-001 | P0 | IN_PROGRESS | Complete one clause-level source inventory across the Master Policy and all specialist standards; map every normative clause exactly once; reconcile canonical ownership and document overlap; decompose composite families into independently testable atomic requirements with stable IDs, owners, acceptance criteria and verification controls. | Traceability Matrix; Master Policy; all specialist standards; Governance §§9–10; Architecture §§3, 11 | None | ChatGPT-assisted remediation session (delegated for this batch); Repository/Project Owner accountable | Current batch: inventory all normative source clauses, verify requirement/source mapping and identify duplicates, ownership drift and missing atomic decomposition. Start: 2026-12-22. Review checkpoint: 2026-12-22. Exit only with reproducible source-to-requirement mapping, independent completeness review, zero unexplained omissions/duplicates and updated matrix. |
 | WB-002 | P0 | QUEUED | Establish effective GitHub governance on `main`: required pull requests/reviews/status checks, restricted bypass, and force-push/deletion controls; capture the effective settings as evidence. | Governance §6; Traceability Matrix | WB-001 (requirements/control mapping must identify exact required checks) | UNASSIGNED — Repository/Project Owner acting owner | Inspect and configure the effective ruleset/branch protection; exit only when API read-back proves the settings and required check names are real and applicable. |
 | WB-003 | P1 | QUEUED | Establish the reproducible engineering delivery baseline: project metadata, locked dependencies, CI workflows, full supported stable CPython matrix, quality/type/test/security/build gates, and exact-commit run evidence. | Delivery Standard §§1–7; Master Policy §§2–5; Testing Standard | WB-001; WB-002 | UNASSIGNED — Repository/Project Owner acting owner | Define the minimal implementation scope from atomic requirements; exit only with reproducible configuration and successful required CI evidence on every declared supported interpreter. |
-| WB-004 | P1 | QUEUED | Complete source/document responsibility and non-overlap evidence: validate each document's canonical scope/owner, reconcile requirement ownership, and record duplicate/conflicting responsibility findings and closures. | Governance §§9–10; Architecture Standard §§3–4, 11 | WB-001 | UNASSIGNED — Repository/Project Owner acting owner | Produce a path-by-path ownership and overlap audit with one canonical owner per responsibility and evidence for each resolved conflict. |
+
 
 ## 5. Baseline facts and current blockers
 
 These are observations at the baseline commit, not claims that the controls are permanently absent:
 
-- The traceability matrix is version 1.1.5 and contains 169 requirement rows: 132 marked `Family — decomposition pending`, 39 marked `Atomic`, all 169 `NOT ASSESSED`, and all 169 evidence references are `Not yet recorded`.
+- The traceability matrix is version 1.1.9 and contains 192 unique requirement rows: 137 marked `Family — decomposition pending`, 55 marked `Atomic`, all 192 `NOT ASSESSED`, and all 192 evidence references are `Not yet recorded`.
 - The matrix itself states that the exhaustive source-inventory audit has not passed. Therefore WB-001 is the first gate and implementation-readiness/full-compliance claims remain blocked.
 - The `main` branch read-back reports `protected=false`; the repository rulesets endpoint returned an empty list. Effective branch governance is therefore not evidenced.
 - The Actions runs endpoint returned zero workflow runs at baseline. This is not proof that no external checks exist, but there is no repository Actions-run evidence in this snapshot.
 - The repository tree at baseline contains policy/documentation files but no `pyproject.toml`, maintained Python source tree, test suite, or `.github/workflows` directory. Do not claim executable CI, test coverage or implementation compliance from policy documents alone.
+
+### 5.1 Consolidation decision and initial inventory progress
+
+- Former work item WB-004 (document ownership/non-overlap) is merged into WB-001. It is not a separate workstream because its source inventory, canonical ownership, and overlap checks are inseparable parts of the same clause-to-requirement audit. The old WB-004 identifier is retired by this merge and MUST NOT be reopened as a duplicate task; its scope remains mandatory within WB-001.
+- Initial document-level inventory has identified the Master Policy plus eight specialist standards. Each has a stable Document ID, version, scope/authority declaration and a Document Owner field. The Master Policy is marked Accepted; the eight specialist standards currently state that owner approval is pending and implementation compliance is not assessed.
+- The Governance ownership map names one canonical specialist standard per subject and says the Repository/Project Owner remains the acting accountable owner until a domain owner is explicitly delegated. The matrix nevertheless uses several inconsistent acting-owner labels (for example, `Quality` versus `Quality and Typing`, `Testing` versus `Testing and Verification`, and `Delivery` versus `Delivery and CI`). These labels require normalization or explicit role-to-person resolution; they are not evidence of multiple people owning the same requirement.
+- This is a document-level first pass only. Normative-clause completeness, exact source mapping, duplicate intent, and atomic decomposition remain open; WB-001 MUST NOT be marked DONE based on this initial inventory.
 
 ## 6. Change protocol
 
@@ -84,4 +91,4 @@ Update this register in the same change that changes a work item's scope, priori
 
 ## 7. Stage gate
 
-WB-001 is the only item initially marked `READY`. The global WIP limit is one. No downstream item may start until its listed dependencies and the applicable Governance §11 entry/exit criteria are satisfied. A lower queue count, a green isolated check, or a document revision does not by itself authorize a stage transition.
+WB-001 is the only item marked `IN_PROGRESS`. The global WIP limit is one. No downstream item may start until its listed dependencies and the applicable Governance §11 entry/exit criteria are satisfied. A lower queue count, a green isolated check, or a document revision does not by itself authorize a stage transition.
