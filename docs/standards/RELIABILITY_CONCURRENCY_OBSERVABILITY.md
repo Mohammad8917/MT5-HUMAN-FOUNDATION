@@ -1,7 +1,7 @@
 # Reliability, Concurrency and Observability Standard
 
 **Document ID:** MT5HF-STD-REL-001  
-**Version:** 1.0.4  
+**Version:** 1.0.5  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -50,7 +50,11 @@
 
 3.6 Shutdown MUST report incomplete resource cleanup rather than silently claiming successful teardown.
 
-3.7 Background work MUST be supervised, with exception propagation and lifecycle management.
+3.7.1 Background work MUST be supervised.
+
+3.7.2 Exceptions from background work MUST propagate to the responsible supervisor or owner.
+
+3.7.3 Background work MUST have an explicit lifecycle management policy.
 
 3.8 Resource limits MUST be explicit for queues, pools, buffers and concurrency.
 
