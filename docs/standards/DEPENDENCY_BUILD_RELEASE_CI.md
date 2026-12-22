@@ -1,7 +1,7 @@
 # Dependency, Build, Release and CI Standard
 
 **Document ID:** MT5HF-STD-DEL-001  
-**Version:** 1.0.5  
+**Version:** 1.0.6  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -77,6 +77,10 @@
 4.3 Release artifacts SHOULD include provenance/attestation and an SBOM where supported.
 
 4.4 Generated files MUST be distinguishable from maintained source and reproducible from declared source inputs.
+
+4.5.1 Package imports MUST be stable and package-relative where appropriate.
+
+4.5.2 Code MUST NOT depend on the current working directory or a developer-specific absolute path.
 
 ## 5. Versioning and compatibility
 
