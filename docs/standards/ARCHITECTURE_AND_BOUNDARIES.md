@@ -66,25 +66,23 @@ Modules and packages MUST NOT have ambiguous shared ownership. Two modules or pa
 
 ## 5. Interfaces and contracts
 
-A boundary contract MUST define, as applicable:
+5.1 A boundary contract MUST define its input schema, units, encoding, identity and validation rules where applicable.
 
-5.1 Input schema, units, encoding, identity and validation rules.
+5.2 A boundary contract MUST define its output schema and invariants where applicable.
 
-5.2 Output schema and invariants.
+5.3 A boundary contract MUST define its error taxonomy and retryability where applicable.
 
-5.3 Error taxonomy and retryability.
+5.4 A boundary contract MUST define its side effects and state transitions where applicable.
 
-5.4 Side effects and state transitions.
+5.5 A boundary contract MUST define timeout, cancellation and idempotency behavior where applicable.
 
-5.5 Timeout, cancellation and idempotency behavior.
+5.6 A boundary contract MUST define thread, process and event-loop affinity where applicable.
 
-5.6 Thread/process/event-loop affinity.
+5.7 A boundary contract MUST define versioning and compatibility guarantees where applicable.
 
-5.7 Versioning and compatibility guarantees.
+5.8 A boundary contract MUST define security and authorization requirements where applicable.
 
-5.8 Security and authorization requirements.
-
-5.9 Each boundary contract MUST define its meaningful preconditions and postconditions.
+5.9 A boundary contract MUST define its meaningful preconditions and postconditions.
 
 The implementation SHOULD use function signatures for simple contracts; dataclasses, TypedDict, or validated schema models for data; and Protocol or ABC for behavioral interfaces. These mechanisms are not interchangeable and MUST be selected by semantics, not habit.
 
