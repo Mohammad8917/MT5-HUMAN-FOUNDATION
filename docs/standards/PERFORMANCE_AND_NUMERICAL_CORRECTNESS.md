@@ -1,7 +1,7 @@
 # Performance and Numerical Correctness Standard
 
 **Document ID:** MT5HF-STD-PERF-001  
-**Version:** 1.0.4  
+**Version:** 1.0.5  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -83,7 +83,7 @@
 
 5.9.1 Algorithms MUST define deterministic behavior for missing data rather than silently treating unavailable values as valid measurements.
 
-5.9.2 Algorithms MUST define deterministic behavior for degenerate data rather than silently treating unavailable values as valid measurements.
+5.9.2 Algorithms MUST define deterministic behavior for degenerate data and MUST NOT silently produce plausible but invalid measurements.
 
 5.10 Statistical code MUST document its assumptions.
 
@@ -101,11 +101,21 @@
 
 6.5.1 Market-data contracts MUST define their source.
 
-6.5.2 Market-data contracts MUST define symbol and timeframe.
+6.5.2 Market-data contracts MUST define the symbol.
 
-6.5.3 Market-data contracts MUST define units and precision.
+6.5.3 Market-data contracts MUST define the timeframe.
 
-6.5.4 Market-data contracts MUST define freshness, ordering, gaps and validity.
+6.5.4 Market-data contracts MUST define units.
+
+6.5.5 Market-data contracts MUST define precision.
+
+6.5.6 Market-data contracts MUST define freshness.
+
+6.5.7 Market-data contracts MUST define ordering.
+
+6.5.8 Market-data contracts MUST define gaps.
+
+6.5.9 Market-data contracts MUST define validity.
 
 6.6.1 Stale market-data events MUST be detected or explicitly tolerated by contract.
 
