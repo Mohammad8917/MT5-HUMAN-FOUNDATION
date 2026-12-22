@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.0.7  
+**Version:** 1.0.8  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
@@ -19,6 +19,16 @@
 1.4 A CI workflow is not a required gate unless effective repository settings require it.
 
 1.5 A passing test does not prove requirements that the test does not exercise.
+
+1.6 The Master Policy and specialist standards MUST be read together.
+
+1.7 The Master Policy prevails only for Python-coding requirements and repository-wide principles explicitly within its scope.
+
+1.8 The designated specialist standard remains the canonical authority for detailed requirements in its domain.
+
+1.9 A true conflict MUST be recorded and resolved through Governance before implementation; neither document may silently override or weaken the other.
+
+1.10 A specialist standard MAY add stricter domain controls.
 
 ## 2. Enforcement classes
 
