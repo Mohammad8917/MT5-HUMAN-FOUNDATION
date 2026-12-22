@@ -1,7 +1,7 @@
 # Architecture and Boundaries Standard
 
 **Document ID:** MT5HF-STD-ARCH-001  
-**Version:** 1.0.7  
+**Version:** 1.0.8  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -10,11 +10,15 @@
 
 ## 1. Purpose and scope
 
-This standard governs software structure, module boundaries, dependency direction, ownership, interfaces, and architectural change. It applies before implementation as well as during refactoring. It does not prescribe a fashionable architecture by default; architecture MUST follow verified product requirements, risk, deployment constraints, and team capability.
+This standard governs software structure, module boundaries, dependency direction, ownership, interfaces, and architectural change. It applies before implementation as well as during refactoring.
+
+1.1 Architecture MUST follow verified product requirements, risk, deployment constraints and team capability rather than adopting a fashionable architecture by default.
 
 ## 2. Architecture decision record
 
-Every material architectural choice MUST have an ADR containing: context, problem, constraints, considered options, decision, positive and negative consequences, security/reliability implications, migration plan, and review trigger. Rejected options SHOULD be recorded when their trade-offs matter. An ADR MUST identify its status (proposed, accepted, superseded, or rejected) and decision owner.
+2.1 Every material architectural choice MUST have an ADR containing context, problem, constraints, considered options, decision, positive and negative consequences, security/reliability implications, migration plan, review trigger, status (proposed, accepted, superseded or rejected) and decision owner.
+
+2.2 Rejected options SHOULD be recorded when their trade-offs materially inform the decision.
 
 ## 3. Module responsibility and ownership
 
@@ -167,7 +171,19 @@ A component is architecture-ready only when:
 
 ## 10. Evidence and exceptions
 
-Evidence includes an ownership register, dependency matrix/graph, ADRs, contract definitions, architecture-test results, and review records. Exceptions MUST identify affected edges/components, risk, compensating controls, owner, approval, and expiry.
+10.1 Architecture evidence MUST include the ownership register, dependency matrix/graph, ADRs, boundary contract definitions, architecture-test results and review records.
+
+10.2 Each architecture exception MUST identify the affected edges and components.
+
+10.3 Each architecture exception MUST record its risk assessment.
+
+10.4 Each architecture exception MUST record its compensating controls.
+
+10.5 Each architecture exception MUST identify its accountable owner.
+
+10.6 Each architecture exception MUST record its approval by the authorized decision owner.
+
+10.7 Each architecture exception MUST record an expiry date or review trigger.
 
 
 ## 11. Exclusive ownership and overlap prevention
