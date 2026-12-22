@@ -1,7 +1,7 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.0.8  
+**Version:** 1.0.9  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -10,11 +10,13 @@
 
 ## 1. Test strategy
 
-Tests MUST be derived from requirements, contracts, invariants, failure modes, and risk. The project MUST maintain a test strategy that maps component criticality to test layers and evidence. Test count and line coverage alone are not proof of correctness.
+1.1 Test plans MUST be derived from applicable requirements, contracts, invariants, failure modes, and risk.
+
+1.2 The project MUST maintain a test strategy that maps component criticality to selected test layers and the evidence needed to verify them. Test count and line coverage alone are not proof of correctness.
 
 ## 2. Required layers
 
-The project MUST select test layers that match the component boundary:
+2.1 The project MUST select test layers that match each component boundary and its applicable risks:
 - Unit: deterministic isolated behavior.
 - Component/integration: real collaboration among owned components.
 - Contract: compatibility at ports, adapters, schemas and external boundaries.
@@ -25,9 +27,9 @@ The project MUST select test layers that match the component boundary:
 - Performance: latency, throughput and resource budgets for critical paths.
 - Security: authorization, validation, isolation and abuse cases.
 
-2.1 Every test MUST state which test layer it represents.
+2.2 Every test MUST state which test layer it represents.
 
-2.2 A mocked test MUST NOT be presented as proof of a real external integration.
+2.3 A mocked test MUST NOT be presented as proof of a real external integration.
 
 ## 3. Test quality
 
