@@ -1,7 +1,7 @@
 # Dependency, Build, Release and CI Standard
 
 **Document ID:** MT5HF-STD-DEL-001  
-**Version:** 1.0.3  
+**Version:** 1.0.4  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -10,43 +10,108 @@
 
 ## 1. Dependency management
 
-The project MUST use uv as the canonical environment and dependency manager. Project metadata MUST be defined in pyproject.toml and the lockfile MUST be committed. Runtime, development, test and build dependencies MUST be separated. CI MUST install from the lockfile in frozen/reproducible mode.
+1.1 The project MUST use uv as the canonical environment and dependency manager.
 
-Dependency changes MUST include purpose, alternatives considered where material, license and maintenance review, compatibility with every supported Python version, security findings and transitive impact. Unused dependencies MUST be removed. Direct and transitive dependency ownership MUST be traceable.
+1.2 Project metadata MUST be defined in `pyproject.toml`.
+
+1.3 The dependency lockfile MUST be committed.
+
+1.4 Runtime, development, test and build dependencies MUST be separated.
+
+1.5 CI MUST install from the committed lockfile in frozen and reproducible mode.
+
+1.6 Every dependency change MUST record its purpose and material alternatives considered.
+
+1.7 Dependency changes MUST receive license, maintenance, supported-Python compatibility, security and transitive-impact review.
+
+1.8 Unused dependencies MUST be removed.
+
+1.9 Direct and transitive dependency ownership MUST be traceable to an accountable owner.
 
 ## 2. Python compatibility matrix
 
-The current policy floor is Python 3.13. CI MUST test every supported stable CPython feature series in the declared support range, not merely the oldest and newest. Each new stable CPython release MUST trigger a tracked compatibility review and a CI matrix update. A version is supported only after successful evidence on the relevant operating systems and dependency set. When an interpreter reaches upstream end-of-life, the floor and matrix MUST be maintained under Master Policy §§3.3 and 21.4; this standard MUST NOT freeze the minimum at an end-of-life release.
+2.1 The support floor is Python 3.13. Stable CPython 3.13, 3.14 and 3.15 MUST be explicit support targets, and every subsequent stable feature series MUST be added while it remains upstream-supported.
 
-The project MUST distinguish supported, experimental, unsupported and end-of-life runtimes. Prerelease interpreter testing MAY be used as an early-warning job but MUST NOT replace stable-version evidence.
+2.2 CI MUST test every supported stable CPython feature series on each applicable required operating system and dependency set, not merely the oldest and newest.
+
+2.3 Each new stable CPython release MUST trigger a tracked compatibility review and a CI matrix update.
+
+2.4 A version is supported only after successful evidence on the relevant operating systems and dependency set.
+
+2.5 When an interpreter reaches upstream end-of-life, the floor and matrix MUST be maintained under Master Policy §§3.3 and 21.4; this standard MUST NOT freeze the minimum at an end-of-life release.
+
+2.6 The project MUST distinguish supported, experimental, unsupported and end-of-life runtimes.
+
+2.7 Prerelease interpreter testing MAY be used as an early-warning job but MUST NOT replace stable-version evidence.
 
 ## 3. CI quality gates
 
-For changes affecting Python code, mandatory CI gates MUST include:
-1. Environment/lock consistency.
-2. Ruff format check and configured lint rules.
-3. Mypy strict.
-4. Unit tests and relevant integration/contract tests.
-5. Publication and enforcement of the mandatory 100.0% executable-line and 100.0% branch-coverage gate defined by the Testing and Verification Standard §6.
-6. Security and dependency audit.
-7. Package/build validation.
-8. Full supported Python matrix.
-9. Architecture fitness functions where architecture constraints exist.
+3.1 For changes affecting Python code, mandatory CI gates MUST include environment/lock consistency.
 
-A skipped job, allowed failure or path exclusion MUST be explicit, justified and visible. A required check MUST be attached to the protected target branch; a workflow file existing in the repository does not prove branch protection requires it.
+3.2 Mandatory CI gates MUST include Ruff format checks and configured lint rules.
+
+3.3 Mandatory CI gates MUST include Mypy strict checks.
+
+3.4 Mandatory CI gates MUST include unit tests and relevant integration/contract tests.
+
+3.5 Mandatory CI gates MUST publish and enforce the mandatory 100.0% executable-line and 100.0% branch-coverage gate defined by Testing and Verification Standard §6.
+
+3.6 Mandatory CI gates MUST include security and dependency audit.
+
+3.7 Mandatory CI gates MUST include package/build validation.
+
+3.8 Mandatory CI gates MUST include the full supported Python matrix.
+
+3.9 Mandatory CI gates MUST include architecture fitness functions where architecture constraints exist.
+
+3.10 Every skipped job, allowed failure or path exclusion MUST be explicit, justified and visible.
+
+3.11 Every required check MUST be attached to the protected target branch; a workflow file existing in the repository does not prove branch protection requires it.
 
 ## 4. Reproducible builds
 
-Builds MUST be repeatable from a clean, documented environment. Build inputs, tool versions, lock state and artifact metadata MUST be recorded. Release artifacts SHOULD include provenance/attestation and an SBOM. Generated files MUST be distinguishable from maintained source and reproducible from source inputs.
+4.1 Builds MUST be repeatable from a clean, documented environment.
+
+4.2 Build inputs, tool versions, lock state and artifact metadata MUST be recorded.
+
+4.3 Release artifacts SHOULD include provenance/attestation and an SBOM where supported.
+
+4.4 Generated files MUST be distinguishable from maintained source and reproducible from declared source inputs.
 
 ## 5. Versioning and compatibility
 
-Public packages and APIs MUST have an explicit versioning policy. Breaking changes MUST be documented with migration guidance and deprecation periods where feasible. Deprecation MUST identify affected APIs, replacement, removal target and tests. Runtime and dependency support matrices MUST be published and updated.
+5.1 Public packages and APIs MUST have an explicit versioning policy.
+
+5.2 Breaking changes MUST be documented with migration guidance.
+
+5.3 Breaking changes MUST include deprecation periods where feasible.
+
+5.4 Each deprecation MUST identify the affected APIs, replacement, removal target and associated tests.
+
+5.5 Runtime and dependency support matrices MUST be published and updated.
 
 ## 6. Release integrity
 
-Release procedures MUST define authorized approvers, exact source commit, CI evidence, artifact creation, integrity verification, publication, rollback and incident handling. Release artifacts MUST be traceable to source commit and build environment. Manual local builds MUST NOT be represented as reproducible CI releases.
+6.1 Release procedures MUST define authorized approvers.
+
+6.2 Release procedures MUST identify the exact source commit being released.
+
+6.3 Release procedures MUST record CI evidence for the exact source commit.
+
+6.4 Release procedures MUST define artifact creation and its build inputs.
+
+6.5 Release procedures MUST verify artifact integrity before publication.
+
+6.6 Release procedures MUST record the publication action.
+
+6.7 Release procedures MUST define rollback actions.
+
+6.8 Release procedures MUST define release-incident handling.
+
+6.9 Release artifacts MUST be traceable to their exact source commit and build environment.
+
+6.10 Manual local builds MUST NOT be represented as reproducible CI releases.
 
 ## 7. Acceptance evidence
 
-Evidence includes pyproject configuration, lockfile, CI workflow runs, supported-version matrix, package build result, SBOM, provenance/attestation where supported, release checklist and rollback record.
+7.1 A versioned delivery evidence bundle MUST link pyproject configuration, committed lockfile, exact-commit CI workflow runs, supported-version matrix, package build result, SBOM/provenance where supported, release checklist and rollback record.
