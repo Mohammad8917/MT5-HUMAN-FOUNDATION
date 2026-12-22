@@ -1,7 +1,7 @@
 # Dependency, Build, Release and CI Standard
 
 **Document ID:** MT5HF-STD-DEL-001  
-**Version:** 1.0.4  
+**Version:** 1.0.5  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -46,27 +46,27 @@
 
 ## 3. CI quality gates
 
-3.1 For changes affecting Python code, mandatory CI gates MUST include environment/lock consistency.
+3.1.1 For changes affecting Python code, CI MUST verify environment and lock consistency.
 
-3.2 Mandatory CI gates MUST include Ruff format checks and configured lint rules.
+3.1.2 CI MUST run Ruff format checks and the configured lint rules for Python-code changes.
 
-3.3 Mandatory CI gates MUST include Mypy strict checks.
+3.1.3 CI MUST run the canonical strict Mypy check for Python-code changes.
 
-3.4 Mandatory CI gates MUST include unit tests and relevant integration/contract tests.
+3.1.4 CI MUST run unit tests and relevant integration/contract tests for Python-code changes.
 
-3.5 Mandatory CI gates MUST publish and enforce the mandatory 100.0% executable-line and 100.0% branch-coverage gate defined by Testing and Verification Standard §6.
+3.1.5 CI MUST publish and enforce 100.0% executable-line and 100.0% branch coverage as defined by Testing and Verification Standard §6.
 
-3.6 Mandatory CI gates MUST include security and dependency audit.
+3.1.6 CI MUST run security and dependency audits for Python-code changes.
 
-3.7 Mandatory CI gates MUST include package/build validation.
+3.1.7 CI MUST validate package and build outputs for Python-code changes.
 
-3.8 Mandatory CI gates MUST include the full supported Python matrix.
+3.1.8 CI MUST run the full supported Python matrix for Python-code changes.
 
-3.9 Mandatory CI gates MUST include architecture fitness functions where architecture constraints exist.
+3.1.9 CI MUST run architecture fitness functions wherever architecture constraints exist.
 
-3.10 Every skipped job, allowed failure or path exclusion MUST be explicit, justified and visible.
+3.2 Every skipped job, allowed failure or path exclusion MUST be explicit, justified and visible.
 
-3.11 Every required check MUST be attached to the protected target branch; a workflow file existing in the repository does not prove branch protection requires it.
+3.3 Every required check MUST be attached to the protected target branch; a workflow file existing in the repository does not prove branch protection requires it.
 
 ## 4. Reproducible builds
 
@@ -88,29 +88,29 @@
 
 5.4 Each deprecation MUST identify the affected APIs, replacement, removal target and associated tests.
 
-5.5 Runtime and dependency support matrices MUST be published and updated.
+5.5 Runtime and dependency support matrices MUST be published and kept current.
 
 ## 6. Release integrity
 
-6.1 Release procedures MUST define authorized approvers.
+6.1.1 Release procedures MUST define authorized approvers.
 
-6.2 Release procedures MUST identify the exact source commit being released.
+6.1.2 Release procedures MUST identify the exact source commit being released.
 
-6.3 Release procedures MUST record CI evidence for the exact source commit.
+6.1.3 Release procedures MUST record CI evidence for the exact source commit.
 
-6.4 Release procedures MUST define artifact creation and its build inputs.
+6.1.4 Release procedures MUST define artifact creation and its build inputs.
 
-6.5 Release procedures MUST verify artifact integrity before publication.
+6.1.5 Release procedures MUST verify artifact integrity before publication.
 
-6.6 Release procedures MUST record the publication action.
+6.1.6 Release procedures MUST record the publication action.
 
-6.7 Release procedures MUST define rollback actions.
+6.1.7 Release procedures MUST define rollback actions.
 
-6.8 Release procedures MUST define release-incident handling.
+6.1.8 Release procedures MUST define release-incident handling.
 
-6.9 Release artifacts MUST be traceable to their exact source commit and build environment.
+6.2 Release artifacts MUST be traceable to their exact source commit and build environment.
 
-6.10 Manual local builds MUST NOT be represented as reproducible CI releases.
+6.3 Manual local builds MUST NOT be represented as reproducible CI releases.
 
 ## 7. Acceptance evidence
 
