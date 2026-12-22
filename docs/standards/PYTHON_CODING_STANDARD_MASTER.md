@@ -224,7 +224,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 11.7 Tests MUST be deterministic. Control clocks, randomness, external responses, and concurrency where needed. Do not use arbitrary sleeps as synchronization.
 
-11.8 Coverage is a diagnostic, not proof of correctness. CI MUST publish coverage. All maintained, project-owned production code MUST meet the mandatory 100.0% executable-line and 100.0% branch-coverage baseline in §2.1 and the detailed controls in the Testing and Verification Standard §§6–6.1. Risk-based test selection and test depth MUST NOT lower either coverage threshold. Coverage MUST NOT be met through meaningless assertions or unjustified exclusions.
+11.8 Coverage is a diagnostic, not proof of correctness. CI MUST publish coverage. All maintained, project-owned production code MUST meet the mandatory 100.0% executable-line and 100.0% branch-coverage baseline in §2.1 and the detailed controls in the Testing and Verification Standard §§6.1–6.2. Risk-based test selection and test depth MUST NOT lower either coverage threshold. Coverage MUST NOT be met through meaningless assertions or unjustified exclusions.
 
 11.9 Test names and organization MUST communicate the behavior and condition being verified. Tests MUST NOT rely on private implementation details unless testing a deliberately internal invariant.
 
