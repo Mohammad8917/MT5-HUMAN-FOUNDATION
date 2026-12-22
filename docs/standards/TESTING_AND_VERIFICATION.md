@@ -1,7 +1,7 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.1.0  
+**Version:** 1.1.1  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -33,23 +33,79 @@
 
 ## 3. Test quality
 
-Every test MUST have an observable assertion tied to intended behavior. Tests MUST fail when the contract is violated. Tests that merely repeat the implementation's output, mirror private implementation steps, or assert that a mock was called without verifying a meaningful outcome are insufficient unless the interaction itself is the contract.
+3.1 Every test MUST have an observable assertion tied to intended behavior.
 
-Test names MUST express behavior and condition. Fixtures MUST remain explicit and understandable. Hidden global state and broad autouse fixtures SHOULD be avoided.
+3.2 Every test MUST fail when the behavior or contract it verifies is violated.
+
+3.3 Tests MUST NOT merely repeat implementation output, mirror private implementation steps, or assert that a mock was called without verifying a meaningful outcome, unless the interaction itself is the contract.
+
+3.4 Test names MUST communicate the behavior and condition being verified.
+
+3.5 Fixtures MUST be explicit and understandable.
+
+3.6 Hidden global state and broad autouse fixtures SHOULD be avoided.
 
 ## 4. Boundary and negative testing
 
-For every relevant input domain, consider empty, zero, negative, None, malformed, out-of-range, duplicate, stale, reordered, oversized and adversarial values. Not every value applies to every operation: the contract defines the meaningful boundaries. Critical operations MUST test expected failures, timeout, cancellation, partial completion, retry and recovery behavior.
+4.1 Test design SHOULD consider meaningful boundary values for each relevant input domain, including empty, zero, negative, None, malformed, out-of-range, duplicate, stale, reordered, oversized and adversarial values. Not every value applies to every operation; the applicable contract defines meaningful boundaries.
 
-Property-based tests SHOULD express invariants, not just generate random examples. Hypothesis strategies MUST be constrained to meaningful domains and include invalid-domain strategies where relevant.
+4.2 Critical operations MUST have tests for applicable invalid-input failure behavior.
+
+4.2.1 Critical operations MUST have tests for applicable timeout behavior.
+
+4.2.2 Critical operations MUST have tests for applicable cancellation behavior.
+
+4.2.3 Critical operations MUST have tests for applicable partial-completion behavior.
+
+4.2.4 Critical operations MUST have tests for applicable retry behavior.
+
+4.2.5 Critical operations MUST have tests for applicable recovery behavior.
+
+4.3 Property-based tests SHOULD express invariants rather than rely only on generated random examples.
+
+4.4.1 Hypothesis strategies MUST be constrained to meaningful input domains defined by applicable contracts.
+
+4.4.2 Hypothesis strategies MUST include invalid-domain values where relevant to the applicable contract.
 
 ## 5. Determinism and isolation
 
-Unit tests MUST be deterministic and MUST NOT require a live MT5 terminal, real account, uncontrolled network, or interactive desktop. The project MUST use fakes and adapters at external boundaries for isolated unit tests. Time, randomness, environment variables and external responses MUST be controlled.
+5.1 Unit tests MUST be deterministic.
 
-No arbitrary sleep may be used as synchronization. Concurrency tests MUST use explicit synchronization primitives or deterministic harnesses. Tests MUST clean up resources even after failure.
+5.2.1 Unit tests MUST NOT require a live MT5 terminal.
 
-Real-terminal tests MUST be isolated, explicitly enabled, documented, and performed only in a controlled environment. They MUST NOT send trades or destructive commands unless a separately approved procedure authorizes the exact action.
+5.2.2 Unit tests MUST NOT require or access a real trading account.
+
+5.2.3 Unit tests MUST NOT require an uncontrolled network or live network service.
+
+5.2.4 Unit tests MUST NOT require an interactive desktop session.
+
+5.3 The project MUST use fakes, stubs or deterministic adapters at external boundaries for isolated unit tests.
+
+5.4.1 Tests MUST control clocks and time-dependent behavior where relevant.
+
+5.4.2 Tests MUST control randomness where relevant.
+
+5.4.3 Tests MUST control environment-variable inputs where relevant.
+
+5.4.4 Tests MUST control external responses where relevant.
+
+5.4.5 Tests MUST control concurrency-sensitive scheduling and shared state where relevant.
+
+5.5 Tests MUST NOT use arbitrary sleeps as synchronization.
+
+5.6 Concurrency tests MUST use explicit synchronization primitives or deterministic harnesses rather than timing assumptions.
+
+5.7 Tests MUST clean up resources even when setup, assertion or execution fails.
+
+5.8.1 Real-terminal tests MUST be isolated from production accounts.
+
+5.8.2 Real-terminal tests MUST be explicitly enabled.
+
+5.8.3 Real-terminal tests MUST be documented with their purpose, prerequisites and permitted actions.
+
+5.8.4 Real-terminal tests MUST be performed only in a controlled Windows environment.
+
+5.9 Real-terminal tests MUST NOT send trades or destructive commands unless a separately approved procedure explicitly authorizes the exact action.
 
 ## 6. Coverage and mutation
 
