@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.0.5  
+**Version:** 1.0.6  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
@@ -10,62 +10,100 @@
 
 ## 1. Governance model
 
-Every normative requirement MUST have a stable identifier, source clause, accountable owner, applicability, enforcement classification, acceptance criterion, verification method and evidence reference. Requirements MUST be traceable from policy to implementation and from implementation back to policy.
+1.1 Every normative requirement MUST be traceable from policy to implementation and from implementation back to policy.
 
-The project MUST distinguish policy authority from technical enforcement. A written requirement is not technically enforced merely because it exists in a document. A CI workflow is not a required gate unless repository settings require it. A passing test does not prove requirements the test does not exercise.
+1.2 The project MUST distinguish policy authority from technical enforcement.
+
+1.3 A written requirement is not technically enforced merely because it exists in a document.
+
+1.4 A CI workflow is not a required gate unless effective repository settings require it.
+
+1.5 A passing test does not prove requirements that the test does not exercise.
 
 ## 2. Enforcement classes
 
-Each requirement MUST be classified using one or more exact values from this closed set (case-sensitive; no synonyms or free-form compound labels):
+2.1 Each requirement MUST be classified using only exact values from this closed set (case-sensitive; no synonyms or free-form compound labels):
 - `Automated`: enforced by deterministic tooling or CI.
 - `Architecture-enforced`: constrained by module/interface structure and fitness tests.
 - `Review-enforced`: assessed by required human review.
 - `Operational`: verified in a controlled runtime or deployment procedure.
 - `Evidence-only`: requires a documented artifact or audit result.
 
-The register MUST store multiple applicable classes as a semicolon-delimited set of exact enum values. `Review`, `Governance`, `Manual`, and other aliases are invalid values. Governance is an ownership/process domain, not an enforcement class. A requirement without a verified enforcement mechanism MUST be reported as not technically enforced.
+2.2 The register MUST store multiple applicable classes as a semicolon-delimited set of exact enum values.
+
+2.3 `Review`, `Governance`, `Manual` and other aliases are invalid values. Governance is an ownership/process domain, not an enforcement class.
+
+2.4 A requirement without a verified enforcement mechanism MUST be reported as not technically enforced.
 
 ## 3. Compliance register
 
-The Requirements Traceability Matrix is the sole canonical register and MUST contain, for every requirement:
-- Stable Requirement ID and exact canonical source clause.
-- Normative classification (`Mandatory`, `Recommended`, or `Optional`). `Mandatory` maps to MUST/MUST NOT; `Recommended` maps to SHOULD/SHOULD NOT; `Optional` maps to MAY. The classification MUST preserve the force of the canonical source clause.
-- Applicability and scope, including affected components or an explicit `All repository` scope.
-- Exactly one accountable Requirement Owner.
-- Acceptance criterion.
-- One or more exact enforcement classes and the specific control for each class.
-- Evidence reference/location and exact commit/run identity, or `Not yet recorded`.
-- Status: Compliant, Non-compliant, Not assessed, Not applicable, or Waived.
-- Last verified date and next review date; unverified records MUST say `Not yet verified` and state the event/date that triggers the next review.
+3.1 The Requirements Traceability Matrix is the sole canonical register and MUST contain, for every requirement: stable Requirement ID; exact canonical source clause; normative classification; applicability and scope; exactly one accountable owner; acceptance criterion; exact enforcement class(es) and specific control for each class; evidence reference/location and exact commit/run identity or `Not yet recorded`; status; last verified date and next review date. Unverified records MUST say `Not yet verified` and state the event/date that triggers the next review.
 
-Aggregate percentages MUST NOT obscure critical gaps. Report counts by severity and identify all blocking requirements.
+3.2 Aggregate percentages MUST NOT obscure critical gaps. Counts MUST be reported by severity and all blocking requirements MUST be identified.
 
-A grouped/family row is provisional only. Before implementation readiness or compliance can be claimed, every independently testable obligation MUST have its own atomic requirement ID, acceptance criterion, verification control and accountable owner. A grouped row MUST be explicitly marked `Family — decomposition pending` and MUST remain Not assessed.
+3.3 A grouped/family row is provisional only and MUST remain Not assessed.
+
+3.4 Before implementation readiness or compliance can be claimed, every independently testable obligation MUST have its own atomic requirement ID, acceptance criterion, verification control and accountable owner.
+
+3.5 Status MUST use the closed vocabulary: Compliant, Non-compliant, Not assessed, Not applicable or Waived.
 
 ## 4. Change and review governance
 
-Each change MUST state scope, changed files, purpose, design decisions, assumptions, constraints, contracts affected, risks, tests, evidence and known limitations. Architectural or security-sensitive changes require the relevant specialist review.
+4.1 Each change MUST state scope, changed files, purpose, design decisions, assumptions, constraints, contracts affected, risks, tests, evidence and known limitations.
 
-Policy amendments MUST identify clauses, compatibility impact, migration, affected standards and enforcement changes. The previous accepted policy remains authoritative until the amendment is approved and merged. History MUST remain auditable.
+4.2 Architectural or security-sensitive changes MUST receive the relevant specialist review.
+
+4.3 Policy amendments MUST identify clauses, compatibility impact, migration, affected standards and enforcement changes.
+
+4.4 The previous accepted policy remains authoritative until an amendment is approved and merged.
+
+4.5 Policy history MUST remain auditable.
 
 ## 5. Waivers
 
-A waiver MUST be specific, time-limited, owned, approved by the correct authority, and include rationale, risk, compensating controls, evidence and expiry. Expired waivers automatically become non-compliance. Waivers MUST NOT silently become permanent design decisions.
+5.1 A waiver MUST be specific, time-limited, owned and approved by the correct authority.
+
+5.2 A waiver MUST include rationale, risk, compensating controls, evidence and expiry.
+
+5.3 An expired waiver automatically becomes non-compliance.
+
+5.4 A waiver MUST NOT silently become a permanent design decision.
 
 ## 6. GitHub governance
 
-The target branch MUST use verified branch protection or rulesets with pull requests, required reviews, required status checks, restricted bypass, and appropriate restrictions on force-push/deletion. CODEOWNERS SHOULD be used for sensitive policy and architecture paths. Settings MUST be inspected and evidence retained; documentation alone is not proof.
+6.1 The target branch MUST require pull requests.
 
-If the integration cannot inspect or modify a setting, status MUST remain Not assessed. Never claim a protection is enabled without reading the effective repository settings.
+6.2 The target branch MUST require the configured number and type of independent reviews before merge.
+
+6.3 All mandatory status checks MUST be configured as required checks on the protected target branch.
+
+6.4 Bypass MUST be restricted to explicitly authorized principals.
+
+6.5 Force-push and branch deletion MUST be restricted on protected target branches.
+
+6.6 CODEOWNERS SHOULD be used for sensitive policy and architecture paths where repository capabilities support it.
+
+6.7 Effective repository settings MUST be inspected and evidence retained. Documentation alone is not proof.
 
 ## 7. Acceptance and audit
 
-A release or implementation phase MUST NOT be declared complete while mandatory blocking requirements are Non-compliant or Not assessed. The audit MUST identify the exact commit, workflow run, configuration version and evidence source. Re-audit is required after material policy, toolchain, runtime, architecture or security changes.
+7.1 A release or implementation phase MUST NOT be declared complete while mandatory blocking requirements are Non-compliant or Not assessed.
+
+7.2 A configured control without execution in CI is not passing. A successful CI run proves only checks actually executed against the exact commit and environment. The audit MUST identify the exact commit, workflow run, configuration version and evidence source.
+
+7.3 Re-audit MUST occur after material policy, toolchain, runtime, architecture or security changes.
 
 ## 8. Evidence quality
 
-Evidence MUST be attributable, current, reproducible, scoped to the exact commit and resistant to accidental modification. Screenshots alone SHOULD NOT replace machine-readable reports where the latter are available. Logs and artifacts MUST be redacted and retained according to sensitivity and retention policy.
+8.1 Evidence MUST be attributable and current.
 
+8.2 Evidence MUST be reproducible and scoped to the exact commit it claims to verify.
+
+8.3 Evidence MUST be resistant to accidental modification.
+
+8.4 Screenshots alone SHOULD NOT replace machine-readable reports where the latter are available.
+
+8.5 Logs and artifacts MUST be redacted and retained according to sensitivity and retention policy.
 
 ## 9. Canonical ownership map and non-overlap control
 
@@ -107,8 +145,9 @@ The following map assigns one canonical document owner for each specialist subje
 
 ## 10. Acceptance evidence for non-overlap
 
-Evidence MUST include the current document ownership map, stable requirement IDs, a duplicate/overlap review, and where software components exist, the module ownership register and dependency graph. Any unresolved overlap MUST be marked Non-compliant or Not assessed and MUST block claims of complete architecture compliance.
+10.1 Evidence MUST include the current document ownership map, stable requirement IDs, duplicate/overlap review and, where software components exist, the module ownership register and dependency graph.
 
+10.2 Unresolved overlap MUST remain Not assessed or Non-compliant.
 
 ## 11. 100% controlled execution and owner escalation
 
