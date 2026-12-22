@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.0.6  
+**Version:** 1.0.7  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
@@ -131,17 +131,37 @@ The following map assigns one canonical document owner for each specialist subje
 | Governance policy, role definitions, approvals, waivers, ownership-map process, audits and conflict resolution | Governance and Compliance Evidence | Define process and decision authority; reference register records |
 | Requirement IDs, source mappings, enforcement classes, compliance statuses and evidence references | Requirements Traceability Matrix | Maintain the sole canonical requirement/evidence register; reference Governance process |
 
-9.1 Every standard MUST declare its scope and canonical owner. A detailed requirement MUST be defined once, assigned one stable ID, and mapped to one canonical source clause. References elsewhere MUST use that ID and link to its canonical definition.
+9.1.1 Every standard MUST declare its scope and canonical owner.
 
-9.2 Before adding a requirement or document, reviewers MUST search for an existing requirement with equivalent intent, scope, control, or acceptance test. Similar wording with different IDs MUST be treated as a potential duplicate until proven distinct.
+9.1.2 A detailed requirement MUST be defined once in the canonical standards set.
 
-9.3 A requirement that legitimately spans domains MUST have one lead owner. Supporting standards may define their own domain-specific control only when the controls are genuinely distinct; the traceability matrix MUST identify the relationship and prevent conflicting acceptance criteria.
+9.1.3 Each detailed requirement MUST have one stable ID and one canonical source clause.
 
-9.4 Overlap review MUST compare responsibility, inputs, outputs, state ownership, side effects, dependencies, acceptance criteria, and evidence—not just filenames or headings.
+9.1.4 References elsewhere MUST use the stable ID and link to its canonical definition.
 
-9.5 A detected duplicate MUST be resolved by choosing a canonical owner, migrating consumers and evidence, and deprecating the duplicate. Simply adding cross-links or renaming files does not resolve duplicate responsibility.
+9.2.1 Before adding a requirement or document, reviewers MUST search for an existing requirement with equivalent intent, scope, control or acceptance test.
 
-9.6 The ownership map and traceability matrix MUST be updated in the same change as any change to document scope, requirement ownership, or responsibility boundaries.
+9.2.2 Similar wording with different IDs MUST be treated as a potential duplicate until proven distinct.
+
+9.3.1 A requirement that legitimately spans domains MUST have one lead owner.
+
+9.3.2 Supporting standards MAY define their own domain-specific control only when the controls are genuinely distinct.
+
+9.3.3 The traceability matrix MUST identify cross-domain relationships and prevent conflicting acceptance criteria.
+
+9.4.1 Overlap review MUST compare responsibility, inputs, outputs, state ownership, side effects and dependencies.
+
+9.4.2 Overlap review MUST compare acceptance criteria and evidence, not just filenames or headings.
+
+9.5.1 A detected duplicate MUST be resolved by choosing one canonical owner.
+
+9.5.2 Consumers and evidence MUST be migrated to the canonical requirement.
+
+9.5.3 The non-canonical duplicate MUST be deprecated.
+
+9.5.4 Cross-links or renaming alone do not resolve duplicate responsibility.
+
+9.6.1 The ownership map and traceability matrix MUST be updated in the same change as any change to document scope, requirement ownership or responsibility boundaries.
 
 ## 10. Acceptance evidence for non-overlap
 
@@ -153,7 +173,7 @@ The following map assigns one canonical document owner for each specialist subje
 
 11.1 All repository work MUST proceed through a controlled, evidence-gated lifecycle. The lifecycle MUST define, as applicable: request and scope; requirement IDs; owner and reviewers; impact and overlap analysis; design and contracts; implementation; automated and manual verification; independent review; acceptance; release; and post-change monitoring.
 
-11.2 Work MUST be divided into explicit, reviewable stages with entry criteria, exit criteria, accountable owner, required evidence, and a recorded status. A stage MUST NOT be marked complete merely because its files or tasks exist. Completion requires evidence that every applicable acceptance criterion passed.
+11.2 Every work stage MUST have explicit entry criteria, exit criteria, an accountable owner, required evidence and a recorded status. A stage MUST NOT be marked complete merely because its files or tasks exist; completion requires evidence that every applicable acceptance criterion passed.
 
 11.3 The next dependent stage MUST NOT start while a blocking defect, unresolved ownership conflict, unapproved scope change, failed mandatory check, missing required evidence, or unassessed critical risk remains. The item MUST be marked BLOCKED, its impact recorded, and work limited to safe diagnosis or remediation until the exit criteria are met.
 
@@ -165,6 +185,12 @@ The following map assigns one canonical document owner for each specialist subje
 
 11.7 If the project owner is responsible for the deviation, unavailable, or has a conflict of interest, the matter MUST be escalated to the designated independent maintainer/reviewer or governance authority. A person MUST NOT be the sole approver of their own exception to a blocking control.
 
-11.8 Automated alerts SHOULD be used for CI failures, security findings, stale approvals, expired waivers, and blocked gates where the repository platform supports them. If automation is unavailable, the accountable owner MUST create a recorded manual notification and follow-up action. An unconfigured alert MUST NOT be represented as operational.
+11.8.1 Automated alerts SHOULD be used for CI failures, security findings, stale approvals, expired waivers and blocked gates where the repository platform supports them.
 
-11.9 Every stage transition MUST retain evidence: commit SHA, changed paths, requirement IDs, review decision, CI/test run references, unresolved risks, owner, timestamp, and explicit pass/block decision. Re-audit is required after a material change or failed control.
+11.8.2 If automation is unavailable, the accountable owner MUST create a recorded manual notification and follow-up action.
+
+11.8.3 An unconfigured alert MUST NOT be represented as operational.
+
+11.9.1 Every stage transition MUST retain the commit SHA, changed paths, requirement IDs, review decision, CI/test run references, unresolved risks, owner, timestamp and explicit pass/block decision.
+
+11.9.2 Re-audit MUST occur after a material change or failed control.
