@@ -1,7 +1,7 @@
 # Security and Software Supply Chain Standard
 
 **Document ID:** MT5HF-STD-SEC-001  
-**Version:** 1.0.7  
+**Version:** 1.0.8  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -62,9 +62,13 @@
 
 3.13 Sensitive data MUST be redacted before it is exposed in outputs or evidence where disclosure is not authorized.
 
-3.14 Access to sensitive data MUST be controlled.
+3.14.1 Access to logs containing secrets or sensitive account/user data MUST be controlled.
 
-3.15 Sensitive data MUST be retained only for a documented and justified period.
+3.14.2 Access to sensitive data outside logs MUST be restricted to authorized roles.
+
+3.15.1 Log retention MUST be limited to a justified period appropriate to evidence sensitivity.
+
+3.15.2 Sensitive data outside logs MUST be retained only for a documented and justified period.
 
 3.16 Evidence artifacts MUST be checked for accidental account IDs, tokens, personal data and proprietary payloads before publication.
 
