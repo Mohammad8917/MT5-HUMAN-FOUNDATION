@@ -1,7 +1,7 @@
 # Architecture and Boundaries Standard
 
 **Document ID:** MT5HF-STD-ARCH-001  
-**Version:** 1.0.5  
+**Version:** 1.0.6  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -50,41 +50,93 @@ Modules and packages MUST NOT have ambiguous shared ownership. Two modules or pa
 
 ## 4. Dependency direction
 
-The architecture MUST define allowed dependency directions as a graph. Dependencies MUST point toward stable policy/domain abstractions rather than from core domain logic into volatile delivery, GUI, terminal, network, or persistence details. Boundary adapters implement interfaces owned by the appropriate policy/domain layer where that ownership is coherent.
+4.1 The architecture MUST define allowed dependency directions as a graph.
 
-Each dependency edge MUST state why it exists and which contract it uses. Transitive reachability MUST be reviewed, not only direct imports. Cycles in the static import/dependency graph are prohibited unless a formally approved exceptional design proves they are unavoidable; runtime event-flow cycles MUST be modeled separately from import cycles.
+4.2 Dependencies MUST point toward stable policy/domain abstractions rather than from core domain logic into volatile delivery, GUI, terminal, network, or persistence details.
+
+4.3 Boundary adapters SHOULD implement interfaces owned by the appropriate policy/domain layer where that ownership is coherent.
+
+4.4 Each dependency edge MUST state why it exists and which contract it uses.
+
+4.5 Transitive reachability MUST be reviewed, not only direct imports.
+
+4.6 Cycles in the static import/dependency graph MUST NOT exist unless a formally approved exceptional design proves they are unavoidable.
+
+4.7 Runtime event-flow cycles MUST be modeled separately from import cycles.
 
 ## 5. Interfaces and contracts
 
 A boundary contract MUST define, as applicable:
-- Input schema, units, encoding, identity and validation rules.
-- Output schema and invariants.
-- Error taxonomy and retryability.
-- Side effects and state transitions.
-- Timeout, cancellation and idempotency behavior.
-- Thread/process/event-loop affinity.
-- Versioning and compatibility guarantees.
-- Security and authorization requirements.
+
+5.1 Input schema, units, encoding, identity and validation rules.
+
+5.2 Output schema and invariants.
+
+5.3 Error taxonomy and retryability.
+
+5.4 Side effects and state transitions.
+
+5.5 Timeout, cancellation and idempotency behavior.
+
+5.6 Thread/process/event-loop affinity.
+
+5.7 Versioning and compatibility guarantees.
+
+5.8 Security and authorization requirements.
+
+5.9 Each boundary contract MUST define its meaningful preconditions and postconditions.
 
 The implementation SHOULD use function signatures for simple contracts; dataclasses, TypedDict, or validated schema models for data; and Protocol or ABC for behavioral interfaces. These mechanisms are not interchangeable and MUST be selected by semantics, not habit.
 
 ## 6. Layering and isolation
 
-Domain logic MUST remain independent of infrastructure-specific APIs unless the architecture explicitly identifies that integration as the domain's responsibility. Adapters MUST isolate third-party, operating-system, GUI, terminal, and network behavior. Composition roots own construction and wiring; modules MUST NOT secretly instantiate global service graphs.
+6.1 Domain logic MUST remain independent of infrastructure-specific APIs unless the architecture explicitly identifies that integration as the domain's responsibility.
 
-Importing a module MUST NOT start applications, connect to terminals, access networks, mutate persistent state, or launch background work.
+6.2 Adapters MUST isolate third-party, operating-system, GUI, terminal, and network behavior.
+
+6.3 Composition roots MUST own construction and wiring.
+
+6.4 Modules MUST NOT secretly instantiate global service graphs.
+
+6.5 Importing a module MUST NOT start applications, connect to terminals, access networks, mutate persistent state, or launch background work.
 
 ## 7. State, events and lifecycle
 
-Every authoritative state MUST have one owner. State transitions MUST be explicit and validated. Event schemas MUST be versioned where they cross independently deployed or persisted boundaries. Event ordering, duplicate delivery, stale events, and replay semantics MUST be defined when relevant.
+7.1 Every authoritative state MUST have one owner.
 
-Lifecycle ownership MUST cover startup, readiness, operation, degraded state, shutdown, cancellation, and recovery. No component may leave background work or external resources without an owner.
+7.2 State transitions MUST be explicit and validated.
+
+7.3 Event schemas MUST be versioned where they cross independently deployed or persisted boundaries.
+
+7.4 Event ordering MUST be defined when relevant.
+
+7.5 Duplicate event delivery MUST be defined and handled when relevant.
+
+7.6 Stale-event handling MUST be defined when relevant.
+
+7.7 Replay semantics MUST be defined when relevant.
+
+7.8 Lifecycle ownership MUST cover startup, readiness, operation, degraded state, shutdown, cancellation, and recovery.
+
+7.9 A component MUST NOT leave background work or external resources without an owner.
 
 ## 8. Architecture fitness functions
 
-Architecture rules SHOULD be executable. Use import-linter or equivalent dependency checks, package-level tests, schema/contract tests, and graph validation where applicable. CI MUST fail on prohibited dependency edges, cycles, missing ownership metadata, or invalid boundary imports once the corresponding architecture is implemented.
+8.1 Architecture rules SHOULD be executable.
 
-A manually maintained diagram is not proof of actual imports. Generated dependency graphs and source-based checks MUST be used to validate implementation.
+8.2 The project SHOULD use import-linter or equivalent dependency checks, package-level tests, schema/contract tests, and graph validation where applicable.
+
+8.3.1 CI MUST fail on prohibited dependency edges once the corresponding architecture is implemented.
+
+8.3.2 CI MUST fail on prohibited static import/dependency cycles once the corresponding architecture is implemented.
+
+8.3.3 CI MUST fail when an implemented component or module lacks required ownership metadata.
+
+8.3.4 CI MUST fail on invalid boundary imports.
+
+8.4.1 A manually maintained diagram MUST NOT be accepted as proof of actual imports.
+
+8.4.2 Generated dependency graphs and source-based checks MUST be used to validate implementation.
 
 ## 9. Acceptance criteria
 
