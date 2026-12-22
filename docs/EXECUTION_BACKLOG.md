@@ -1,8 +1,8 @@
 # Controlled Execution Backlog
 
 **Register ID:** MT5HF-OPS-BACKLOG-001  
-**Version:** 1.0.1  
-**Status:** Active operational register — baseline refreshed from `main` at `4fc9d57deca823c1211c372f238b25a304ef683d` (2026-12-22).  
+**Version:** 1.0.2  
+**Status:** Active operational register — baseline refreshed from `main` at `a953bdc87a7c300a2aafe9063fe55433575bde3e` (2026-12-22).  
 **Accountable owner:** Repository/Project Owner. A named delivery owner MUST be recorded before an item enters `IN_PROGRESS`.  
 **Authority boundary:** This file schedules and tracks remediation work. It is not a requirements register, compliance register, waiver register, or substitute for the Governance Standard. Requirement IDs, compliance status and evidence remain canonical in `docs/standards/REQUIREMENTS_TRACEABILITY.md`; process and approval authority remain in `docs/standards/ENGINEERING_GOVERNANCE_AND_EVIDENCE.md`.
 
@@ -61,7 +61,7 @@ The order below is based on the baseline commit above and the live repository co
 
 These are observations at the baseline commit, not claims that the controls are permanently absent:
 
-- The traceability matrix is version 1.1.9 and contains 192 unique requirement rows: 137 marked `Family — decomposition pending`, 55 marked `Atomic`, all 192 `NOT ASSESSED`, and all 192 evidence references are `Not yet recorded`.
+- The traceability matrix is version 1.2.1 and contains 194 unique requirement rows: 138 marked `Family — decomposition pending`, 56 marked `Atomic`, all 194 `NOT ASSESSED`, and all 194 evidence references are `Not yet recorded`.
 - The matrix itself states that the exhaustive source-inventory audit has not passed. Therefore WB-001 is the first gate and implementation-readiness/full-compliance claims remain blocked.
 - The `main` branch read-back reports `protected=false`; the repository rulesets endpoint returned an empty list. Effective branch governance is therefore not evidenced.
 - The Actions runs endpoint returned zero workflow runs at baseline. This is not proof that no external checks exist, but there is no repository Actions-run evidence in this snapshot.
@@ -72,7 +72,9 @@ These are observations at the baseline commit, not claims that the controls are 
 - Former work item WB-004 (document ownership/non-overlap) is merged into WB-001. It is not a separate workstream because its source inventory, canonical ownership, and overlap checks are inseparable parts of the same clause-to-requirement audit. The old WB-004 identifier is retired by this merge and MUST NOT be reopened as a duplicate task; its scope remains mandatory within WB-001.
 - Initial document-level inventory has identified the Master Policy plus eight specialist standards. Each has a stable Document ID, version, scope/authority declaration and a Document Owner field. The Master Policy is marked Accepted; the eight specialist standards currently state that owner approval is pending and implementation compliance is not assessed.
 - The Governance ownership map names one canonical specialist standard per subject and says the Repository/Project Owner remains the acting accountable owner until a domain owner is explicitly delegated. The matrix nevertheless uses several inconsistent acting-owner labels (for example, `Quality` versus `Quality and Typing`, `Testing` versus `Testing and Verification`, and `Delivery` versus `Delivery and CI`). These labels require normalization or explicit role-to-person resolution; they are not evidence of multiple people owning the same requirement.
-- This is a document-level first pass only. Normative-clause completeness, exact source mapping, duplicate intent, and atomic decomposition remain open; WB-001 MUST NOT be marked DONE based on this initial inventory.
+- One concrete traceability defect was corrected in the matrix: `MT5HF-QUAL-019` had its applicability and normative-class cells misaligned; it now identifies the source scope and classifies the unmodalized four-space convention as Recommended, consistent with Master Policy §1.1 and §4.1.
+- The matrix source-inventory gate was clarified: each atomic normative subclause maps to exactly one stable requirement ID; a compound source clause must first be split into identifiable subclauses; section-only references are insufficient where a section contains multiple obligations.
+- This is still a document-level first pass only. Normative-clause completeness, exact source mapping for all rows, duplicate intent, and atomic decomposition remain open; WB-001 MUST NOT be marked DONE based on these corrections.
 
 ## 6. Change protocol
 
