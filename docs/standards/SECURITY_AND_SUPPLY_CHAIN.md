@@ -34,9 +34,19 @@ Use `secrets`, not `random`, for cryptographic tokens, authentication material, 
 
 ## 5. Injection and path safety
 
-Use parameterized SQL and safe query APIs. Do not build SQL through string formatting. File operations MUST defend against traversal, symlink escapes, race conditions, unsafe temporary files and unintended overwrite. Validate canonical paths against the authorized root at the point of use; do not rely on string-prefix checks.
+5.1 SQL access MUST use parameterized queries and safe query APIs.
 
-HTML, shell, SQL, log and other output contexts require context-appropriate encoding or parameterization. No generic sanitizer is sufficient for every output context.
+5.2 SQL MUST NOT be constructed through string formatting or concatenation.
+
+5.3 File operations MUST prevent path traversal and symlink escapes.
+
+5.4 File operations MUST validate canonical paths against the authorized root at the point of use; string-prefix checks MUST NOT be used as the authorization test.
+
+5.5 File operations MUST defend against race conditions and unsafe temporary files.
+
+5.6 File writes MUST prevent unintended overwrite and partial-write corruption; atomic replacement MUST be used where integrity requires it.
+
+5.7 HTML, shell, SQL, log and other output contexts MUST use context-appropriate encoding or parameterization. No generic sanitizer is sufficient for every output context.
 
 ## 6. Dependency and build security
 
