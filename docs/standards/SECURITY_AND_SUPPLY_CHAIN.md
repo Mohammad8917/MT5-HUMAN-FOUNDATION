@@ -1,7 +1,7 @@
 # Security and Software Supply Chain Standard
 
 **Document ID:** MT5HF-STD-SEC-001  
-**Version:** 1.0.6  
+**Version:** 1.0.7  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -106,14 +106,54 @@
 
 ## 6. Dependency and build security
 
-Use a committed uv lockfile and review dependency changes. Audit vulnerabilities and licenses. Generate an SBOM for release artifacts. Pin or constrain build tools and isolate build environments. Verify artifact provenance and integrity. Critical dependencies MUST have an owner and replacement/mitigation plan.
+6.1 Dependency lockfile, build-tool pinning and build-environment isolation are governed by the Dependency, Build, Release and CI Standard; this section defines the security-specific controls and does not replace that standard.
 
-Security findings MUST be triaged by exploitability, exposure, impact and available remediation. Suppression requires an owner, rationale, compensating control and review date.
+6.2 Dependency changes MUST be reviewed for known vulnerabilities and transitive security impact.
+
+6.3 Dependency changes SHOULD be reviewed for license compatibility and obligations.
+
+6.4 Release artifacts SHOULD include a software bill of materials (SBOM).
+
+6.5 Critical dependencies MUST have one accountable owner.
+
+6.6 Critical dependencies MUST have a documented replacement or mitigation plan.
+
+6.7 Artifact provenance and integrity SHOULD be verifiable for release artifacts.
+
+6.8 Security findings MUST be triaged by exploitability, exposure, impact and available remediation.
+
+6.9 Every security-finding suppression MUST have an owner, rationale, compensating control and review date.
 
 ## 7. Security testing and incident readiness
 
-Security tests MUST cover authentication, authorization, trust boundaries, malformed inputs, path traversal, injection, secrets leakage, dependency vulnerabilities and fail-closed behavior as applicable. Critical incidents MUST have a documented containment, credential revocation, recovery and evidence-preservation process.
+7.1 Security tests MUST cover authentication behavior at applicable trust boundaries.
+
+7.2 Security tests MUST cover authorization behavior at applicable boundaries.
+
+7.3 Security tests MUST cover applicable trust-boundary behavior.
+
+7.4 Security tests MUST cover malformed inputs at applicable trust boundaries.
+
+7.5 Security tests MUST cover path-traversal behavior at applicable trust boundaries.
+
+7.6 Security tests MUST cover injection behavior at applicable trust boundaries.
+
+7.7 Security tests MUST cover secrets leakage.
+
+7.8 Security tests MUST cover applicable dependency-vulnerability conditions.
+
+7.9 Security tests MUST cover fail-closed behavior for applicable security-sensitive operations.
+
+7.10 Critical incidents MUST have a documented containment process.
+
+7.11 Critical-incident procedures MUST define credential revocation.
+
+7.12 Critical-incident procedures MUST define recovery.
+
+7.13 Critical-incident procedures MUST define evidence preservation.
 
 ## 8. Acceptance evidence
 
-Evidence includes threat models, security review, secret scanning, SAST, dependency audit, SBOM, license review, security test results, suppression register and incident/recovery procedures. A clean scanner report does not prove absence of vulnerabilities.
+8.1 A versioned security evidence bundle MUST link the applicable threat models, security reviews, secret-scanning and SAST results, dependency and license audits, SBOM, security-test results, suppression register, and incident/recovery procedures to the exact reviewed commit.
+
+8.2 A clean scanner report is not proof that vulnerabilities are absent; residual risk and review evidence remain necessary.
