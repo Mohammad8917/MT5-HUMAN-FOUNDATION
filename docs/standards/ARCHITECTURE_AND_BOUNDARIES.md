@@ -1,7 +1,7 @@
 # Architecture and Boundaries Standard
 
 **Document ID:** MT5HF-STD-ARCH-001  
-**Version:** 1.0.4  
+**Version:** 1.0.5  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -26,9 +26,27 @@ Every maintained module/package MUST have:
 - Side effects, lifecycle, and resource ownership where applicable.
 - A test boundary and evidence location.
 
-A module MUST NOT have ambiguous shared ownership. Two modules MUST NOT own the same business rule or authoritative state. Shared utilities require a defined owner and stable scope; generic dumping-ground packages are prohibited. Responsibilities MUST be cohesive and sufficiently narrow to permit independent testing and change. A module, package, class, function, method, service, or adapter MUST have one primary responsibility and one accountable owner at its declared ownership level. A component MUST NOT combine unrelated reasons to change. A file MUST NOT become a catch-all for unrelated capabilities. Shared behavior MUST have one canonical implementation owner; consumers MUST depend on its published contract rather than duplicate its logic. A component that cannot be described by one concise responsibility statement MUST be decomposed before acceptance.
+Modules and packages MUST NOT have ambiguous shared ownership. Two modules or packages MUST NOT own the same business rule or authoritative state. Shared utilities MUST have a defined owner and stable scope; generic dumping-ground packages are prohibited. Module/package responsibilities MUST be cohesive and sufficiently narrow to permit independent testing and change. Shared behavior MUST have one canonical implementation owner; consumers MUST depend on its published contract rather than duplicate its logic. A module or package that cannot be described by one concise responsibility statement MUST be decomposed before acceptance.
 
-3.1 **Single-responsibility acceptance gate.** Every maintained source file and public component MUST have a documented responsibility statement, owner, public/private boundary, allowed dependencies, and test boundary. Review MUST verify cohesion, not merely the presence of a header. Functions and methods MUST perform one coherent operation; classes MUST encapsulate one cohesive concept; modules MUST own one related capability. Splitting MUST preserve semantic cohesion and MUST NOT create trivial wrapper layers. A change that introduces mixed responsibilities, duplicate authoritative logic, or ambiguous ownership MUST be rejected.
+3.1.1 Every maintained class, function, method, service, and adapter MUST have one documented primary responsibility.
+
+3.1.2 Every maintained class, function, method, service, and adapter MUST have exactly one accountable owner. Module/package ownership is governed separately by §3.
+
+3.1.3 Every function and method MUST perform one coherent operation at one clear level of abstraction.
+
+3.1.4 Every class, service, and adapter MUST encapsulate one cohesive concept, have a clear lifecycle, and expose a narrow public contract.
+
+3.1.5 Architecture review MUST verify actual component cohesion; the presence of a responsibility header alone is insufficient.
+
+3.1.6 A component split MUST preserve semantic cohesion and MUST NOT create trivial wrapper layers.
+
+3.1.7 A change that introduces mixed responsibilities in a class, function, method, service, or adapter MUST be rejected.
+
+3.1.8 A change that duplicates authoritative logic in a class, function, method, service, or adapter MUST be rejected.
+
+3.1.9 A change that creates ambiguous ownership for a class, function, method, service, or adapter MUST be rejected.
+
+3.1.10 A component that cannot be described by one concise responsibility statement MUST be decomposed before acceptance.
 
 ## 4. Dependency direction
 
