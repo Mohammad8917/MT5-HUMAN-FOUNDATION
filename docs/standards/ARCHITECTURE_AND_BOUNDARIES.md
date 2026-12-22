@@ -1,7 +1,7 @@
 # Architecture and Boundaries Standard
 
 **Document ID:** MT5HF-STD-ARCH-001  
-**Version:** 1.0.8  
+**Version:** 1.0.9  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -190,10 +190,20 @@ A component is architecture-ready only when:
 
 11.1 Each business capability, rule, state store, lifecycle, transformation, and decision MUST have one authoritative component owner. Two components MUST NOT independently implement or maintain the same rule or authoritative state.
 
-11.2 A component MUST NOT absorb a neighboring component's responsibility merely because it can technically access the relevant data or dependency. Cross-component behavior MUST be expressed through the owning component's published contract.
+11.2.1 A component MUST NOT absorb a neighboring component's responsibility merely because it can technically access the relevant data or dependency.
 
-11.3 Before introducing a component or capability, the design MUST include an overlap check against the ownership register, existing contracts, dependency graph, and current implementation. If equivalent responsibility exists, extend or replace the canonical owner instead of creating a parallel implementation.
+11.2.2 Cross-component behavior MUST be expressed through the owning component's published contract.
 
-11.4 Shared libraries MUST have a narrow, explicit responsibility and a named owner. They MUST NOT become a second home for domain rules already owned by a domain component.
+11.3.1 Before introducing a component or capability, the design MUST include an overlap check against the ownership register, existing contracts, dependency graph, and current implementation.
 
-11.5 Review evidence MUST identify duplicate logic, duplicate state, competing interfaces, and responsibility leakage. Any existing overlap MUST have one designated canonical owner and a tracked consolidation/deprecation plan.
+11.3.2 If equivalent responsibility exists, the design MUST extend or replace the canonical owner instead of creating a parallel implementation.
+
+11.4.1 Every shared library MUST have a narrow, explicit responsibility.
+
+11.4.2 Every shared library MUST have one named accountable owner.
+
+11.4.3 A shared library MUST NOT become a second home for domain rules already owned by a domain component.
+
+11.5.1 Review evidence MUST identify duplicate logic, duplicate state, competing interfaces, and responsibility leakage.
+
+11.5.2 Any existing overlap MUST have one designated canonical owner and a tracked consolidation/deprecation plan.
