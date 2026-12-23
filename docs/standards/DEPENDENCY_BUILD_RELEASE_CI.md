@@ -1,7 +1,7 @@
 # Dependency, Build, Release and CI Standard
 
 **Document ID:** MT5HF-STD-DEL-001  
-**Version:** 1.0.8  
+**Version:** 1.0.9  
 **Status:** Revision updated for alignment with Master Policy v1.3.17; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -37,7 +37,7 @@
 
 2.3 Each new stable CPython release MUST trigger a tracked compatibility review and a CI matrix update.
 
-2.4 A version is supported only after successful evidence on the relevant operating systems and dependency set.
+2.4 A version MUST be treated as supported only after successful evidence on the relevant operating systems and dependency set.
 
 2.5 When an interpreter reaches upstream end-of-life, the floor and matrix MUST be maintained under Master Policy §§3.3 and 21.4; this standard MUST NOT freeze the minimum at an end-of-life release.
 
