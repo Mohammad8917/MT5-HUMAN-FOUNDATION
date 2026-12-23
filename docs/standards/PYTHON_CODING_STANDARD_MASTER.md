@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.24  
+**Version:** 1.3.25  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -265,7 +265,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 10.1 Treat files, configuration, IPC, plugin output, terminal data, user input, and external responses as untrusted until validated.
 
 10.2.1 Secrets MUST NOT be committed to source control.
-10.2.2 Secrets MUST NOT be embedded in tests.
+10.2.2 **Non-normative cross-reference:** Test material is included in the source-control secret prohibition in §10.2.1; this clause creates no separate secret-prohibition requirement.
 10.2.3 Secrets MUST NOT be written to logs.
 10.2.4 Secrets MUST NOT be placed in ordinary configuration files; approved secret-injection mechanisms MUST be used.
 
