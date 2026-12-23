@@ -1,7 +1,7 @@
 # Controlled Execution Backlog
 
 **Register ID:** MT5HF-OPS-BACKLOG-001  
-**Version:** 1.3.35  
+**Version:** 1.3.36  
 **Status:** Active operational register — latest verified Matrix snapshot is v1.3.106 at `d968b7fe06f63e9b1cb0a0cba4399554a5bf3a7e` (2026-12-23).  
 **Accountable owner:** Repository/Project Owner. A named delivery owner MUST be recorded before an item enters `IN_PROGRESS`.  
 **Authority boundary:** This file schedules and tracks remediation work. It is not a requirements register, compliance register, waiver register, or substitute for the Governance Standard. Requirement IDs, compliance status and evidence remain canonical in `docs/standards/REQUIREMENTS_TRACEABILITY.md`; process and approval authority remain in `docs/standards/ENGINEERING_GOVERNANCE_AND_EVIDENCE.md`.
@@ -69,7 +69,7 @@ The order below is based on the live `main` baseline above and repository config
 
 ### Current checkpoint (2026-12-23)
 
-- The live Matrix read-back is v1.3.106 at commit `b72b0291fc530bd7fe82b293d403c24d96b26cdd`: 695 unique rows, 609 Mandatory, 84 Recommended, 2 Optional, 667 `Not assessed`, 28 `Not applicable`, zero `Compliant` and zero `Waived`.
+- The live Matrix read-back is v1.3.106 at commit `d968b7fe06f63e9b1cb0a0cba4399554a5bf3a7e`: 695 unique rows, 609 Mandatory, 84 Recommended, 2 Optional, 667 `Not assessed`, 28 `Not applicable`, zero `Compliant` and zero `Waived`.
 - Master §2.0.9's two independent recommendations were underrepresented by broader parent references. Two atomic Architecture controls were added: `ARCH-089` for simplest-sufficient design and `ARCH-090` against speculative abstractions/frameworks/generic layers/extension points without concrete need. Both preserve the source's Recommended force and are canonically owned by Architecture; no Master clause was changed and no new work item was created.
 - Confirmed Mypy ownership consolidation: Delivery §3.1.3 is the sole canonical CI-execution gate; Quality §3.7 is now non-normative, and `QUAL-059` is historical `Not applicable` superseded by `DEL-045`. The Mypy source scope is explicitly complete across maintained application code, tests, scripts, tooling and examples; `QUAL-054` owns configuration scope, while `DEL-045` owns execution evidence.
 - Test-action safety specification correction: `TEST-081` requires an approved per-test allowlist for tests capable of external interactions; `TEST-082` requires unlisted external actions to be blocked by default. These two new mandatory rows map Master §17.18 and §11.5. Their specification is present, but implementation and negative-test evidence do not exist; both remain `Not assessed`.
