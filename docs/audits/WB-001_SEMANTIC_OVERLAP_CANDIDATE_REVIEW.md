@@ -1,0 +1,92 @@
+# WB-001 Semantic-Overlap Candidate Review
+
+**Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
+**Version:** 1.0.0  
+**Review type:** Definition-level disposition of lexical candidate components  
+**Status:** All 52 candidate components reviewed at requirement-definition level. This report does **not** close the full semantic-overlap gate or establish implementation compliance.  
+**Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
+**Reviewed Matrix:** v1.3.153, blob SHA `c6125143fc3dcd0b3ecf5300f5814a544df3fe04`  
+**Reviewed Matrix state:** 708 unique rows; 679 active rows `Not assessed`; 29 `Not applicable`; no `Compliant` or `Waived` rows.
+
+## 1. Reproducible candidate-generation method
+
+The screen compared all pairs of the 679 active Matrix rows. For each row it used the lowercase concatenation of `Scope + Acceptance Criterion`, removed backtick-delimited spans and punctuation, tokenized the remaining text, and discarded tokens of length two or fewer. A pair was flagged when combined Jaccard similarity was at least 0.45 or criterion-only Jaccard similarity was at least 0.55. A connected component is a graph component formed by the flagged pair edges.
+
+**Reproduced result:** 381 candidate edges; 52 connected components; 51 components contained rows from one canonical standard and one component crossed standards. The edge split was 380 within-standard and one cross-standard. Exact acceptance-criterion duplicates after case/whitespace normalization: zero. Duplicate active canonical-source references: zero.
+
+The sole cross-standard candidate is `DEL-045 / QUAL-054`: Delivery owns strict Mypy CI execution; Quality owns Mypy configuration and the complete maintained-Python source scope. Their responsibility, acceptance criteria and verification outputs are distinct.
+
+## 2. Component dispositions
+
+| # | Candidate requirement IDs | Definition-level disposition |
+|---:|---|---|
+| 1 | QUAL-072–QUAL-083 | Distinct Ruff rule families. Similar wording is template-driven; each ID owns a separate rule family and corresponding violation class. |
+| 2 | QUAL-093–QUAL-097; QUAL-106–QUAL-110 | Distinct normative tiers. §§6.1–6.5 are SHOULD-level recommendations to measure maintainability metrics where practical; §§7.12–7.16 are MUST-level review-visibility and deterministic-tooling controls. Quality §6's non-normative clarification explicitly separates them and preserves the same thresholds. |
+| 3 | GOV-085–GOV-093 | Distinct code-review dimensions (correctness, readability, API consistency, error handling, security, concurrency, data integrity, test quality and operational effects); no second owner or acceptance criterion identified. |
+| 4 | PERF-027, PERF-047–PERF-049, PERF-062–PERF-066 | Distinct market-data contract attributes: source, symbol, timeframe, units, precision, freshness, ordering, gaps and validity. |
+| 5 | PERF-012, PERF-038–PERF-044 | Distinct numerical edge cases, including non-finite values, signed zero, overflow/underflow, rounding, precision loss, empty samples and invalid dimensions. |
+| 6 | PY-012–PY-019 | Distinct CPython compatibility-review trigger and review dimensions: language/runtime, standard library, dependency wheels/support, typing/tools, platform, performance and regression risk. |
+| 7 | QUAL-062–QUAL-070 | Distinct code-quality contract facets: explicit contracts, dependencies, side effects, determinism, errors, resource lifecycle, reproducible tooling and observable tests. |
+| 8 | QUAL-084, QUAL-085, QUAL-087–QUAL-090, QUAL-092 | Distinct API/design recommendations. The shared API scope does not make their individual design properties or review criteria interchangeable. |
+| 9 | REL-034–REL-036, REL-063–REL-066 | Distinct named concurrency/failure scenarios. The general race-condition control REL-012 was separately narrowed to residual race interleavings not already enumerated by these scenarios. |
+| 10 | QUAL-111–QUAL-116 | Distinct public-API documentation dimensions: purpose, contract, parameters, returns, exceptions and side effects. |
+| 11 | SEC-013, SEC-030, SEC-059–SEC-062 | Distinct security test categories and trust-boundary failure classes; no duplicate acceptance criterion identified. |
+| 12 | ARCH-079–ARCH-083 | Distinct architecture-exception lifecycle fields: risk assessment, compensating controls, accountable owner, approval and expiry/review trigger. |
+| 13 | QUAL-053, QUAL-055–QUAL-057, QUAL-131 | Distinct Mypy configuration and scope dimensions: strictness, Python target, import discovery, exceptions and canonical checker/source ownership. |
+| 14 | TEST-008, TEST-053, TEST-054, TEST-056, TEST-057 | Distinct test scenarios: invalid input, timeout, cancellation, retry and recovery. |
+| 15 | ARCH-036–ARCH-039 | Distinct boundary-contract facets: timeout/cancellation/idempotency, execution-thread/process/event-loop affinity, compatibility/versioning and security. |
+| 16 | PERF-028, PERF-051–PERF-053 | Distinct market-data event conditions: stale data, duplicate event, delayed delivery and out-of-order event. PERF-028 and PERF-052 now define stale data age separately from delivery latency. |
+| 17 | SEC-053–SEC-056 | Distinct secret-exposure surfaces/artifact classes; shared secret-protection purpose does not create duplicate ownership. |
+| 18 | TEST-009, TEST-061–TEST-063 | Distinct test-environment prohibitions: live terminal, real trading account, uncontrolled network and interactive desktop. |
+| 19 | ARCH-026, ARCH-028, ARCH-052 | Distinct architecture declarations: dependency constraints, test boundary and evidence location. |
+| 20 | ARCH-061–ARCH-063 | Distinct rejection conditions: mixed responsibility, duplicated authoritative logic and ambiguous ownership. |
+| 21 | PERF-018, PERF-036, PERF-037 | Distinct performance-evidence facets: unit/measurement metadata, freshness evidence and evidence-bundle linkage. |
+| 22 | PERF-024, PERF-045, PERF-046 | Distinct numerical correctness facets: precision, rounding mode and overflow behavior. |
+| 23 | QUAL-004, QUAL-013, QUAL-119 | Distinct maintainability risks: mutable defaults, unbounded recursion and uncontrolled complexity. |
+| 24 | QUAL-100, QUAL-101, QUAL-104 | Distinct quality-evidence artifacts: tool configuration, dependency/lock state and API typing review. |
+| 25 | QUAL-120–QUAL-122 | Distinct suppression-control facets: scope, justification and review/removal lifecycle. |
+| 26 | REL-028, REL-048, REL-049 | Distinct state-changing operation properties: atomicity, consistency and recovery. |
+| 27 | SEC-032, SEC-065, SEC-066 | Distinct incident-response actions: recovery, credential revocation and evidence preservation. |
+| 28 | ARCH-005, ARCH-056 | Responsibility definition and accountable component ownership are separate fields; one does not prove the other. |
+| 29 | ARCH-017, ARCH-055 | Shared-library responsibility and shared-library accountable ownership are separate controls. |
+| 30 | ARCH-035, ARCH-040 | Side-effect/state-transition documentation and precondition/postcondition contracts are distinct contract dimensions. |
+| 31 | ARCH-041, ARCH-043 | Event ordering and stale-event handling are distinct event semantics. |
+| 32 | ARCH-042, ARCH-044 | Duplicate delivery is unintended/transport-level redelivery; replay is intentional reprocessing of retained or reconstructed history. Architecture §§7.5 and 7.7 and the Matrix now state this boundary explicitly. |
+| 33 | ARCH-050, ARCH-077 | Resource acquisition/use/release/cleanup ownership is distinct from component lifecycle ownership. Architecture §§3.1.7–3.1.8 and the two Matrix verification methods now require separate evidence fields. |
+| 34 | ARCH-075, ARCH-076 | Public interface declaration and supported-consumer declaration are separate module metadata responsibilities. |
+| 35 | DEL-004, DEL-021 | CI execution across the declared interpreter/OS matrix and the rule for claiming a Python/OS combination supported are separate controls. |
+| 36 | DEL-029, DEL-036 | Recommended verifiable provenance/attestation is stronger than mandatory release-record traceability. Delivery §4.3.1 and its clarification explicitly state that a release record alone does not satisfy the attestation recommendation. |
+| 37 | DEL-033, DEL-038 | Recording CI evidence for an exact source commit and identifying/immutably recording the exact commit being released are separate release-record obligations. |
+| 38 | DEL-045, QUAL-054 | Cross-standard responsibilities are distinct: CI execution of strict Mypy versus Mypy configuration and maintained-source scope. |
+| 39 | DEL-047, DEL-054 | CI enforcement of executable-line coverage and branch coverage are separate thresholds; one cannot substitute for the other. |
+| 40 | PERF-015, PERF-034 | Benchmark specification/results and profiler output answer different performance questions and produce different evidence. |
+| 41 | PY-026, PY-027 | The non-waivable Python 3.13 minimum and the obligation to include every required supported CPython series/latest stable release are separate compatibility constraints. |
+| 42 | PY-029, PY-030 | Standard-library compatibility and typing/tool compatibility are separate interpreter-support dimensions. |
+| 43 | QUAL-060, QUAL-061 | Parameter annotations and return annotations are distinct public-API contract surfaces. |
+| 44 | REL-029, REL-050 | Detection of partial completion and reconciliation/recovery of partial state are separate failure-handling stages. |
+| 45 | SEC-005, SEC-057 | Dependency vulnerability/transitive-security review and license-compatibility review are distinct supply-chain risk categories. |
+| 46 | SEC-006, SEC-038 | Structural/type/size validation and encoding/range validation are distinct input-validation dimensions under Security §§2.2–2.3. |
+| 47 | SEC-010, SEC-043 | Sensitive-data classification and data minimization are separate security/privacy controls. |
+| 48 | SEC-018, SEC-033 | Secret/sensitive-data redaction and authorization of log access are distinct controls. |
+| 49 | TEST-005, TEST-078 | Executable-line and branch coverage thresholds are independent; satisfying one does not satisfy the other. |
+| 50 | TEST-014, TEST-020 | Golden-file/reference-data provenance and approval/review of golden-file updates are separate evidence-integrity controls. |
+| 51 | TEST-065, TEST-066 | Clock/time control and randomness control are distinct sources of nondeterminism. |
+| 52 | TEST-079, TEST-080 | Line-coverage and branch-coverage reporting/configuration are distinct coverage dimensions. |
+
+## 3. Explicit boundary refinements recorded
+
+The following ambiguities were clarified in canonical standards and corresponding Matrix rows without lowering normative strength:
+
+- TEST-003 versus TEST-075: deterministic outcome stability versus reproducibility of the execution context and evidence.
+- ARCH-042 versus ARCH-044: unintended duplicate delivery versus intentional event replay.
+- REL-012 versus the enumerated concurrency scenarios: residual race interleavings versus separately tracked named scenarios.
+- PERF-028 versus PERF-052: data age/freshness versus event delivery latency.
+- ARCH-050 versus ARCH-077: resource ownership versus component lifecycle ownership.
+- Architecture §9: component-readiness designation is now an explicit gate mapped to ARCH-092, with exact-commit evidence and approval of any manual evidence method assigned to the accountable Architecture Domain Owner.
+- Quality §§6.1–6.5 versus §§7.12–7.16 and Delivery DEL-029 versus DEL-036 already contain explicit non-normative clarifications that preserve their separate normative tiers.
+
+## 4. Limits and remaining gates
+
+This review establishes **definition-level dispositions for the 52 lexical candidate components only**. It does not prove that no semantic overlap exists outside those components, does not replace a full transitive dependency/ownership analysis, and does not validate runtime state, side effects or actual imports. No Python implementation, test suite, dependency graph or CI workflow exists in the reviewed repository snapshot to provide implementation-level evidence.
+
+All 679 active Matrix requirements remain `Not assessed`. The full Governance §§9.2–9.6 review must still verify responsibility, inputs, outputs, state ownership, side effects, dependencies, acceptance criteria, evidence and transitive overlap across the complete requirement set. Independent acceptance and Repository/Project Owner approval remain separate WB-001 exit gates. WB-002 and WB-003 remain queued.
