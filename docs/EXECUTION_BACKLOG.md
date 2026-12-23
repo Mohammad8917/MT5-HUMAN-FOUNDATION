@@ -1,8 +1,8 @@
 # Controlled Execution Backlog
 
 **Register ID:** MT5HF-OPS-BACKLOG-001  
-**Version:** 1.3.94  
-**Status:** Active operational register — latest Matrix snapshot: v1.3.160; semantic-overlap review v1.0.6. The lexical screen reproduces 381 candidate edges and 52 components. All 99 multi-modal source clauses have been reviewed for active canonical mapping and obligation disposition. A further non-lexical semantic duplicate in Delivery (DEL-030/DEL-042 migration guidance) was identified and resolved by preserving DEL-030 as the sole owner and reducing DEL-042 to a cross-reference. Full semantic review across all 685 active requirements, implementation evidence and independent acceptance remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.  
+**Version:** 1.3.95  
+**Status:** Active operational register — latest Matrix snapshot: v1.3.161; semantic-overlap review v1.0.7. The lexical screen reproduces 381 candidate edges and 52 components. All 99 multi-modal source clauses have been reviewed for active canonical mapping and obligation disposition. Two non-lexical Delivery overlaps were identified and resolved without adding or deleting requirement IDs: DEL-030/DEL-042 (migration guidance) and DEL-027/DEL-039 (build-input recording versus artifact-creation procedure). Full semantic review across all 685 active requirements, implementation evidence and independent acceptance remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.  
 **Accountable owner:** Repository/Project Owner. A named delivery owner MUST be recorded before an item enters `IN_PROGRESS`.  
 **Authority boundary:** This file schedules and tracks remediation work. It is not a requirements register, compliance register, waiver register, or substitute for the Governance Standard. Requirement IDs, compliance status and evidence remain canonical in `docs/standards/REQUIREMENTS_TRACEABILITY.md`; process and approval authority remain in `docs/standards/ENGINEERING_GOVERNANCE_AND_EVIDENCE.md`.
 

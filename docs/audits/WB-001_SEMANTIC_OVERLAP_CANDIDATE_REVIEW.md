@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.0.6  
+**Version:** 1.0.7  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current lexical screen and definition-level review against Matrix v1.3.160. The 52 lexical candidate components were reproduced; the five Python prerelease/deprecation controls were compared against all 685 active rows. The revised DEL-058/DEL-059 acceptance criteria were re-screened and generated no new candidate edges. All 99 multi-modal source clauses have also received a clause-to-Matrix mapping and atomicity disposition, documented in §8. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
+**Status:** Current lexical screen and definition-level review against Matrix v1.3.161. The 52 lexical candidate components were reproduced; the five Python prerelease/deprecation controls were compared against all 685 active rows. The revised DEL-058/DEL-059 acceptance criteria were re-screened and generated no new candidate edges. All 99 multi-modal source clauses have also received a clause-to-Matrix mapping and atomicity disposition, documented in §8. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Current Matrix reviewed:** v1.3.159, updated in the same controlled main-branch amendment as this review.  
 **Reviewed Matrix state:** 714 unique rows; 685 active rows `Not assessed`; 29 `Not applicable`; no `Compliant` or `Waived` rows.
@@ -109,9 +109,9 @@ This section records a later, controlled source-clause alignment amendment. It d
 - No implementation, test execution, CI run, runtime behavior or repository-protection compliance is established by this document amendment. WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
 
 
-## 6. Current controlled review — Matrix v1.3.159 (2026-12-24)
+## 6. Current controlled review — Matrix v1.3.161 (2026-12-24)
 
-This checkpoint extends the same reproducible lexical screen to all 685 active rows in Matrix v1.3.159. The five new requirement IDs generated no candidate edges; the prior 381 edges, 52 connected components, 380 within-standard edges and one cross-standard edge remain unchanged. No exact normalized acceptance-criterion duplicate was introduced.
+This checkpoint extends the same reproducible lexical screen to all 685 active rows in Matrix v1.3.161. The five new requirement IDs generated no candidate edges; the prior 381 edges, 52 connected components, 380 within-standard edges and one cross-standard edge remain unchanged. No exact normalized acceptance-criterion duplicate was introduced.
 
 Definition-level responsibility review of the five new controls:
 
@@ -140,7 +140,7 @@ The revised lexical screen still yields 381 candidate edges and 52 connected com
 
 ## 8. Multi-modal source-clause mapping review (2026-12-24)
 
-**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against Matrix v1.3.159. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
+**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against Matrix v1.3.161. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
 
 | Canonical standard | Multi-modal clauses reviewed | Disposition |
 |---|---:|---|
@@ -174,3 +174,15 @@ A focused review of the complete Delivery requirement set found a partial semant
 **Controlled resolution:** Delivery §5.3 now states that migration guidance remains governed by DEL-030. Matrix DEL-042 retains its stable ID and canonical source, records Delivery §5.2 only as a non-normative cross-reference, and removes the duplicated migration-guidance acceptance criterion. DEL-030 remains the sole owner of migration guidance; DEL-042 owns only deprecation-period feasibility and its recorded rationale. No requirement was deleted, weakened or added.
 
 This finding demonstrates why the lexical candidate screen is not a complete semantic-overlap proof. The full Delivery-domain review remains open for other non-lexical relationships; this one pair is resolved at the definition level, not implementation level. Both rows remain `Not assessed` until exact-commit evidence exists.
+
+
+## 10. Non-lexical semantic overlap found and resolved — DEL-027 / DEL-039 (2026-12-24)
+
+A focused review of the Delivery build/release lifecycle found a second partial semantic duplicate outside the lexical candidate set:
+
+- DEL-027 (Delivery §4.2) owns recording build inputs, exact tool versions, lock state and artifact metadata in the canonical build manifest.
+- DEL-039 (Delivery §6.1.4) previously required release procedures to define artifact creation **and its build inputs**, repeating the build-input record already owned by DEL-027.
+
+**Controlled resolution:** Delivery §6.1.4 now owns the artifact-creation procedure and references the canonical build-input record required by §4.2 / DEL-027. Matrix DEL-039 retains its stable ID and canonical source, adds §4.2 only as a non-normative cross-reference, and no longer defines a second build-input acceptance criterion. DEL-027 remains the sole owner of build-input recording; DEL-039 owns the release artifact-creation procedure and its link to the canonical manifest. No requirement was deleted, weakened or added.
+
+This is another semantic overlap not detected by the lexical candidate screen. The pair is resolved at the definition/traceability level; actual build manifests and release-procedure evidence remain unimplemented and `Not assessed`.
