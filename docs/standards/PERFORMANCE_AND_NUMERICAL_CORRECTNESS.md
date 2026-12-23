@@ -1,7 +1,7 @@
 # Performance and Numerical Correctness Standard
 
 **Document ID:** MT5HF-STD-PERF-001  
-**Version:** 1.0.13  
+**Version:** 1.0.14  
 **Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -117,11 +117,11 @@
 
 6.5.9 Market-data contracts MUST define validity.
 
-6.6.1 Stale market-data events MUST be detected or explicitly tolerated by contract.
+6.6.1 Stale market-data events—events whose data age at consumption exceeds the contract's freshness limit—MUST be detected or explicitly tolerated by contract.
 
 6.6.2 Duplicate market-data events MUST be detected or explicitly tolerated by contract.
 
-6.6.3 Delayed market-data events MUST be detected or explicitly tolerated by contract.
+6.6.3 Delayed market-data events—events whose delivery latency exceeds the contract's arrival/latency expectation, even if the payload remains within its freshness limit—MUST be detected or explicitly tolerated by contract.
 
 6.6.4 Out-of-order market-data events MUST be detected or explicitly tolerated by contract.
 
