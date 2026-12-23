@@ -1,7 +1,7 @@
 # Code Quality and Type Safety Standard
 
 **Document ID:** MT5HF-STD-QUAL-001  
-**Version:** 1.0.5  
+**Version:** 1.0.6  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -36,7 +36,7 @@ Tool upgrades MUST be reviewed and tested. A second type checker MUST NOT be int
 2.10 Ruff MUST explicitly enable the `TCH` rule family.
 2.11 Ruff MUST explicitly enable the `S` rule family.
 2.12 Ruff MUST explicitly enable the `RUF` rule family.
-2.13 The project MUST pin the Ruff version because rule availability and behavior can change.
+2.13 Ruff version pinning is governed by §1.3.
 
 Every ignore MUST be narrow and justified. File-wide or project-wide ignores require approval and a tracked reason. Security rule suppressions require security review. Ruff's configured exclusions MUST be listed and justified. The selected rule families are a baseline; rule-specific ignores do not silently disable the policy intent.
 
@@ -116,6 +116,11 @@ Truthiness checks are appropriate for standard collections when emptiness is the
 7.9 New and changed production code MUST have tests tied to observable requirements.
 7.10 A quality gate MUST fail on unapproved type-check and lint suppressions.
 7.11 A quality gate MUST fail on violations of the single-responsibility architecture rules; Architecture owns the responsibility and cohesion acceptance criteria.
+7.12 Complexity MUST be visible in review and measured where deterministic tooling exists.
+7.13 Public API growth MUST be visible in review and measured where deterministic tooling exists.
+7.14 Dependency count MUST be visible in review and measured where deterministic tooling exists.
+7.15 Type-check and lint suppressions MUST be visible in review and measured where deterministic tooling exists.
+7.16 Duplication MUST be visible in review and measured where deterministic tooling exists.
 
 ## 8. Acceptance evidence
 
