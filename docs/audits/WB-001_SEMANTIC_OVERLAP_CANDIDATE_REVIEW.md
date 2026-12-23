@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.0.5  
+**Version:** 1.0.6  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current lexical screen and definition-level review against Matrix v1.3.159. The 52 lexical candidate components were reproduced; the five Python prerelease/deprecation controls were compared against all 685 active rows. The revised DEL-058/DEL-059 acceptance criteria were re-screened and generated no new candidate edges. All 99 multi-modal source clauses have also received a clause-to-Matrix mapping and atomicity disposition, documented in §8. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
+**Status:** Current lexical screen and definition-level review against Matrix v1.3.160. The 52 lexical candidate components were reproduced; the five Python prerelease/deprecation controls were compared against all 685 active rows. The revised DEL-058/DEL-059 acceptance criteria were re-screened and generated no new candidate edges. All 99 multi-modal source clauses have also received a clause-to-Matrix mapping and atomicity disposition, documented in §8. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Current Matrix reviewed:** v1.3.159, updated in the same controlled main-branch amendment as this review.  
 **Reviewed Matrix state:** 714 unique rows; 685 active rows `Not assessed`; 29 `Not applicable`; no `Compliant` or `Waived` rows.
@@ -162,3 +162,15 @@ Master §22.2 intentionally maps to three active IDs — GOV-033, GOV-080 and GO
 The five additional unmodalized imperative clauses remain accounted for under Master §1.1.2: four have canonical Recommended records PY-034–PY-037; Master §10.1 is supporting context for the mandatory boundary-validation control SEC-006.
 
 **Disposition:** No unreferenced multi-modal clause or missing active canonical mapping was identified in this 99-clause review. This is a source-to-Matrix mapping and clause-atomicity disposition, not proof of implementation compliance. It does not close semantic overlap among all 685 active requirements, particularly overlaps involving single-modal clauses or transitive cross-domain dependencies. Those WB-001 gates remain open.
+
+
+## 9. Non-lexical semantic overlap found and resolved — DEL-030 / DEL-042 (2026-12-24)
+
+A focused review of the complete Delivery requirement set found a partial semantic duplicate that the Jaccard candidate screen did not flag:
+
+- DEL-030 (Delivery §5.2) owns the mandatory migration-guidance requirement for breaking public package/API changes.
+- DEL-042 (Delivery §5.3) separately owns the deprecation-period requirement and the release-record rationale when a period is infeasible, but its previous acceptance criterion repeated the migration-guidance obligation in that infeasible-period branch.
+
+**Controlled resolution:** Delivery §5.3 now states that migration guidance remains governed by DEL-030. Matrix DEL-042 retains its stable ID and canonical source, records Delivery §5.2 only as a non-normative cross-reference, and removes the duplicated migration-guidance acceptance criterion. DEL-030 remains the sole owner of migration guidance; DEL-042 owns only deprecation-period feasibility and its recorded rationale. No requirement was deleted, weakened or added.
+
+This finding demonstrates why the lexical candidate screen is not a complete semantic-overlap proof. The full Delivery-domain review remains open for other non-lexical relationships; this one pair is resolved at the definition level, not implementation level. Both rows remain `Not assessed` until exact-commit evidence exists.
