@@ -1,8 +1,8 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.26  
-**Status:** Accepted — approved by the repository owner on 2026-12-23  
+**Version:** 1.3.27  
+**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.26 remains the last accepted baseline  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
@@ -121,7 +121,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 4.2 Ruff Formatter MUST be the canonical formatter. Formatting MUST be automated; reviewers SHOULD NOT spend review time on mechanically fixable formatting.
 
-4.3 The default maximum line length is 88 characters unless a repository-wide configuration explicitly selects another consistent limit. Long URLs, literals, and generated data MAY exceed the limit when wrapping would reduce clarity.
+4.3 The default maximum line length MUST be 88 characters unless a repository-wide configuration explicitly selects another consistent limit. Long URLs, literals, and generated data MAY exceed the limit when wrapping would reduce clarity.
 
 4.4 Follow PEP 8 naming conventions:
 - `snake_case` for modules, packages, functions, methods, and variables.
@@ -290,7 +290,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 11.1 Tests MUST be automated and repeatable. A test MUST have a clear assertion and MUST fail when the behavior under test is incorrect.
 
 11.2.1 Pytest SHOULD be used as the standard test runner for the maintained test suite.
-11.2.2 Fixtures SHOULD be explicit and understandable; hidden fixture behavior and excessive global autouse fixtures SHOULD be avoided.
+11.2.2 **Non-normative cross-reference:** Fixture explicitness and understandability are mandatory under Testing §3.5. Hidden fixture behavior and excessive global `autouse` fixtures SHOULD be avoided.
 
 11.3 Required test layers, selected according to the component's risk:
 - Unit tests for isolated logic.
