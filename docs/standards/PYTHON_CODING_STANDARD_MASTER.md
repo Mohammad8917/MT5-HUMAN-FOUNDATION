@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.7  
+**Version:** 1.3.8  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -254,7 +254,13 @@ Any violation of this section MUST be treated as a policy violation and MUST blo
 
 12.1 Public modules, classes, and functions MUST have useful docstrings. Follow PEP 257 and use one consistent docstring convention.
 
-12.2 Docstrings SHOULD explain purpose, contract, important parameters, return values, raised exceptions, side effects, and concurrency guarantees where relevant.
+12.2.1 Public API docstrings SHOULD explain the purpose of the documented API.
+12.2.2 Public API docstrings SHOULD explain the relevant contract.
+12.2.3 Public API docstrings SHOULD explain important parameters.
+12.2.4 Public API docstrings SHOULD explain return values.
+12.2.5 Public API docstrings SHOULD explain raised exceptions.
+12.2.6 Public API docstrings SHOULD explain side effects.
+12.2.7 Public API docstrings SHOULD explain concurrency guarantees where relevant.
 
 12.3 Comments MUST explain intent, constraints, or non-obvious reasoning. Comments that merely restate the code SHOULD be removed.
 
