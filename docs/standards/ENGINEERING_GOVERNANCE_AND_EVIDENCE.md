@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.1.4  
+**Version:** 1.1.5  
 **Status:** Revision updated for alignment with Master Policy v1.3.19; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
@@ -64,7 +64,7 @@
 
 4.2 Architectural or security-sensitive changes MUST receive the relevant specialist review.
 
-4.3 Policy amendments MUST identify clauses, compatibility impact, migration, affected standards and enforcement changes.
+4.3 Policy amendments MUST be handled as formal, reviewable changes and MUST record the exact clauses changed, the reason, affected files and components, affected standards, compatibility impact, risks, migration plan, enforcement changes, and evidence that the amendment does not silently weaken safety or quality.
 
 4.4 The previously accepted policy MUST remain authoritative until an amendment is approved and merged.
 
@@ -72,9 +72,9 @@
 
 ## 5. Waivers
 
-5.1 A waiver MUST be specific, time-limited, owned and approved by the correct authority.
+5.1 A waiver MUST be recorded, specific, time-limited, owned and approved by the correct authority.
 
-5.2 A waiver MUST include rationale, risk, compensating controls, evidence and expiry.
+5.2 A waiver MUST record the exact standard clause and affected file/path, technical reason and alternatives considered, risk and impact, compensating controls or tests, responsible owner, approval authority, supporting evidence, and expiry or review date.
 
 5.3 An expired waiver MUST automatically become non-compliance.
 
@@ -152,11 +152,11 @@ The following map assigns one canonical document owner for each specialist subje
 
 9.1.3 Each detailed requirement MUST have one stable ID and one canonical source clause.
 
-9.1.4 References elsewhere MUST use the stable ID and link to its canonical definition.
+9.1.4 References elsewhere MUST use the stable ID and link to its canonical definition. Repeated text retained for readability MUST be explicitly marked as a non-normative summary.
 
-9.2.1 Before adding a requirement or document, reviewers MUST search for an existing requirement with equivalent intent, scope, control or acceptance test.
+9.2.1 Before adding a file, module, standard, API, abstraction or requirement, reviewers MUST search the existing repository for an equivalent responsibility or requirement. The proposal MUST explain why the existing canonical owner cannot satisfy the need; creating a second owner merely to avoid modifying an existing contract is prohibited.
 
-9.2.2 Similar wording with different IDs MUST be treated as a potential duplicate until proven distinct.
+9.2.2 Similar wording with different IDs MUST be treated as a potential duplicate until proven distinct. Other documents MAY reference a canonical requirement but MUST NOT restate it with a second acceptance criterion, alternate threshold or conflicting interpretation.
 
 9.3.1 A requirement that legitimately spans domains MUST have one lead owner.
 
@@ -176,7 +176,7 @@ The following map assigns one canonical document owner for each specialist subje
 
 9.5.4 Cross-links or renaming alone MUST NOT be treated as resolving duplicate responsibility.
 
-9.6.1 The ownership map and traceability matrix MUST be updated in the same change as any change to document scope, requirement ownership or responsibility boundaries.
+9.6.1 Any change to document scope, requirement ownership or responsibility boundaries MUST update the ownership map, dependency graph, affected contracts and traceability matrix in the same change. The review MUST verify both direct and transitive overlap.
 
 ## 10. Acceptance evidence for non-overlap
 
