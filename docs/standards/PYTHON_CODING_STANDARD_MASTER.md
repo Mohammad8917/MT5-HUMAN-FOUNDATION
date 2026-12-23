@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.12  
+**Version:** 1.3.13  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -14,19 +14,40 @@
 
 This document is the authoritative parent policy for Python coding in MT5-HUMAN-FOUNDATION. Its authority is limited to Python coding and the repository-wide engineering principles that it explicitly states. It does not define product features, trading strategy, MT5 operational permissions, or the product/system architecture; those subjects remain with their designated specialist or product-governance owners.
 
-Specialist standards are authoritative for detailed requirements within their declared domains and MAY impose stricter controls. They MUST NOT weaken an applicable master-policy requirement. A specialist standard does not lose domain ownership merely because this master policy has higher precedence for a genuine Python-policy conflict. If requirements appear inconsistent, the owners MUST record the exact clauses, determine whether the difference is a valid domain-specific control or a true conflict, and obtain an approved resolution before implementation. No requirement may be silently weakened or bypassed.
+### 1.2 Specialist standards, ownership and conflict resolution
+1.2.1 Specialist standards are authoritative for detailed requirements within their declared domains and MAY impose stricter controls.
+1.2.2 Specialist standards MUST NOT weaken an applicable master-policy requirement.
+1.2.3 A specialist standard does not lose domain ownership merely because this master policy has higher precedence for a genuine Python-policy conflict.
+1.2.4 If requirements appear inconsistent, the owners MUST record the exact clauses, determine whether the difference is a valid domain-specific control or a true conflict, and obtain an approved resolution before implementation. No requirement may be silently weakened or bypassed.
 
 ### 1.1 Normative wording and interpretation
 
-All binding requirements in this policy and its specialist standards MUST use the defined normative terms: MUST / MUST NOT for mandatory controls, SHOULD / SHOULD NOT for recommendations requiring a documented reason to deviate, and MAY for permitted options. A sentence written as an unmodalized imperative is a drafting defect and MUST be interpreted as SHOULD unless its canonical requirement ID explicitly establishes a mandatory control; it MUST NOT create a separate or stronger obligation than the canonical requirement it supports. The document owner MUST correct such wording during the next controlled revision. Explanatory examples and descriptive text are non-normative unless explicitly linked to a requirement ID. Specialist standards MUST NOT introduce a different meaning for these terms.
+1.1.1 All binding requirements in this policy and its specialist standards MUST use the defined normative terms: MUST / MUST NOT for mandatory controls, SHOULD / SHOULD NOT for recommendations requiring a documented reason to deviate, and MAY for permitted options.
+1.1.2 A sentence written as an unmodalized imperative is a drafting defect and MUST be interpreted as SHOULD unless its canonical requirement ID explicitly establishes a mandatory control; it MUST NOT create a separate or stronger obligation than the canonical requirement it supports.
+1.1.3 The document owner MUST correct unmodalized imperative wording during the next controlled revision.
+1.1.4 Explanatory examples and descriptive text are non-normative unless explicitly linked to a requirement ID.
+1.1.5 Specialist standards MUST NOT introduce a different meaning for the defined normative terms.
 
-Each detailed requirement MUST have one canonical source clause and one accountable owner. A parent-policy principle and a specialist implementation control are compatible only when the parent states the required outcome and the specialist owns the detailed control and acceptance criteria. Where both clauses prescribe the same detailed control, the traceability register MUST identify the canonical clause; the other clause MUST be reduced to a non-normative reference or summary.
+1.2.5 Each detailed requirement MUST have one canonical source clause and one accountable owner.
+1.2.6 A parent-policy principle and a specialist implementation control are compatible only when the parent states the required outcome and the specialist owns the detailed control and acceptance criteria.
+1.2.7 Where both clauses prescribe the same detailed control, the traceability register MUST identify the canonical clause; the other clause MUST be reduced to a non-normative reference or summary.
 
-This policy applies to new code and to existing code when it is materially changed. Legacy exceptions MUST be tracked and MUST NOT be used as precedent for new code.
+### 1.3 Applicability and legacy code
+1.3.1 This policy applies to new code and to existing code when it is materially changed.
+1.3.2 Legacy exceptions MUST be tracked and MUST NOT be used as precedent for new code.
 
 ## 2. Baseline principles
 
-Code MUST be:
+
+2.0.1 Code MUST be correct, explicit, deterministic where practical, and testable.
+2.0.2 Code MUST be readable by another engineer without relying on undocumented author knowledge.
+2.0.3 Code MUST be small in scope, cohesive, and low in unnecessary coupling.
+2.0.4 Public boundaries MUST be typed and untrusted boundaries validated.
+2.0.5 Code MUST handle errors, resources, concurrency, data and secrets safely.
+2.0.6 Code MUST be covered by tests proportionate to risk, with the mandatory 100% executable-line and branch-coverage gate for all maintained project-owned production code defined in §2.1.
+2.0.7 Code MUST be reproducible to install, lint, type-check, test and build.
+2.0.8 Code MUST be documented where behavior, constraints, side effects or public contracts are not self-evident.
+2.0.9 The project SHOULD prefer the simplest design that satisfies verified requirements and SHOULD NOT add abstractions, frameworks, generic layers or speculative extension points without a concrete need.
 
 1. Correct, explicit, deterministic where practical, and testable.
 2. Readable by another engineer without relying on undocumented author knowledge.
@@ -37,7 +58,6 @@ Code MUST be:
 7. Reproducible to install, lint, type-check, test, and build.
 8. Documented where behavior, constraints, side effects, or public contracts are not self-evident.
 
-Prefer the simplest design that satisfies verified requirements. Do not add abstractions, frameworks, generic layers, or speculative extension points without a concrete need.
 
 ## 2.1 Mandatory production-code coverage baseline
 
@@ -87,7 +107,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 3.10.1 No component owner, contributor, branch, or downstream project within this repository may lower the Python 3.13 minimum through a local configuration.
 3.10.2 No component owner, contributor, branch, or downstream project within this repository may omit a required supported CPython series or weaken the version matrix through a local configuration.
-Any violation of this section MUST be treated as a policy violation and MUST block acceptance until resolved.
+3.10.3 Any violation of this section MUST be treated as a policy violation and MUST block acceptance until resolved.
 
 ## 4. Formatting, layout, and naming
 
@@ -102,7 +122,7 @@ Any violation of this section MUST be treated as a policy violation and MUST blo
 - `PascalCase` for classes and exception types.
 - `UPPER_SNAKE_CASE` for module-level constants.
 - Leading underscore for non-public implementation details.
-- Names MUST communicate domain meaning; unexplained abbreviations are prohibited.
+4.4.1 Names MUST communicate domain meaning; unexplained abbreviations are prohibited.
 
 4.5 Imports MUST be grouped as standard library, third-party, and local application imports. Ruff's import sorting MUST enforce a stable order. Wildcard imports MUST NOT be used in application code.
 
@@ -316,7 +336,8 @@ Any violation of this section MUST be treated as a policy violation and MUST blo
 
 ## 14. Required automated quality toolchain
 
-The following toolchain is the repository baseline. Exact versions MUST be pinned or locked and updated through review. Mandatory CI gates are MUST requirements, not optional recommendations.
+14.1 The following toolchain is the repository baseline. Exact versions MUST be pinned or locked and updated through review.
+14.2 A tool MUST NOT be treated as proof of overall quality. Tool configuration, enabled rules, ignored paths, suppressions and exclusions MUST be reviewed.
 
 | Concern | Required/selected tool | Policy |
 |---|---|---|
@@ -335,7 +356,17 @@ A tool MUST NOT be treated as proof of overall quality. Tool configuration, enab
 
 ## 15. Continuous integration quality gates
 
-Every pull request that changes Python code MUST pass, as applicable:
+15.1 Every pull request that changes Python code MUST pass the formatting check, as applicable.
+15.2 Every pull request that changes Python code MUST pass Ruff lint and import checks, as applicable.
+15.3 Every pull request that changes Python code MUST pass strict static type checking, as applicable.
+15.4 Every pull request that changes Python code MUST pass unit and relevant integration/contract tests, as applicable.
+15.5 Every pull request that changes Python code MUST pass the exact-commit coverage report proving 100.0% executable-line and 100.0% branch coverage across the complete in-scope production source inventory, as applicable.
+15.6 Every pull request that changes Python code MUST pass dependency and security scans, as applicable.
+15.7 Every pull request that changes Python code MUST pass build/package validation, as applicable.
+15.8 Every pull request that changes Python code MUST pass supported Python-version and OS matrix checks, as applicable.
+15.9 A failed mandatory check MUST block acceptance.
+15.10 Skips and exclusions MUST be visible, justified, scoped and reviewed.
+15.11 Green CI is valid evidence only for the exact commit and configuration tested.
 
 1. Formatting check.
 2. Ruff lint and import checks.
@@ -377,7 +408,26 @@ Approval MUST NOT be based solely on passing tests or formatting.
 
 ## 17. Prohibited practices
 
-Unless an approved, documented exception exists, the following are prohibited:
+17.1 Committing secrets, credentials, private keys or real account data is prohibited.
+17.2 Bare `except:` handlers are prohibited.
+17.3 Silently ignored exceptions are prohibited.
+17.4 Unbounded retries are prohibited.
+17.5 Unjustified `Any` usage is prohibited.
+17.6 Broad type ignores are prohibited.
+17.7 Disabled checks are prohibited.
+17.8 Wildcard imports in application code are prohibited.
+17.9 Mutable collection defaults are prohibited.
+17.10 `shell=True`, `eval` and `exec` are prohibited in maintained application code.
+17.11 Unsafe deserialization of untrusted data is prohibited.
+17.12 Path traversal and symlink escapes are prohibited.
+17.13 Hidden import-time side effects are prohibited.
+17.14 Unbounded recursion is prohibited.
+17.15 Naive datetimes crossing public boundaries are prohibited.
+17.16 Exact financial or tick comparisons based on binary floating-point equality are prohibited.
+17.17 Tests MUST NOT depend on live accounts.
+17.18 Tests MUST NOT perform uncontrolled real-world actions.
+17.19 Suppressing failing tests or security findings merely to obtain a green pipeline is prohibited.
+17.20 Large unrelated refactors MUST NOT be bundled with a behavior change without a clear, documented reason.
 
 - Committing secrets, credentials, private keys, or real account data.
 - Bare `except:`, silently ignored exceptions, or unbounded retries.
@@ -395,7 +445,7 @@ Unless an approved, documented exception exists, the following are prohibited:
 
 ## 18. Exceptions and waivers
 
-A deviation MUST be recorded with:
+18.1 A deviation MUST be recorded with the standard clause and affected file/path, technical reason and alternatives considered, risk and impact, compensating controls or tests, responsible owner, approval authority, and expiry or review date.
 - Standard clause and affected file/path.
 - Technical reason and alternatives considered.
 - Risk and impact.
@@ -404,7 +454,7 @@ A deviation MUST be recorded with:
 - Approval authority.
 - Expiry or review date.
 
-Waivers MUST be narrow and time-bounded. A waiver for one file or component does not authorize repository-wide deviation.
+18.2 Waivers MUST be narrow and time-bounded. A waiver for one file or component does not authorize repository-wide deviation.
 
 ## 19. Adoption and compliance
 
