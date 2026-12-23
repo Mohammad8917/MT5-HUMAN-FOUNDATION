@@ -1,7 +1,7 @@
 # Code Quality and Type Safety Standard
 
 **Document ID:** MT5HF-STD-QUAL-001  
-**Version:** 1.0.7  
+**Version:** 1.0.8  
 **Status:** Revision updated for alignment with Master Policy v1.3.9; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -22,7 +22,8 @@ The canonical quality toolchain is:
 1.2 Ruff MUST be the canonical linter and import sorter.
 1.3 Tool versions MUST be pinned or lock-resolved.
 
-Tool upgrades MUST be reviewed and tested. A second type checker MUST NOT be introduced without a documented gap analysis and policy-owner approval.
+1.4 Tool upgrades MUST be reviewed and tested.
+1.5 A second type checker MUST NOT be introduced without a documented gap analysis and policy-owner approval.
 
 ## 2. Ruff policy
 
@@ -40,7 +41,11 @@ Tool upgrades MUST be reviewed and tested. A second type checker MUST NOT be int
 2.12 Ruff MUST explicitly enable the `RUF` rule family.
 2.13 Ruff version pinning is governed by §1.3.
 
-Every ignore MUST be narrow and justified. File-wide or project-wide ignores require approval and a tracked reason. Security rule suppressions require security review. Ruff's configured exclusions MUST be listed and justified. The selected rule families are a baseline; rule-specific ignores do not silently disable the policy intent.
+2.14 Every ignore MUST be narrow and justified.
+2.15 File-wide or project-wide ignores MUST require approval and a tracked reason.
+2.16 Security-rule suppressions MUST receive security review.
+2.17 Ruff's configured exclusions MUST be listed and justified.
+2.18 Rule-specific ignores MUST NOT silently disable the policy intent.
 
 ## 3. Mypy policy
 
