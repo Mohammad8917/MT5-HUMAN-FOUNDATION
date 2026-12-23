@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.6  
+**Version:** 1.2.7  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current lexical screen and definition-level review against Matrix v1.3.175. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -410,3 +410,18 @@ Architecture §§3.2.8 and 11.1 both addressed duplicate logic. Their distinct r
 - **ARCH-062** owns the change-acceptance enforcement: a proposed change that introduces duplicate authoritative logic in a maintained component is rejected before acceptance.
 
 The source clauses and Matrix rows now cross-reference these separate outputs. The ownership criterion no longer repeats the duplicate-change rejection criterion. No requirement ID, normative class or status changed. The Matrix remains 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The lexical screen remains 379 edges, 50 components and 194 active candidate rows; the component table still matches the reproduced graph exactly. Implementation evidence and independent acceptance remain open.
+
+
+## 29. Reliability, Security and Testing single-modal shared-source boundaries (2026-12-24)
+
+The following one-modal source clauses are referenced by multiple active controls. The controls remain distinct by lifecycle stage, enforcement layer or evidence purpose:
+
+- **REL-027 / REL-025 / REL-068:** REL-027 owns supervision of background work; REL-025 owns propagation of background-work failures to the responsible supervisor/owner; REL-068 owns the explicit lifecycle-management policy that binds supervision, failure propagation, cancellation and shutdown.
+- **REL-030 / REL-054:** REL-030 is the Mandatory preservation of correlation identifiers across component boundaries; REL-054 is the Recommended use of distributed tracing with propagated context.
+- **SEC-040 / SEC-016 / SEC-041:** SEC-040 owns the normal deny-by-default authorization model; SEC-016 owns fail-closed behavior when identity, authorization, validation or security context cannot be established; SEC-041 owns explicit allowlists and least-privilege permission scope.
+- **SEC-020 / SEC-039:** SEC-020 owns context-specific output encoding; SEC-039 owns input-validation boundaries and explicitly rejects treating input validation as a substitute for authorization or safe query construction.
+- **SEC-022 / SEC-070:** SEC-022 requires synthetic credentials for credential-dependent tests; SEC-070 prohibits test environments from receiving or exposing Live/Production credentials.
+- **TEST-004 / TEST-023:** TEST-004 is Mandatory mutation testing for critical decision logic; TEST-023 is Recommended mutation testing or a documented deviation for high-risk logic outside that critical subset.
+- **TEST-027 / TEST-086:** TEST-027 classifies test reports by test layer; TEST-086 defines the additional evidence fields and redaction requirements for broker/account/real-terminal-connected test executions.
+
+These distinctions are recorded in the source clauses and Matrix cross-references where applicable. No Matrix row, requirement ID, normative class or status changed. The Matrix remains v1.3.175 with 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The 379-edge/50-component/194-row lexical reconciliation remains unchanged. Implementation evidence and independent acceptance remain open.
