@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.1.0  
+**Version:** 1.1.1  
 **Status:** Revision updated for alignment with Master Policy v1.3.9; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
@@ -123,7 +123,7 @@
 - **Repository/Project Owner:** accountable for repository-level policy approval, resourcing, and receiving material escalation. This role does not replace specialist technical ownership.
 - **Document Owner:** accountable for the accuracy, scope, review date, and controlled change history of one document. The Repository/Project Owner remains the owner unless delegation is explicitly recorded here or in the document metadata.
 - **Requirement Owner:** accountable for the interpretation, implementation path, and evidence of one requirement. Each requirement has exactly one accountable owner recorded in the traceability register.
-- **Independent Approver:** reviews a decision when independence is required, especially a waiver or exception affecting the approver's own work. A person MUST NOT solely approve their own exception.
+9.0.6 The Independent Approver reviews decisions where independence is required, especially waivers or exceptions affecting their own work, and MUST NOT solely approve their own exception.
 
 9.0.1 The same person MAY hold multiple governance roles where no applicable independence rule is violated.
 9.0.2 Accountability for each governance role MUST remain explicit.
