@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.16  
+**Version:** 1.3.17  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -526,9 +526,13 @@ B.1 A missing implementation or missing evidence MUST be reported as **Not asses
 
 21.2 This policy is **locked against informal replacement, silent weakening, local override, or circumvention**. No individual file, module, package, branch, pull request, team convention, tool configuration, or contributor instruction may supersede or reduce its requirements.
 
-21.3 A proposed amendment MUST be handled as a formal, reviewable policy change. It MUST identify the exact clauses changed, the reason, affected files and components, compatibility impact, risks, migration plan, and evidence that the change does not silently weaken safety or quality. The change MUST receive explicit approval from the repository's designated policy owner(s) before it is accepted. Until approval and merge, the existing approved policy remains in force.
+21.3.1 A proposed amendment MUST be handled as a formal, reviewable policy change and MUST identify the exact clauses changed, the reason, affected files and components, compatibility impact, risks, migration plan, and evidence that the change does not silently weaken safety or quality.
+21.3.2 A proposed amendment MUST receive explicit approval from the repository's designated policy owner(s) before acceptance. Until approval and merge, the existing approved policy remains in force.
 
-21.4 No amendment may lower the Python minimum below 3.13 or remove the obligation to evaluate and adopt the latest stable CPython release. Raising the minimum or retiring an end-of-life interpreter is permitted—and required when needed to maintain upstream security support—only through a documented policy maintenance change with compatibility, dependency, platform, migration, and support-impact assessment. Such a change MUST preserve support for every still-supported CPython series in the declared range and MUST NOT silently narrow compatibility.
+21.4.1 No amendment may lower the Python minimum below 3.13.
+21.4.2 No amendment may remove the obligation to evaluate and adopt the latest stable CPython release.
+21.4.3 Raising the minimum or retiring an end-of-life interpreter is permitted—and required when needed to maintain upstream security support—only through a documented policy maintenance change with compatibility, dependency, platform, migration and support-impact assessment.
+21.4.4 Any such change MUST preserve support for every still-supported CPython series in the declared range and MUST NOT silently narrow compatibility.
 
 21.5 A replacement document MUST NOT be substituted by overwriting history or deleting this policy without an approved successor, a traceable change record, and explicit policy-owner approval. The prior version and its approval/change history MUST remain auditable.
 
@@ -566,9 +570,14 @@ B.1 A missing implementation or missing evidence MUST be reported as **Not asses
 
 23.1 Every architectural component, module, package, business rule, authoritative state, interface contract, policy requirement, and normative document MUST have one clearly identified canonical owner. Shared ownership without a defined decision authority is prohibited.
 
-23.2 A responsibility MUST NOT be implemented in multiple components as competing or duplicate sources of truth. Common behavior MUST be owned by one component and exposed through an explicit contract. Consumers MUST depend on that contract rather than copying or reimplementing the same rule.
+23.2.1 A responsibility MUST NOT be implemented in multiple components as competing or duplicate sources of truth.
+23.2.2 Common behavior MUST be owned by one component.
+23.2.3 The owning component MUST expose common behavior through an explicit contract.
+23.2.4 Consumers MUST depend on that contract rather than copying or reimplementing the same rule.
 
-23.3 Each detailed normative requirement MUST have one canonical source clause and one stable requirement ID. Other documents MAY reference that requirement but MUST NOT independently restate it with a second acceptance criterion, alternate threshold, or conflicting interpretation. If repetition is unavoidable for readability, the repeated text MUST be explicitly marked as a non-normative summary and link to the canonical clause.
+23.3.1 Each detailed normative requirement MUST have one canonical source clause and one stable requirement ID.
+23.3.2 Other documents MAY reference that requirement but MUST NOT independently restate it with a second acceptance criterion, alternate threshold or conflicting interpretation.
+23.3.3 If repetition is unavoidable for readability, the repeated text MUST be explicitly marked as a non-normative summary and link to the canonical clause.
 
 23.4 The master policy owns Python-coding policy and the repository-wide engineering principles expressly stated in it. Each specialist standard owns detailed normative requirements and acceptance criteria within its declared domain. The Governance standard owns role definitions, policy lifecycle, approvals, waivers, ownership-map maintenance, overlap review, and conflict-resolution process. The Requirements Traceability Matrix is the sole canonical register for requirement IDs, source-clause mapping, enforcement classification, compliance status, and evidence references.
 
