@@ -1,7 +1,7 @@
 # Code Quality and Type Safety Standard
 
 **Document ID:** MT5HF-STD-QUAL-001  
-**Version:** 1.0.10  
+**Version:** 1.0.11  
 **Status:** Revision updated for alignment with Master Policy v1.3.19; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -64,7 +64,7 @@ The canonical quality toolchain is:
 3.11 Every type-check or lint suppression MUST have a narrow scope.
 3.12 Every type-check or lint suppression MUST have a written justification.
 3.13 Every type-check or lint suppression MUST be reviewed.
-3.14 Every type-check or lint suppression MUST have a tracked removal condition where feasible.
+3.14 Every type-check or lint suppression MUST have a tracked removal condition. If no objective removal condition can be defined, the record MUST state why and specify a review trigger.
 3.15 `cast()` does not validate data and MUST NOT be used as a substitute for runtime validation.
 
 ## 4. Language and API patterns
