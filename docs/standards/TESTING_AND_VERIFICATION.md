@@ -1,7 +1,7 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.1.8  
+**Version:** 1.1.9  
 **Status:** Revision updated for alignment with Master Policy v1.3.19; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -115,7 +115,9 @@
 
 6.1 **Coverage baseline**
 
-6.1.1 **Threshold.** Every coverage evaluation for maintained, project-owned production code MUST report at least 100.0% executable-line coverage and at least 100.0% branch coverage. Both thresholds are mandatory and independent; meeting one MUST NOT compensate for missing the other.
+6.1.1 **Non-normative summary:** Every coverage evaluation must satisfy both independent thresholds; neither threshold compensates for the other. The atomic thresholds are specified in §§6.1.1.1 and 6.1.1.2.
+6.1.1.1 Every coverage evaluation for maintained, project-owned production code MUST report at least 100.0% executable-line coverage.
+6.1.1.2 Every coverage evaluation for maintained, project-owned production code MUST report at least 100.0% branch coverage.
 
 6.1.2 **Production-code scope.** The coverage scope MUST include all maintained, project-owned production code and every in-scope production module, including packages, error handlers, adapters, and platform-specific code. No in-scope project-owned production module may be silently omitted.
 
@@ -136,7 +138,10 @@
 
 6.2 **Coverage gate mechanics**
 
-6.2.1 **Tool configuration.** The canonical coverage tool MUST enable branch measurement and enforce fail-under thresholds of 100.0% for executable-line coverage and 100.0% for branch coverage.
+6.2.1 **Non-normative summary:** The canonical coverage-tool configuration uses branch measurement and independently enforces the executable-line and branch fail-under thresholds. The atomic configuration controls are specified in §§6.2.1.1–6.2.1.3.
+6.2.1.1 The canonical coverage tool MUST enable branch measurement.
+6.2.1.2 The canonical coverage tool MUST enforce a fail-under threshold of 100.0% for executable-line coverage.
+6.2.1.3 The canonical coverage tool MUST enforce a fail-under threshold of 100.0% for branch coverage.
 
 6.2.2 **Reports.** The coverage gate MUST emit both machine-readable and human-readable reports.
 
