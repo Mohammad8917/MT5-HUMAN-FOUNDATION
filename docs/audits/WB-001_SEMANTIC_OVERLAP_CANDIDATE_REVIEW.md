@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.1  
+**Version:** 1.2.2  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current lexical screen and definition-level review against Matrix v1.3.172. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -349,3 +349,16 @@ The current Performance and Reliability controls were reviewed together to disti
 - **Time and nondeterminism:** Performance §6.3 uses monotonic clocks for benchmark/performance-duration measurement; Reliability §2.1.1 (REL-020) owns monotonic elapsed-time behavior for runtime timeouts/deadlines. Clock control and randomness control remain separate test-determinism dimensions under TEST-065/066.
 
 No Matrix row, requirement ID, normative class or status changed. The Matrix remains v1.3.172 with 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The 379-edge/50-component/194-row lexical reconciliation remains unchanged. This is a definition-level boundary review only; implementation evidence and independent acceptance remain open.
+
+
+## 24. Active Matrix source-cardinality and normative-class screening (2026-12-24)
+
+A fresh parse of Matrix v1.3.172 and all nine normative source documents produced the following checks:
+
+- The Matrix contains 716 unique requirement IDs: 685 active rows and 31 historical `Not applicable` rows.
+- Every one of the 685 active rows resolves to exactly one canonical numbered source clause under the Matrix rule (explicit `(canonical)` marker; otherwise the first semicolon-delimited source field). Zero active rows have a missing or multiple canonical-clause mapping.
+- Thirteen `Not applicable` historical grouping records retain section-level source pointers because their original grouped requirements have been decomposed into current atomic rows. None of these is active or used as current compliance evidence.
+- A modal/class screening across active rows found zero simple mismatches: no Mandatory row was mapped solely to a SHOULD/MAY source clause, no Recommended row was mapped solely to a MUST source clause, and no Optional row was mapped to a MUST/SHOULD source clause. Mixed-modal clauses remain subject to the separate clause-level semantic review; this screening is not a substitute for owner acceptance.
+- The 807 modal-bearing source clauses remain fully mapped; 99 are multi-modal. The active-primary-source scan still identifies only the intentional Master §22.2 triple mapping (GOV-033/080/081), with distinct propositions and acceptance criteria. Exact normalized active acceptance-criterion duplicates remain zero.
+
+This closes the current source-cardinality and simple normative-class screening checks only. It does not close full semantic review outside the 50 lexical components, implementation evidence, independent review or Repository/Project Owner acceptance.
