@@ -1,7 +1,7 @@
 # Security and Software Supply Chain Standard
 
 **Document ID:** MT5HF-STD-SEC-001  
-**Version:** 1.1.9  
+**Version:** 1.1.10  
 **Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -56,7 +56,9 @@
 
 3.10 Synthetic test credentials MUST be used in tests.
 
-3.10.1 Test execution environments, including local test configuration, environment variables, CI secrets, fixtures and test processes, MUST NOT receive, expose or make available credentials capable of authenticating to a Live/Production trading account.
+3.10.1 For purposes of §3.10, broker-issued credentials that authenticate exclusively to the dedicated Demo/Sandbox environment and cannot authenticate to any Live/Production account are treated as synthetic test credentials.
+
+3.10.2 Test execution environments, including local test configuration, environment variables, CI secrets, fixtures and test processes, MUST NOT receive, expose or make available credentials capable of authenticating to a Live/Production trading account.
 
 3.11 Sensitive data MUST be classified.
 
