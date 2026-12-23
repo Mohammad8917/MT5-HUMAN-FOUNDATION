@@ -1,7 +1,7 @@
 # Dependency, Build, Release and CI Standard
 
 **Document ID:** MT5HF-STD-DEL-001  
-**Version:** 1.0.14  
+**Version:** 1.0.15  
 **Status:** Revision updated for alignment with Master Policy v1.3.19; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -55,7 +55,9 @@
 
 3.1.4 CI MUST run unit tests and relevant integration/contract tests for Python-code changes.
 
-3.1.5 CI MUST publish and enforce 100.0% executable-line and 100.0% branch coverage as defined by Testing and Verification Standard §6.
+3.1.5 **Non-normative summary:** CI enforces separate executable-line and branch coverage gates; both are required and neither substitutes for the other. The atomic CI obligations are specified in §§3.1.5.1 and 3.1.5.2.
+3.1.5.1 CI MUST publish and enforce 100.0% executable-line coverage as defined by Testing and Verification Standard §6.
+3.1.5.2 CI MUST publish and enforce 100.0% branch coverage as defined by Testing and Verification Standard §6.
 
 3.1.6 CI MUST run security and dependency audits for Python-code changes.
 
@@ -75,7 +77,9 @@
 
 4.2 Build inputs, tool versions, lock state and artifact metadata MUST be recorded.
 
-4.3 Release artifacts SHOULD include provenance/attestation and an SBOM where supported.
+4.3 **Non-normative summary:** Release artifacts use verifiable provenance/attestation and a software bill of materials. Provenance/attestation is governed by §4.3.1; SBOM content and publication are governed by Security and Supply Chain Standard §6.4. This summary creates no separate acceptance criterion.
+4.3.1 Release artifacts SHOULD include verifiable provenance/attestation that binds each artifact to its exact source commit and build environment.
+4.3.2 **Non-normative security cross-reference:** SBOM content and publication are governed by Security and Supply Chain Standard §6.4; this clause creates no separate SBOM acceptance criterion.
 
 4.4 Generated files MUST be distinguishable from maintained source and reproducible from declared source inputs.
 
