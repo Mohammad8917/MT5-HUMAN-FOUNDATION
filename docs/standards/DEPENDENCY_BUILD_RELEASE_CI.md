@@ -1,7 +1,7 @@
 # Dependency, Build, Release and CI Standard
 
 **Document ID:** MT5HF-STD-DEL-001  
-**Version:** 1.0.13  
+**Version:** 1.0.14  
 **Status:** Revision updated for alignment with Master Policy v1.3.19; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -31,7 +31,7 @@
 
 ## 2. Python compatibility matrix
 
-2.1 The support floor is Python 3.13. Stable CPython 3.13, 3.14 and 3.15 MUST be explicit support targets, and every subsequent stable feature series MUST be added while it remains upstream-supported.
+2.1 Package metadata and release documentation MUST publish the supported CPython range exactly as defined by Master Policy §3.3 and the canonical Requirements Traceability Matrix. This publication requirement does not independently set, alter or narrow the support floor or the set of supported feature series.
 
 2.2 CI MUST test every supported stable CPython feature series on each applicable required operating system and dependency set, not merely the oldest and newest.
 
