@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.1.11  
+**Version:** 1.1.12  
 **Status:** Alignment review against Master Policy v1.3.26 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -98,7 +98,7 @@
 
 ## 7. Acceptance and audit
 
-7.1 A release or implementation phase MUST NOT be declared complete while mandatory blocking requirements are Non-compliant or Not assessed.
+7.1 A release or implementation phase MUST NOT be declared complete while mandatory blocking requirements are Non-compliant or Not assessed; the dependent-stage start gate is governed separately by §11.3 (GOV-011).
 
 7.2 A configured control without execution in CI is not passing. A successful CI run proves only checks actually executed against the exact commit and environment. The audit MUST identify the exact commit, workflow run, configuration version and evidence source.
 
@@ -186,26 +186,26 @@ The following map assigns one canonical document owner for each specialist subje
 
 ## 11. 100% controlled execution and owner escalation
 
-11.1 All repository work MUST proceed through a controlled, evidence-gated lifecycle. The lifecycle MUST define, as applicable: request and scope; requirement IDs; owner and reviewers; impact and overlap analysis; design and contracts; implementation; automated and manual verification; independent review; acceptance; release; and post-change monitoring.
+11.1 All repository work MUST proceed through a controlled, evidence-gated lifecycle. The lifecycle MUST define, as applicable: request and scope; requirement IDs; owner and reviewers; impact and overlap analysis; design and contracts; implementation; automated and manual verification; independent review; acceptance; release; and post-change monitoring. Stage-specific entry/exit criteria, owner, evidence and status are governed by §11.2 (GOV-075).
 
-11.2 Every work stage MUST have explicit entry criteria, exit criteria, an accountable owner, required evidence and a recorded status. A stage MUST NOT be marked complete merely because its files or tasks exist; completion requires evidence that every applicable acceptance criterion passed.
+11.2 Every work stage MUST have explicit entry criteria, exit criteria, an accountable owner, required evidence and a recorded status. A stage MUST NOT be marked complete merely because its files or tasks exist; completion requires evidence that every applicable acceptance criterion passed. The overall controlled lifecycle is governed by §11.1 (GOV-005).
 
-11.3 The next dependent stage MUST NOT start while a blocking defect, unresolved ownership conflict, unapproved scope change, failed mandatory check, missing required evidence, or unassessed critical risk remains. The item MUST be marked BLOCKED, its impact recorded, and work limited to safe diagnosis or remediation until the exit criteria are met.
+11.3 The next dependent stage MUST NOT start while a blocking defect, unresolved ownership conflict, unapproved scope change, failed mandatory check, missing required evidence, or unassessed critical risk remains. The item MUST be marked BLOCKED, its impact recorded, and work limited to safe diagnosis or remediation until the exit criteria are met. Release/implementation phase completion is governed separately by §7.1 (GOV-057).
 
 11.4 "100% controlled" means 100% of in-scope mandatory requirements are individually accounted for and have a verified status; it does NOT mean claiming zero risk or guaranteeing perfection. No aggregate percentage may conceal a missing, failed, waived, or Not assessed blocking requirement. Any waiver MUST follow Section 5 and remain visible in the evidence register.
 
-11.5 The accountable work owner MUST keep the repository/project owner informed of material blockers, failed gates, scope changes, security or data-integrity risks, overdue actions, and any attempt to bypass required controls. Notification MUST be timely, explicit, and recorded in the relevant issue, pull request, audit record, or approved project channel. Silence MUST NOT be treated as approval.
+11.5 The accountable work owner MUST keep the repository/project owner informed of material blockers, failed gates, scope changes, security or data-integrity risks, overdue actions, and any attempt to bypass required controls. Notification MUST be timely, explicit, and recorded in the relevant issue, pull request, audit record, or approved project channel. Silence MUST NOT be treated as approval. Manual notification fallback is governed by §11.8.2 (GOV-015).
 
-11.6 The repository/project owner MUST review such warnings, issue a clear instruction or corrective warning to the responsible person/team when non-compliance or process deviation is found, assign an accountable remediation owner and due date, and verify closure using evidence. The owner MUST NOT waive or suppress a warning merely to keep progress moving.
+11.6 The repository/project owner MUST review such warnings, issue a clear instruction or corrective warning to the responsible person/team when non-compliance or process deviation is found, assign an accountable remediation owner and due date, and verify closure using evidence. The owner MUST NOT waive or suppress a warning merely to keep progress moving. Re-audit after a failed control is governed separately by §11.9.2 (GOV-078).
 
 11.7 If the project owner is responsible for the deviation, unavailable, or has a conflict of interest, the matter MUST be escalated to the designated independent maintainer/reviewer or governance authority. A person MUST NOT be the sole approver of their own exception to a blocking control.
 
 11.8.1 Automated alerts SHOULD be used for CI failures, security findings, stale approvals, expired waivers and blocked gates where the repository platform supports them.
 
-11.8.2 If automation is unavailable, the accountable owner MUST create a recorded manual notification and follow-up action.
+11.8.2 If automation is unavailable, the accountable owner MUST create a recorded manual notification and follow-up action. Normal material-event owner notification is governed by §11.5 (GOV-012).
 
 11.8.3 An unconfigured alert MUST NOT be represented as operational.
 
 11.9.1 Every stage transition MUST retain the commit SHA, changed paths, requirement IDs, review decision, CI/test run references, unresolved risks, owner, timestamp and explicit pass/block decision.
 
-11.9.2 A failed control MUST trigger a re-audit. Material policy and technical baseline changes are governed by §7.3.
+11.9.2 A failed control MUST trigger a re-audit. Material policy and technical baseline changes are governed by §7.3. Corrective instructions, remediation ownership, due dates and closure evidence are governed by §11.6 (GOV-013).

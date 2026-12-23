@@ -1,11 +1,11 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.3  
+**Version:** 1.2.4  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current lexical screen and definition-level review against Matrix v1.3.172. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
+**Status:** Current lexical screen and definition-level review against Matrix v1.3.173. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Current Matrix reviewed:** v1.3.172, updated in the same controlled main-branch amendment as this review.  
+**Current Matrix reviewed:** v1.3.173, updated in the same controlled main-branch amendment as this review.  
 **Reviewed Matrix state:** 716 unique rows; 685 active rows `Not assessed`; 31 `Not applicable`; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
@@ -138,7 +138,7 @@ The revised lexical screen still yields 381 candidate edges and 52 connected com
 
 ## 8. Multi-modal source-clause mapping review (2026-12-24)
 
-**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against Matrix v1.3.172. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
+**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against Matrix v1.3.173. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
 
 | Canonical standard | Multi-modal clauses reviewed | Disposition |
 |---|---:|---|
@@ -300,7 +300,7 @@ The current Quality/Typing controls were checked against their canonical clauses
 - **Complexity:** QUAL-093/094 are Recommended measurement practices; QUAL-129 is the Mandatory focused-review trigger when concrete complexity signals appear; QUAL-130 is the Recommended automation of thresholds. Automated metrics remain review inputs, not a substitute for engineering judgment.
 - **Tool exclusions:** QUAL-105 owns explicit, justified, owner-assigned and reviewed Ruff exclusions; it does not duplicate suppression scope or the general CI gate.
 
-No Matrix row, ID, normative class or status changed in this review. The current Matrix remains v1.3.172 with 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The 379-edge/50-component/194-row lexical reconciliation remains unchanged. This review is a definition-level boundary check; all affected requirements remain unassessed until implementation evidence is produced.
+No Matrix row, ID, normative class or status changed in this review. The current Matrix remains v1.3.173 with 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The 379-edge/50-component/194-row lexical reconciliation remains unchanged. This review is a definition-level boundary check; all affected requirements remain unassessed until implementation evidence is produced.
 
 
 ## 20. Testing anti-gaming versus general test-quality boundary (2026-12-24)
@@ -348,12 +348,12 @@ The current Performance and Reliability controls were reviewed together to disti
 - **State-change guarantees:** REL-028 owns atomicity; REL-048 consistency; REL-049 recovery behavior; REL-029 detection of partial completion; REL-050 reconciliation of partial state.
 - **Time and nondeterminism:** Performance §6.3 uses monotonic clocks for benchmark/performance-duration measurement; Reliability §2.1.1 (REL-020) owns monotonic elapsed-time behavior for runtime timeouts/deadlines. Clock control and randomness control remain separate test-determinism dimensions under TEST-065/066.
 
-No Matrix row, requirement ID, normative class or status changed. The Matrix remains v1.3.172 with 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The 379-edge/50-component/194-row lexical reconciliation remains unchanged. This is a definition-level boundary review only; implementation evidence and independent acceptance remain open.
+No Matrix row, requirement ID, normative class or status changed. The Matrix remains v1.3.173 with 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The 379-edge/50-component/194-row lexical reconciliation remains unchanged. This is a definition-level boundary review only; implementation evidence and independent acceptance remain open.
 
 
 ## 24. Active Matrix source-cardinality and normative-class screening (2026-12-24)
 
-A fresh parse of Matrix v1.3.172 and all nine normative source documents produced the following checks:
+A fresh parse of Matrix v1.3.173 and all nine normative source documents produced the following checks:
 
 - The Matrix contains 716 unique requirement IDs: 685 active rows and 31 historical `Not applicable` rows.
 - Every one of the 685 active rows resolves to exactly one canonical numbered source clause under the Matrix rule (explicit `(canonical)` marker; otherwise the first semicolon-delimited source field). Zero active rows have a missing or multiple canonical-clause mapping.
@@ -373,4 +373,16 @@ Master §14.2 contains two separate controls: a tool result is not proof of over
 - **QUAL-051** owns Ruff's canonical linter/import-sorter role and stable import-order configuration; **DEL-044** owns CI execution of Ruff format/lint checks.
 - **QUAL-057** owns explicit per-module Mypy exceptions; **QUAL-103** owns the suppression/ignore evidence inventory; **QUAL-105** owns the justified, owner-assigned Ruff exclusion inventory; **QUAL-042** owns the CI gate that rejects invalid suppressions or disabled mandatory checks.
 
-These are separate governance-claim, tool-inventory, tool-configuration, CI-execution, exception-evidence and enforcement responsibilities. No Matrix row, requirement ID, normative class or status changed. The Matrix remains v1.3.172; all 685 active rows remain `Not assessed`. Implementation evidence and independent acceptance remain open.
+These are separate governance-claim, tool-inventory, tool-configuration, CI-execution, exception-evidence and enforcement responsibilities. No Matrix row, requirement ID, normative class or status changed. The Matrix remains v1.3.173; all 685 active rows remain `Not assessed`. Implementation evidence and independent acceptance remain open.
+
+
+## 26. Governance stage-lifecycle and escalation boundary review (2026-12-24)
+
+The Master §24.6 workflow obligations and Governance §§7.1, 11.1–11.9 were checked for overlapping stage and escalation controls. The source clauses and Matrix rows now cross-reference the distinct responsibilities:
+
+- **GOV-005 / GOV-075:** GOV-005 owns the overall controlled, evidence-gated lifecycle. GOV-075 owns the explicit entry/exit criteria, accountable owner, required evidence and status for each individual stage.
+- **GOV-011 / GOV-057:** GOV-011 prevents entry into a dependent stage while blockers remain. GOV-057 prevents declaring a release or implementation phase complete while mandatory blockers remain. These are entry and exit gates, respectively.
+- **GOV-012 / GOV-015:** GOV-012 owns timely recorded notification of material events; GOV-015 is the manual-notification fallback only when automation is unavailable.
+- **GOV-013 / GOV-078:** GOV-013 owns corrective instruction, remediation owner, due date and closure evidence. GOV-078 owns the re-audit triggered by a failed control.
+
+No requirement ID, normative class or status changed. The Matrix remains 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). Source inventory remains 807 modal-bearing clauses and 99 multi-modal clauses, all mapped. The lexical screen remains 379 edges, 50 components and 194 active candidate rows; no component membership changed. Implementation evidence and independent acceptance remain open.
