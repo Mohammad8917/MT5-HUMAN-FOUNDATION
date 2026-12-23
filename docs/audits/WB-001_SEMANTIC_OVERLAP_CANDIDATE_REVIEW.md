@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.1.1  
+**Version:** 1.1.2  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current lexical screen and definition-level review against Matrix v1.3.165. The 52 lexical candidate components were reproduced; the five Python prerelease/deprecation controls were compared against all 685 active rows. The revised DEL-058/DEL-059 acceptance criteria were re-screened and generated no new candidate edges. All 99 multi-modal source clauses have also received a clause-to-Matrix mapping and atomicity disposition, documented in §8. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
+**Status:** Current lexical screen and definition-level review against Matrix v1.3.166. The 52 lexical candidate components were reproduced; the five Python prerelease/deprecation controls were compared against all 685 active rows. The revised DEL-058/DEL-059 acceptance criteria were re-screened and generated no new candidate edges. All 99 multi-modal source clauses have also received a clause-to-Matrix mapping and atomicity disposition, documented in §8. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Current Matrix reviewed:** v1.3.159, updated in the same controlled main-branch amendment as this review.  
 **Reviewed Matrix state:** 715 unique rows; 685 active rows `Not assessed`; 29 `Not applicable`; no `Compliant` or `Waived` rows.
@@ -109,9 +109,9 @@ This section records a later, controlled source-clause alignment amendment. It d
 - No implementation, test execution, CI run, runtime behavior or repository-protection compliance is established by this document amendment. WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
 
 
-## 6. Current controlled review — Matrix v1.3.165 (2026-12-24)
+## 6. Current controlled review — Matrix v1.3.166 (2026-12-24)
 
-This checkpoint extends the same reproducible lexical screen to all 685 active rows in Matrix v1.3.165. The five new requirement IDs generated no candidate edges; the prior 381 edges, 52 connected components, 380 within-standard edges and one cross-standard edge remain unchanged. No exact normalized acceptance-criterion duplicate was introduced.
+This checkpoint extends the same reproducible lexical screen to all 685 active rows in Matrix v1.3.166. The five new requirement IDs generated no candidate edges; the prior 381 edges, 52 connected components, 380 within-standard edges and one cross-standard edge remain unchanged. No exact normalized acceptance-criterion duplicate was introduced.
 
 Definition-level responsibility review of the five new controls:
 
@@ -140,7 +140,7 @@ The revised lexical screen still yields 381 candidate edges and 52 connected com
 
 ## 8. Multi-modal source-clause mapping review (2026-12-24)
 
-**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against Matrix v1.3.165. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
+**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against Matrix v1.3.166. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
 
 | Canonical standard | Multi-modal clauses reviewed | Disposition |
 |---|---:|---|
@@ -236,3 +236,16 @@ A focused review identified three overlapping scopes that needed explicit bounda
 - **SEC-040 / SEC-041:** SEC-040 owns deny-by-default authorization behavior. SEC-041 owns explicit allowlists and least-privilege permission scope; §2.6 now references §2.7 rather than repeating least privilege.
 
 No requirement ID was added, deleted or reclassified. All three distinctions preserve their mandatory controls while separating output context, execution boundary and verification responsibility. The lexical screen remains 381 edges, 52 components and 198 active candidate rows; no edge was added or removed by these scope clarifications. All 685 active Matrix rows remain `Not assessed`; implementation evidence is still absent.
+
+
+## 15. Reliability-domain responsibility boundaries (2026-12-24)
+
+A focused review of the Reliability lifecycle identified several adjacent controls whose outputs are distinct but whose ownership needed explicit cross-references:
+
+- **REL-006 / REL-067:** REL-067 owns the idempotency contract for every operation that may be repeated; REL-006 owns the retry-eligibility rule that permits retries only when that contract or a transaction/idempotency-key guarantee makes repetition safe.
+- **REL-013 / REL-016:** REL-013 is the recommended runtime thread-affinity rule for GUI and terminal APIs; REL-016 is the mandatory GUI-specific design-review and test obligation for unsupported cross-thread calls.
+- **REL-025 / REL-027 / REL-068:** REL-025 owns background-work failure propagation; REL-027 owns runtime supervision and the prohibition on unmanaged fire-and-forget work; REL-068 owns the documented lifecycle policy. The policy evidence now links to, rather than duplicates, the runtime controls.
+- **REL-030 / REL-054:** REL-030 owns mandatory correlation-identifier preservation across component boundaries; REL-054 owns the recommended distributed/multi-process trace-context propagation.
+- The existing lexical components remain correctly separated: REL-028/048/049 cover atomicity, consistency and recovery; REL-029/050 cover partial-completion detection and reconciliation; REL-034–036/063–066 cover enumerated concurrency scenarios, while REL-012 covers only residual/unlisted race interleavings.
+
+No requirement ID, normative class or status changed. The Matrix still has 715 unique rows, 685 active `Not assessed` and 30 `Not applicable`. These clarifications add no new lexical edges; implementation evidence remains unrecorded.

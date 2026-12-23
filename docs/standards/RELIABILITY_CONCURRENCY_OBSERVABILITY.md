@@ -1,7 +1,7 @@
 # Reliability, Concurrency and Observability Standard
 
 **Document ID:** MT5HF-STD-REL-001  
-**Version:** 1.0.12  
+**Version:** 1.0.13  
 **Status:** Alignment review against Master Policy v1.3.26 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -30,7 +30,7 @@
 
 2.5 Retry MUST be bounded, observable and restricted to transient failures.
 
-2.6 Retry MUST be limited to idempotent operations or operations protected by idempotency keys or transaction semantics.
+2.6 Retry MUST be limited to idempotent operations or operations protected by idempotency keys or transaction semantics; the canonical idempotency contract is defined in §5.1 (REL-067).
 
 2.1.1 Runtime deadlines, timeout expiry and elapsed-time calculations MUST use a monotonic clock; wall-clock time MUST NOT be used to determine elapsed duration or timeout expiry.
 
@@ -56,7 +56,7 @@
 
 3.7.2 Exceptions from background work MUST propagate to the responsible supervisor or owner.
 
-3.7.3 Background work MUST have an explicit lifecycle management policy.
+3.7.3 Background work MUST have an explicit lifecycle management policy; runtime supervision and failure propagation are governed by §§3.7.1–3.7.2 (REL-027/REL-025).
 
 3.8 Resource limits MUST be explicit for queues, pools, buffers and concurrency.
 
@@ -70,7 +70,7 @@
 
 4.4 Lock ordering and ownership MUST be documented where deadlock risk is non-trivial.
 
-4.5 GUI and terminal APIs SHOULD NOT be called from unsupported threads.
+4.5 GUI and terminal APIs SHOULD NOT be called from unsupported threads; the mandatory GUI-specific design/test consideration is governed by Master §8.3.5 (REL-016).
 
 4.6 Event-loop code MUST NOT perform blocking I/O or CPU-heavy work directly.
 
@@ -120,7 +120,7 @@
 
 6.3 Metrics SHOULD cover request counts, errors, latency distributions, queue depth, resource saturation, stale data and retry rates as applicable.
 
-6.4 Distributed or multi-process workflows SHOULD use tracing with propagated context.
+6.4 Distributed or multi-process workflows SHOULD use tracing with propagated context; mandatory correlation-identifier preservation across component boundaries is governed by §6.2 (REL-030).
 
 6.5 Telemetry MUST be actionable and support diagnosis of the component behavior it represents.
 
