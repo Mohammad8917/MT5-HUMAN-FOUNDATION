@@ -1,7 +1,7 @@
 # Code Quality and Type Safety Standard
 
 **Document ID:** MT5HF-STD-QUAL-001  
-**Version:** 1.0.11  
+**Version:** 1.0.12  
 **Status:** Revision updated for alignment with Master Policy v1.3.19; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -70,7 +70,8 @@ The canonical quality toolchain is:
 ## 4. Language and API patterns
 
 4.1 The project SHOULD prefer pathlib for filesystem path manipulation.
-4.2 The project SHOULD prefer f-strings for ordinary interpolation; it MUST NOT interpolate untrusted values into SQL or commands.
+4.2.1 The project SHOULD prefer f-strings for ordinary interpolation.
+4.2.2 **Non-normative security cross-reference:** Safe SQL and command construction is governed by the Security and Supply Chain Standard §§4.1–4.2 and §§5.1–5.2. This reminder creates no separate acceptance criterion.
 4.3 The project SHOULD use dataclasses for suitable data containers, with frozen/slots choices made deliberately.
 4.4 The project SHOULD use Protocol for behavioral structural interfaces.
 4.5 The project SHOULD use TypedDict for dictionary-shaped typed contracts.
