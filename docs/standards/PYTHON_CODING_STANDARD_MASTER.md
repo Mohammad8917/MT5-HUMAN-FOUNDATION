@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.17  
+**Version:** 1.3.18  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -114,7 +114,8 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 ## 4. Formatting, layout, and naming
 
-4.1 Use four spaces per indentation level. Tabs MUST NOT be used for Python indentation.
+4.1.1 The project SHOULD use four spaces per indentation level.
+4.1.2 Tabs MUST NOT be used for Python indentation.
 
 4.2 Ruff Formatter MUST be the canonical formatter. Formatting MUST be automated; reviewers SHOULD NOT spend review time on mechanically fixable formatting.
 
@@ -131,7 +132,8 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 4.6 A module MUST NOT perform meaningful work merely because it is imported. Runtime startup, I/O, terminal connections, thread creation, and user interaction MUST occur through explicit entry points or explicit lifecycle methods.
 
-4.7 Files MUST use UTF-8. Newline and end-of-file conventions MUST be consistent and automatically checked.
+4.7.1 Maintained Python source files MUST use UTF-8 encoding.
+4.7.2 Newline and end-of-file conventions MUST be consistent and automatically checked.
 
 ## 5. Type system and API contracts
 
@@ -157,17 +159,21 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 6.2 Classes MUST have one cohesive responsibility, one clear lifecycle, and a narrowly defined public contract. God objects, unbounded service classes, and classes used only as namespaces SHOULD be avoided.
 
-6.3 Prefer composition over inheritance unless a genuine substitutable “is-a” relationship exists. Inheritance MUST preserve behavioral substitutability.
+6.3.1 Composition SHOULD be preferred over inheritance unless a genuine substitutable “is-a” relationship exists.
+6.3.2 Every inheritance relationship MUST preserve behavioral substitutability.
 
 6.4 Apply SOLID, DRY, KISS, and YAGNI as design heuristics, not as excuses for excessive indirection. Duplication SHOULD be removed when the duplicated behavior is genuinely the same and likely to change together.
 
 6.5 Side effects MUST be visible in the API or documentation. Pure calculation logic SHOULD be separated from I/O and external system interaction when practical.
 
-6.6 Mutable shared state MUST be minimized. Prefer immutable value objects where appropriate; use frozen dataclasses when their semantics fit. Immutability MUST NOT be simulated where the underlying data is inherently mutable.
+6.6.1 Mutable shared state MUST be minimized.
+6.6.2 Immutable value objects SHOULD be preferred where appropriate; frozen dataclasses SHOULD be used when their semantics fit.
+6.6.3 Immutability MUST NOT be simulated where the underlying data is inherently mutable.
 
 6.7 Avoid hidden global state, service locators, import-time registration with side effects, and implicit dependencies. Dependencies SHOULD be passed explicitly.
 
-6.8 Constants with domain significance MUST be named and centralized at the narrowest appropriate scope. Do not create a global constants module that becomes an unrelated dumping ground.
+6.8.1 Constants with domain significance MUST be named and centralized at the narrowest appropriate scope.
+6.8.2 The project SHOULD NOT create a global constants module that becomes an unrelated dumping ground.
 
 6.9 Complexity MUST be controlled. Deep nesting, excessive branching, very long functions, and high cyclomatic complexity MUST trigger review. Thresholds SHOULD be enforced with automated tooling and tuned to the codebase rather than treated as substitutes for judgment.
 
@@ -175,13 +181,16 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 ## 7. Error handling and resource management
 
-7.1 Expected failure modes MUST be represented deliberately. Define domain-specific exception types when callers need to distinguish failure categories or recovery actions.
+7.1.1 Expected failure modes MUST be represented deliberately.
+7.1.2 Domain-specific exception types SHOULD be defined when callers need to distinguish failure categories or recovery actions.
 
-7.2 Catch the narrowest exception type that can be handled. Bare `except:` MUST NOT be used in application code. Catching `Exception` is allowed only at a deliberate process, task, or plugin boundary where the error is logged and converted into a controlled failure.
+7.2.1 The narrowest exception type that can be handled SHOULD be caught.
+7.2.2 Bare `except:` MUST NOT be used in application code.
+7.2.3 Catching `Exception` is permitted only at a deliberate process, task or plugin boundary where the error is logged and converted into a controlled failure.
 
 7.3 Exceptions MUST NOT be swallowed. If an exception is translated, preserve its cause using exception chaining where useful.
 
-7.4 Do not use exceptions for ordinary branching when a normal return type expresses the outcome more clearly.
+7.4.1 Exceptions SHOULD NOT be used for ordinary branching when a normal return type expresses the outcome more clearly.
 
 7.5 Retry MUST be bounded, selective, and observable. Retry only operations known to be safe to repeat or protected by idempotency. Use backoff and jitter where repeated remote or external attempts could synchronize.
 
@@ -194,7 +203,8 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 ## 8. Concurrency and asynchronous programming
 
-8.1 Choose synchronous code, threads, processes, or asyncio based on measured workload and the actual behavior of dependencies. Do not introduce concurrency merely to appear modern.
+8.1.1 The implementation SHOULD choose synchronous code, threads, processes or asyncio based on measured workload and the actual behavior of dependencies.
+8.1.2 The implementation SHOULD NOT introduce concurrency merely to appear modern.
 
 8.2 An event loop MUST NOT be blocked by synchronous, long-running I/O or CPU-heavy work. Use an appropriate executor or process boundary when necessary.
 
@@ -267,7 +277,8 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 11.1 Tests MUST be automated and repeatable. A test MUST have a clear assertion and MUST fail when the behavior under test is incorrect.
 
-11.2 Use pytest as the standard test runner. Use fixtures deliberately; avoid hidden fixture behavior and excessive global autouse fixtures.
+11.2.1 Pytest SHOULD be used as the standard test runner for the maintained test suite.
+11.2.2 Fixtures SHOULD be explicit and understandable; hidden fixture behavior and excessive global autouse fixtures SHOULD be avoided.
 
 11.3 Required test layers, selected according to the component's risk:
 - Unit tests for isolated logic.
@@ -309,11 +320,14 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 12.2.6 Public API docstrings SHOULD explain side effects.
 12.2.7 Public API docstrings SHOULD explain concurrency guarantees where relevant.
 
-12.3 Comments MUST explain intent, constraints, or non-obvious reasoning. Comments that merely restate the code SHOULD be removed.
+12.3.1 Comments MUST explain intent, constraints or non-obvious reasoning.
+12.3.2 Comments that merely restate the code SHOULD be removed when they add no explanatory value.
 
-12.4 TODO/FIXME comments MUST include a tracking issue or an owner and a clear removal condition. Untracked permanent TODOs are prohibited.
+12.4.1 Every TODO/FIXME comment MUST include a tracking issue or an accountable owner.
+12.4.2 Every TODO/FIXME comment MUST include a clear removal condition; untracked permanent TODOs are prohibited.
 
-12.5 Examples in documentation MUST be executable or clearly labeled as illustrative. Documentation MUST be updated with behavior and API changes.
+12.5.1 Documentation examples MUST be executable or clearly labeled as illustrative.
+12.5.2 Documentation MUST be updated with behavior and API changes.
 
 ## 13. Dependencies, packaging, and reproducibility
 
@@ -430,19 +444,8 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 17.19 Suppressing failing tests or security findings merely to obtain a green pipeline is prohibited.
 17.20 Large unrelated refactors MUST NOT be bundled with a behavior change without a clear, documented reason.
 
-- Committing secrets, credentials, private keys, or real account data.
-- Bare `except:`, silently ignored exceptions, or unbounded retries.
-- Unjustified `Any`, broad type ignores, or disabled checks.
-- Wildcard imports in application code.
-- Import-time external I/O or application startup side effects.
-- Untrusted `pickle` deserialization, unsafe `eval`/`exec`, or shell interpolation.
-- Blocking calls inside an event loop.
-- Unmanaged background threads, tasks, or processes.
-- Naive datetimes crossing public boundaries.
-- Exact financial/tick comparisons based on binary float equality.
-- Tests that depend on live accounts or perform uncontrolled real-world actions.
-- Suppressing failing tests or security findings merely to obtain a green pipeline.
-- Large unrelated refactors bundled with a behavior change without a clear reason.
+17.21 Blocking calls inside an event loop are prohibited.
+17.22 Unmanaged background threads, tasks or processes are prohibited.
 
 ## 18. Exceptions and waivers
 
