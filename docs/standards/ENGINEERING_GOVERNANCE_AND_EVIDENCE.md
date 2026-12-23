@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.1.10  
+**Version:** 1.1.11  
 **Status:** Alignment review against Master Policy v1.3.26 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -114,7 +114,7 @@
 
 8.4 Screenshots alone SHOULD NOT replace machine-readable reports where the latter are available.
 
-8.5 Logs and artifacts MUST be redacted and retained according to sensitivity and retention policy.
+8.5 Governance logs and evidence artifacts MUST be classified by artifact type and linked to the applicable canonical Security redaction and retention controls; this clause governs application to governance records and does not create a parallel redaction or retention policy.
 
 ## 9. Canonical ownership map and non-overlap control
 
@@ -164,7 +164,7 @@ The following map assigns one canonical document owner for each specialist subje
 
 9.3.3 The traceability matrix MUST identify cross-domain relationships and prevent conflicting acceptance criteria.
 
-9.4.1 Overlap review MUST compare responsibility, inputs, outputs, state ownership, side effects and dependencies.
+9.4.1 Overlap review MUST compare responsibility, inputs, outputs, state ownership, side effects and dependencies; the separate comparison of canonical acceptance criteria and verification evidence is governed by §9.4.2 (GOV-071).
 
 9.4.2 Overlap review MUST compare acceptance criteria and evidence, not just filenames or headings.
 

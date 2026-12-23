@@ -1,11 +1,11 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.1.4  
+**Version:** 1.1.5  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current lexical screen and definition-level review against Matrix v1.3.168. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
+**Status:** Current lexical screen and definition-level review against Matrix v1.3.169. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Current Matrix reviewed:** v1.3.168, updated in the same controlled main-branch amendment as this review.  
+**Current Matrix reviewed:** v1.3.169, updated in the same controlled main-branch amendment as this review.  
 **Reviewed Matrix state:** 716 unique rows; 685 active rows `Not assessed`; 31 `Not applicable`; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
@@ -276,3 +276,11 @@ A focused review identified one genuinely superseded requirement, one previously
 - **ARCH-061 / ARCH-064:** ARCH-061 owns rejection of changes that introduce mixed responsibilities; ARCH-064 owns decomposition of an existing component that cannot be described by one concise responsibility statement.
 
 The Matrix contains 716 unique rows: 685 active `Not assessed` and 31 `Not applicable`. Source inventory is 807 modal-bearing clauses and 99 multi-modal clauses; all 807 have Matrix source references. The recomputed graph contains 379 edges, 50 components and 194 active candidate rows (378 within-standard edges and one cross-standard edge). The ARCH-017/ARCH-055 and ARCH-050/ARCH-077 edges were removed; ARCH-093 generated no candidate edge. The 50 component-table member lists contain exactly the same 194 active IDs as the reproduced graph. This closes the lexical reconciliation for this amendment only; semantic review outside the candidate set and implementation evidence remain open.
+
+
+## 18. Governance evidence and overlap-review boundaries (2026-12-24)
+
+- **GOV-021 / GOV-071:** GOV-021 owns comparison of responsibility, inputs, outputs, state ownership, side effects and dependencies. GOV-071 separately owns the side-by-side comparison of canonical acceptance criteria and verification evidence. The two records now have explicit cross-references and non-overlapping acceptance criteria.
+- **GOV-063 / Security controls:** GOV-063 owns the governance process that classifies governance logs and evidence artifacts and links each artifact type to its canonical Security controls. Log redaction/retention remains owned by SEC-018/SEC-068; non-log evidence redaction/retention remains owned by SEC-044/SEC-045. GOV-063 does not create a parallel security policy or duplicate those controls.
+
+No requirement ID, normative class or status changed. The Matrix remains 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). Source inventory remains 807 modal-bearing clauses and 99 multi-modal clauses, all mapped. The lexical screen remains 379 edges, 50 components and 194 active candidate rows; no component-table change was required. Implementation evidence and independent acceptance remain open.
