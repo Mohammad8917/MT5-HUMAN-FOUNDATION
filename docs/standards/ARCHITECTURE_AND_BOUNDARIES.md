@@ -1,7 +1,7 @@
 # Architecture and Boundaries Standard
 
 **Document ID:** MT5HF-STD-ARCH-001  
-**Version:** 1.1.12  
+**Version:** 1.1.13  
 **Status:** Alignment review against Master Policy v1.3.26 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -70,7 +70,7 @@ This standard governs software structure, module boundaries, dependency directio
 
 3.2.7 A change that introduces mixed responsibilities in a class, function, method, service, or adapter MUST be rejected.
 
-3.2.8 A change that duplicates authoritative logic in a class, function, method, service, or adapter MUST be rejected.
+3.2.8 A change that duplicates authoritative logic in a class, function, method, service, or adapter MUST be rejected. Authoritative component ownership for the affected responsibility is governed by §11.1 (ARCH-021).
 
 3.2.9 A change that creates ambiguous ownership for a class, function, method, service, or adapter MUST be rejected.
 
@@ -202,7 +202,7 @@ Exclusive ownership, duplicate authoritative logic, shared-library boundaries, a
 
 ## 11. Exclusive ownership and overlap prevention
 
-11.1 Each business capability, rule, lifecycle, transformation and decision MUST have one authoritative component owner. Two components MUST NOT independently implement or maintain the same rule; authoritative state-store/value ownership is governed by §7.1 (ARCH-008).
+11.1 Each business capability, rule, lifecycle, transformation and decision MUST have one authoritative component owner. Two components MUST NOT independently implement or maintain the same rule; authoritative state-store/value ownership is governed by §7.1 (ARCH-008). The change-rejection gate for duplicate authoritative logic is governed by §3.2.8 (ARCH-062).
 
 11.2.1 A component MUST NOT absorb a neighboring component's responsibility merely because it can technically access the relevant data or dependency.
 
