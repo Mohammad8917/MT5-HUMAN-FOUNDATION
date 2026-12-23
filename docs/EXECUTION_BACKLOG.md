@@ -1,8 +1,8 @@
 # Controlled Execution Backlog
 
 **Register ID:** MT5HF-OPS-BACKLOG-001  
-**Version:** 1.3.16  
-**Status:** Active operational register — baseline refreshed from `main` at `855bb2ed6a1c4f0834ca87ad448af245f118d343` (2026-12-23; Matrix v1.3.96 last read back at `06b39601ebdafa21c8d8638872515b82b75574a6`).  
+**Version:** 1.3.17  
+**Status:** Active operational register — baseline refreshed from `main` at `36d1b2ea66c27e4beb4b41ac2fa5730784359cb0` (2026-12-23; Matrix v1.3.96 last read back at `06b39601ebdafa21c8d8638872515b82b75574a6`).  
 **Accountable owner:** Repository/Project Owner. A named delivery owner MUST be recorded before an item enters `IN_PROGRESS`.  
 **Authority boundary:** This file schedules and tracks remediation work. It is not a requirements register, compliance register, waiver register, or substitute for the Governance Standard. Requirement IDs, compliance status and evidence remain canonical in `docs/standards/REQUIREMENTS_TRACEABILITY.md`; process and approval authority remain in `docs/standards/ENGINEERING_GOVERNANCE_AND_EVIDENCE.md`.
 
@@ -65,7 +65,7 @@ The order below is based on the live `main` baseline above and repository config
 - At the v1.3.19 comparison baseline, the eight specialist standards' status headers stated alignment with Master v1.3.17. The subsequent repository state had advanced those headers to v1.3.19, but that wording did not prove semantic alignment with the current Master v1.3.25.
 - Targeted current-content checks confirmed these concrete control relationships: Delivery §§2.1–2.5 own publication and CI-matrix maintenance for the CPython support range; Delivery §§3.1.5.1–3.1.5.2 separate CI enforcement of executable-line and branch coverage; Testing §§6.1.1.1–6.1.1.2 define the independent thresholds, §§6.1.2–6.1.6 define source scope and exclusion controls, and §§6.2.1.2–6.2.1.3 plus §§6.2.3–6.2.6 define configuration, inventory and exact-commit evidence; Security §3.2 owns the source-control secret prohibition, while §3.3 is explicitly a non-normative cross-reference; Governance §§3.1, 3.4 and 9.1–9.6 define canonical traceability, atomic IDs, unique ownership and overlap review; Architecture §11 points to the ownership/overlap controls in Master §23.
 - These checks establish that several high-risk requirements have corresponding specialist controls and avoid duplicating the secret prohibition or the coverage thresholds. They do NOT establish full semantic alignment across all clauses. The Performance, Quality/Typing and Reliability domains still require complete clause-level mapping against every Master change, and the other domains still require complete negative checks for missing, weakened, duplicated or contradictory acceptance criteria.
-- The eight specialist headers were changed to say alignment review against v1.3.25 is pending. This is an honest status correction only; no specialist content was changed in that header-only batch. Do not mark the standards aligned or approved until the remaining clause-level review and owner acceptance are recorded.
+- The eight specialist headers were changed to say alignment review against v1.3.25 is pending. This is an honest status correction only; no specialist content was changed in that header-only batch. Do not mark the standards aligned or approved until the remaining clause-level review and owner acceptance are recorded. A subsequent Quality and Typing Standard cleanup (v1.0.14, commit `36d1b2ea66c27e4beb4b41ac2fa5730784359cb0`) removed two orphaned duplicate evidence-list fragments (`3. CI output...` and `4. Suppression/ignore inventory...`) after confirming their canonical requirements remain in §§8.3–8.4. No acceptance criterion or Matrix ID was removed or weakened; read-back confirmed both canonical clauses remain and both duplicate fragments are absent.
 
 ### Current checkpoint (2026-12-23)
 
