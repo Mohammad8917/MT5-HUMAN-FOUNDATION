@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.1.6  
+**Version:** 1.1.7  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current lexical screen and definition-level review against Matrix v1.3.169. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -288,3 +288,16 @@ The Matrix contains 716 unique rows: 685 active `Not assessed` and 31 `Not appli
 - **GOV-063 / Security controls:** GOV-063 owns the governance process that classifies governance logs and evidence artifacts and links each artifact type to its canonical Security controls. Log redaction/retention remains owned by SEC-018/SEC-068; non-log evidence redaction/retention remains owned by SEC-044/SEC-045. GOV-063 does not create a parallel security policy or duplicate those controls.
 
 No requirement ID, normative class or status changed. The Matrix remains 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). Source inventory remains 807 modal-bearing clauses and 99 multi-modal clauses, all mapped. The lexical screen remains 379 edges, 50 components and 194 active candidate rows; no component-table change was required. Implementation evidence and independent acceptance remain open.
+
+
+## 19. Quality and typing responsibility-boundary review (2026-12-24)
+
+The current Quality/Typing controls were checked against their canonical clauses and the adjacent Delivery/Governance controls. The following distinctions are intentional and are not duplicate acceptance criteria:
+
+- **Mypy configuration versus execution:** QUAL-053 owns `strict = true`; QUAL-054 owns complete maintained-source scope; QUAL-055 owns Python target; QUAL-056 owns import discovery; QUAL-057 owns per-module exceptions; QUAL-058 prohibits global strictness weakening; QUAL-131 identifies Mypy as the canonical checker. DEL-045 alone owns CI execution of the strict check. QUAL-059 remains a historical `Not applicable` record superseded by DEL-045.
+- **Public API annotations:** QUAL-060 owns parameter annotations; QUAL-061 owns return annotations. These are separate contract surfaces.
+- **Suppressions:** QUAL-120 owns narrow scope; QUAL-121 owns written justification; QUAL-122 owns review; QUAL-123 owns removal condition/review trigger; QUAL-133 owns prior approval for file-wide/project-wide ignores. QUAL-103 owns the acceptance-evidence inventory, while QUAL-042 owns the CI gate that rejects invalid suppressions or disabled mandatory checks. These are policy, approval, evidence and enforcement layers, not repeated suppression rules.
+- **Complexity:** QUAL-093/094 are Recommended measurement practices; QUAL-129 is the Mandatory focused-review trigger when concrete complexity signals appear; QUAL-130 is the Recommended automation of thresholds. Automated metrics remain review inputs, not a substitute for engineering judgment.
+- **Tool exclusions:** QUAL-105 owns explicit, justified, owner-assigned and reviewed Ruff exclusions; it does not duplicate suppression scope or the general CI gate.
+
+No Matrix row, ID, normative class or status changed in this review. The current Matrix remains v1.3.169 with 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The 379-edge/50-component/194-row lexical reconciliation remains unchanged. This review is a definition-level boundary check; all affected requirements remain unassessed until implementation evidence is produced.
