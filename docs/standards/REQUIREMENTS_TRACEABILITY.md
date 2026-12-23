@@ -1,7 +1,7 @@
 # Engineering Requirements Traceability Matrix
 
 **Document ID:** MT5HF-REG-001  
-**Version:** 1.3.49  
+**Version:** 1.3.50  
 **Status:** Alignment revision against Master Policy v1.3.5 — implementation evidence not yet assessed  
 **Authority:** Sole canonical register for requirement IDs, source mappings, applicability, accountable requirement owners, normative classifications, enforcement classes, compliance statuses, verification controls and evidence references under Master Policy §§22–24 and Governance §§2–3, 9. Governance owns the process and approval decisions, not a parallel copy of these records.
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
@@ -12,7 +12,7 @@
 
 This register is the single source of truth for all normative requirement IDs, canonical source clauses, normative classifications, acceptance criteria, enforcement classifications, statuses, and evidence references. It MUST represent Mandatory (MUST/MUST NOT), Recommended (SHOULD/SHOULD NOT), and Optional (MAY) obligations without changing their normative force. Governance defines how these records are approved and audited but MUST NOT maintain a competing requirement or status register. This register is a control record, not proof of implementation or compliance.
 
-**Current row-status snapshot:** 546 unique rows: 539 `Not assessed` and 7 `Not applicable`. There are no rows marked `Compliant` or `Waived` in this snapshot. The existence of a policy clause or this register does not prove implementation, CI execution, runtime behavior or GitHub protection. These counts are a register-state summary only; they are not a compliance percentage or implementation proof.
+**Current row-status snapshot:** 651 unique rows: 627 `Not assessed` and 24 `Not applicable`. There are no rows marked `Compliant` or `Waived` in this snapshot. The existence of a policy clause or this register does not prove implementation, CI execution, runtime behavior or GitHub protection. These counts are a register-state summary only; they are not a compliance percentage or implementation proof.
 
 The current rows are provisional mappings; any row marked Family — decomposition pending is not an atomic requirement and cannot support an implementation-readiness or full-compliance claim.
 
