@@ -1,7 +1,7 @@
 # Engineering Requirements Traceability Matrix
 
 **Document ID:** MT5HF-REG-001  
-**Version:** 1.3.74  
+**Version:** 1.3.75  
 **Status:** Alignment revision against Master Policy v1.3.19 — implementation evidence not yet assessed  
 **Authority:** Sole canonical register for requirement IDs, source mappings, applicability, accountable requirement owners, normative classifications, enforcement classes, compliance statuses, verification controls and evidence references under Master Policy §§22–24 and Governance §§2–3, 9. Governance owns the process and approval decisions, not a parallel copy of these records.
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
@@ -719,8 +719,8 @@ All 677 current rows are classified Atomic; no Family rows remain. This is a row
 
 
 
-| GOV-108 | Master §1.3.2 (second obligation: legacy exceptions are not precedent) | Legacy exceptions and proposed new-code deviations | Mandatory | Atomic | Repository/Project Owner (acting Governance and Compliance Evidence Domain Owner until delegated) | A legacy exception is never used as precedent or justification for new code; any new deviation requires its own current, scoped approval | Review-enforced; Evidence-only | Exception-register review and code-change traceability to a current approval | Not yet recorded | Not assessed | Not yet verified | Every new deviation, waiver or legacy-exception reuse |
-| GOV-107 | Master §1.1.3 (canonical) | Normative wording across the Master Policy and specialist standards | Mandatory | Atomic | Repository/Project Owner (acting Governance and Compliance Evidence Domain Owner until delegated) | The document owner corrects identified unmodalized imperative wording during the next controlled revision | Review-enforced; Evidence-only | Normative-language audit findings linked to a controlled revision and source-text diff | Not yet recorded | Not assessed | Not yet verified | Every normative-language audit and next controlled standards revision |
+| MT5HF-GOV-107 | Master §1.1.3 (canonical) | Normative wording across the Master Policy and specialist standards | Mandatory | Atomic | Repository/Project Owner (acting Governance and Compliance Evidence Domain Owner until delegated) | The document owner corrects identified unmodalized imperative wording during the next controlled revision | Review-enforced; Evidence-only | Normative-language audit findings linked to a controlled revision and source-text diff | Not yet recorded | Not assessed | Not yet verified | Every normative-language audit and next controlled standards revision |
+| MT5HF-GOV-108 | Master §1.3.2 (second obligation: legacy exceptions are not precedent) | Legacy exceptions and proposed new-code deviations | Mandatory | Atomic | Repository/Project Owner (acting Governance and Compliance Evidence Domain Owner until delegated) | A legacy exception is never used as precedent or justification for new code; any new deviation requires its own current, scoped approval | Review-enforced; Evidence-only | Exception-register review and code-change traceability to a current approval | Not yet recorded | Not assessed | Not yet verified | Every new deviation, waiver or legacy-exception reuse |
 ## 3. Required evidence record
 
 For every requirement row, record applicability and rationale, exactly one accountable owner, normative class, exact enforcement enum value(s), control owner, verification method, evidence reference/location, last verified date and next review trigger. Family-level rows MUST remain `NOT ASSESSED` until each independently testable obligation has been decomposed into an atomic requirement with its own stable ID, owner, acceptance criterion and verification control.
