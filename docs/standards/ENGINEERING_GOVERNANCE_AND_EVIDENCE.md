@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.1.2  
+**Version:** 1.1.3  
 **Status:** Revision updated for alignment with Master Policy v1.3.17; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
@@ -14,17 +14,17 @@
 
 1.2 The project MUST distinguish policy authority from technical enforcement.
 
-1.3 A written requirement is not technically enforced merely because it exists in a document.
+1.3 A written requirement MUST NOT be treated as technically enforced merely because it exists in a document.
 
-1.4 A CI workflow is not a required gate unless effective repository settings require it.
+1.4 A CI workflow MUST NOT be treated as a required gate unless effective repository settings require it.
 
-1.5 A passing test does not prove requirements that the test does not exercise.
+1.5 A passing test MUST NOT be represented as proof of requirements that the test does not exercise.
 
 1.6 The Master Policy and specialist standards MUST be read together.
 
-1.7 The Master Policy prevails only for Python-coding requirements and repository-wide principles explicitly within its scope.
+1.7 The Master Policy MUST be treated as prevailing only for Python-coding requirements and repository-wide principles explicitly within its scope.
 
-1.8 The designated specialist standard remains the canonical authority for detailed requirements in its domain.
+1.8 The designated specialist standard MUST remain the canonical authority for detailed requirements in its domain.
 
 1.9 A true conflict MUST be recorded and resolved through Governance before implementation; neither document may silently override or weaken the other.
 
@@ -42,7 +42,7 @@
 
 2.2 The register MUST store multiple applicable classes as a semicolon-delimited set of exact enum values.
 
-2.3 `Review`, `Governance`, `Manual` and other aliases are invalid values. Governance is an ownership/process domain, not an enforcement class.
+2.3 The values `Review`, `Governance`, `Manual` and other aliases MUST be rejected. Governance MUST be treated as an ownership/process domain, not an enforcement class.
 
 2.4 A requirement without a verified enforcement mechanism MUST be reported as not technically enforced.
 
@@ -66,7 +66,7 @@
 
 4.3 Policy amendments MUST identify clauses, compatibility impact, migration, affected standards and enforcement changes.
 
-4.4 The previous accepted policy remains authoritative until an amendment is approved and merged.
+4.4 The previously accepted policy MUST remain authoritative until an amendment is approved and merged.
 
 4.5 Policy history MUST remain auditable.
 
@@ -76,7 +76,7 @@
 
 5.2 A waiver MUST include rationale, risk, compensating controls, evidence and expiry.
 
-5.3 An expired waiver automatically becomes non-compliance.
+5.3 An expired waiver MUST automatically become non-compliance.
 
 5.4 A waiver MUST NOT silently become a permanent design decision.
 
@@ -174,7 +174,7 @@ The following map assigns one canonical document owner for each specialist subje
 
 9.5.3 The non-canonical duplicate MUST be deprecated.
 
-9.5.4 Cross-links or renaming alone do not resolve duplicate responsibility.
+9.5.4 Cross-links or renaming alone MUST NOT be treated as resolving duplicate responsibility.
 
 9.6.1 The ownership map and traceability matrix MUST be updated in the same change as any change to document scope, requirement ownership or responsibility boundaries.
 
@@ -192,7 +192,7 @@ The following map assigns one canonical document owner for each specialist subje
 
 11.3 The next dependent stage MUST NOT start while a blocking defect, unresolved ownership conflict, unapproved scope change, failed mandatory check, missing required evidence, or unassessed critical risk remains. The item MUST be marked BLOCKED, its impact recorded, and work limited to safe diagnosis or remediation until the exit criteria are met.
 
-11.4 "100% controlled" means 100% of in-scope mandatory requirements are individually accounted for and have a verified status; it does NOT mean claiming zero risk or guaranteeing perfection. No aggregate percentage may conceal a missing, failed, waived, or Not assessed blocking requirement. Any waiver must follow Section 5 and remain visible in the evidence register.
+11.4 "100% controlled" means 100% of in-scope mandatory requirements are individually accounted for and have a verified status; it does NOT mean claiming zero risk or guaranteeing perfection. No aggregate percentage may conceal a missing, failed, waived, or Not assessed blocking requirement. Any waiver MUST follow Section 5 and remain visible in the evidence register.
 
 11.5 The accountable work owner MUST keep the repository/project owner informed of material blockers, failed gates, scope changes, security or data-integrity risks, overdue actions, and any attempt to bypass required controls. Notification MUST be timely, explicit, and recorded in the relevant issue, pull request, audit record, or approved project channel. Silence MUST NOT be treated as approval.
 
