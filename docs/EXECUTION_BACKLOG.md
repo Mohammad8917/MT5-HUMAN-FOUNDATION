@@ -1,8 +1,8 @@
 # Controlled Execution Backlog
 
 **Register ID:** MT5HF-OPS-BACKLOG-001  
-**Version:** 1.3.91  
-**Status:** Active operational register — latest Matrix snapshot: v1.3.158 in the controlled main amendment dated 2026-12-24. The current lexical overlap review v1.0.3 reproduces 381 candidate edges and 52 components; the five new Python prerelease/deprecation controls produce no lexical candidate edges. Source inventory: 810 modal-bearing clauses and 98 multi-modal clauses. Full semantic review, implementation evidence and independent acceptance remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.  
+**Version:** 1.3.92  
+**Status:** Active operational register — latest Matrix snapshot: v1.3.159 in the controlled main amendment dated 2026-12-24. The current lexical overlap review v1.0.4 reproduces 381 candidate edges and 52 components; the Python prerelease/deprecation controls were also reviewed semantically within their explicitly listed scope. Source inventory: 810 modal-bearing clauses and 99 multi-modal clauses. Full semantic review, implementation evidence and independent acceptance remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.  
 **Accountable owner:** Repository/Project Owner. A named delivery owner MUST be recorded before an item enters `IN_PROGRESS`.  
 **Authority boundary:** This file schedules and tracks remediation work. It is not a requirements register, compliance register, waiver register, or substitute for the Governance Standard. Requirement IDs, compliance status and evidence remain canonical in `docs/standards/REQUIREMENTS_TRACEABILITY.md`; process and approval authority remain in `docs/standards/ENGINEERING_GOVERNANCE_AND_EVIDENCE.md`.
 
@@ -63,7 +63,7 @@ The order below is based on the live `main` baseline above and repository config
 - The current public uv support policy lists Tier 1 CPython support through 3.15, not 3.16: https://docs.astral.sh/uv/reference/policies/python/
 - Ruff's current compatibility FAQ explicitly lists Python 3.15, but does not establish 3.16 compatibility: https://docs.astral.sh/ruff/faq/
 - Mypy 2.5.0 was released on 2026-12-16; its published release notes do not establish complete Python 3.16 compatibility: https://mypy.readthedocs.io/en/stable/changelog.html
-- Therefore Python 3.16 development-prerelease compatibility remains **unverified**, not supported or rejected. The new Delivery controls require an early-warning job and explicit per-gate outcomes; no tool or dependency incompatibility may be silently skipped.
+- Therefore Python 3.16 development-prerelease compatibility remains **unverified**, not supported or rejected. The controlled Delivery amendment requires the early-warning job to run on relevant pull requests and at least weekly. Every applicable mandatory gate must pass against the exact interpreter/build before full development compatibility can be claimed; a failed gate yields a failed result and an unsupported gate yields an unverified/unsupported result. This does not replace stable-version support evidence.
 - The pre-amendment main tree at 3238eda9c6c82854b870b43ea390852d95628808 contained Markdown documentation only: no maintained Python source, pyproject.toml, dependency lockfile or GitHub Actions workflow. Consequently, this WB-001 documentation/traceability amendment cannot establish runtime behavior, package installation, Ruff/Mypy execution, test results or CI success. Those executable delivery artifacts remain within queued WB-003 and MUST NOT be started while WB-001 remains active.
 
 

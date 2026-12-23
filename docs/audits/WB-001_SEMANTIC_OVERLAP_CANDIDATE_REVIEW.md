@@ -1,11 +1,11 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.0.3  
+**Version:** 1.0.4  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current lexical screen and definition-level review against Matrix v1.3.158. The 52 lexical candidate components were reproduced; five newly introduced requirement IDs were compared against all 685 active rows and generated no candidate edges. This report does **not** close semantic-overlap review outside those candidates, implementation evidence or independent acceptance.  
+**Status:** Current lexical screen and definition-level review against Matrix v1.3.159. The 52 lexical candidate components were reproduced; the five Python prerelease/deprecation controls were compared against all 685 active rows. The revised DEL-058/DEL-059 acceptance criteria were re-screened and generated no new candidate edges. This report does **not** close semantic-overlap review outside those candidates, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Current Matrix reviewed:** v1.3.158, updated in the same controlled main-branch amendment as this review.  
+**Current Matrix reviewed:** v1.3.159, updated in the same controlled main-branch amendment as this review.  
 **Reviewed Matrix state:** 714 unique rows; 685 active rows `Not assessed`; 29 `Not applicable`; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
@@ -109,7 +109,7 @@ This section records a later, controlled source-clause alignment amendment. It d
 - No implementation, test execution, CI run, runtime behavior or repository-protection compliance is established by this document amendment. WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
 
 
-## 6. Current controlled review — Matrix v1.3.158 (2026-12-24)
+## 6. Current controlled review — Matrix v1.3.159 (2026-12-24)
 
 This checkpoint extends the same reproducible lexical screen to all 685 active rows in Matrix v1.3.158. The five new requirement IDs generated no candidate edges; the prior 381 edges, 52 connected components, 380 within-standard edges and one cross-standard edge remain unchanged. No exact normalized acceptance-criterion duplicate was introduced.
 
@@ -121,3 +121,18 @@ Definition-level responsibility review of the five new controls:
 - TEST-089 owns the warning-as-error behavior of test execution. TEST-090 separately owns the narrowness and auditability of warning filters. Neither duplicates test determinism, fixture policy, or Governance's formal waiver process.
 
 These are definition-level dispositions for the five new controls, not proof of implementation or a complete semantic audit of all requirements. The new rows remain `Not assessed`. The complete Governance §§9.2–9.6 review, implementation evidence, independent review and Repository/Project Owner acceptance remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+
+## 7. Focused semantic review — Python compatibility and deprecation controls (2026-12-24)
+
+**Review scope:** PY-002, PY-006–PY-033; DEL-004, DEL-019–DEL-024, DEL-031, DEL-042, DEL-058–DEL-059; QUAL-120–QUAL-121, QUAL-132; TEST-089–TEST-090. The review compared responsibility, inputs, outputs, state ownership, side effects, dependencies, acceptance criteria and required evidence.
+
+- **Stable CPython support:** PY-007 owns adoption of the latest stable release; PY-012–PY-021 own the distinct compatibility-review dimensions and release-adoption actions; PY-022–PY-025 own minimum-version/EOL preservation; PY-026–PY-027 prevent local weakening of the non-waivable floor/latest-stable obligation; PY-028–PY-033 own minimum-version language, standard-library, typing, dependency and compatibility-boundary constraints.
+- **Stable CI matrix and claims:** DEL-004 owns execution across the declared stable interpreter/OS/dependency matrix; DEL-019 owns publication of the approved range; DEL-020 owns updating the CI matrix after support approval; DEL-021 owns the evidence threshold before a combination is called supported; DEL-023 owns runtime classification. These do not duplicate stable-version policy ownership in the PY requirements.
+- **Development prerelease:** DEL-024 classifies prerelease execution as early-warning and prevents it replacing stable-support evidence. DEL-058 owns the existence and triggers of the latest-development-interpreter job. DEL-059 owns per-gate/per-combination outcomes and the rule that no full development-compatibility result may be claimed unless every applicable mandatory gate passes on the exact build. These responsibilities are distinct from the stable matrix and stable-support approval.
+- **Deprecated APIs and project-owned API lifecycle:** QUAL-132 prohibits maintained code from invoking externally deprecated standard-library or locked-dependency APIs. DEL-031 and DEL-042 govern deprecation periods and migration information for project-owned public APIs. PY-014 owns the broader standard-library compatibility-review dimension. Their targets, triggers and evidence are distinct.
+- **Warnings and suppressions:** TEST-089 owns the test-runner treatment of DeprecationWarning/PendingDeprecationWarning. TEST-090 owns narrow, attributable warning-filter exceptions. QUAL-120/QUAL-121 govern type-check/lint suppressions, not runtime warning filters. No second owner or duplicate acceptance criterion was identified in this scoped review.
+
+The revised lexical screen still yields 381 candidate edges and 52 connected components (380 within-standard; one cross-standard). No new edge was introduced by the revised DEL-058/DEL-059 criteria, and no exact normalized acceptance-criterion duplicate was found. This supports the stated non-overlap disposition **within this named scope only**; it does not close semantic review of all 685 active requirements.
+
+**Compatibility-status boundary:** A successful development-prerelease job may establish a validated development-compatibility result for that exact interpreter/build and tested matrix. It does not convert an alpha/beta/RC into a production-supported stable release and does not replace the stable evidence required by DEL-024 and Master §3. The current Python 3.16 development target remains unverified until the complete required gates actually pass. A failed gate yields a failed result; an unsupported gate yields an unverified/unsupported result. Neither permits a full-support claim.
