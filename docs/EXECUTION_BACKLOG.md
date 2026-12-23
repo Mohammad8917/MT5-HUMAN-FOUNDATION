@@ -1,7 +1,7 @@
 # Controlled Execution Backlog
 
 **Register ID:** MT5HF-OPS-BACKLOG-001  
-**Version:** 1.3.75  
+**Version:** 1.3.76  
 **Status:** Active operational register — latest verified Matrix snapshot: v1.3.146 at commit `2e50b3379cfcc53c2aa162185faea76db187b7fe` (2026-12-23). WB-001 is `IN_PROGRESS` while semantic review, ownership/alignment analysis and evidence closure remain active; independent acceptance is a later exit gate. WB-002 and WB-003 remain `QUEUED`.  
 **Accountable owner:** Repository/Project Owner. A named delivery owner MUST be recorded before an item enters `IN_PROGRESS`.  
 **Authority boundary:** This file schedules and tracks remediation work. It is not a requirements register, compliance register, waiver register, or substitute for the Governance Standard. Requirement IDs, compliance status and evidence remain canonical in `docs/standards/REQUIREMENTS_TRACEABILITY.md`; process and approval authority remain in `docs/standards/ENGINEERING_GOVERNANCE_AND_EVIDENCE.md`.
