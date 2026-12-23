@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.0.8  
+**Version:** 1.0.9  
 **Status:** Revision updated for alignment with Master Policy v1.3.9; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
@@ -124,7 +124,11 @@
 - **Requirement Owner:** accountable for the interpretation, implementation path, and evidence of one requirement. Each requirement has exactly one accountable owner recorded in the traceability register.
 - **Independent Approver:** reviews a decision when independence is required, especially a waiver or exception affecting the approver's own work. A person MUST NOT solely approve their own exception.
 
-Roles MAY be held by the same person where no independence rule is violated. Accountability MUST remain explicit; role overlap MUST NOT create shared or ambiguous canonical ownership. Until a specialist domain owner is explicitly delegated and recorded, the Repository/Project Owner remains the single accountable acting owner for requirements in that domain. A domain-role label in the traceability register MUST resolve to this acting owner unless a named delegation is recorded here.
+9.0.1 The same person MAY hold multiple governance roles where no applicable independence rule is violated.
+9.0.2 Accountability for each governance role MUST remain explicit.
+9.0.3 Role overlap MUST NOT create shared or ambiguous canonical ownership.
+9.0.4 Until a specialist domain owner is explicitly delegated and recorded, the Repository/Project Owner MUST remain the single accountable acting owner for requirements in that domain.
+9.0.5 Every domain-role label in the traceability register MUST resolve to the acting owner unless a named delegation is recorded in this Governance standard.
 
 The following map assigns one canonical document owner for each specialist subject. The master policy governs Python coding and the repository-wide principles expressly stated in it; specialist standards retain authority for detailed acceptance criteria within their assigned scope. The traceability register owns requirement/evidence records, while this Governance standard owns the process and decision rights.
 
