@@ -1,7 +1,7 @@
 # Dependency, Build, Release and CI Standard
 
 **Document ID:** MT5HF-STD-DEL-001  
-**Version:** 1.0.20  
+**Version:** 1.0.21  
 **Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -85,6 +85,8 @@
 
 4.3 **Non-normative summary:** Release artifacts use verifiable provenance/attestation and a software bill of materials. Provenance/attestation is governed by §4.3.1; SBOM content and publication are governed by Security and Supply Chain Standard §6.4. This summary creates no separate acceptance criterion.
 4.3.1 Release artifacts SHOULD include verifiable provenance/attestation that binds each artifact to its exact source commit and build environment.
+
+Non-normative clarification: This recommendation is distinct from the MUST-level artifact traceability requirement in §6.2. A release record identifying the exact source commit and build environment satisfies §6.2 but does not, by itself, satisfy the verifiable provenance/attestation recommendation in §4.3.1.
 4.3.2 **Non-normative security cross-reference:** SBOM content and publication are governed by Security and Supply Chain Standard §6.4; this clause creates no separate SBOM acceptance criterion.
 
 4.4 Generated files MUST be distinguishable from maintained source and reproducible from declared source inputs.
