@@ -1,8 +1,8 @@
 # Dependency, Build, Release and CI Standard
 
 **Document ID:** MT5HF-STD-DEL-001  
-**Version:** 1.0.22  
-**Status:** Alignment review against Master Policy v1.3.26 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
+**Version:** 1.0.23  
+**Status:** Alignment review against Master Policy v1.3.27 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
@@ -47,7 +47,11 @@
 
 2.6 The project MUST distinguish supported, experimental, unsupported and end-of-life runtimes.
 
-2.7 Prerelease interpreter testing MAY be used as an early-warning job but MUST NOT replace stable-version evidence.
+2.7.1 Prerelease interpreter jobs MUST be treated only as early-warning jobs and MUST NOT replace stable-version support evidence.
+
+2.7.2 The project MUST maintain a CI early-warning job for the latest available CPython development prerelease (alpha, beta or release candidate), falling back to a build from the CPython `main` branch when no prerelease artifact is available.
+
+2.7.3 The development-interpreter job MUST attempt the complete applicable mandatory CI gate set defined in §3 and the canonical toolchain defined by Master §14. Any check that cannot execute because a tool, dependency or platform lacks prerelease support MUST be recorded as an unsupported sub-gate with evidence and MUST NOT be silently skipped.
 
 ## 3. CI quality gates
 

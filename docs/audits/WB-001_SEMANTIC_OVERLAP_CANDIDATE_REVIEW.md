@@ -1,18 +1,18 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.0.2  
+**Version:** 1.0.3  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current lexical screen and definition-level review against Matrix v1.3.157. The 52 lexical candidate components were reproduced; this report does **not** close semantic-overlap review outside those candidates, implementation evidence or independent acceptance.  
+**Status:** Current lexical screen and definition-level review against Matrix v1.3.158. The 52 lexical candidate components were reproduced; five newly introduced requirement IDs were compared against all 685 active rows and generated no candidate edges. This report does **not** close semantic-overlap review outside those candidates, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Current Matrix reviewed:** v1.3.157, blob SHA `2179487529a8d619223d319bd31548ba1c1ec556`, at commit `494b62dd90508c10e27a068535c5061f10841350`  
-**Reviewed Matrix state:** 709 unique rows; 680 active rows `Not assessed`; 29 `Not applicable`; no `Compliant` or `Waived` rows.
+**Current Matrix reviewed:** v1.3.158, updated in the same controlled main-branch amendment as this review.  
+**Reviewed Matrix state:** 714 unique rows; 685 active rows `Not assessed`; 29 `Not applicable`; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
 
-The screen compared all pairs of the 679 active Matrix rows. For each row it used the lowercase concatenation of `Scope + Acceptance Criterion`, removed backtick-delimited spans and punctuation, tokenized the remaining text, and discarded tokens of length two or fewer. A pair was flagged when combined Jaccard similarity was at least 0.45 or criterion-only Jaccard similarity was at least 0.55. A connected component is a graph component formed by the flagged pair edges.
+The screen compared all pairs of the 685 active Matrix rows. For each row it used the lowercase concatenation of `Scope + Acceptance Criterion`, removed backtick-delimited spans and punctuation, tokenized the remaining text, and discarded tokens of length two or fewer. A pair was flagged when combined Jaccard similarity was at least 0.45 or criterion-only Jaccard similarity was at least 0.55. A connected component is a graph component formed by the flagged pair edges.
 
-**Reproduced current result:** 381 candidate edges; 52 connected components; 51 components contain rows from one canonical standard and one component crosses standards. The edge split is 380 within-standard and one cross-standard. The candidate components contain 198 unique active rows. Exact acceptance-criterion duplicates after case/whitespace normalization: zero. Master §22.2 is the primary source for GOV-033, GOV-080 and GOV-081; these rows cover distinct propositions (joint reading, policy precedence and specialist-domain authority) with separate acceptance criteria. GOV-065 and GOV-066 now have distinct primary sources (§23.3.1 and §22.5 respectively).
+**Reproduced current result:** 381 candidate edges; 52 connected components; 51 components contain rows from one canonical standard and one component crosses standards. The edge split is 380 within-standard and one cross-standard. The candidate components contain 198 unique active rows. Exact acceptance-criterion duplicates after case/whitespace normalization: zero. The five new IDs (DEL-058, DEL-059, QUAL-132, TEST-089 and TEST-090) produced zero lexical candidate edges against the existing and newly added active rows. Master §22.2 is the primary source for GOV-033, GOV-080 and GOV-081; these rows cover distinct propositions (joint reading, policy precedence and specialist-domain authority) with separate acceptance criteria. GOV-065 and GOV-066 now have distinct primary sources (§23.3.1 and §22.5 respectively).
 
 The sole cross-standard candidate is `DEL-045 / QUAL-054`: Delivery owns strict Mypy CI execution; Quality owns Mypy configuration and the complete maintained-Python source scope. Their responsibility, acceptance criteria and verification outputs are distinct.
 
@@ -89,7 +89,7 @@ The following ambiguities were clarified in canonical standards and correspondin
 
 This review establishes **definition-level dispositions for the 52 lexical candidate components only**. It does not prove that no semantic overlap exists outside those components, does not replace a full transitive dependency/ownership analysis, and does not validate runtime state, side effects or actual imports. No Python implementation, test suite, dependency graph or CI workflow exists in the reviewed repository snapshot to provide implementation-level evidence.
 
-All 680 active Matrix requirements remain `Not assessed`. The full Governance §§9.2–9.6 review must still verify responsibility, inputs, outputs, state ownership, side effects, dependencies, acceptance criteria, evidence and transitive overlap across the complete requirement set. Independent acceptance and Repository/Project Owner approval remain separate WB-001 exit gates. WB-002 and WB-003 remain queued.
+All 685 active Matrix requirements remain `Not assessed`. The full Governance §§9.2–9.6 review must still verify responsibility, inputs, outputs, state ownership, side effects, dependencies, acceptance criteria, evidence and transitive overlap across the complete requirement set. Independent acceptance and Repository/Project Owner approval remain separate WB-001 exit gates. WB-002 and WB-003 remain queued.
 
 
 ## 5. Subsequent canonical-source remediation checkpoint
@@ -107,3 +107,17 @@ This section records a later, controlled source-clause alignment amendment. It d
 - Matrix v1.3.154 retains 708 requirement IDs: 620 Mandatory, 86 Recommended and 2 Optional; 679 active rows remain Not assessed and 29 remain Not applicable. No row was added or deleted. No requirement was marked Compliant or Waived.
 - The updated source inventory contains 805 modal-bearing numbered clauses and 96 multi-modal clauses across the nine normative source documents. The complete source-field reconciliation and primary-source duplication scan have **not** yet been rerun after this amendment; prior v1.3.153 mapping counts are historical and must not be used as current proof.
 - No implementation, test execution, CI run, runtime behavior or repository-protection compliance is established by this document amendment. WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
+
+
+## 6. Current controlled review — Matrix v1.3.158 (2026-12-24)
+
+This checkpoint extends the same reproducible lexical screen to all 685 active rows in Matrix v1.3.158. The five new requirement IDs generated no candidate edges; the prior 381 edges, 52 connected components, 380 within-standard edges and one cross-standard edge remain unchanged. No exact normalized acceptance-criterion duplicate was introduced.
+
+Definition-level responsibility review of the five new controls:
+
+- DEL-058 owns the existence and moving target of the latest CPython development-prerelease early-warning job. It does not own stable-version support approval or the content of individual quality gates.
+- DEL-059 owns complete attempt/reporting of applicable gates in that development job, including explicit unsupported sub-gate outcomes. It does not duplicate stable-matrix enforcement or the early-warning-only classification in DEL-024.
+- QUAL-132 owns the prohibition on invoking externally deprecated standard-library and locked-dependency APIs. It is distinct from Quality's existing syntax/style prohibitions and Delivery's deprecation lifecycle for breaking changes to project-owned public APIs.
+- TEST-089 owns the warning-as-error behavior of test execution. TEST-090 separately owns the narrowness and auditability of warning filters. Neither duplicates test determinism, fixture policy, or Governance's formal waiver process.
+
+These are definition-level dispositions for the five new controls, not proof of implementation or a complete semantic audit of all requirements. The new rows remain `Not assessed`. The complete Governance §§9.2–9.6 review, implementation evidence, independent review and Repository/Project Owner acceptance remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
