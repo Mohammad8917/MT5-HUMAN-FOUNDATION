@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.14  
+**Version:** 1.3.15  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -405,6 +405,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 ## 17. Prohibited practices
 
+17.0 Unless an approved, documented exception exists under §18, the following practices are prohibited.
 17.1 Committing secrets, credentials, private keys or real account data is prohibited.
 17.2 Bare `except:` handlers are prohibited.
 17.3 Silently ignored exceptions are prohibited.
