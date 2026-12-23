@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.0.9  
+**Version:** 1.1.0  
 **Status:** Revision updated for alignment with Master Policy v1.3.9; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
@@ -29,6 +29,7 @@
 1.9 A true conflict MUST be recorded and resolved through Governance before implementation; neither document may silently override or weaken the other.
 
 1.10 A specialist standard MAY add stricter domain controls.
+1.11 Normative force MUST be interpreted consistently: MUST and MUST NOT are mandatory; SHOULD and SHOULD NOT are recommendations requiring a documented reason to deviate; MAY is optional. Unmodalized imperatives are interpreted as SHOULD unless the canonical requirement ID establishes a mandatory control.
 
 ## 2. Enforcement classes
 
