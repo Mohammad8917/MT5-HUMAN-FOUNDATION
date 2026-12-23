@@ -1,7 +1,7 @@
 # Security and Software Supply Chain Standard
 
 **Document ID:** MT5HF-STD-SEC-001  
-**Version:** 1.1.12  
+**Version:** 1.1.13  
 **Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -24,7 +24,7 @@
 
 2.4 Identity and authorization MUST be validated at each applicable boundary before data or actions are accepted.
 
-2.5 Validation MUST be context-specific and MUST NOT be mistaken for output encoding, authorization or safe query construction.
+2.5 Validation MUST be context-specific and MUST NOT be mistaken for authorization or safe query construction. Output encoding is governed separately by §5.7.
 
 2.6 Security-sensitive operations MUST default to deny and enforce least privilege.
 
