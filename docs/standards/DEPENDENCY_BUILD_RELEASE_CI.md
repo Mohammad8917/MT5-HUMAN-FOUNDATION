@@ -1,7 +1,7 @@
 # Dependency, Build, Release and CI Standard
 
 **Document ID:** MT5HF-STD-DEL-001  
-**Version:** 1.0.10  
+**Version:** 1.0.11  
 **Status:** Revision updated for alignment with Master Policy v1.3.19; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -89,7 +89,7 @@
 
 5.2 Breaking changes MUST be documented with migration guidance.
 
-5.3 Breaking changes MUST include deprecation periods where feasible.
+5.3 Breaking changes MUST include a documented deprecation period. If a deprecation period is not feasible, the release record MUST document why and provide migration guidance.
 
 5.4 Each deprecation MUST identify the affected APIs, replacement, removal target and associated tests.
 
