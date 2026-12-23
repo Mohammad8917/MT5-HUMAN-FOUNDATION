@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.2  
+**Version:** 1.2.3  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current lexical screen and definition-level review against Matrix v1.3.172. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -362,3 +362,15 @@ A fresh parse of Matrix v1.3.172 and all nine normative source documents produce
 - The 807 modal-bearing source clauses remain fully mapped; 99 are multi-modal. The active-primary-source scan still identifies only the intentional Master §22.2 triple mapping (GOV-033/080/081), with distinct propositions and acceptance criteria. Exact normalized active acceptance-criterion duplicates remain zero.
 
 This closes the current source-cardinality and simple normative-class screening checks only. It does not close full semantic review outside the 50 lexical components, implementation evidence, independent review or Repository/Project Owner acceptance.
+
+
+## 25. Master §14.2 tool-configuration and evidence ownership review (2026-12-24)
+
+Master §14.2 contains two separate controls: a tool result is not proof of overall quality, and tool configuration (enabled rules, ignored paths, suppressions and exclusions) must be reviewed. The Matrix mappings have distinct owners and outputs:
+
+- **GOV-043** owns the governance rule that a tool/test result cannot substantiate claims outside its verified scope.
+- **DEL-057** owns the version-controlled inventory and review record for the exact version/configuration of every tool used by mandatory CI gates, including enabled rules, ignored paths, suppressions, exclusions and disabled checks.
+- **QUAL-051** owns Ruff's canonical linter/import-sorter role and stable import-order configuration; **DEL-044** owns CI execution of Ruff format/lint checks.
+- **QUAL-057** owns explicit per-module Mypy exceptions; **QUAL-103** owns the suppression/ignore evidence inventory; **QUAL-105** owns the justified, owner-assigned Ruff exclusion inventory; **QUAL-042** owns the CI gate that rejects invalid suppressions or disabled mandatory checks.
+
+These are separate governance-claim, tool-inventory, tool-configuration, CI-execution, exception-evidence and enforcement responsibilities. No Matrix row, requirement ID, normative class or status changed. The Matrix remains v1.3.172; all 685 active rows remain `Not assessed`. Implementation evidence and independent acceptance remain open.
