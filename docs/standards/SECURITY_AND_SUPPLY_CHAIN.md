@@ -1,7 +1,7 @@
 # Security and Software Supply Chain Standard
 
 **Document ID:** MT5HF-STD-SEC-001  
-**Version:** 1.1.1  
+**Version:** 1.1.2  
 **Status:** Revision updated for alignment with Master Policy v1.3.17; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -81,13 +81,13 @@
 4.3 User-controlled subprocess arguments MUST require strict validation and allowlisting.
 
 4.4 Any exceptional requirement for prohibited execution behavior MUST receive a security-reviewed waiver before implementation.
-4.5 Subprocess executable paths MUST be validated against an explicit trusted-executable allowlist before invocation.
+4.8 Subprocess executable paths MUST be validated against an explicit trusted-executable allowlist before invocation.
 
 4.5 Untrusted YAML MUST use safe parsing such as `yaml.safe_load`.
 
 4.6 Untrusted YAML MUST be validated against an explicit schema.
 
-4.7 Untrusted pickle, marshal, unsafe object hooks and equivalent executable deserialization are prohibited.
+4.7.1 Untrusted `pickle`, `marshal`, unsafe object hooks and equivalent executable deserialization MUST NOT be used.
 
 4.8 Explicit data formats and validated schemas SHOULD be preferred over executable or implicit object serialization.
 
