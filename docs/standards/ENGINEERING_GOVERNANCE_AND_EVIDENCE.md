@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.1.8  
+**Version:** 1.1.9  
 **Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -208,4 +208,4 @@ The following map assigns one canonical document owner for each specialist subje
 
 11.9.1 Every stage transition MUST retain the commit SHA, changed paths, requirement IDs, review decision, CI/test run references, unresolved risks, owner, timestamp and explicit pass/block decision.
 
-11.9.2 Re-audit MUST occur after a material change or failed control.
+11.9.2 A failed control MUST trigger a re-audit. Material policy and technical baseline changes are governed by §7.3.
