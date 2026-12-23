@@ -1,7 +1,7 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.1.14  
+**Version:** 1.1.15  
 **Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -127,7 +127,7 @@
 
 **Non-normative boundary note:** Live operational observation is outside the test lifecycle and is not authorized by this standard. Any such observation is governed separately from test execution by an independently approved operational policy.
 
-5.9 Real-terminal tests MUST NOT send trades or destructive commands unless a separately approved procedure explicitly authorizes the exact action.
+5.9 Real-terminal tests MUST NOT send trades or destructive commands unless a separately approved procedure explicitly authorizes the exact action and that exact action is included in the approved per-test action allowlist required by §§5.8.5.1–5.8.5.2. Inclusion in the allowlist alone MUST NOT be treated as authorization under this clause.
 
 ## 6. Coverage and mutation
 
