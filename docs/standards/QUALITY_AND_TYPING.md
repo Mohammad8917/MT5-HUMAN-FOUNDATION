@@ -1,7 +1,7 @@
 # Code Quality and Type Safety Standard
 
 **Document ID:** MT5HF-STD-QUAL-001  
-**Version:** 1.0.23  
+**Version:** 1.0.24  
 **Status:** Alignment review against Master Policy v1.3.27 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -41,8 +41,8 @@ The canonical quality toolchain is:
 2.12 Ruff MUST explicitly enable the `RUF` rule family.
 2.13 Ruff version pinning is governed by §1.3.
 
-2.14 Every ignore MUST be narrow and justified.
-2.15 File-wide or project-wide ignores MUST require approval and a tracked reason.
+2.14 Non-normative cross-reference: suppression scope is governed by §3.11 (QUAL-120); written justification is governed by §3.12 (QUAL-121).
+2.15 File-wide or project-wide ignores MUST require explicit approval; written justification is governed by §3.12 (QUAL-121).
 2.16 Security-rule suppressions MUST receive security review.
 2.17 Ruff's configured exclusions MUST be listed and justified.
 2.18 Rule-specific ignores MUST NOT silently disable the policy intent.
