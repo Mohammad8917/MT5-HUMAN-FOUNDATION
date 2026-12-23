@@ -1,7 +1,7 @@
 # Performance and Numerical Correctness Standard
 
 **Document ID:** MT5HF-STD-PERF-001  
-**Version:** 1.0.7  
+**Version:** 1.0.8  
 **Status:** Revision updated for alignment with Master Policy v1.3.17; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -16,7 +16,7 @@
 
 1.3 The project MUST NOT optimize based solely on intuition.
 
-1.4 Profile representative workloads before material optimization.
+1.4 The project SHOULD profile representative workloads before material optimization.
 
 1.5 Benchmark results MUST be reproducible enough to compare changes.
 
@@ -40,7 +40,7 @@
 
 3.1 Memory allocation and retention SHOULD be measured for long-lived processes and large datasets.
 
-3.2 Unbounded caches, queues, histories and buffers are prohibited.
+3.2 Unbounded caches, queues, histories and buffers MUST NOT be used.
 
 3.3 Resource limits and eviction/retention policies MUST be explicit.
 
