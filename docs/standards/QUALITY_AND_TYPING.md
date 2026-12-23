@@ -1,7 +1,7 @@
 # Code Quality and Type Safety Standard
 
 **Document ID:** MT5HF-STD-QUAL-001  
-**Version:** 1.0.19  
+**Version:** 1.0.20  
 **Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -50,6 +50,8 @@ The canonical quality toolchain is:
 ## 3. Mypy policy
 
 3.1 The canonical Mypy configuration MUST enable `strict = true`.
+
+3.1.1 Mypy MUST be the canonical static type checker for maintained application and test Python code.
 3.2 The canonical Mypy configuration MUST explicitly define a source scope that covers all maintained Python code, including application code, tests, scripts, tooling and maintained Python examples.
 3.3 The canonical Mypy configuration MUST explicitly define the Python target version.
 3.4 The canonical Mypy configuration MUST explicitly define import discovery behavior.
