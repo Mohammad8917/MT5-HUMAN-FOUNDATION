@@ -1,8 +1,8 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.25  
-**Status:** Accepted — approved by the repository owner on 2026-12-22  
+**Version:** 1.3.26  
+**Status:** Accepted — approved by the repository owner on 2026-12-23  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
@@ -44,7 +44,7 @@ This document is the authoritative parent policy for Python coding in MT5-HUMAN-
 2.0.3 Code MUST be small in scope, cohesive, and low in unnecessary coupling.
 2.0.4 Public boundaries MUST be typed and untrusted boundaries validated.
 2.0.5 Code MUST handle errors, resources, concurrency, data and secrets safely.
-2.0.6 Code MUST be covered by tests proportionate to risk, with the mandatory 100% executable-line and branch-coverage gate for all maintained project-owned production code defined in §2.1.
+2.0.6 Code MUST be covered by tests proportionate to risk. The detailed mandatory coverage thresholds are defined solely in Testing §§6.1.1.1–6.1.1.2 (MT5HF-TEST-005 and MT5HF-TEST-078).
 2.0.7 Code MUST be reproducible to install, lint, type-check, test and build.
 2.0.8 Code MUST be documented where behavior, constraints, side effects or public contracts are not self-evident.
 2.0.9 The project SHOULD prefer the simplest design that satisfies verified requirements and SHOULD NOT add abstractions, frameworks, generic layers or speculative extension points without a concrete need.
@@ -62,10 +62,10 @@ This document is the authoritative parent policy for Python coding in MT5-HUMAN-
 ## 2.1 Mandatory production-code coverage baseline
 
 2.1.1 **Non-normative summary:** The independent executable-line and branch coverage thresholds are specified in §§2.1.1.1 and 2.1.1.2; neither threshold compensates for the other. This summary creates no additional requirement or acceptance criterion.
-2.1.1.1 All maintained, project-owned production code MUST achieve at least 100.0% executable-line coverage.
-2.1.1.2 All maintained, project-owned production code MUST achieve at least 100.0% branch coverage, measured with branch analysis enabled.
+2.1.1.1 **Non-normative cross-reference:** The mandatory executable-line coverage threshold is defined solely in Testing §6.1.1.1 (MT5HF-TEST-005). This reference creates no independent threshold or acceptance criterion.
+2.1.1.2 **Non-normative cross-reference:** The mandatory branch-coverage threshold is defined solely in Testing §6.1.1.2 (MT5HF-TEST-078). This reference creates no independent threshold or acceptance criterion.
 2.1.2 The Testing and Verification Standard owns the detailed measurement, source-inventory, exclusion and CI-enforcement rules for this coverage baseline.
-2.1.3 The coverage threshold is mandatory on every supported CPython series and every required CI run.
+2.1.3 **Non-normative cross-reference:** Coverage execution across the supported CPython matrix is defined solely in Testing §6.1.3. CI publication and enforcement are defined by the Delivery Standard. This reference creates no independent coverage gate.
 2.1.4 A 100% coverage result is execution evidence only; it MUST NOT be represented as proof of correctness, exhaustive path combinations or test effectiveness.
 
 ## 3. Python runtime and language compatibility — mandatory baseline
@@ -132,9 +132,9 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 4.5.1 Imports MUST be grouped as standard library, third-party, and local application imports.
 4.5.2 Ruff's import sorting MUST enforce a stable order.
-4.5.3 Wildcard imports MUST NOT be used in application code.
+4.5.3 **Non-normative cross-reference:** The wildcard-import prohibition and its maintained-application-code scope are defined solely in Quality §5.5 (MT5HF-QUAL-010).
 
-4.6 A module MUST NOT perform meaningful work merely because it is imported. Runtime startup, I/O, terminal connections, thread creation, and user interaction MUST occur through explicit entry points or explicit lifecycle methods.
+4.6 **Non-normative cross-reference:** Import-time side-effect restrictions are defined solely in Architecture §6.5 (MT5HF-ARCH-007).
 
 4.7.1 Maintained Python source files MUST use UTF-8 encoding.
 4.7.2 Newline and end-of-file conventions MUST be consistent and automatically checked.
@@ -162,9 +162,9 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 ## 6. Functions, classes, and design quality
 
-6.1 Each function and method MUST have one cohesive responsibility and one clear level of abstraction. Split logic when doing so improves clarity, testability, or reuse; MUST NOT split code mechanically into trivial wrappers.
+6.1 **Non-normative cross-reference:** Function and method responsibility, abstraction level and decomposition constraints are defined solely in Architecture §§3.2.3 and 3.2.6 (MT5HF-ARCH-057 and MT5HF-ARCH-060).
 
-6.2 Classes MUST have one cohesive responsibility, one clear lifecycle, and a narrowly defined public contract. God objects, unbounded service classes, and classes used only as namespaces SHOULD be avoided.
+6.2 **Non-normative cross-reference:** Class, service and adapter cohesion, lifecycle and public-contract requirements are defined in Architecture §3.2.4 (MT5HF-ARCH-058); the design recommendation concerning God objects, unbounded service classes and namespace-only classes is defined in §3.2.4.1 (MT5HF-ARCH-091).
 
 6.3.1 Composition SHOULD be preferred over inheritance unless a genuine substitutable “is-a” relationship exists.
 6.3.2 Every inheritance relationship MUST preserve behavioral substitutability.
@@ -193,10 +193,10 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 7.1.2 Domain-specific exception types SHOULD be defined when callers need to distinguish failure categories or recovery actions.
 
 7.2.1 The narrowest exception type that can be handled SHOULD be caught.
-7.2.2 Bare `except:` MUST NOT be used in application code.
+7.2.2 **Non-normative cross-reference:** The prohibition on bare `except:` handlers across maintained Python exception handlers is defined solely in Quality §5.2 (MT5HF-QUAL-044).
 7.2.3 Catching `Exception` MUST occur only at a deliberate process, task or plugin boundary where the error is logged and converted into a controlled failure.
 
-7.3 Exceptions MUST NOT be swallowed. If an exception is translated, preserve its cause using exception chaining where useful.
+7.3 **Non-normative cross-reference:** The prohibition on swallowed exceptions is defined solely in Quality §5.3 (MT5HF-QUAL-009). The recommendation on preserving translated exception causes is defined in Quality §5.11 (MT5HF-QUAL-040).
 
 7.4.1 Exceptions SHOULD NOT be used for ordinary branching when a normal return type expresses the outcome more clearly.
 
@@ -238,7 +238,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 9.3 Price, volume, point, tick size, tick value, and precision MUST retain their units and symbol-specific meaning. Do not compare or combine values with incompatible units.
 
-9.4 Timestamps MUST be timezone-aware at system boundaries. UTC SHOULD be the canonical storage and interchange timezone. Naive datetimes MUST NOT silently cross public boundaries.
+9.4 **Non-normative cross-reference:** Timezone-aware timestamp boundaries and the UTC storage/interchange recommendation are defined solely in Performance §§6.1–6.2 (MT5HF-PERF-006 and MT5HF-PERF-020).
 
 9.5 Use a monotonic clock for elapsed-time measurement and timeout logic. Wall-clock time MUST NOT be used to measure durations.
 
@@ -269,15 +269,15 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 10.2.3 Secrets MUST NOT be written to logs.
 10.2.4 Secrets MUST NOT be placed in ordinary configuration files; approved secret-injection mechanisms MUST be used.
 
-10.3 `eval`, `exec`, unsafe dynamic imports, and shell command construction from untrusted input MUST NOT be used. Any exceptional use requires security review and a documented justification.
+10.3 **Non-normative cross-reference:** Prohibited unsafe code and command execution, including the reviewed-exception process, are defined solely in Security §4.1 (MT5HF-SEC-003).
 
 10.4.1 Subprocesses SHOULD be invoked with argument arrays and `shell=False`.
 10.4.2 Subprocess executable paths SHOULD be validated before invocation.
 10.4.3 Subprocess arguments SHOULD be validated before invocation.
 
-10.5 Unsafe deserialization of untrusted data is prohibited. In particular, never load untrusted pickle data. Use explicit, schema-validated formats.
+10.5 **Non-normative cross-reference:** Security §§4.5–4.8 define the canonical safe-parsing, executable-deserialization prohibition and explicit-schema controls (MT5HF-SEC-007, MT5HF-SEC-024, MT5HF-SEC-048 and MT5HF-SEC-049). This reference creates no separate deserialization or schema acceptance criterion.
 
-10.6 File operations MUST account for path traversal, symlinks, permissions, partial writes, and atomic replacement where integrity matters.
+10.6 **Non-normative cross-reference:** Canonical file-system path, permission, race, temporary-file, partial-write and atomic-replacement controls are defined solely in Security §§5.3–5.6 (MT5HF-SEC-025 through MT5HF-SEC-027).
 
 10.7 Logs MUST redact secrets and sensitive account or user data. Log access and retention MUST be appropriate to the sensitivity of the evidence.
 
@@ -302,9 +302,9 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 - Performance tests for latency, throughput, and resource-sensitive paths.
 - Security tests for trust boundaries and sensitive operations.
 
-11.4 Unit tests MUST NOT require a live MT5 terminal, real account, network service, or interactive desktop. Use fakes, stubs, or deterministic adapters for isolated tests.
+11.4 **Non-normative cross-reference:** Unit-test environment restrictions and isolated-boundary substitutes are defined solely in Testing §§5.2.1–5.2.4 and 5.3. The all-test prohibition on Live/Production account interaction is separately defined in Testing §5.8.6.1 (MT5HF-TEST-083).
 
-11.5 Real-terminal tests MUST be separately identified, explicitly enabled, isolated from production accounts, and run only in a controlled Windows environment. They MUST NOT place trades or perform destructive actions unless a separately approved test procedure explicitly permits them.
+11.5 **Non-normative cross-reference:** Real-terminal identification, opt-in, environment isolation, controlled-Windows execution, default-deny action allowlists and separately authorized destructive-action rules are defined solely in Testing §§5.8.2–5.9 (including MT5HF-TEST-012, MT5HF-TEST-073, MT5HF-TEST-081–082 and MT5HF-TEST-087).
 
 11.6 Tests MUST cover success, invalid input, boundary conditions, expected failures, timeout/cancellation, and recovery for critical operations.
 
@@ -312,7 +312,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 11.8.1 Coverage is diagnostic evidence and MUST NOT be represented as proof of correctness.
 11.8.2 CI MUST publish coverage results.
-11.8.3 All maintained, project-owned production code MUST meet the mandatory 100.0% executable-line and 100.0% branch-coverage baseline in §2.1 and the detailed controls in the Testing and Verification Standard §§6.1–6.2.
+11.8.3 **Non-normative cross-reference:** The mandatory executable-line and branch-coverage thresholds and their measurement scope are defined solely in Testing §§6.1.1.1–6.1.4 (MT5HF-TEST-005, MT5HF-TEST-078 and related coverage controls).
 11.8.4 Risk-based test selection and test depth MUST NOT lower either coverage threshold.
 11.8.5 Coverage MUST NOT be met through meaningless assertions.
 11.8.6 Coverage MUST NOT be met through unjustified exclusions.
@@ -438,22 +438,22 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 17.0 Unless an approved, documented exception exists under §18, the following practices are prohibited.
 17.1 Committing secrets, credentials, private keys or real account data is prohibited.
-17.2 Bare `except:` handlers are prohibited.
-17.3 Silently ignored exceptions are prohibited.
+17.2 **Non-normative cross-reference:** See Quality §5.2 (MT5HF-QUAL-044). This summary creates no independent prohibition or acceptance criterion.
+17.3 **Non-normative cross-reference:** See Quality §5.3 (MT5HF-QUAL-009). This summary creates no independent prohibition or acceptance criterion.
 17.4 Unbounded retries are prohibited.
 17.5 Unjustified `Any` usage is prohibited.
 17.6 Broad type ignores are prohibited.
 17.7 Disabled checks are prohibited.
-17.8 Wildcard imports in application code are prohibited.
+17.8 **Non-normative cross-reference:** See Quality §5.5 (MT5HF-QUAL-010). This summary creates no independent prohibition or acceptance criterion.
 17.9 Mutable collection defaults are prohibited.
-17.10 `shell=True`, `eval` and `exec` are prohibited in maintained application code.
-17.11 Unsafe deserialization of untrusted data is prohibited.
-17.12 Path traversal and symlink escapes are prohibited.
-17.13 Hidden import-time side effects are prohibited.
+17.10 **Non-normative cross-reference:** See Security §4.1 (MT5HF-SEC-003). This summary creates no independent prohibition or acceptance criterion.
+17.11 **Non-normative cross-reference:** The executable-deserialization prohibition is defined in Security §4.7.1 (MT5HF-SEC-024); explicit-schema controls are separately defined in Security §4.8 (MT5HF-SEC-049) and the YAML-specific schema control in §4.6 (MT5HF-SEC-048).
+17.12 **Non-normative cross-reference:** See Security §§5.3–5.4 (MT5HF-SEC-025). This summary creates no independent prohibition or acceptance criterion.
+17.13 **Non-normative cross-reference:** See Architecture §6.5 (MT5HF-ARCH-007). This summary creates no independent prohibition or acceptance criterion.
 17.14 Unbounded recursion is prohibited.
-17.15 Naive datetimes crossing public boundaries are prohibited.
+17.15 **Non-normative cross-reference:** See Performance §6.1 (MT5HF-PERF-006). This summary creates no independent prohibition or acceptance criterion.
 17.16 Exact financial or tick comparisons based on binary floating-point equality are prohibited.
-17.17 Tests MUST NOT depend on live accounts.
+17.17 **Non-normative cross-reference:** The prohibition on every test interacting with a Live/Production account, including read-only interaction, is defined solely in Testing §5.8.6.1 (MT5HF-TEST-083). Credential isolation is a separate Security control in §3.10.2 (MT5HF-SEC-070).
 17.18 Tests MUST NOT perform uncontrolled real-world actions.
 17.19 Suppressing failing tests or security findings merely to obtain a green pipeline is prohibited.
 17.20 Large unrelated refactors MUST NOT be bundled with a behavior change without a clear, documented reason.
@@ -598,11 +598,11 @@ B.1 A missing implementation or missing evidence MUST be reported as **Not asses
 
 23.4 The master policy owns Python-coding policy and the repository-wide engineering principles expressly stated in it. Each specialist standard owns detailed normative requirements and acceptance criteria within its declared domain. The Governance standard owns role definitions, policy lifecycle, approvals, waivers, ownership-map maintenance, overlap review, and conflict-resolution process. The Requirements Traceability Matrix is the sole canonical register for requirement IDs, source-clause mapping, enforcement classification, compliance status, and evidence references.
 
-23.5 Before adding a file, module, standard, API, abstraction, or requirement, the author MUST search the existing repository for an equivalent responsibility or requirement. The change MUST explain why the existing owner cannot satisfy the need. Creating a second owner merely to avoid modifying an existing contract is prohibited.
+23.5 **Non-normative process cross-reference:** The canonical repository-search and duplicate-proposal review process is defined in Governance §9.2 (MT5HF-GOV-019 and related controls).
 
-23.6 A change that modifies responsibility boundaries MUST update the ownership register, dependency graph, contracts, and traceability matrix in the same change. Review MUST verify both direct and transitive overlap.
+23.6 **Non-normative process cross-reference:** The canonical same-change update and direct/transitive overlap-review process is defined in Governance §§9.4 and 9.6 (MT5HF-GOV-021 and MT5HF-GOV-023).
 
-23.7 Where two existing components or standards overlap, the change MUST identify the canonical owner, migration path, affected consumers, compatibility impact, and removal/deprecation plan for the duplicate. The overlap MUST NOT be declared resolved merely by renaming or moving the duplicate.
+23.7 **Non-normative process cross-reference:** Canonical-owner selection, consumer/evidence migration, deprecation and duplicate-resolution acceptance are governed by Governance §9.5 (MT5HF-GOV-022 and MT5HF-GOV-072–074).
 
 ## 24. Acceptance model: requirement, enforcement, evidence
 

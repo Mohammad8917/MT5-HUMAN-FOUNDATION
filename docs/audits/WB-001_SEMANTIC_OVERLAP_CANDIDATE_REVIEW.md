@@ -1,11 +1,11 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.0.0  
+**Version:** 1.0.1  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** All 52 candidate components reviewed at requirement-definition level. This report does **not** close the full semantic-overlap gate or establish implementation compliance.  
+**Status:** Historical definition-level disposition of 52 lexical candidate components for Matrix v1.3.153. This report does **not** constitute a current lexical screen, close the full semantic-overlap gate, or establish implementation compliance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Reviewed Matrix:** v1.3.153, blob SHA `c6125143fc3dcd0b3ecf5300f5814a544df3fe04`  
+**Historical Matrix reviewed by §§1–4:** v1.3.153, blob SHA `c6125143fc3dcd0b3ecf5300f5814a544df3fe04`  
 **Reviewed Matrix state:** 708 unique rows; 679 active rows `Not assessed`; 29 `Not applicable`; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
@@ -90,3 +90,20 @@ The following ambiguities were clarified in canonical standards and correspondin
 This review establishes **definition-level dispositions for the 52 lexical candidate components only**. It does not prove that no semantic overlap exists outside those components, does not replace a full transitive dependency/ownership analysis, and does not validate runtime state, side effects or actual imports. No Python implementation, test suite, dependency graph or CI workflow exists in the reviewed repository snapshot to provide implementation-level evidence.
 
 All 679 active Matrix requirements remain `Not assessed`. The full Governance §§9.2–9.6 review must still verify responsibility, inputs, outputs, state ownership, side effects, dependencies, acceptance criteria, evidence and transitive overlap across the complete requirement set. Independent acceptance and Repository/Project Owner approval remain separate WB-001 exit gates. WB-002 and WB-003 remain queued.
+
+
+## 5. Subsequent canonical-source remediation checkpoint
+
+This section records a later, controlled source-clause alignment amendment. It does not retroactively change the lexical candidate counts or component dispositions in §§1–4, which remain specific to Matrix v1.3.153.
+
+**Current Matrix after the subsequent amendment:** v1.3.154, blob SHA `44bc201e61041b7b26aa937b0ec57d602f97b2a6`.
+
+- Master Policy v1.3.26 was approved by the Repository/Project Owner on 2026-12-23. Repeated detailed controls in Master were converted to explicitly non-normative cross-references; policy hierarchy and parent-policy principles remain in Master §§1.2, 22 and 23.3.
+- Architecture owns function/method and class/service/adapter responsibility detail (ARCH-057, ARCH-058, ARCH-060 and ARCH-091) and import-time side-effect controls (ARCH-007). Quality owns maintained-code exception and wildcard-import controls (QUAL-044, QUAL-009 and QUAL-010); exception-cause chaining is separately preserved as the SHOULD-level QUAL-040 control in Quality §5.11.
+- Security owns unsafe executable deserialization (SEC-024), safe YAML parsing/schema controls (SEC-007 and SEC-048), and explicit schema validation for non-YAML untrusted structured data (SEC-049). SEC-049 was promoted from Recommended to Mandatory to preserve the existing Master §10.5 MUST; it remains Not assessed. File-system safety and unsafe-execution controls remain separately mapped to SEC-025–027 and SEC-003.
+- Testing owns the detailed unit-test and real-terminal environment controls, coverage thresholds, and Live/Production account interaction prohibition. The 100.0% executable-line and 100.0% branch thresholds remain unchanged and independently owned by TEST-005 and TEST-078. Live credential isolation (SEC-070) remains a separate Security control from the all-test Live-account interaction prohibition (TEST-083).
+- Performance §6.1 / PERF-006 now explicitly covers all maintained public and system-boundary timestamp contracts, including market-data contracts; UTC remains the separate SHOULD-level PERF-020 control. Benchmark monotonic-clock measurement, runtime deadlines and the Master general principle remain distinct.
+- Governance §§9.2–9.6 remains the canonical operational overlap-review and duplicate-resolution process. Master §23.3 remains the policy-level single-source rule; Governance §9.1.2–9.1.4 now point back to it without redefining it.
+- Matrix v1.3.154 retains 708 requirement IDs: 620 Mandatory, 86 Recommended and 2 Optional; 679 active rows remain Not assessed and 29 remain Not applicable. No row was added or deleted. No requirement was marked Compliant or Waived.
+- The updated source inventory contains 805 modal-bearing numbered clauses and 96 multi-modal clauses across the nine normative source documents. The complete source-field reconciliation and primary-source duplication scan have **not** yet been rerun after this amendment; prior v1.3.153 mapping counts are historical and must not be used as current proof.
+- No implementation, test execution, CI run, runtime behavior or repository-protection compliance is established by this document amendment. WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.

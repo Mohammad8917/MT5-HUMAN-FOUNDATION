@@ -1,8 +1,8 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.1.9  
-**Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
+**Version:** 1.1.10  
+**Status:** Alignment review against Master Policy v1.3.26 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
@@ -20,15 +20,15 @@
 
 1.5 A passing test MUST NOT be represented as proof of requirements that the test does not exercise.
 
-1.6 The Master Policy and specialist standards MUST be read together.
+1.6 **Non-normative authority cross-reference:** The policy hierarchy and joint-reading rule are defined in Master §§1.2.1–1.2.4 and §22.2. Governance's operational conflict-resolution process is defined in §§9.2–9.6.
 
-1.7 The Master Policy MUST be treated as prevailing only for Python-coding requirements and repository-wide principles explicitly within its scope.
+1.7 **Non-normative authority cross-reference:** Master Policy scope and precedence are defined in Master §§1.2 and 22.2. This reference creates no separate hierarchy rule.
 
-1.8 The designated specialist standard MUST remain the canonical authority for detailed requirements in its domain.
+1.8 **Non-normative authority cross-reference:** Specialist-domain authority is defined in Master §§1.2.1 and 22.2. This reference creates no competing ownership rule.
 
-1.9 A true conflict MUST be recorded and resolved through Governance before implementation; neither document may silently override or weaken the other.
+1.9 **Non-normative process cross-reference:** Conflict recording and resolution before implementation are governed by Master §1.2.4 and the operational process in Governance §§9.2–9.6.
 
-1.10 A specialist standard MAY add stricter domain controls.
+1.10 **Non-normative authority cross-reference:** The authority for stricter specialist-domain controls is defined in Master §§1.2.1–1.2.2 and §22.2.
 1.11 Normative force MUST be interpreted consistently: MUST and MUST NOT are mandatory; SHOULD and SHOULD NOT are recommendations requiring a documented reason to deviate; MAY is optional. Unmodalized imperatives are interpreted as SHOULD unless the canonical requirement ID establishes a mandatory control.
 
 ## 2. Enforcement classes
@@ -148,11 +148,11 @@ The following map assigns one canonical document owner for each specialist subje
 
 9.1.1 Every standard MUST declare its scope and canonical owner.
 
-9.1.2 A detailed requirement MUST be defined once in the canonical standards set.
+9.1.2 **Non-normative policy cross-reference:** The single canonical source-clause rule is defined in Master §23.3.1.
 
-9.1.3 Each detailed requirement MUST have one stable ID and one canonical source clause.
+9.1.3 **Non-normative policy cross-reference:** The stable requirement-ID and canonical source-clause rule is defined in Master §23.3.1.
 
-9.1.4 References elsewhere MUST use the stable ID and link to its canonical definition. Repeated text retained for readability MUST be explicitly marked as a non-normative summary.
+9.1.4 **Non-normative policy cross-reference:** Cross-document references and non-normative summaries are governed by Master §§23.3.2–23.3.3.
 
 9.2.1 Before adding a file, module, standard, API, abstraction or requirement, reviewers MUST search the existing repository for an equivalent responsibility or requirement. The proposal MUST explain why the existing canonical owner cannot satisfy the need; creating a second owner merely to avoid modifying an existing contract is prohibited.
 

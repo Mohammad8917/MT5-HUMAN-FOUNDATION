@@ -1,8 +1,8 @@
 # Code Quality and Type Safety Standard
 
 **Document ID:** MT5HF-STD-QUAL-001  
-**Version:** 1.0.21  
-**Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
+**Version:** 1.0.22  
+**Status:** Alignment review against Master Policy v1.3.26 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
@@ -89,17 +89,19 @@ These are semantic defaults, not mechanical transformations. A documented techni
 ## 5. Prohibited patterns
 
 5.1 New and changed code MUST NOT use mutable collection defaults.
-5.2 New and changed code MUST NOT use bare `except:` handlers.
-5.3 New and changed code MUST NOT swallow exceptions, including through `except Exception: pass`.
+5.2 All maintained Python exception handlers MUST NOT use bare `except:` handlers.
+5.3 All maintained Python exception-handling code MUST NOT swallow exceptions, including through `except Exception: pass`.
 5.4 New and changed code MUST NOT catch and continue after failure without a defined recovery policy.
-5.5 New and changed code MUST NOT use wildcard imports.
+5.5 All imports in maintained application code MUST NOT use wildcard imports.
 5.6 New and changed code MUST NOT compare values to `None` using `== None` or `!= None`; identity checks MUST be used.
 5.7 New and changed code MUST NOT manipulate filesystem paths through string concatenation when pathlib is suitable.
 5.8 New and changed code MUST NOT introduce unbounded recursion.
 5.9 New and changed code MUST NOT introduce uncontrolled complexity.
-5.10 New and changed code MUST NOT introduce hidden import-time side effects.
+5.10 **Non-normative cross-reference:** Import-time side-effect restrictions are defined solely in Architecture §6.5 (MT5HF-ARCH-007). This clause creates no independent requirement or acceptance criterion.
 
 Truthiness checks are appropriate for standard collections when emptiness is the intended meaning; they are not a universal replacement for length checks on arbitrary objects.
+
+5.11 When an exception is translated, its cause SHOULD be preserved using exception chaining where useful. The prohibition on swallowing exceptions remains defined in §5.3.
 
 ## 6. Maintainability controls
 

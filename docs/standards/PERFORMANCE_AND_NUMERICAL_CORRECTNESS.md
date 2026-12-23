@@ -1,8 +1,8 @@
 # Performance and Numerical Correctness Standard
 
 **Document ID:** MT5HF-STD-PERF-001  
-**Version:** 1.0.14  
-**Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
+**Version:** 1.0.15  
+**Status:** Alignment review against Master Policy v1.3.26 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
@@ -91,7 +91,7 @@
 
 ## 6. Time and market-data correctness
 
-6.1 Time boundaries MUST use timezone-aware timestamps.
+6.1 All maintained public and system-boundary timestamp contracts, including market-data and other time-bearing contracts, MUST use timezone-aware timestamps. Naive datetimes MUST NOT cross these boundaries.
 
 6.2 UTC SHOULD be the canonical storage and interchange timezone where suitable.
 

@@ -1,8 +1,8 @@
 # Architecture and Boundaries Standard
 
 **Document ID:** MT5HF-STD-ARCH-001  
-**Version:** 1.1.10  
-**Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
+**Version:** 1.1.11  
+**Status:** Alignment review against Master Policy v1.3.26 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
@@ -127,7 +127,7 @@ Exclusive ownership, duplicate authoritative logic, shared-library boundaries, a
 
 6.4 Modules MUST NOT secretly instantiate global service graphs.
 
-6.5 Importing a module MUST NOT start applications, connect to terminals, access networks, mutate persistent state, or launch background work.
+6.5 Importing a module MUST NOT perform meaningful work, including application/runtime startup, I/O or network access, terminal connections, persistent-state mutation, background thread/task/process creation, or user interaction. Such work MUST occur only through explicit entry points or explicit lifecycle methods.
 
 ## 7. State, events and lifecycle
 
