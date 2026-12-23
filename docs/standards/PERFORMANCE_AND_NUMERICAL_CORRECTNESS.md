@@ -1,7 +1,7 @@
 # Performance and Numerical Correctness Standard
 
 **Document ID:** MT5HF-STD-PERF-001  
-**Version:** 1.0.15  
+**Version:** 1.0.16  
 **Status:** Alignment review against Master Policy v1.3.26 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -28,7 +28,7 @@
 
 2.2 Thresholds MUST account for measurement variance and hardware/environment differences.
 
-2.3 Performance gates MUST NOT create false confidence from tiny synthetic inputs.
+2.3 Performance gates MUST NOT create false confidence from tiny synthetic inputs; workload representativeness is governed by §2.5 (PERF-033).
 
 2.4 Performance gates MUST NOT create false confidence from unstable shared runners.
 
@@ -42,7 +42,7 @@
 
 3.2 Unbounded caches, queues, histories and buffers MUST NOT be used.
 
-3.3 Resource limits and eviction/retention policies MUST be explicit.
+3.3 Resource limits and eviction/retention policies MUST be explicit; capacity bounds for caches, queues, histories and buffers are governed by §3.2 (PERF-023).
 
 3.4 Streaming or chunked processing SHOULD be used where it materially reduces peak memory.
 
@@ -83,7 +83,7 @@
 
 5.9.1 Algorithms MUST distinguish unavailable or missing data from legitimate zero-valued data and MUST define deterministic behavior for missing data rather than silently treating unavailable values as valid measurements.
 
-5.9.2 Algorithms MUST define deterministic behavior for degenerate data and MUST NOT silently produce plausible but invalid measurements.
+5.9.2 Algorithms MUST define deterministic behavior for degenerate data and MUST NOT silently produce plausible but invalid measurements; missing/unavailable data is governed by §5.9.1 (PERF-005).
 
 5.10 Statistical code MUST document its assumptions.
 
@@ -95,7 +95,7 @@
 
 6.2 UTC SHOULD be the canonical storage and interchange timezone where suitable.
 
-6.3 Monotonic clocks MUST be used for benchmark and performance-duration measurement.
+6.3 Monotonic clocks MUST be used for benchmark and performance-duration measurement; runtime timeout/deadline elapsed-time behavior is governed by Reliability §2.1.1 (REL-020).
 
 6.4 Market-data contracts MUST preserve event time and receive time as distinct values where they differ.
 
@@ -130,7 +130,7 @@
 7.1 Acceptance evidence MUST include benchmark specifications and results.
 7.2 Acceptance evidence MUST include profiler output for critical paths.
 7.3 Acceptance evidence MUST include memory and resource tests for applicable long-lived or resource-intensive components.
-7.4 Acceptance evidence MUST include numeric invariants for applicable numerical contracts.
+7.4 Acceptance evidence MUST include numeric invariants for applicable numerical contracts; precision and rounding evidence is governed by §7.5 (PERF-035).
 7.5 Acceptance evidence MUST include precision and rounding tests.
 7.6 Acceptance evidence MUST include unit metadata for applicable market-data contracts.
 7.7 Acceptance evidence MUST include data-freshness tests for applicable market-data contracts.
