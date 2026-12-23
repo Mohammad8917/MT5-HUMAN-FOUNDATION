@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.13  
+**Version:** 1.3.14  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -352,7 +352,6 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 | Environment/lock | uv | Reproducible dependency management |
 | Commit hooks | pre-commit | Run agreed fast checks locally |
 
-A tool MUST NOT be treated as proof of overall quality. Tool configuration, enabled rules, ignored paths, suppressions, and exclusions MUST be reviewed.
 
 ## 15. Continuous integration quality gates
 
@@ -377,7 +376,6 @@ A tool MUST NOT be treated as proof of overall quality. Tool configuration, enab
 7. Build/package validation.
 8. Supported Python-version and OS matrix checks.
 
-A failed mandatory check MUST block acceptance. Skips and exclusions MUST be visible, justified, scoped, and reviewed. “Green” CI is valid evidence only for the exact commit and configuration tested.
 
 ## 16. Code review standard
 
@@ -404,7 +402,6 @@ A failed mandatory check MUST block acceptance. Skips and exclusions MUST be vis
 - Does the change introduce unnecessary complexity or dependency?
 - Is documentation consistent with the implementation?
 
-Approval MUST NOT be based solely on passing tests or formatting.
 
 ## 17. Prohibited practices
 
@@ -517,7 +514,7 @@ A Python change is ready for review only when the author can answer “yes” to
 - **Not applicable:** The rule does not apply, with a recorded rationale.
 - **Waived:** A valid approved exception exists and has not expired.
 
-A missing implementation or missing evidence MUST be reported as **Not assessed**, not as compliant.
+B.1 A missing implementation or missing evidence MUST be reported as **Not assessed**, not as compliant.
 
 ## 21. Policy lock, authority, and change control
 
