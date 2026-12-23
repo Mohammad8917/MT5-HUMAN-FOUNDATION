@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.0.4  
+**Version:** 1.0.5  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current lexical screen and definition-level review against Matrix v1.3.159. The 52 lexical candidate components were reproduced; the five Python prerelease/deprecation controls were compared against all 685 active rows. The revised DEL-058/DEL-059 acceptance criteria were re-screened and generated no new candidate edges. This report does **not** close semantic-overlap review outside those candidates, implementation evidence or independent acceptance.  
+**Status:** Current lexical screen and definition-level review against Matrix v1.3.159. The 52 lexical candidate components were reproduced; the five Python prerelease/deprecation controls were compared against all 685 active rows. The revised DEL-058/DEL-059 acceptance criteria were re-screened and generated no new candidate edges. All 99 multi-modal source clauses have also received a clause-to-Matrix mapping and atomicity disposition, documented in §8. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Current Matrix reviewed:** v1.3.159, updated in the same controlled main-branch amendment as this review.  
 **Reviewed Matrix state:** 714 unique rows; 685 active rows `Not assessed`; 29 `Not applicable`; no `Compliant` or `Waived` rows.
@@ -136,3 +136,29 @@ These are definition-level dispositions for the five new controls, not proof of 
 The revised lexical screen still yields 381 candidate edges and 52 connected components (380 within-standard; one cross-standard). No new edge was introduced by the revised DEL-058/DEL-059 criteria, and no exact normalized acceptance-criterion duplicate was found. This supports the stated non-overlap disposition **within this named scope only**; it does not close semantic review of all 685 active requirements.
 
 **Compatibility-status boundary:** A successful development-prerelease job may establish a validated development-compatibility result for that exact interpreter/build and tested matrix. It does not convert an alpha/beta/RC into a production-supported stable release and does not replace the stable evidence required by DEL-024 and Master §3. The current Python 3.16 development target remains unverified until the complete required gates actually pass. A failed gate yields a failed result; an unsupported gate yields an unverified/unsupported result. Neither permits a full-support claim.
+
+
+## 8. Multi-modal source-clause mapping review (2026-12-24)
+
+**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against Matrix v1.3.159. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
+
+| Canonical standard | Multi-modal clauses reviewed | Disposition |
+|---|---:|---|
+| Master | 42 | 14 clauses map directly to active Master-canonical requirement IDs; 28 parent-policy clauses map as supporting references to specialist canonical controls |
+| Architecture | 7 | Each has one active canonical requirement ID |
+| Delivery | 9 | Each has one active canonical requirement ID |
+| Governance | 16 | Each has one active canonical requirement ID |
+| Performance | 3 | Each has one active canonical requirement ID |
+| Quality | 3 | Each has one active canonical requirement ID |
+| Reliability | 3 | Each has one active canonical requirement ID |
+| Security | 6 | Each has one active canonical requirement ID |
+| Testing | 10 | Each has one active canonical requirement ID |
+| **Total** | **99** | **All 99 clauses have an active canonical mapping, direct or through their designated specialist owner** |
+
+The 28 Master parent-policy clauses without a Master-owned canonical detail ID were individually checked against their supporting Matrix rows. Their detailed obligations are assigned to specialist owners rather than duplicated as a second Master acceptance criterion. Examples include normative-language interpretation and duplicate prevention (Governance), stable interpreter range and type-checking controls (Python/Delivery/Quality), concurrency and lock behavior (Reliability), exact numerical/data behavior (Performance), secrets/logging/dependency controls (Security), and test repeatability/coverage (Testing).
+
+Master §22.2 intentionally maps to three active IDs — GOV-033, GOV-080 and GOV-081 — because they express distinct propositions with distinct acceptance criteria: joint reading, limited Master precedence, and specialist-domain authority. This is the sole active-active repeated primary-source reference found in the complete Matrix primary-source scan. Twelve other repeated primary-source references are historical superseded records marked `Not applicable`.
+
+The five additional unmodalized imperative clauses remain accounted for under Master §1.1.2: four have canonical Recommended records PY-034–PY-037; Master §10.1 is supporting context for the mandatory boundary-validation control SEC-006.
+
+**Disposition:** No unreferenced multi-modal clause or missing active canonical mapping was identified in this 99-clause review. This is a source-to-Matrix mapping and clause-atomicity disposition, not proof of implementation compliance. It does not close semantic overlap among all 685 active requirements, particularly overlaps involving single-modal clauses or transitive cross-domain dependencies. Those WB-001 gates remain open.

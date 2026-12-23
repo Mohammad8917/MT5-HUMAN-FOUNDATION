@@ -1,8 +1,8 @@
 # Controlled Execution Backlog
 
 **Register ID:** MT5HF-OPS-BACKLOG-001  
-**Version:** 1.3.92  
-**Status:** Active operational register — latest Matrix snapshot: v1.3.159 in the controlled main amendment dated 2026-12-24. The current lexical overlap review v1.0.4 reproduces 381 candidate edges and 52 components; the Python prerelease/deprecation controls were also reviewed semantically within their explicitly listed scope. Source inventory: 810 modal-bearing clauses and 99 multi-modal clauses. Full semantic review, implementation evidence and independent acceptance remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.  
+**Version:** 1.3.93  
+**Status:** Active operational register — latest Matrix snapshot: v1.3.159; semantic-overlap review v1.0.5. The lexical screen reproduces 381 candidate edges and 52 components. All 99 multi-modal source clauses have been reviewed for active canonical mapping and obligation disposition: 57 specialist clauses map one-to-one; 14 Master clauses map directly (with three distinct IDs at §22.2); 28 Master parent clauses map through specialist canonical controls. Source inventory: 810 modal-bearing clauses and 99 multi-modal clauses. Full semantic review across all 685 active requirements, implementation evidence and independent acceptance remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.  
 **Accountable owner:** Repository/Project Owner. A named delivery owner MUST be recorded before an item enters `IN_PROGRESS`.  
 **Authority boundary:** This file schedules and tracks remediation work. It is not a requirements register, compliance register, waiver register, or substitute for the Governance Standard. Requirement IDs, compliance status and evidence remain canonical in `docs/standards/REQUIREMENTS_TRACEABILITY.md`; process and approval authority remain in `docs/standards/ENGINEERING_GOVERNANCE_AND_EVIDENCE.md`.
 
