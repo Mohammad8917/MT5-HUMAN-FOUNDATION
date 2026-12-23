@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.19  
+**Version:** 1.3.20  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -128,7 +128,9 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 - Leading underscore for non-public implementation details.
 4.4.1 Names MUST communicate domain meaning; unexplained abbreviations are prohibited.
 
-4.5 Imports MUST be grouped as standard library, third-party, and local application imports. Ruff's import sorting MUST enforce a stable order. Wildcard imports MUST NOT be used in application code.
+4.5.1 Imports MUST be grouped as standard library, third-party, and local application imports.
+4.5.2 Ruff's import sorting MUST enforce a stable order.
+4.5.3 Wildcard imports MUST NOT be used in application code.
 
 4.6 A module MUST NOT perform meaningful work merely because it is imported. Runtime startup, I/O, terminal connections, thread creation, and user interaction MUST occur through explicit entry points or explicit lifecycle methods.
 
@@ -164,7 +166,8 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 6.4 Apply SOLID, DRY, KISS, and YAGNI as design heuristics, not as excuses for excessive indirection. Duplication SHOULD be removed when the duplicated behavior is genuinely the same and likely to change together.
 
-6.5 Side effects MUST be visible in the API or documentation. Pure calculation logic SHOULD be separated from I/O and external system interaction when practical.
+6.5.1 Side effects MUST be visible in the API or documentation.
+6.5.2 Pure calculation logic SHOULD be separated from I/O and external system interaction when practical.
 
 6.6.1 Mutable shared state MUST be minimized.
 6.6.2 Immutable value objects SHOULD be preferred where appropriate; frozen dataclasses SHOULD be used when their semantics fit.
@@ -208,7 +211,11 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 8.2 An event loop MUST NOT be blocked by synchronous, long-running I/O or CPU-heavy work. Use an appropriate executor or process boundary when necessary.
 
-8.3 Shared mutable state MUST have an explicit synchronization/ownership model. Race conditions, deadlocks, lost updates, and unsafe cross-thread GUI calls MUST be considered and tested.
+8.3.1 Shared mutable state MUST have an explicit synchronization/ownership model.
+8.3.2 Race conditions MUST be considered and tested in applicable critical flows.
+8.3.3 Deadlocks MUST be considered and tested in applicable critical flows.
+8.3.4 Lost updates MUST be considered and tested in applicable critical flows.
+8.3.5 Unsafe cross-thread GUI calls MUST be considered and tested; applicable platform and thread-affinity constraints MUST be documented.
 
 8.4 Locks MUST protect the smallest necessary critical section. Lock ordering and ownership MUST be documented when deadlock risk is non-trivial.
 
@@ -337,7 +344,9 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 13.2.2 The project MUST commit the dependency lockfile.
 13.2.3 CI and documented developer workflows MUST use the same dependency-resolution policy.
 
-13.3 Runtime dependencies MUST be justified. Prefer the standard library when it is sufficient and maintainable. Development/test dependencies MUST be separated from runtime dependencies.
+13.3.1 Runtime dependencies MUST have a documented purpose and justification, including material alternatives considered.
+13.3.2 The project SHOULD prefer the standard library when it is sufficient and maintainable.
+13.3.3 Development and test dependencies MUST be separated from runtime dependencies.
 
 13.4.1 Dependency versions MUST be constrained through project metadata.
 13.4.2 Dependency resolution MUST use a committed lockfile.
