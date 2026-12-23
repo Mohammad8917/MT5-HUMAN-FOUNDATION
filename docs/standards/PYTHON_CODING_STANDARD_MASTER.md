@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.10  
+**Version:** 1.3.11  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -412,9 +412,9 @@ Waivers MUST be narrow and time-bounded. A waiver for one file or component does
 
 19.2 Each new Python component MUST identify the applicable rules, tests, and any approved deviations in its implementation/review evidence.
 
-19.3.2 Existing code MUST be brought into compliance incrementally.
+19.3.1 Existing code MUST be brought into compliance incrementally.
 
-19.3.1 The project SHOULD NOT perform a repository-wide mechanical rewrite solely to claim compliance.
+19.3.2 The project SHOULD NOT perform a repository-wide mechanical rewrite solely to claim compliance.
 19.3.3 Compliance remediation SHOULD prioritize code that is already being changed.
 19.3.4 Compliance remediation SHOULD prioritize security-sensitive paths.
 19.3.5 Compliance remediation SHOULD prioritize public APIs.
