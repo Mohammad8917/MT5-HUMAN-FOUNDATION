@@ -1,7 +1,7 @@
 # Performance and Numerical Correctness Standard
 
 **Document ID:** MT5HF-STD-PERF-001  
-**Version:** 1.0.9  
+**Version:** 1.0.10  
 **Status:** Revision updated for alignment with Master Policy v1.3.19; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -81,7 +81,7 @@
 
 5.8 Relevant numerical tests MUST include invalid dimensions.
 
-5.9.1 Algorithms MUST define deterministic behavior for missing data rather than silently treating unavailable values as valid measurements.
+5.9.1 Algorithms MUST distinguish unavailable or missing data from legitimate zero-valued data and MUST define deterministic behavior for missing data rather than silently treating unavailable values as valid measurements.
 
 5.9.2 Algorithms MUST define deterministic behavior for degenerate data and MUST NOT silently produce plausible but invalid measurements.
 
