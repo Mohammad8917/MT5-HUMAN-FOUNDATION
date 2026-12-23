@@ -1,7 +1,7 @@
 # Code Quality and Type Safety Standard
 
 **Document ID:** MT5HF-STD-QUAL-001  
-**Version:** 1.0.6  
+**Version:** 1.0.7  
 **Status:** Revision updated for alignment with Master Policy v1.3.5; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -18,6 +18,8 @@ The canonical quality toolchain is:
 - pytest for tests.
 - pre-commit for local fast checks; CI remains authoritative.
 
+1.1 Ruff Formatter MUST be the canonical formatter.
+1.2 Ruff MUST be the canonical linter and import sorter.
 1.3 Tool versions MUST be pinned or lock-resolved.
 
 Tool upgrades MUST be reviewed and tested. A second type checker MUST NOT be introduced without a documented gap analysis and policy-owner approval.
@@ -53,7 +55,12 @@ Every ignore MUST be narrow and justified. File-wide or project-wide ignores req
 3.8 Every maintained public API MUST have complete type annotations for its parameters.
 3.9 Every maintained public API MUST have a complete return type annotation.
 
-A type suppression MUST identify the exact limitation and a reason. Suppressions MUST be reviewed and tracked for removal when feasible. `cast()` does not validate data and MUST NOT be used as a substitute for runtime validation.
+3.10 `Any` MUST be contained at the narrowest boundary and documented.
+3.11 Every type-check or lint suppression MUST have a narrow scope.
+3.12 Every type-check or lint suppression MUST have a written justification.
+3.13 Every type-check or lint suppression MUST be reviewed.
+3.14 Every type-check or lint suppression MUST have a tracked removal condition where feasible.
+3.15 `cast()` does not validate data and MUST NOT be used as a substitute for runtime validation.
 
 ## 4. Language and API patterns
 
@@ -66,29 +73,21 @@ A type suppression MUST identify the exact limitation and a reason. Suppressions
 4.7 The project SHOULD use context managers for deterministic resource lifecycle.
 4.8 The project SHOULD use explicit keyword-only parameters for complex public APIs where they improve call clarity.
 4.9 The project SHOULD prefer immutable values and explicit dependencies where practical.
-- The project SHOULD prefer f-strings for ordinary interpolation; it MUST NOT interpolate untrusted values into SQL or commands.
-- The project SHOULD use dataclasses for suitable data containers, with frozen/slots choices made deliberately.
-- The project SHOULD use Protocol for behavioral structural interfaces.
-- The project SHOULD use TypedDict for dictionary-shaped typed contracts.
-- The project SHOULD use Enum for shared finite symbolic sets and Literal for small local closed sets.
-- The project SHOULD use context managers for deterministic resource lifecycle.
-- The project SHOULD use explicit keyword-only parameters for complex public APIs where they improve call clarity.
-- The project SHOULD prefer immutable values and explicit dependencies where practical.
 
 These are semantic defaults, not mechanical transformations. A documented technical exception is appropriate where localization, deferred logging, serialization, ORM behavior, specialized validation, or library interoperability requires another construct.
 
 ## 5. Prohibited patterns
 
-New and changed code MUST NOT introduce:
-- Mutable collection defaults.
-- Bare `except:` or `except Exception: pass`.
-- Swallowed exceptions or catch-and-continue without a defined recovery policy.
-- Wildcard imports.
-- `== None` / `!= None` comparisons; use identity checks.
-- Unjustified `Any`, blanket `type: ignore`, or disabled lint rules.
-- Path manipulation through string concatenation when pathlib is suitable.
-- Unbounded recursion or uncontrolled complexity.
-- Hidden import-time side effects.
+5.1 New and changed code MUST NOT use mutable collection defaults.
+5.2 New and changed code MUST NOT use bare `except:` handlers.
+5.3 New and changed code MUST NOT swallow exceptions, including through `except Exception: pass`.
+5.4 New and changed code MUST NOT catch and continue after failure without a defined recovery policy.
+5.5 New and changed code MUST NOT use wildcard imports.
+5.6 New and changed code MUST NOT compare values to `None` using `== None` or `!= None`; identity checks MUST be used.
+5.7 New and changed code MUST NOT manipulate filesystem paths through string concatenation when pathlib is suitable.
+5.8 New and changed code MUST NOT introduce unbounded recursion.
+5.9 New and changed code MUST NOT introduce uncontrolled complexity.
+5.10 New and changed code MUST NOT introduce hidden import-time side effects.
 
 Truthiness checks are appropriate for standard collections when emptiness is the intended meaning; they are not a universal replacement for length checks on arbitrary objects.
 
@@ -131,8 +130,5 @@ Required evidence:
 8.4 Acceptance evidence MUST include a suppression/ignore inventory with reasons.
 8.5 Acceptance evidence MUST include public API typing review.
 8.6 Acceptance evidence MUST include explicit exclusions and their owners.
-2. Reproducible uv lock state.
 3. CI output for format, lint, and strict type checks.
 4. Suppression/ignore inventory with reasons.
-5. Public API typing review.
-6. Explicit exclusions and their owners.
