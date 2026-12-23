@@ -1,7 +1,7 @@
 # Architecture and Boundaries Standard
 
 **Document ID:** MT5HF-STD-ARCH-001  
-**Version:** 1.1.5  
+**Version:** 1.1.6  
 **Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -202,7 +202,7 @@ A component is architecture-ready only when:
 
 11.2.1 A component MUST NOT absorb a neighboring component's responsibility merely because it can technically access the relevant data or dependency.
 
-11.2.2 Cross-component behavior MUST be expressed through the owning component's published contract.
+11.2.2 Cross-component behavior MUST be expressed through the owning component's published contract. Consumers MUST depend on that contract and MUST NOT copy or reimplement the same rule.
 
 11.3.1 Before introducing a component or capability, the design MUST include an overlap check against the ownership register, existing contracts, dependency graph, and current implementation.
 
