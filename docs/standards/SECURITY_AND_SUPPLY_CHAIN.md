@@ -1,7 +1,7 @@
 # Security and Software Supply Chain Standard
 
 **Document ID:** MT5HF-STD-SEC-001  
-**Version:** 1.1.5  
+**Version:** 1.1.6  
 **Status:** Revision updated for alignment with Master Policy v1.3.19; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -74,7 +74,7 @@
 
 ## 4. Dangerous execution and deserialization
 
-4.1 Maintained application code MUST NOT use `eval`, `exec`, `os.system`, or `shell=True`.
+4.1 Maintained application code MUST NOT use `eval`, `exec`, `os.system`, `shell=True`, unsafe dynamic imports, or construct shell commands from untrusted input. Any exceptional use requires security review and a documented justification.
 
 4.2 Subprocess invocation MUST use a fixed executable and argument array with `shell=False`.
 
