@@ -1,7 +1,7 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.1.9  
+**Version:** 1.1.10  
 **Status:** Revision updated for alignment with Master Policy v1.3.19; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -167,7 +167,7 @@ A mutation score is evidence of test sensitivity, not a correctness guarantee.
 
 ## 7. Test data and fixtures
 
-7.1 Test data MUST be synthetic, minimized, deterministic, and free of real credentials or account-identifying data.
+7.1 Test data MUST be synthetic, minimized, deterministic and free of account-identifying data. Secret and credential exclusion is governed by Security and Supply Chain Standard §3.2; this clause creates no separate secret-prohibition requirement.
 
 7.2 Every golden file MUST have recorded provenance.
 
