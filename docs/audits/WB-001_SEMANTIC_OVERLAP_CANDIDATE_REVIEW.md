@@ -1,11 +1,11 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.1.8  
+**Version:** 1.1.9  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current lexical screen and definition-level review against Matrix v1.3.170. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
+**Status:** Current lexical screen and definition-level review against Matrix v1.3.171. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Current Matrix reviewed:** v1.3.170, updated in the same controlled main-branch amendment as this review.  
+**Current Matrix reviewed:** v1.3.171, updated in the same controlled main-branch amendment as this review.  
 **Reviewed Matrix state:** 716 unique rows; 685 active rows `Not assessed`; 31 `Not applicable`; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
@@ -138,7 +138,7 @@ The revised lexical screen still yields 381 candidate edges and 52 connected com
 
 ## 8. Multi-modal source-clause mapping review (2026-12-24)
 
-**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against Matrix v1.3.170. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
+**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against Matrix v1.3.171. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
 
 | Canonical standard | Multi-modal clauses reviewed | Disposition |
 |---|---:|---|
@@ -300,7 +300,7 @@ The current Quality/Typing controls were checked against their canonical clauses
 - **Complexity:** QUAL-093/094 are Recommended measurement practices; QUAL-129 is the Mandatory focused-review trigger when concrete complexity signals appear; QUAL-130 is the Recommended automation of thresholds. Automated metrics remain review inputs, not a substitute for engineering judgment.
 - **Tool exclusions:** QUAL-105 owns explicit, justified, owner-assigned and reviewed Ruff exclusions; it does not duplicate suppression scope or the general CI gate.
 
-No Matrix row, ID, normative class or status changed in this review. The current Matrix remains v1.3.170 with 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The 379-edge/50-component/194-row lexical reconciliation remains unchanged. This review is a definition-level boundary check; all affected requirements remain unassessed until implementation evidence is produced.
+No Matrix row, ID, normative class or status changed in this review. The current Matrix remains v1.3.171 with 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The 379-edge/50-component/194-row lexical reconciliation remains unchanged. This review is a definition-level boundary check; all affected requirements remain unassessed until implementation evidence is produced.
 
 
 ## 20. Testing anti-gaming versus general test-quality boundary (2026-12-24)
@@ -312,3 +312,16 @@ Testing §6.1.8 and §3.3 previously repeated the implementation-mirroring prohi
 - Testing §6.1.8 now cross-references §3.3 for implementation-mirroring tests instead of restating that control.
 
 No requirement ID, normative class or status changed. The Matrix remains 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The lexical screen remains 379 edges, 50 components and 194 active candidate rows; no edge or component changed. Source modal inventory remains 807 clauses and 99 multi-modal clauses. Implementation evidence and independent acceptance remain open.
+
+
+## 21. Security control boundary reconciliation (2026-12-24)
+
+The following security controls have explicit source cross-references so their separate acceptance dimensions cannot be mistaken for duplicate requirements:
+
+- **SEC-003 / SEC-023 / SEC-046 / SEC-069:** SEC-003 prohibits dangerous execution and shell construction from untrusted input; SEC-023 owns fixed-executable, argument-array and `shell=False` invocation; SEC-046 owns validation/allowlisting of user-controlled arguments; SEC-069 owns trusted executable-path allowlisting.
+- **SEC-004 / SEC-035:** SEC-004 owns the positive requirement to use parameterized queries and safe query APIs; SEC-035 owns the explicit prohibition on SQL string formatting or concatenation.
+- **SEC-008 / SEC-025:** SEC-008 owns canonical-path authorization against the approved root at point of use; SEC-025 owns the security outcome of preventing traversal and symlink escapes.
+- **SEC-011 / SEC-044:** SEC-011 owns the pre-publication inspection gate for evidence artifacts; SEC-044 owns redaction before exposure in non-log, non-error outputs/evidence. Log redaction remains SEC-018.
+- **SEC-018 / SEC-033:** Log redaction and log-access authorization remain distinct controls, as previously recorded.
+
+No requirement ID, normative class or status changed. The Matrix remains 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). Source inventory remains 807 modal-bearing clauses and 99 multi-modal clauses, all mapped. The lexical screen remains 379 edges, 50 components and 194 active candidate rows; no component membership changed. Implementation evidence and independent acceptance remain open.

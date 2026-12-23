@@ -1,7 +1,7 @@
 # Security and Software Supply Chain Standard
 
 **Document ID:** MT5HF-STD-SEC-001  
-**Version:** 1.1.15  
+**Version:** 1.1.16  
 **Status:** Alignment review against Master Policy v1.3.26 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -76,15 +76,15 @@
 
 3.15.2 Sensitive data outside logs MUST be retained only for a documented and justified period.
 
-3.16 Evidence artifacts MUST be checked for accidental account IDs, tokens, personal data and proprietary payloads before publication.
+3.16 Evidence artifacts MUST be checked for accidental account IDs, tokens, personal data and proprietary payloads before publication; content redaction before exposure is governed by §3.13 (SEC-044), and log redaction is governed by §3.4 (SEC-018).
 
 ## 4. Dangerous execution and deserialization
 
-4.1 Maintained application code MUST NOT use `eval`, `exec`, `os.system`, `shell=True`, unsafe dynamic imports, or construct shell commands from untrusted input. Any exceptional use requires security review and a documented justification.
+4.1 Maintained application code MUST NOT use `eval`, `exec`, `os.system`, `shell=True`, unsafe dynamic imports, or construct shell commands from untrusted input. Any exceptional use requires security review and a documented justification; safe subprocess invocation is governed by §4.2 (SEC-023), validation of user-controlled arguments by §4.3 (SEC-046), and executable-path allowlisting by §4.10 (SEC-069).
 
-4.2 Subprocess invocation MUST use a fixed executable and argument array with `shell=False`.
+4.2 Subprocess invocation MUST use a fixed executable and argument array with `shell=False`; executable-path allowlisting is governed by §4.10 (SEC-069), and user-controlled argument validation by §4.3 (SEC-046).
 
-4.3 User-controlled subprocess arguments MUST require strict validation and allowlisting.
+4.3 User-controlled subprocess arguments MUST require strict validation and allowlisting; fixed-executable, argument-array invocation is governed by §4.2 (SEC-023).
 
 4.4 Any exceptional requirement for prohibited execution behavior MUST receive a security-reviewed waiver before implementation.
 4.10 Subprocess executable paths MUST be validated against an explicit trusted-executable allowlist before invocation.
@@ -101,13 +101,13 @@
 
 ## 5. Injection and path safety
 
-5.1 SQL access MUST use parameterized queries and safe query APIs.
+5.1 SQL access MUST use parameterized queries and safe query APIs; the explicit prohibition on string formatting or concatenation is governed by §5.2 (SEC-035).
 
-5.2 SQL MUST NOT be constructed through string formatting or concatenation.
+5.2 SQL MUST NOT be constructed through string formatting or concatenation; the positive parameterized-query requirement is governed by §5.1 (SEC-004).
 
-5.3 File operations MUST prevent path traversal and symlink escapes.
+5.3 File operations MUST prevent path traversal and symlink escapes; canonical authorized-root validation is governed by §5.4 (SEC-008).
 
-5.4 File operations MUST validate canonical paths against the authorized root at the point of use; string-prefix checks MUST NOT be used as the authorization test.
+5.4 File operations MUST validate canonical paths against the authorized root at the point of use; string-prefix checks MUST NOT be used as the authorization test. Traversal and symlink-escape prevention remains the security outcome governed by §5.3 (SEC-025).
 
 5.5 File operations MUST defend against race conditions and unsafe temporary files.
 
