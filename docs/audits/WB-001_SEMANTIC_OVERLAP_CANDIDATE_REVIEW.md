@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.1.0  
+**Version:** 1.1.1  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current lexical screen and definition-level review against Matrix v1.3.164. The 52 lexical candidate components were reproduced; the five Python prerelease/deprecation controls were compared against all 685 active rows. The revised DEL-058/DEL-059 acceptance criteria were re-screened and generated no new candidate edges. All 99 multi-modal source clauses have also received a clause-to-Matrix mapping and atomicity disposition, documented in §8. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
+**Status:** Current lexical screen and definition-level review against Matrix v1.3.165. The 52 lexical candidate components were reproduced; the five Python prerelease/deprecation controls were compared against all 685 active rows. The revised DEL-058/DEL-059 acceptance criteria were re-screened and generated no new candidate edges. All 99 multi-modal source clauses have also received a clause-to-Matrix mapping and atomicity disposition, documented in §8. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Current Matrix reviewed:** v1.3.159, updated in the same controlled main-branch amendment as this review.  
 **Reviewed Matrix state:** 715 unique rows; 685 active rows `Not assessed`; 29 `Not applicable`; no `Compliant` or `Waived` rows.
@@ -109,9 +109,9 @@ This section records a later, controlled source-clause alignment amendment. It d
 - No implementation, test execution, CI run, runtime behavior or repository-protection compliance is established by this document amendment. WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
 
 
-## 6. Current controlled review — Matrix v1.3.164 (2026-12-24)
+## 6. Current controlled review — Matrix v1.3.165 (2026-12-24)
 
-This checkpoint extends the same reproducible lexical screen to all 685 active rows in Matrix v1.3.164. The five new requirement IDs generated no candidate edges; the prior 381 edges, 52 connected components, 380 within-standard edges and one cross-standard edge remain unchanged. No exact normalized acceptance-criterion duplicate was introduced.
+This checkpoint extends the same reproducible lexical screen to all 685 active rows in Matrix v1.3.165. The five new requirement IDs generated no candidate edges; the prior 381 edges, 52 connected components, 380 within-standard edges and one cross-standard edge remain unchanged. No exact normalized acceptance-criterion duplicate was introduced.
 
 Definition-level responsibility review of the five new controls:
 
@@ -140,7 +140,7 @@ The revised lexical screen still yields 381 candidate edges and 52 connected com
 
 ## 8. Multi-modal source-clause mapping review (2026-12-24)
 
-**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against Matrix v1.3.164. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
+**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against Matrix v1.3.165. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
 
 | Canonical standard | Multi-modal clauses reviewed | Disposition |
 |---|---:|---|
@@ -225,3 +225,14 @@ A focused review of the Testing requirements identified four relationships requi
 No new requirement ID was created and no active mandatory requirement was weakened. TEST-012's superseded status is explicit. The Matrix contains 715 unique rows: 685 active `Not assessed` and 30 `Not applicable`. Source inventory is 808 modal-bearing clauses and 99 multi-modal clauses; all 808 have Matrix references. The lexical screen remains 381 edges, 52 components and 198 active candidate rows, with no added or removed edges after these changes.
 
 **Component-table reconciliation:** abbreviated ID ranges were expanded using only the component-member column. The 52 listed components contain exactly the same 198 active IDs as the reproduced graph. IDs mentioned only in explanatory rationale text (including QUAL-066 and REL-012) are not component members.
+
+
+## 14. Security-domain ownership separation — SEC-017/SEC-018/SEC-044, SEC-022/SEC-070, SEC-040/SEC-041 (2026-12-24)
+
+A focused review identified three overlapping scopes that needed explicit boundaries:
+
+- **SEC-017 / SEC-018 / SEC-044:** error-message and exception redaction belongs to SEC-017; log redaction belongs to SEC-018; SEC-044 is limited to non-log, non-error outputs and evidence. Security §3.13 now references the two context-specific controls instead of restating their scopes.
+- **SEC-022 / SEC-070:** SEC-022 owns the use of synthetic credentials in tests and fixtures. SEC-070 owns the separate environment-security prohibition on making Live/Production trading-account credentials available to test processes, local configuration, environment variables, CI secrets or fixtures.
+- **SEC-040 / SEC-041:** SEC-040 owns deny-by-default authorization behavior. SEC-041 owns explicit allowlists and least-privilege permission scope; §2.6 now references §2.7 rather than repeating least privilege.
+
+No requirement ID was added, deleted or reclassified. All three distinctions preserve their mandatory controls while separating output context, execution boundary and verification responsibility. The lexical screen remains 381 edges, 52 components and 198 active candidate rows; no edge was added or removed by these scope clarifications. All 685 active Matrix rows remain `Not assessed`; implementation evidence is still absent.

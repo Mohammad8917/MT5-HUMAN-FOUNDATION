@@ -1,7 +1,7 @@
 # Security and Software Supply Chain Standard
 
 **Document ID:** MT5HF-STD-SEC-001  
-**Version:** 1.1.14  
+**Version:** 1.1.15  
 **Status:** Alignment review against Master Policy v1.3.26 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -26,7 +26,7 @@
 
 2.5 Validation MUST be context-specific and MUST NOT be mistaken for authorization or safe query construction. Output encoding is governed separately by §5.7.
 
-2.6 Security-sensitive operations MUST default to deny and enforce least privilege.
+2.6 Security-sensitive operations MUST default to deny; least-privilege permission scope is governed by §2.7 (SEC-041).
 
 2.7 Security-sensitive operations MUST use explicit allowlists and minimal permissions.
 
@@ -56,7 +56,7 @@
 
 3.9 Secret rotation, access scope and revocation MUST be defined for deployed systems.
 
-3.10 Synthetic test credentials MUST be used in tests.
+3.10 Synthetic test credentials MUST be used in tests; Live/Production trading-account credential isolation is governed by §3.10.2 (SEC-070).
 
 3.10.1 For purposes of §3.10, broker-issued credentials that authenticate exclusively to the dedicated Demo/Sandbox environment and cannot authenticate to any Live/Production account are treated as synthetic test credentials.
 
@@ -66,7 +66,7 @@
 
 3.12 Sensitive data MUST be minimized to what the documented purpose requires.
 
-3.13 Sensitive data MUST be redacted before it is exposed in outputs or evidence where disclosure is not authorized.
+3.13 Sensitive data MUST be redacted before it is exposed in non-log, non-error outputs or evidence where disclosure is not authorized; error-message redaction is governed by Master §7.8 (SEC-017), and log redaction by §3.4 (SEC-018).
 
 3.14.1 Access to logs containing secrets or sensitive account/user data MUST be controlled.
 
