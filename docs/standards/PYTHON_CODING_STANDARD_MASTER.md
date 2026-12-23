@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.21  
+**Version:** 1.3.22  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -139,7 +139,10 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 ## 5. Type system and API contracts
 
-5.1 Public functions, methods, classes, and module-level APIs MUST have type annotations. Function parameters and return values MUST be annotated. Internal code SHOULD be annotated wherever doing so improves correctness or reviewability.
+5.1 **Non-normative summary:** Public API parameter and return annotation controls are specified in §§5.1.1–5.1.2; internal annotation guidance is specified in §5.1.3. This summary creates no additional requirement or acceptance criterion.
+5.1.1 Public functions, methods, classes and module-level APIs MUST have complete type annotations for all parameters.
+5.1.2 Public functions, methods, classes and module-level APIs MUST have complete return type annotations where a return value exists.
+5.1.3 Internal code SHOULD be annotated wherever doing so improves correctness or reviewability.
 
 5.2 The project MUST use **Mypy in strict mode** as its canonical static type checker for maintained application and test code. The canonical configuration MUST set `strict = true`; CI MUST run the configured Mypy check against all maintained Python code. Pyright MUST NOT be added as a second mandatory checker unless a documented gap analysis demonstrates material value and the policy owner approves the added maintenance cost.
 
