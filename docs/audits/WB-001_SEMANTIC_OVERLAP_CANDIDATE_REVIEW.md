@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.1.5  
+**Version:** 1.1.6  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current lexical screen and definition-level review against Matrix v1.3.169. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -138,7 +138,7 @@ The revised lexical screen still yields 381 candidate edges and 52 connected com
 
 ## 8. Multi-modal source-clause mapping review (2026-12-24)
 
-**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against Matrix v1.3.167. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
+**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against Matrix v1.3.169. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
 
 | Canonical standard | Multi-modal clauses reviewed | Disposition |
 |---|---:|---|
@@ -152,6 +152,10 @@ The revised lexical screen still yields 381 candidate edges and 52 connected com
 | Security | 6 | Each has one active canonical requirement ID |
 | Testing | 10 | Each has one active canonical requirement ID |
 | **Total** | **99** | **All 99 clauses have an active canonical mapping, direct or through their designated specialist owner** |
+
+**Reproduction rule:** Modal occurrences are counted on numbered source-clause lines using the five normative tokens defined by the Matrix source-inventory gate. For each Matrix row, the canonical source is the explicitly marked `(canonical)` field; if no field is explicitly marked, the first semicolon-delimited source field is canonical. All remaining source fields are supporting references only and do not create another acceptance criterion or owner.
+
+The current Matrix reparse reproduces the same 99-clause distribution: 42 Master clauses (14 directly mapped to Master-canonical IDs and 28 mapped as supporting parent-policy references to specialist canonical controls) and 57 specialist-standard clauses (each with exactly one active canonical requirement ID). No clause is unmapped. Master §22.2 is the sole active-active repeated primary-source reference: GOV-033, GOV-080 and GOV-081 have separate propositions and acceptance criteria; GOV-082 is a supporting reference. The report intentionally does not duplicate the 99 mapping rows; the Matrix remains the sole canonical mapping register.
 
 The 28 Master parent-policy clauses without a Master-owned canonical detail ID were individually checked against their supporting Matrix rows. Their detailed obligations are assigned to specialist owners rather than duplicated as a second Master acceptance criterion. Examples include normative-language interpretation and duplicate prevention (Governance), stable interpreter range and type-checking controls (Python/Delivery/Quality), concurrency and lock behavior (Reliability), exact numerical/data behavior (Performance), secrets/logging/dependency controls (Security), and test repeatability/coverage (Testing).
 
