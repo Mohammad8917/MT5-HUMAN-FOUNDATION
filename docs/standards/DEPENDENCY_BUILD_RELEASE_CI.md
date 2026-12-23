@@ -1,7 +1,7 @@
 # Dependency, Build, Release and CI Standard
 
 **Document ID:** MT5HF-STD-DEL-001  
-**Version:** 1.0.26  
+**Version:** 1.0.27  
 **Status:** Alignment review against Master Policy v1.3.27 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -37,7 +37,7 @@
 
 2.1 Package metadata and release documentation MUST publish the supported CPython range exactly as defined by Master Policy §3.3 and the canonical Requirements Traceability Matrix. This publication requirement does not independently set, alter or narrow the support floor or the set of supported feature series.
 
-2.2 CI MUST test every supported stable CPython feature series on each applicable required operating system and dependency set, not merely the oldest and newest.
+2.2 CI MUST test every supported stable CPython feature series on each applicable required operating system and dependency set, not merely the oldest and newest; invocation of the complete supported matrix for every Python-code change is governed by §3.1.8 (DEL-050).
 
 2.3 When a CPython feature series is approved for support under Master Policy, the CI matrix MUST be updated to include that series before the support change is accepted. Compatibility review and support approval remain owned by Master Policy §3.7.1; this clause owns only the CI matrix update.
 
@@ -71,7 +71,7 @@
 
 3.1.7 CI MUST validate package and build outputs for Python-code changes.
 
-3.1.8 CI MUST run the full supported Python matrix for Python-code changes.
+3.1.8 CI MUST run the full supported Python matrix for Python-code changes; the required stable-series, operating-system and dependency-set composition is governed by §2.2 (DEL-004).
 
 3.1.9 CI MUST run architecture fitness functions wherever architecture constraints exist.
 
@@ -105,9 +105,9 @@ Non-normative clarification: This recommendation is distinct from the MUST-level
 
 5.2 Breaking changes MUST be documented with migration guidance.
 
-5.3 Breaking changes MUST include a documented deprecation period. If a deprecation period is not feasible, the release record MUST document why; migration guidance remains governed by DEL-030.
+5.3 Breaking changes MUST include a documented deprecation period. If a deprecation period is not feasible, the release record MUST document why; migration guidance remains governed by DEL-030, and per-API replacement/removal/test details are governed by §5.4 (DEL-031).
 
-5.4 Each deprecation MUST identify the affected APIs, replacement, removal target and associated tests.
+5.4 Each deprecation MUST identify the affected APIs, replacement, removal target and associated tests; the deprecation-period rule for breaking changes is governed by §5.3 (DEL-042).
 
 5.5 Runtime and dependency support matrices MUST be published and kept current.
 
