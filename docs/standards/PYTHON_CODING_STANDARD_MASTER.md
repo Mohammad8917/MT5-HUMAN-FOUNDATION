@@ -1,8 +1,8 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.25  
-**Status:** Accepted — approved by the repository owner on 2026-12-22  
+**Version:** 1.3.26  
+**Status:** Proposed amendment — pending independent review, explicit policy-owner approval, and merge; v1.3.25 remains the accepted policy until then.  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
@@ -49,14 +49,16 @@ This document is the authoritative parent policy for Python coding in MT5-HUMAN-
 2.0.8 Code MUST be documented where behavior, constraints, side effects or public contracts are not self-evident.
 2.0.9 The project SHOULD prefer the simplest design that satisfies verified requirements and SHOULD NOT add abstractions, frameworks, generic layers or speculative extension points without a concrete need.
 
-1. Correct, explicit, deterministic where practical, and testable.
-2. Readable by another engineer without relying on undocumented author knowledge.
-3. Small in scope, cohesive, and low in unnecessary coupling.
-4. Typed at public boundaries and validated at untrusted boundaries.
-5. Safe in its handling of errors, resources, concurrency, data, and secrets.
-6. Covered by tests proportionate to risk, with the mandatory 100% executable-line and branch-coverage gate for all maintained project-owned production code defined in §2.1.
-7. Reproducible to install, lint, type-check, test, and build.
-8. Documented where behavior, constraints, side effects, or public contracts are not self-evident.
+**Non-normative summary (informative only; no independent normative force):** The following bullets summarize §§2.0.1–2.0.8. The numbered clauses are canonical; this summary creates no separate requirement or acceptance criterion.
+
+- Correct, explicit, deterministic where practical, and testable.
+- Readable by another engineer without relying on undocumented author knowledge.
+- Small in scope, cohesive, and low in unnecessary coupling.
+- Typed at public boundaries and validated at untrusted boundaries.
+- Safe in its handling of errors, resources, concurrency, data, and secrets.
+- Covered by tests proportionate to risk, with the mandatory 100% executable-line and branch-coverage gate for all maintained project-owned production code defined in §2.1.
+- Reproducible to install, lint, type-check, test, and build.
+- Documented where behavior, constraints, side effects, or public contracts are not self-evident.
 
 
 ## 2.1 Mandatory production-code coverage baseline
@@ -398,14 +400,16 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 15.10 Skips and exclusions MUST be visible, justified, scoped and reviewed.
 15.11 Green CI is valid evidence only for the exact commit and configuration tested.
 
-1. Formatting check.
-2. Ruff lint and import checks.
-3. Strict static type checking.
-4. Unit and relevant integration/contract tests.
-5. Exact-commit coverage report proving 100.0% executable-line and 100.0% branch coverage across the complete in-scope production source inventory.
-6. Dependency and security scans.
-7. Build/package validation.
-8. Supported Python-version and OS matrix checks.
+**Non-normative summary (informative only; no independent normative force):** The following bullets summarize the mandatory pull-request quality gates in §§15.1–15.8. Clauses §§15.9–15.11 separately govern blocking failures, exclusions and evidence validity. The numbered clauses are canonical; this summary creates no separate requirement or acceptance criterion.
+
+- Formatting check.
+- Ruff lint and import checks.
+- Strict static type checking.
+- Unit and relevant integration/contract tests.
+- Exact-commit coverage report proving 100.0% executable-line and 100.0% branch coverage across the complete in-scope production source inventory.
+- Dependency and security scans.
+- Build/package validation.
+- Supported Python-version and OS matrix checks.
 
 
 ## 16. Code review standard
