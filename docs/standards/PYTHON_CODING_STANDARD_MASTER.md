@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.18  
+**Version:** 1.3.19  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -108,8 +108,8 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 3.9 CPython is the required reference implementation. Supporting PyPy or another implementation requires an explicit policy amendment and independent CI evidence; it MUST NOT replace CPython coverage.
 
-3.10.1 No component owner, contributor, branch, or downstream project within this repository may lower the Python 3.13 minimum through a local configuration.
-3.10.2 No component owner, contributor, branch, or downstream project within this repository may omit a required supported CPython series or weaken the version matrix through a local configuration.
+3.10.1 A component owner, contributor, branch or downstream project within this repository MUST NOT lower the Python 3.13 minimum through a local configuration.
+3.10.2 A component owner, contributor, branch or downstream project within this repository MUST NOT omit a required supported CPython series or weaken the version matrix through a local configuration.
 3.10.3 Any violation of this section MUST be treated as a policy violation and MUST block acceptance until resolved.
 
 ## 4. Formatting, layout, and naming
@@ -186,7 +186,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 7.2.1 The narrowest exception type that can be handled SHOULD be caught.
 7.2.2 Bare `except:` MUST NOT be used in application code.
-7.2.3 Catching `Exception` is permitted only at a deliberate process, task or plugin boundary where the error is logged and converted into a controlled failure.
+7.2.3 Catching `Exception` MUST occur only at a deliberate process, task or plugin boundary where the error is logged and converted into a controlled failure.
 
 7.3 Exceptions MUST NOT be swallowed. If an exception is translated, preserve its cause using exception chaining where useful.
 
