@@ -1,7 +1,7 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.1.13  
+**Version:** 1.1.14  
 **Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -114,6 +114,18 @@
 5.8.5.1 Any test capable of interacting with a real terminal, trading account, broker service or other external system MUST use a documented, approved per-test action allowlist.
 
 5.8.5.2 Every external action not explicitly listed in the approved per-test action allowlist MUST be blocked by default.
+
+### 5.8.6 Account-environment isolation
+
+5.8.6.1 For this standard, a `Live/Production account` is a broker trading account whose trades or other financial operations can affect real funds or create, modify or close real financial positions. Every test, including automated tests and manually executed acceptance tests at every test layer, MUST NOT connect to, authenticate against, query or otherwise interact with a Live/Production account; this prohibition includes read-only interactions.
+
+5.8.6.2 Any test that requires MT5-terminal, broker-service or trading-account connectivity MUST use a dedicated, isolated Demo/Sandbox account and environment explicitly designated for testing. Shared/general-purpose Demo accounts and environments linked to Live/Production accounts MUST NOT be used.
+
+5.8.6.3 Before initiating any broker/account authentication or terminal session, the test harness MUST positively verify the target endpoint and configured account environment against an approved Demo/Sandbox identity allowlist using trusted configuration metadata. If the identity is missing, ambiguous, stale, mismatched or cannot be proven to be an approved dedicated Demo/Sandbox environment, the harness MUST abort before attempting the connection; no fallback or best-effort connection is permitted.
+
+5.8.6.4 Evidence for every broker-, account- or real-terminal-connected test execution MUST record the environment type (Demo/Sandbox), a non-sensitive environment identifier, broker and terminal versions, the tested software version and the execution outcome. Evidence MUST NOT expose credentials or sensitive account identifiers.
+
+**Non-normative boundary note:** Live operational observation is outside the test lifecycle and is not authorized by this standard. Any such observation requires a separately approved operational policy and MUST NOT be represented as test execution.
 
 5.9 Real-terminal tests MUST NOT send trades or destructive commands unless a separately approved procedure explicitly authorizes the exact action.
 
