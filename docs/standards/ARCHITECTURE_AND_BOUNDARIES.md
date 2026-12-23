@@ -1,7 +1,7 @@
 # Architecture and Boundaries Standard
 
 **Document ID:** MT5HF-STD-ARCH-001  
-**Version:** 1.1.11  
+**Version:** 1.1.12  
 **Status:** Alignment review against Master Policy v1.3.26 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -42,7 +42,7 @@ This standard governs software structure, module boundaries, dependency directio
 
 3.1.6 Every maintained module/package that performs I/O, mutates shared state, acquires or releases resources, or interacts with an external system MUST document those side effects and lifecycle boundaries.
 
-3.1.7 Every maintained module/package MUST document lifecycle ownership where applicable. Lifecycle ownership identifies the accountable owner for component-level startup, readiness, operation, degraded operation, shutdown, cancellation and recovery; it does not replace ownership of individual resources under §3.1.8.
+3.1.7 Every maintained module/package MUST identify the canonical component lifecycle-owner record where applicable; component lifecycle ownership and required lifecycle states are governed by §7.8 (ARCH-012), and resource acquisition/release ownership is governed separately by §3.1.8 (ARCH-050).
 
 3.1.8 Every maintained module/package MUST document resource ownership where applicable. Resource ownership identifies which component is accountable for acquiring, using, releasing and cleaning up each resource; it is distinct from component/module lifecycle ownership under §3.1.7.
 
@@ -123,11 +123,11 @@ Exclusive ownership, duplicate authoritative logic, shared-library boundaries, a
 
 6.2 Adapters MUST isolate third-party, operating-system, GUI, terminal, and network behavior.
 
-6.3 Composition roots MUST own construction and wiring.
+6.3 Composition roots MUST own construction and wiring; the prohibition on modules secretly instantiating global service graphs is governed by §6.4 (ARCH-054).
 
-6.4 Modules MUST NOT secretly instantiate global service graphs.
+6.4 Modules MUST NOT secretly instantiate global service graphs; broader hidden-dependency guidance is governed by Master §6.7 (ARCH-093).
 
-6.5 Importing a module MUST NOT perform meaningful work, including application/runtime startup, I/O or network access, terminal connections, persistent-state mutation, background thread/task/process creation, or user interaction. Such work MUST occur only through explicit entry points or explicit lifecycle methods.
+6.5 Importing a module MUST NOT perform meaningful work, including application/runtime startup, I/O or network access, terminal connections, persistent-state mutation, background thread/task/process creation, or user interaction. Such work MUST occur only through explicit entry points or explicit lifecycle methods; import-time registration side effects are prohibited here, while broader hidden-dependency guidance is governed by Master §6.7 (ARCH-093).
 
 ## 7. State, events and lifecycle
 
@@ -147,7 +147,7 @@ Exclusive ownership, duplicate authoritative logic, shared-library boundaries, a
 
 7.8 Lifecycle ownership MUST cover startup, readiness, operation, degraded state, shutdown, cancellation, and recovery.
 
-7.9 A component MUST NOT leave background work or external resources without an owner.
+7.9 A component MUST NOT leave background work or external resources without an owner; module-level resource acquisition, use, release and cleanup documentation is governed by §3.1.8 (ARCH-050).
 
 ## 8. Architecture fitness functions
 
@@ -202,7 +202,7 @@ Exclusive ownership, duplicate authoritative logic, shared-library boundaries, a
 
 ## 11. Exclusive ownership and overlap prevention
 
-11.1 Each business capability, rule, state store, lifecycle, transformation, and decision MUST have one authoritative component owner. Two components MUST NOT independently implement or maintain the same rule or authoritative state.
+11.1 Each business capability, rule, lifecycle, transformation and decision MUST have one authoritative component owner. Two components MUST NOT independently implement or maintain the same rule; authoritative state-store/value ownership is governed by §7.1 (ARCH-008).
 
 11.2.1 A component MUST NOT absorb a neighboring component's responsibility merely because it can technically access the relevant data or dependency.
 
@@ -212,7 +212,7 @@ Exclusive ownership, duplicate authoritative logic, shared-library boundaries, a
 
 11.3.2 If equivalent responsibility exists, the design MUST extend or replace the canonical owner instead of creating a parallel implementation.
 
-11.4.1 Every shared library MUST have a narrow, explicit responsibility.
+11.4.1 Non-normative cross-reference: shared libraries are maintained packages and their primary-responsibility and cohesion requirements are governed by §§3.1.1 and 3.1.11 (ARCH-002/ARCH-078).
 
 11.4.2 Every shared library MUST have one named accountable owner.
 

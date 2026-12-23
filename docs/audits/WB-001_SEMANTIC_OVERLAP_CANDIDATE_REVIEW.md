@@ -1,18 +1,18 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.1.3  
+**Version:** 1.1.4  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current lexical screen and definition-level review against Matrix v1.3.167. The 52 lexical candidate components were reproduced; the five Python prerelease/deprecation controls were compared against all 685 active rows. The revised DEL-058/DEL-059 acceptance criteria were re-screened and generated no new candidate edges. All 99 multi-modal source clauses have also received a clause-to-Matrix mapping and atomicity disposition, documented in §8. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
+**Status:** Current lexical screen and definition-level review against Matrix v1.3.168. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Current Matrix reviewed:** v1.3.159, updated in the same controlled main-branch amendment as this review.  
-**Reviewed Matrix state:** 715 unique rows; 685 active rows `Not assessed`; 29 `Not applicable`; no `Compliant` or `Waived` rows.
+**Current Matrix reviewed:** v1.3.168, updated in the same controlled main-branch amendment as this review.  
+**Reviewed Matrix state:** 716 unique rows; 685 active rows `Not assessed`; 31 `Not applicable`; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
 
 The screen compared all pairs of the 685 active Matrix rows. For each row it used the lowercase concatenation of `Scope + Acceptance Criterion`, removed backtick-delimited spans and punctuation, tokenized the remaining text, and discarded tokens of length two or fewer. A pair was flagged when combined Jaccard similarity was at least 0.45 or criterion-only Jaccard similarity was at least 0.55. A connected component is a graph component formed by the flagged pair edges.
 
-**Reproduced current result:** 381 candidate edges; 52 connected components; 51 components contain rows from one canonical standard and one component crosses standards. The edge split is 380 within-standard and one cross-standard. The candidate components contain 198 unique active rows. Exact acceptance-criterion duplicates after case/whitespace normalization: zero. The five new IDs (DEL-058, DEL-059, QUAL-132, TEST-089 and TEST-090) produced zero lexical candidate edges against the existing and newly added active rows. Master §22.2 is the primary source for GOV-033, GOV-080 and GOV-081; these rows cover distinct propositions (joint reading, policy precedence and specialist-domain authority) with separate acceptance criteria. GOV-065 and GOV-066 now have distinct primary sources (§23.3.1 and §22.5 respectively).
+**Reproduced current result:** 379 candidate edges; 50 connected components; 49 components contain rows from one canonical standard and one component crosses standards. The edge split is 378 within-standard and one cross-standard. The candidate components contain 194 unique active rows. Exact acceptance-criterion duplicates after case/whitespace normalization: zero. ARCH-093 generated no lexical candidate edge; the ARCH-017/ARCH-055 and ARCH-050/ARCH-077 candidate edges disappeared after their ownership scopes were separated. Master §22.2 is the primary source for GOV-033, GOV-080 and GOV-081; these rows cover distinct propositions (joint reading, policy precedence and specialist-domain authority) with separate acceptance criteria. GOV-065 and GOV-066 now have distinct primary sources (§23.3.1 and §22.5 respectively).
 
 The sole cross-standard candidate is `DEL-045 / QUAL-054`: Delivery owns strict Mypy CI execution; Quality owns Mypy configuration and the complete maintained-Python source scope. Their responsibility, acceptance criteria and verification outputs are distinct.
 
@@ -48,30 +48,28 @@ The sole cross-standard candidate is `DEL-045 / QUAL-054`: Delivery owns strict 
 | 26 | REL-028, REL-048, REL-049 | Distinct state-changing operation properties: atomicity, consistency and recovery. |
 | 27 | SEC-032, SEC-065, SEC-066 | Distinct incident-response actions: recovery, credential revocation and evidence preservation. |
 | 28 | ARCH-005, ARCH-056 | Responsibility definition and accountable component ownership are separate fields; one does not prove the other. |
-| 29 | ARCH-017, ARCH-055 | Shared-library responsibility and shared-library accountable ownership are separate controls. |
-| 30 | ARCH-035, ARCH-040 | Side-effect/state-transition documentation and precondition/postcondition contracts are distinct contract dimensions. |
-| 31 | ARCH-041, ARCH-043 | Event ordering and stale-event handling are distinct event semantics. |
-| 32 | ARCH-042, ARCH-044 | Duplicate delivery is unintended/transport-level redelivery; replay is intentional reprocessing of retained or reconstructed history. Architecture §§7.5 and 7.7 and the Matrix now state this boundary explicitly. |
-| 33 | ARCH-050, ARCH-077 | Resource acquisition/use/release/cleanup ownership is distinct from component lifecycle ownership. Architecture §§3.1.7–3.1.8 and the two Matrix verification methods now require separate evidence fields. |
-| 34 | ARCH-075, ARCH-076 | Public interface declaration and supported-consumer declaration are separate module metadata responsibilities. |
-| 35 | DEL-004, DEL-021 | CI execution across the declared interpreter/OS matrix and the rule for claiming a Python/OS combination supported are separate controls. |
-| 36 | DEL-029, DEL-036 | Recommended verifiable provenance/attestation is stronger than mandatory release-record traceability. Delivery §4.3.1 and its clarification explicitly state that a release record alone does not satisfy the attestation recommendation. |
-| 37 | DEL-033, DEL-038 | Recording CI evidence for an exact source commit and identifying/immutably recording the exact commit being released are separate release-record obligations. |
-| 38 | DEL-045, QUAL-054 | Cross-standard responsibilities are distinct: CI execution of strict Mypy versus Mypy configuration and maintained-source scope. |
-| 39 | DEL-047, DEL-054 | CI enforcement of executable-line coverage and branch coverage are separate thresholds; one cannot substitute for the other. |
-| 40 | PERF-015, PERF-034 | Benchmark specification/results and profiler output answer different performance questions and produce different evidence. |
-| 41 | PY-026, PY-027 | The non-waivable Python 3.13 minimum and the obligation to include every required supported CPython series/latest stable release are separate compatibility constraints. |
-| 42 | PY-029, PY-030 | Standard-library compatibility and typing/tool compatibility are separate interpreter-support dimensions. |
-| 43 | QUAL-060, QUAL-061 | Parameter annotations and return annotations are distinct public-API contract surfaces. |
-| 44 | REL-029, REL-050 | Detection of partial completion and reconciliation/recovery of partial state are separate failure-handling stages. |
-| 45 | SEC-005, SEC-057 | Dependency vulnerability/transitive-security review and license-compatibility review are distinct supply-chain risk categories. |
-| 46 | SEC-006, SEC-038 | Structural/type/size validation and encoding/range validation are distinct input-validation dimensions under Security §§2.2–2.3. |
-| 47 | SEC-010, SEC-043 | Sensitive-data classification and data minimization are separate security/privacy controls. |
-| 48 | SEC-018, SEC-033 | Secret/sensitive-data redaction and authorization of log access are distinct controls. |
-| 49 | TEST-005, TEST-078 | Executable-line and branch coverage thresholds are independent; satisfying one does not satisfy the other. |
-| 50 | TEST-014, TEST-020 | Golden-file/reference-data provenance and approval/review of golden-file updates are separate evidence-integrity controls. |
-| 51 | TEST-065, TEST-066 | Clock/time control and randomness control are distinct sources of nondeterminism. |
-| 52 | TEST-079, TEST-080 | Line-coverage and branch-coverage reporting/configuration are distinct coverage dimensions. |
+| 29 | ARCH-035, ARCH-040 | Side-effect/state-transition documentation and precondition/postcondition contracts are distinct contract dimensions. |
+| 30 | ARCH-041, ARCH-043 | Event ordering and stale-event handling are distinct event semantics. |
+| 31 | ARCH-042, ARCH-044 | Duplicate delivery is unintended/transport-level redelivery; replay is intentional reprocessing of retained or reconstructed history. Architecture §§7.5 and 7.7 and the Matrix now state this boundary explicitly. |
+| 32 | ARCH-075, ARCH-076 | Public interface declaration and supported-consumer declaration are separate module metadata responsibilities. |
+| 33 | DEL-004, DEL-021 | CI execution across the declared interpreter/OS matrix and the rule for claiming a Python/OS combination supported are separate controls. |
+| 34 | DEL-029, DEL-036 | Recommended verifiable provenance/attestation is stronger than mandatory release-record traceability. Delivery §4.3.1 and its clarification explicitly state that a release record alone does not satisfy the attestation recommendation. |
+| 35 | DEL-033, DEL-038 | Recording CI evidence for an exact source commit and identifying/immutably recording the exact commit being released are separate release-record obligations. |
+| 36 | DEL-045, QUAL-054 | Cross-standard responsibilities are distinct: CI execution of strict Mypy versus Mypy configuration and maintained-source scope. |
+| 37 | DEL-047, DEL-054 | CI enforcement of executable-line coverage and branch coverage are separate thresholds; one cannot substitute for the other. |
+| 38 | PERF-015, PERF-034 | Benchmark specification/results and profiler output answer different performance questions and produce different evidence. |
+| 39 | PY-026, PY-027 | The non-waivable Python 3.13 minimum and the obligation to include every required supported CPython series/latest stable release are separate compatibility constraints. |
+| 40 | PY-029, PY-030 | Standard-library compatibility and typing/tool compatibility are separate interpreter-support dimensions. |
+| 41 | QUAL-060, QUAL-061 | Parameter annotations and return annotations are distinct public-API contract surfaces. |
+| 42 | REL-029, REL-050 | Detection of partial completion and reconciliation/recovery of partial state are separate failure-handling stages. |
+| 43 | SEC-005, SEC-057 | Dependency vulnerability/transitive-security review and license-compatibility review are distinct supply-chain risk categories. |
+| 44 | SEC-006, SEC-038 | Structural/type/size validation and encoding/range validation are distinct input-validation dimensions under Security §§2.2–2.3. |
+| 45 | SEC-010, SEC-043 | Sensitive-data classification and data minimization are separate security/privacy controls. |
+| 46 | SEC-018, SEC-033 | Secret/sensitive-data redaction and authorization of log access are distinct controls. |
+| 47 | TEST-005, TEST-078 | Executable-line and branch coverage thresholds are independent; satisfying one does not satisfy the other. |
+| 48 | TEST-014, TEST-020 | Golden-file/reference-data provenance and approval/review of golden-file updates are separate evidence-integrity controls. |
+| 49 | TEST-065, TEST-066 | Clock/time control and randomness control are distinct sources of nondeterminism. |
+| 50 | TEST-079, TEST-080 | Line-coverage and branch-coverage reporting/configuration are distinct coverage dimensions. |
 
 ## 3. Explicit boundary refinements recorded
 
@@ -262,3 +260,19 @@ The following adjacent controls were checked and given explicit canonical cross-
 - **PERF-058 / REL-020:** PERF-058 owns monotonic-clock use for benchmarks and performance-duration measurement; REL-020 owns runtime elapsed-time, timeout and deadline behavior.
 
 The canonical source clauses now cross-reference these separate owners. No requirement ID, normative class or status changed. The Matrix remains 715 unique rows (685 active `Not assessed`, 30 `Not applicable`). The lexical screen remains 381 edges, 52 components and 198 active candidate rows; no edge was added or removed by these source-reference clarifications. Implementation evidence remains unrecorded.
+
+
+## 17. Architecture ownership and boundary reconciliation (2026-12-24)
+
+A focused review identified one genuinely superseded requirement, one previously misclassified recommendation and several adjacent ownership controls requiring explicit boundaries:
+
+- **ARCH-017** repeated the package/module responsibility and cohesion requirements already owned by ARCH-002 and ARCH-078. Architecture §11.4.1 is now a non-normative cross-reference; ARCH-017 remains in the Matrix as a historical `Not applicable` record. No shared-library responsibility requirement is lost.
+- **ARCH-093** is the new Recommended canonical mapping for Master §6.7. Its previous supporting guidance was embedded in mandatory ARCH-054 and therefore risked elevating a recommendation to Mandatory. ARCH-054 is now limited to the mandatory prohibition on secretly instantiated global service graphs; ARCH-093 owns the broader recommendation on hidden global state, service locators and explicit dependency passing. ARCH-007 remains the mandatory import-side-effect control.
+- **ARCH-008 / ARCH-021:** ARCH-008 exclusively owns authoritative state-store/value ownership. ARCH-021 owns business capability, rule, lifecycle, transformation and decision ownership, excluding authoritative state stores.
+- **ARCH-012 / ARCH-077:** ARCH-012 owns the canonical component lifecycle owner and lifecycle states. ARCH-077 owns module/package metadata that points to that canonical lifecycle-owner record; it no longer duplicates the owner/state definition.
+- **ARCH-050 / ARCH-073:** ARCH-050 owns module-level resource acquisition/use/release/cleanup documentation. ARCH-073 owns runtime accountability for active background work and external resources.
+- **ARCH-007 / ARCH-031 / ARCH-054 / ARCH-093:** ARCH-007 owns import-time side-effect prohibition; ARCH-031 owns composition-root construction/wiring; ARCH-054 owns the mandatory prohibition on secret global service-graph instantiation; ARCH-093 owns the broader Recommended hidden-dependency guidance.
+- **ARCH-015 / ARCH-072:** ARCH-015 rejects manually maintained diagrams as proof of implementation imports; ARCH-072 owns generated graph and source-based implementation validation.
+- **ARCH-061 / ARCH-064:** ARCH-061 owns rejection of changes that introduce mixed responsibilities; ARCH-064 owns decomposition of an existing component that cannot be described by one concise responsibility statement.
+
+The Matrix contains 716 unique rows: 685 active `Not assessed` and 31 `Not applicable`. Source inventory is 807 modal-bearing clauses and 99 multi-modal clauses; all 807 have Matrix source references. The recomputed graph contains 379 edges, 50 components and 194 active candidate rows (378 within-standard edges and one cross-standard edge). The ARCH-017/ARCH-055 and ARCH-050/ARCH-077 edges were removed; ARCH-093 generated no candidate edge. The 50 component-table member lists contain exactly the same 194 active IDs as the reproduced graph. This closes the lexical reconciliation for this amendment only; semantic review outside the candidate set and implementation evidence remain open.
