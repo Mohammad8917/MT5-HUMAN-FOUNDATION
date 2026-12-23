@@ -1,7 +1,7 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.1.22  
+**Version:** 1.1.23  
 **Status:** Alignment review against Master Policy v1.3.27 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -37,13 +37,13 @@
 
 3.2 Every test MUST fail when the behavior or contract it verifies is violated.
 
-3.3 Tests MUST NOT merely repeat implementation output, mirror private implementation steps, or assert that a mock was called without verifying a meaningful outcome, unless the interaction itself is the contract.
+3.3 Tests MUST NOT merely repeat implementation output, mirror private implementation steps, or assert that a mock was called without verifying a meaningful outcome, unless the interaction itself is the contract. Coverage anti-gaming remains governed by §6.1.8 (TEST-035).
 
 3.4 Test names MUST communicate the behavior and condition being verified.
 
 3.5 Fixtures MUST be explicit and understandable.
 
-3.6 Hidden global state and broad autouse fixtures SHOULD be avoided.
+3.6 Hidden global state in shared fixtures and test setup SHOULD be avoided unless a documented test-design reason justifies it; broad autouse-fixture guidance is governed by Master §11.2.2 (TEST-019).
 
 3.7 Tests MUST be automated.
 
@@ -103,7 +103,7 @@
 
 5.7 Tests MUST clean up resources even when setup, assertion or execution fails.
 
-5.8.1 Real-terminal tests MUST be isolated from production accounts.
+5.8.1 Non-normative cross-reference: the Live/Production account prohibition is governed by §5.8.6.1 (TEST-083); the permitted connected-test environment is governed by §5.8.6.2 (TEST-084).
 
 5.8.2 Real-terminal tests MUST be explicitly enabled.
 
@@ -180,7 +180,7 @@
 6.2.6 **Whole-source requirement.** Changed-line coverage alone is insufficient and MUST NOT replace the complete production-code coverage gate.
 
 6.3 **Mutation-testing controls.**
-6.3.1 Mutation testing SHOULD be applied to high-risk algorithms and decision logic.
+6.3.1 Mutation testing SHOULD be applied to high-risk algorithms and decision logic other than critical decision logic, which is governed by §6.4.3 (TEST-004).
 6.3.2 Mutation score thresholds MUST be selected by criticality and mutation operator relevance.
 6.3.3 Equivalent mutants MUST be recorded and supported by evidence.
 6.3.4 Mutation-tool limitations MUST be recorded.

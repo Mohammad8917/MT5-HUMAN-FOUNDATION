@@ -1,16 +1,16 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.0.9  
+**Version:** 1.1.0  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current lexical screen and definition-level review against Matrix v1.3.163. The 52 lexical candidate components were reproduced; the five Python prerelease/deprecation controls were compared against all 685 active rows. The revised DEL-058/DEL-059 acceptance criteria were re-screened and generated no new candidate edges. All 99 multi-modal source clauses have also received a clause-to-Matrix mapping and atomicity disposition, documented in §8. This report does **not** close semantic-overlap review across all 686 active requirements, implementation evidence or independent acceptance.  
+**Status:** Current lexical screen and definition-level review against Matrix v1.3.164. The 52 lexical candidate components were reproduced; the five Python prerelease/deprecation controls were compared against all 685 active rows. The revised DEL-058/DEL-059 acceptance criteria were re-screened and generated no new candidate edges. All 99 multi-modal source clauses have also received a clause-to-Matrix mapping and atomicity disposition, documented in §8. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Current Matrix reviewed:** v1.3.159, updated in the same controlled main-branch amendment as this review.  
-**Reviewed Matrix state:** 715 unique rows; 686 active rows `Not assessed`; 29 `Not applicable`; no `Compliant` or `Waived` rows.
+**Reviewed Matrix state:** 715 unique rows; 685 active rows `Not assessed`; 29 `Not applicable`; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
 
-The screen compared all pairs of the 686 active Matrix rows. For each row it used the lowercase concatenation of `Scope + Acceptance Criterion`, removed backtick-delimited spans and punctuation, tokenized the remaining text, and discarded tokens of length two or fewer. A pair was flagged when combined Jaccard similarity was at least 0.45 or criterion-only Jaccard similarity was at least 0.55. A connected component is a graph component formed by the flagged pair edges.
+The screen compared all pairs of the 685 active Matrix rows. For each row it used the lowercase concatenation of `Scope + Acceptance Criterion`, removed backtick-delimited spans and punctuation, tokenized the remaining text, and discarded tokens of length two or fewer. A pair was flagged when combined Jaccard similarity was at least 0.45 or criterion-only Jaccard similarity was at least 0.55. A connected component is a graph component formed by the flagged pair edges.
 
 **Reproduced current result:** 381 candidate edges; 52 connected components; 51 components contain rows from one canonical standard and one component crosses standards. The edge split is 380 within-standard and one cross-standard. The candidate components contain 198 unique active rows. Exact acceptance-criterion duplicates after case/whitespace normalization: zero. The five new IDs (DEL-058, DEL-059, QUAL-132, TEST-089 and TEST-090) produced zero lexical candidate edges against the existing and newly added active rows. Master §22.2 is the primary source for GOV-033, GOV-080 and GOV-081; these rows cover distinct propositions (joint reading, policy precedence and specialist-domain authority) with separate acceptance criteria. GOV-065 and GOV-066 now have distinct primary sources (§23.3.1 and §22.5 respectively).
 
@@ -89,7 +89,7 @@ The following ambiguities were clarified in canonical standards and correspondin
 
 This review establishes **definition-level dispositions for the 52 lexical candidate components only**. It does not prove that no semantic overlap exists outside those components, does not replace a full transitive dependency/ownership analysis, and does not validate runtime state, side effects or actual imports. No Python implementation, test suite, dependency graph or CI workflow exists in the reviewed repository snapshot to provide implementation-level evidence.
 
-All 686 active Matrix requirements remain `Not assessed`. The full Governance §§9.2–9.6 review must still verify responsibility, inputs, outputs, state ownership, side effects, dependencies, acceptance criteria, evidence and transitive overlap across the complete requirement set. Independent acceptance and Repository/Project Owner approval remain separate WB-001 exit gates. WB-002 and WB-003 remain queued.
+All 685 active Matrix requirements remain `Not assessed`. The full Governance §§9.2–9.6 review must still verify responsibility, inputs, outputs, state ownership, side effects, dependencies, acceptance criteria, evidence and transitive overlap across the complete requirement set. Independent acceptance and Repository/Project Owner approval remain separate WB-001 exit gates. WB-002 and WB-003 remain queued.
 
 
 ## 5. Subsequent canonical-source remediation checkpoint
@@ -109,9 +109,9 @@ This section records a later, controlled source-clause alignment amendment. It d
 - No implementation, test execution, CI run, runtime behavior or repository-protection compliance is established by this document amendment. WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
 
 
-## 6. Current controlled review — Matrix v1.3.163 (2026-12-24)
+## 6. Current controlled review — Matrix v1.3.164 (2026-12-24)
 
-This checkpoint extends the same reproducible lexical screen to all 686 active rows in Matrix v1.3.163. The five new requirement IDs generated no candidate edges; the prior 381 edges, 52 connected components, 380 within-standard edges and one cross-standard edge remain unchanged. No exact normalized acceptance-criterion duplicate was introduced.
+This checkpoint extends the same reproducible lexical screen to all 685 active rows in Matrix v1.3.164. The five new requirement IDs generated no candidate edges; the prior 381 edges, 52 connected components, 380 within-standard edges and one cross-standard edge remain unchanged. No exact normalized acceptance-criterion duplicate was introduced.
 
 Definition-level responsibility review of the five new controls:
 
@@ -140,7 +140,7 @@ The revised lexical screen still yields 381 candidate edges and 52 connected com
 
 ## 8. Multi-modal source-clause mapping review (2026-12-24)
 
-**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against Matrix v1.3.163. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
+**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against Matrix v1.3.164. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
 
 | Canonical standard | Multi-modal clauses reviewed | Disposition |
 |---|---:|---|
@@ -210,4 +210,18 @@ A focused review of the Quality suppression controls found that QUAL-042's previ
 - QUAL-042 is narrowed to the quality-gate outcome: the gate fails when a suppression does not satisfy QUAL-120–QUAL-123/QUAL-133, or when a mandatory quality check/rule is disabled or omitted without a formally approved scoped Master §18 exception.
 - QUAL-120–QUAL-123 continue to own scope, written justification, review and removal-condition controls. QUAL-133 owns approval. QUAL-042 owns gate enforcement; it no longer duplicates the detailed suppression criteria.
 
-No existing requirement ID was deleted or weakened. One new ID was assigned to the existing, previously embedded approval obligation. The Matrix now contains 715 unique rows (686 active, all `Not assessed`). The source inventory is 809 modal-bearing clauses and 99 multi-modal clauses; all 809 have Matrix source references. The revised lexical screen remains at 381 edges and 52 components, and QUAL-133 creates no new lexical edge. This is a semantic correction outside the lexical candidate set, not implementation proof.
+No existing requirement ID was deleted or weakened. One new ID was assigned to the existing, previously embedded approval obligation. The Matrix now contains 715 unique rows (685 active `Not assessed`, 30 `Not applicable`). The source inventory is 808 modal-bearing clauses and 99 multi-modal clauses; all 808 have Matrix source references. The revised lexical screen remains at 381 edges and 52 components, and QUAL-133 creates no new lexical edge. This is a semantic correction outside the lexical candidate set, not implementation proof.
+
+
+## 13. Testing-domain semantic overlap and scope reconciliation (2026-12-24)
+
+A focused review of the Testing requirements identified four relationships requiring explicit ownership boundaries:
+
+- **TEST-035 / TEST-048:** TEST-035 owns coverage-integrity controls; TEST-048 owns test-quality behavior (public outcomes/contracts rather than implementation mirroring or meaningless mock assertions). The duplicated coverage anti-gaming phrase was removed from TEST-048's acceptance criterion; §3.3 now cross-references §6.1.8 (TEST-035).
+- **TEST-012 / TEST-083 / TEST-084:** the former general real-terminal production-account isolation statement was fully superseded by the explicit Live/Production prohibition (TEST-083) and dedicated Demo/Sandbox environment requirement (TEST-084). §5.8.1 is now a non-normative cross-reference, and TEST-012 is retained as a historical `Not applicable` row rather than deleted.
+- **TEST-019 / TEST-050:** TEST-019 owns the Master-level recommendation on hidden fixture behavior and excessive autouse fixtures; TEST-050 owns hidden global state in shared fixtures/test setup and cross-references TEST-019 for autouse-fixture guidance.
+- **TEST-004 / TEST-023:** TEST-004 remains mandatory for critical decision logic; TEST-023 remains recommended for other high-risk algorithms and explicitly excludes the critical subset governed by TEST-004.
+
+No new requirement ID was created and no active mandatory requirement was weakened. TEST-012's superseded status is explicit. The Matrix contains 715 unique rows: 685 active `Not assessed` and 30 `Not applicable`. Source inventory is 808 modal-bearing clauses and 99 multi-modal clauses; all 808 have Matrix references. The lexical screen remains 381 edges, 52 components and 198 active candidate rows, with no added or removed edges after these changes.
+
+**Component-table reconciliation:** abbreviated ID ranges were expanded using only the component-member column. The 52 listed components contain exactly the same 198 active IDs as the reproduced graph. IDs mentioned only in explanatory rationale text (including QUAL-066 and REL-012) are not component members.
