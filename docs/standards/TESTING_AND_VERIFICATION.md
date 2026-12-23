@@ -125,7 +125,7 @@
 
 5.8.6.4 Evidence for every broker-, account- or real-terminal-connected test execution MUST record the environment type (Demo/Sandbox), a non-sensitive environment identifier, broker and terminal versions, the tested software version and the execution outcome. Evidence MUST NOT expose credentials or sensitive account identifiers.
 
-**Non-normative boundary note:** Live operational observation is outside the test lifecycle and is not authorized by this standard. Any such observation requires a separately approved operational policy and MUST NOT be represented as test execution.
+**Non-normative boundary note:** Live operational observation is outside the test lifecycle and is not authorized by this standard. Any such observation is governed separately from test execution by an independently approved operational policy.
 
 5.9 Real-terminal tests MUST NOT send trades or destructive commands unless a separately approved procedure explicitly authorizes the exact action.
 
