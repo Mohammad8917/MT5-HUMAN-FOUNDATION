@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.22  
+**Version:** 1.3.23  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -183,7 +183,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 6.9 Complexity MUST be controlled. Deep nesting, excessive branching, very long functions, and high cyclomatic complexity MUST trigger review. Thresholds SHOULD be enforced with automated tooling and tuned to the codebase rather than treated as substitutes for judgment.
 
-6.10 The project MUST maintain a strong engineering foundation: explicit module boundaries and ownership, dependency inversion at external boundaries, strict typing, deterministic behavior where practical, validated inputs, explicit errors and side effects, secure resource lifecycle, reproducible tooling, and tests tied to observable requirements. New abstractions MUST have a demonstrated requirement; speculative frameworks and duplicate infrastructure MUST NOT be introduced.
+6.10 **Non-normative engineering-foundation summary:** The project's engineering foundation is expressed through the canonical requirements for module boundaries and ownership, dependency inversion, strict typing, deterministic behavior, validated inputs, explicit errors and side effects, secure resource lifecycle, reproducible tooling, and tests tied to observable requirements. The detailed controls are defined by the Architecture, Quality and Typing, Reliability, Security, Dependency/Build/CI and Testing standards and the Requirements Traceability Matrix. New abstractions, speculative frameworks and duplicate infrastructure are governed by Master §2.0.9 and Governance §§9.2.1 and 23.5; this summary creates no additional requirement or acceptance criterion.
 
 ## 7. Error handling and resource management
 
