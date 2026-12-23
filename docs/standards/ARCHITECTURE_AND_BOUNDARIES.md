@@ -1,7 +1,7 @@
 # Architecture and Boundaries Standard
 
 **Document ID:** MT5HF-STD-ARCH-001  
-**Version:** 1.1.6  
+**Version:** 1.1.7  
 **Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -61,6 +61,8 @@ This standard governs software structure, module boundaries, dependency directio
 3.2.3 Every function and method MUST perform one coherent operation at one clear level of abstraction.
 
 3.2.4 Every class, service, and adapter MUST encapsulate one cohesive concept, have a clear lifecycle, and expose a narrow public contract.
+
+3.2.4.1 God objects, unbounded service classes, and classes used only as namespaces SHOULD be avoided.
 
 3.2.5 Architecture review MUST verify actual component cohesion; the presence of a responsibility header alone is insufficient.
 
