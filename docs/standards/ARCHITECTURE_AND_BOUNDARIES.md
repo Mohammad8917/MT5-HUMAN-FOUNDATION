@@ -1,7 +1,7 @@
 # Architecture and Boundaries Standard
 
 **Document ID:** MT5HF-STD-ARCH-001  
-**Version:** 1.0.9  
+**Version:** 1.1.0  
 **Status:** Revision updated for alignment with Master Policy v1.3.9; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -106,7 +106,8 @@ Exclusive ownership, duplicate authoritative logic, shared-library boundaries, a
 
 5.9 A boundary contract MUST define its meaningful preconditions and postconditions.
 
-The implementation SHOULD use function signatures for simple contracts; dataclasses, TypedDict, or validated schema models for data; and Protocol or ABC for behavioral interfaces. These mechanisms are not interchangeable and MUST be selected by semantics, not habit.
+5.9.1 The implementation SHOULD select contract mechanisms according to the contract's shape: function signatures for simple contracts; dataclasses, TypedDict or validated schema models for data; and Protocol or ABC for behavioral interfaces.
+5.9.2 The implementation MUST select a contract mechanism according to semantics, not habit.
 
 ## 6. Layering and isolation
 
