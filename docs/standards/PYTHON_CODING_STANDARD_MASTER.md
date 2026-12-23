@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.8  
+**Version:** 1.3.9  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -329,6 +329,7 @@ A failed mandatory check MUST block acceptance. Skips and exclusions MUST be vis
 16.7 Reviewers MUST evaluate data integrity.
 16.8 Reviewers MUST evaluate test quality.
 16.9 Reviewers MUST evaluate operational side effects.
+16.10 Approval MUST NOT be based solely on passing tests or formatting.
 
 Reviewers SHOULD ask:
 - Is the behavior correct for normal, boundary, and failure cases?
@@ -381,13 +382,13 @@ Waivers MUST be narrow and time-bounded. A waiver for one file or component does
 
 19.2 Each new Python component MUST identify the applicable rules, tests, and any approved deviations in its implementation/review evidence.
 
-19.3 Existing code MUST be brought into compliance incrementally.
+19.3.2 Existing code MUST be brought into compliance incrementally.
 
 19.3.1 The project SHOULD NOT perform a repository-wide mechanical rewrite solely to claim compliance.
-19.3.2 Compliance remediation SHOULD prioritize code that is already being changed.
-19.3.3 Compliance remediation SHOULD prioritize security-sensitive paths.
-19.3.4 Compliance remediation SHOULD prioritize public APIs.
-19.3.5 Compliance remediation SHOULD prioritize high-risk components.
+19.3.3 Compliance remediation SHOULD prioritize code that is already being changed.
+19.3.4 Compliance remediation SHOULD prioritize security-sensitive paths.
+19.3.5 Compliance remediation SHOULD prioritize public APIs.
+19.3.6 Compliance remediation SHOULD prioritize high-risk components.
 
 19.4 The project MUST maintain automated configuration that enforces the applicable rules. A written standard without enforceable checks and review evidence is not sufficient.
 
