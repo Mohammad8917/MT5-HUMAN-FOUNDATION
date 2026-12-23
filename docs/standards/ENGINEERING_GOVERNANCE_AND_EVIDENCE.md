@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.1.7  
+**Version:** 1.1.8  
 **Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -86,7 +86,7 @@
 
 6.2 The target branch MUST require the configured number and type of independent reviews before merge.
 
-6.3 All mandatory status checks MUST be configured as required checks on the protected target branch.
+6.3 All mandatory status checks MUST be configured as required checks on the protected target branch; a failed mandatory status check MUST prevent merge and acceptance of the affected change.
 
 6.4 Bypass MUST be restricted to explicitly authorized principals.
 

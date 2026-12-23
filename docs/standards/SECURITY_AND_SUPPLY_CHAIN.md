@@ -1,7 +1,7 @@
 # Security and Software Supply Chain Standard
 
 **Document ID:** MT5HF-STD-SEC-001  
-**Version:** 1.1.10  
+**Version:** 1.1.11  
 **Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -131,7 +131,7 @@
 
 6.8 Security findings MUST be triaged by exploitability, exposure, impact and available remediation.
 
-6.9 Every security-finding suppression MUST have an owner, rationale, compensating control and review date.
+6.9 Every security-finding suppression MUST have an owner, rationale, compensating control and review date; a security finding MUST NOT be suppressed solely to obtain a green pipeline.
 
 ## 7. Security testing and incident readiness
 

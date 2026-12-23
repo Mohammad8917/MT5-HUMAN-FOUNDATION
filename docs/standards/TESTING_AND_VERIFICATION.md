@@ -1,7 +1,7 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.1.15  
+**Version:** 1.1.16  
 **Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -207,4 +207,4 @@ A mutation score is evidence of test sensitivity, not a correctness guarantee.
 
 8.6.1 The evidence register MUST include explicit records of excluded tests.
 
-8.7 A skipped or quarantined test MUST have an owner, reason, and review/expiry date.
+8.7 A skipped or quarantined test MUST have an owner, reason, and review/expiry date, and MUST NOT be skipped or quarantined solely to obtain a green pipeline or conceal a failing test.
