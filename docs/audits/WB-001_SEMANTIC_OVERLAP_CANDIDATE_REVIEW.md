@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.0.7  
+**Version:** 1.0.8  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current lexical screen and definition-level review against Matrix v1.3.161. The 52 lexical candidate components were reproduced; the five Python prerelease/deprecation controls were compared against all 685 active rows. The revised DEL-058/DEL-059 acceptance criteria were re-screened and generated no new candidate edges. All 99 multi-modal source clauses have also received a clause-to-Matrix mapping and atomicity disposition, documented in §8. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
+**Status:** Current lexical screen and definition-level review against Matrix v1.3.162. The 52 lexical candidate components were reproduced; the five Python prerelease/deprecation controls were compared against all 685 active rows. The revised DEL-058/DEL-059 acceptance criteria were re-screened and generated no new candidate edges. All 99 multi-modal source clauses have also received a clause-to-Matrix mapping and atomicity disposition, documented in §8. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Current Matrix reviewed:** v1.3.159, updated in the same controlled main-branch amendment as this review.  
 **Reviewed Matrix state:** 714 unique rows; 685 active rows `Not assessed`; 29 `Not applicable`; no `Compliant` or `Waived` rows.
@@ -109,9 +109,9 @@ This section records a later, controlled source-clause alignment amendment. It d
 - No implementation, test execution, CI run, runtime behavior or repository-protection compliance is established by this document amendment. WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
 
 
-## 6. Current controlled review — Matrix v1.3.161 (2026-12-24)
+## 6. Current controlled review — Matrix v1.3.162 (2026-12-24)
 
-This checkpoint extends the same reproducible lexical screen to all 685 active rows in Matrix v1.3.161. The five new requirement IDs generated no candidate edges; the prior 381 edges, 52 connected components, 380 within-standard edges and one cross-standard edge remain unchanged. No exact normalized acceptance-criterion duplicate was introduced.
+This checkpoint extends the same reproducible lexical screen to all 685 active rows in Matrix v1.3.162. The five new requirement IDs generated no candidate edges; the prior 381 edges, 52 connected components, 380 within-standard edges and one cross-standard edge remain unchanged. No exact normalized acceptance-criterion duplicate was introduced.
 
 Definition-level responsibility review of the five new controls:
 
@@ -140,7 +140,7 @@ The revised lexical screen still yields 381 candidate edges and 52 connected com
 
 ## 8. Multi-modal source-clause mapping review (2026-12-24)
 
-**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against Matrix v1.3.161. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
+**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against Matrix v1.3.162. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
 
 | Canonical standard | Multi-modal clauses reviewed | Disposition |
 |---|---:|---|
@@ -186,3 +186,13 @@ A focused review of the Delivery build/release lifecycle found a second partial 
 **Controlled resolution:** Delivery §6.1.4 now owns the artifact-creation procedure and references the canonical build-input record required by §4.2 / DEL-027. Matrix DEL-039 retains its stable ID and canonical source, adds §4.2 only as a non-normative cross-reference, and no longer defines a second build-input acceptance criterion. DEL-027 remains the sole owner of build-input recording; DEL-039 owns the release artifact-creation procedure and its link to the canonical manifest. No requirement was deleted, weakened or added.
 
 This is another semantic overlap not detected by the lexical candidate screen. The pair is resolved at the definition/traceability level; actual build manifests and release-procedure evidence remain unimplemented and `Not assessed`.
+
+
+## 11. Evidence-control alignment review — DEL-019 / DEL-043 (2026-12-24)
+
+DEL-019 and DEL-043 share the general topic of publishing support information but have different canonical outputs and responsibilities:
+
+- DEL-019 owns the package metadata and release-documentation declaration of the supported CPython range. Its control now explicitly compares the package `Requires-Python` metadata and release documentation with the canonical support matrix, verifies exact range equality, and requires both outputs to be updated when an approved support-matrix change occurs.
+- DEL-043 owns publication and maintenance of the broader runtime and dependency support matrices, including their exact supported versions and review state.
+
+This is not a duplicate requirement: DEL-019 validates package/release declarations against the canonical matrix; DEL-043 owns the runtime/dependency matrices themselves. The DEL-019 control text was corrected to match its own scope and evidence path. No requirement ID, normative class or acceptance criterion was added or removed; both remain `Not assessed` pending implementation evidence.
