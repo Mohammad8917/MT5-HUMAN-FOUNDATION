@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.23  
+**Version:** 1.3.24  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -61,7 +61,9 @@ This document is the authoritative parent policy for Python coding in MT5-HUMAN-
 
 ## 2.1 Mandatory production-code coverage baseline
 
-2.1.1 All maintained, project-owned production code MUST achieve 100.0% executable-line coverage and 100.0% branch coverage, measured with branch analysis enabled.
+2.1.1 **Non-normative summary:** The independent executable-line and branch coverage thresholds are specified in §§2.1.1.1 and 2.1.1.2; neither threshold compensates for the other. This summary creates no additional requirement or acceptance criterion.
+2.1.1.1 All maintained, project-owned production code MUST achieve at least 100.0% executable-line coverage.
+2.1.1.2 All maintained, project-owned production code MUST achieve at least 100.0% branch coverage, measured with branch analysis enabled.
 2.1.2 The Testing and Verification Standard owns the detailed measurement, source-inventory, exclusion and CI-enforcement rules for this coverage baseline.
 2.1.3 The coverage threshold is mandatory on every supported CPython series and every required CI run.
 2.1.4 A 100% coverage result is execution evidence only; it MUST NOT be represented as proof of correctness, exhaustive path combinations or test effectiveness.
