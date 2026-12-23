@@ -1,7 +1,7 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.1.2  
+**Version:** 1.1.3  
 **Status:** Revision updated for alignment with Master Policy v1.3.9; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -149,16 +149,16 @@
 6.2.6 **Whole-source requirement.** Changed-line coverage alone is insufficient and MUST NOT replace the complete production-code coverage gate.
 
 6.3 **Mutation-testing controls.**
-- 6.3.1 Mutation testing SHOULD be applied to high-risk algorithms and decision logic.
-- 6.3.2 Mutation score thresholds MUST be selected by criticality and mutation operator relevance.
-- 6.3.3 Equivalent mutants MUST be recorded and supported by evidence.
-- 6.3.4 Mutation-tool limitations MUST be recorded.
+6.3.1 Mutation testing SHOULD be applied to high-risk algorithms and decision logic.
+6.3.2 Mutation score thresholds MUST be selected by criticality and mutation operator relevance.
+6.3.3 Equivalent mutants MUST be recorded and supported by evidence.
+6.3.4 Mutation-tool limitations MUST be recorded.
 A mutation score is evidence of test sensitivity, not a correctness guarantee.
 
 6.4 **Requirement verification.**
-- 6.4.1 Every requirement MUST map to one or more tests or an explicitly justified non-test verification method.
-- 6.4.2 Every public behavior and error contract MUST have positive and negative tests.
-- 6.4.3 Critical decision logic MUST additionally receive mutation testing with surviving mutants reviewed and resolved or explicitly classified as equivalent with evidence.
+6.4.1 Every requirement MUST map to one or more tests or an explicitly justified non-test verification method.
+6.4.2 Every public behavior and error contract MUST have positive and negative tests.
+6.4.3 Critical decision logic MUST additionally receive mutation testing with surviving mutants reviewed and resolved or explicitly classified as equivalent with evidence.
 
 ## 7. Test data and fixtures
 
