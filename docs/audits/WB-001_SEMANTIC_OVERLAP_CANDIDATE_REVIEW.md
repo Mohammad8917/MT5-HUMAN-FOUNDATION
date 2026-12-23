@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.0  
+**Version:** 1.2.1  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current lexical screen and definition-level review against Matrix v1.3.172. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -333,3 +333,19 @@ No requirement ID, normative class or status changed. The Matrix remains 716 uni
 - **DEL-030 / DEL-031 / DEL-042:** DEL-030 owns migration guidance for breaking changes; DEL-031 owns per-API deprecation metadata (affected API, replacement, removal target and tests); DEL-042 owns the deprecation period and the documented reason when a period is infeasible. The source clauses and Matrix rows now cross-reference these separate outputs.
 
 No requirement ID, normative class or status changed. The Matrix remains 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). Source inventory remains 807 modal-bearing clauses and 99 multi-modal clauses, all mapped. The lexical screen remains 379 edges, 50 components and 194 active candidate rows; no component membership changed. Implementation evidence and independent acceptance remain open.
+
+
+## 23. Performance and Reliability semantic-boundary review (2026-12-24)
+
+The current Performance and Reliability controls were reviewed together to distinguish numerical correctness, market-data contract metadata, event semantics, measurement evidence and runtime failure behavior:
+
+- **Numerical representation and error control:** PERF-002 selects representation by domain semantics; PERF-024/045/046 define conversion precision, rounding mode and overflow behavior; PERF-026 derives comparison tolerances from error budgets. PERF-012/038–044 separately define numerical edge-case test coverage (NaN, infinities, signed zero, overflow/underflow, rounding, precision loss, empty samples and invalid dimensions).
+- **Missing data versus historical leakage:** PERF-005 distinguishes unavailable values from valid zero; PERF-030 prevents data leakage/look-ahead in historical analysis. These are different input-validity and temporal-correctness properties.
+- **Market-data contract versus event behavior:** PERF-027/047/062/048/063/049/064/065/066 own source, symbol, timeframe, units, precision, freshness, ordering, gaps and validity metadata. PERF-028/051/052/053 own stale payload age, duplicate delivery, excessive delivery latency and out-of-order events. PERF-018 owns unit-metadata evidence; PERF-036 owns freshness-test evidence; PERF-037 links the evidence artifacts.
+- **Performance measurement:** PERF-015 owns benchmark specifications/results; PERF-034 owns profiler output; PERF-037 owns evidence-bundle linkage. These artifacts answer different questions and are not interchangeable.
+- **Concurrency and locking:** REL-009 owns minimal lock scope; REL-032 owns lock ordering/ownership; REL-012 covers residual race interleavings beyond the enumerated REL-034–036 and REL-063–066 scenarios.
+- **GUI/terminal thread constraints:** REL-013 is the Recommended supported-thread policy; REL-016 is the Mandatory design/test consideration for unsafe cross-thread GUI calls.
+- **State-change guarantees:** REL-028 owns atomicity; REL-048 consistency; REL-049 recovery behavior; REL-029 detection of partial completion; REL-050 reconciliation of partial state.
+- **Time and nondeterminism:** Performance §6.3 uses monotonic clocks for benchmark/performance-duration measurement; Reliability §2.1.1 (REL-020) owns monotonic elapsed-time behavior for runtime timeouts/deadlines. Clock control and randomness control remain separate test-determinism dimensions under TEST-065/066.
+
+No Matrix row, requirement ID, normative class or status changed. The Matrix remains v1.3.172 with 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The 379-edge/50-component/194-row lexical reconciliation remains unchanged. This is a definition-level boundary review only; implementation evidence and independent acceptance remain open.
