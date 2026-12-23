@@ -137,6 +137,16 @@ These are observations at the baseline commit, not claims that the controls are 
 - Historical source-reference integrity check at the 333-row checkpoint found no unresolved section references, but 79 citations pointed only to 26 sections containing multiple normative clauses, affecting 76 rows (53 Atomic and 23 Family). This historical finding is not a current count; at that historical Matrix v1.3.45 checkpoint, the recount found 24 active section-only primary references (Master 2; Quality 22). This historical figure is superseded by the current Matrix v1.3.80 audit: zero active section-only primary references and eight section-only references confined to historical Not applicable rows. It MUST NOT be read as a current count.
 - Historical note for the earlier 333-row checkpoint only; superseded by the 2026-12-23 inventory of 799 numbered normative clauses and 675 current rows. The remaining current semantic review is recorded in the WB-001 checkpoint above; WB-001 MUST NOT be marked DONE until that review and independent acceptance pass.
 
+
+### Proposed Independent Approver placeholder — NOT APPOINTED
+
+- **Proposed display name:** Hasanzadeh (surname only; full legal/display identity not verified).
+- **Proposed GitHub username:** Not supplied or verified. The Repository/Project Owner's account `mohammad8917` is not recorded as the Independent Approver because the owner has directed and participated in WB-001 execution; self-review would not satisfy the independence gate.
+- **Status:** `PROPOSED — NOT VERIFIED / NOT APPOINTED`.
+- **Evidence outstanding:** exact GitHub account identity, confirmation by the nominee that they accept the role, evidence that they did not draft or execute WB-001, and their independent review decision against the exit criteria.
+- **Control:** This placeholder is an administrative candidate note only. It does not delegate authority, satisfy independent review, authorize acceptance, change WB-001 status, or permit WB-002/WB-003 to start. WB-001 remains `IN_PROGRESS`.
+
+
 ## 6. Change protocol
 
 For each work item, record:
