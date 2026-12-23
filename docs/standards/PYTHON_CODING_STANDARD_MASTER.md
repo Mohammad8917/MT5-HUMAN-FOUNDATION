@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.11  
+**Version:** 1.3.12  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -361,7 +361,7 @@ A failed mandatory check MUST block acceptance. Skips and exclusions MUST be vis
 16.9 Reviewers MUST evaluate operational side effects.
 16.10 Approval MUST NOT be based solely on passing tests or formatting.
 
-Reviewers SHOULD ask:
+16.11 Reviewers SHOULD use the following checklist to assess applicable changes:
 - Is the behavior correct for normal, boundary, and failure cases?
 - Is each function and class cohesive?
 - Are types and runtime validation adequate?
