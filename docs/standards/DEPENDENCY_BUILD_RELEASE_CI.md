@@ -1,7 +1,7 @@
 # Dependency, Build, Release and CI Standard
 
 **Document ID:** MT5HF-STD-DEL-001  
-**Version:** 1.0.11  
+**Version:** 1.0.12  
 **Status:** Revision updated for alignment with Master Policy v1.3.19; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -18,11 +18,11 @@
 
 1.4 Runtime, development, test and build dependencies MUST be separated.
 
-1.5 CI MUST install from the committed lockfile in frozen and reproducible mode.
+1.5 CI and documented developer workflows MUST use the same dependency-resolution policy and MUST install from the committed lockfile in frozen and reproducible mode.
 
 1.6 Every dependency change MUST record its purpose and material alternatives considered.
 
-1.7 Dependency changes MUST receive license, maintenance, supported-Python compatibility, security and transitive-impact review.
+1.7 Dependency changes MUST be reviewed and tested before acceptance. Review MUST cover license, maintenance, supported-Python compatibility, security and transitive impact; test evidence MUST exercise affected dependency integrations or document why a runtime test is not applicable.
 
 1.8 Unused dependencies MUST be removed.
 
