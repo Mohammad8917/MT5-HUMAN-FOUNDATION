@@ -1,7 +1,7 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.1.16  
+**Version:** 1.1.17  
 **Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -104,6 +104,8 @@
 5.8.1 Real-terminal tests MUST be isolated from production accounts.
 
 5.8.2 Real-terminal tests MUST be explicitly enabled.
+
+5.8.2.1 Real-terminal tests MUST be separately identifiable from ordinary test execution through a dedicated marker, category or equivalent explicit test metadata.
 
 5.8.3 Real-terminal tests MUST be documented with their purpose, prerequisites and permitted actions.
 
