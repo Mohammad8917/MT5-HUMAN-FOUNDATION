@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.9  
+**Version:** 1.3.10  
 **Status:** Accepted — approved by the repository owner on 2026-12-22  
 **Document Owner:** Repository/Project Owner; any delegated owner MUST be explicitly recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -162,7 +162,8 @@ Any violation of this section MUST be treated as a policy violation and MUST blo
 
 7.5 Retry MUST be bounded, selective, and observable. Retry only operations known to be safe to repeat or protected by idempotency. Use backoff and jitter where repeated remote or external attempts could synchronize.
 
-7.6 Timeouts MUST be explicit for operations that can block on external systems. Cancellation MUST be propagated rather than silently ignored.
+7.6.1 Timeouts MUST be explicit for operations that can block on external systems.
+7.6.2 Cancellation MUST be propagated rather than silently ignored.
 
 7.7 Files, sockets, locks, subprocesses, and other acquired resources MUST have deterministic cleanup. Prefer context managers and `try/finally` where appropriate.
 
@@ -196,21 +197,38 @@ Any violation of this section MUST be treated as a policy violation and MUST blo
 
 9.5 Use a monotonic clock for elapsed-time measurement and timeout logic. Wall-clock time MUST NOT be used to measure durations.
 
-9.6 Market data MUST preserve provenance and relevant context, including symbol, timeframe, source, event/receive time where available, and data validity. Missing, stale, delayed, and out-of-order data MUST be handled explicitly.
+9.6.1 Market-data contracts MUST preserve provenance by identifying the data source.
+9.6.2 Market-data contracts MUST preserve the symbol associated with each observation.
+9.6.3 Market-data contracts MUST preserve the timeframe associated with each observation.
+9.6.4 Market-data contracts MUST preserve event time and receive time where available.
+9.6.5 Market-data contracts MUST preserve data validity.
+9.6.6 Missing market data MUST be handled explicitly.
+9.6.7 Stale market data MUST be handled explicitly.
+9.6.8 Delayed market data MUST be handled explicitly.
+9.6.9 Out-of-order market data MUST be handled explicitly.
 
 9.7 Algorithms MUST distinguish unavailable data from zero-valued data. Look-ahead bias and accidental use of future information MUST be prevented and tested in historical analysis.
 
-9.8 Numerical algorithms SHOULD include tests for boundary values, precision, overflow, NaN, infinity, and malformed inputs where relevant.
+9.8.1 Numerical algorithms SHOULD include tests for meaningful boundary values and malformed inputs where relevant.
+9.8.2 Numerical algorithms SHOULD include tests for precision behavior where relevant.
+9.8.3 Numerical algorithms SHOULD include tests for overflow where relevant.
+9.8.4 Numerical algorithms SHOULD include tests for NaN where relevant.
+9.8.5 Numerical algorithms SHOULD include tests for infinity where relevant.
 
 ## 10. Security and safe coding
 
 10.1 Treat files, configuration, IPC, plugin output, terminal data, user input, and external responses as untrusted until validated.
 
-10.2 Secrets MUST NOT be committed to source control, embedded in tests, written to logs, or placed in ordinary configuration files. Use approved secret injection mechanisms.
+10.2.1 Secrets MUST NOT be committed to source control.
+10.2.2 Secrets MUST NOT be embedded in tests.
+10.2.3 Secrets MUST NOT be written to logs.
+10.2.4 Secrets MUST NOT be placed in ordinary configuration files; approved secret-injection mechanisms MUST be used.
 
 10.3 `eval`, `exec`, unsafe dynamic imports, and shell command construction from untrusted input MUST NOT be used. Any exceptional use requires security review and a documented justification.
 
-10.4 Subprocesses SHOULD be invoked with argument arrays and `shell=False`. Validate executable paths and arguments.
+10.4.1 Subprocesses SHOULD be invoked with argument arrays and `shell=False`.
+10.4.2 Subprocess executable paths SHOULD be validated before invocation.
+10.4.3 Subprocess arguments SHOULD be validated before invocation.
 
 10.5 Unsafe deserialization of untrusted data is prohibited. In particular, never load untrusted pickle data. Use explicit, schema-validated formats.
 
@@ -246,9 +264,15 @@ Any violation of this section MUST be treated as a policy violation and MUST blo
 
 11.7 Tests MUST be deterministic. Control clocks, randomness, external responses, and concurrency where needed. Do not use arbitrary sleeps as synchronization.
 
-11.8 Coverage is a diagnostic, not proof of correctness. CI MUST publish coverage. All maintained, project-owned production code MUST meet the mandatory 100.0% executable-line and 100.0% branch-coverage baseline in §2.1 and the detailed controls in the Testing and Verification Standard §§6.1–6.2. Risk-based test selection and test depth MUST NOT lower either coverage threshold. Coverage MUST NOT be met through meaningless assertions or unjustified exclusions.
+11.8.1 Coverage is diagnostic evidence and MUST NOT be represented as proof of correctness.
+11.8.2 CI MUST publish coverage results.
+11.8.3 All maintained, project-owned production code MUST meet the mandatory 100.0% executable-line and 100.0% branch-coverage baseline in §2.1 and the detailed controls in the Testing and Verification Standard §§6.1–6.2.
+11.8.4 Risk-based test selection and test depth MUST NOT lower either coverage threshold.
+11.8.5 Coverage MUST NOT be met through meaningless assertions.
+11.8.6 Coverage MUST NOT be met through unjustified exclusions.
 
-11.9 Test names and organization MUST communicate the behavior and condition being verified. Tests MUST NOT rely on private implementation details unless testing a deliberately internal invariant.
+11.9.1 Test names and organization MUST communicate the behavior and condition being verified.
+11.9.2 Tests MUST NOT rely on private implementation details unless testing a deliberately internal invariant.
 
 ## 12. Documentation and comments
 
@@ -272,17 +296,23 @@ Any violation of this section MUST be treated as a policy violation and MUST blo
 
 13.1 Use `pyproject.toml` as the canonical project/tool configuration where supported.
 
-13.2 Use uv for environment and dependency management unless an approved repository decision selects another tool. Commit the lockfile. CI and documented developer workflows MUST use the same dependency resolution policy.
+13.2.1 The project MUST use uv for environment and dependency management unless an approved repository decision selects another tool.
+13.2.2 The project MUST commit the dependency lockfile.
+13.2.3 CI and documented developer workflows MUST use the same dependency-resolution policy.
 
 13.3 Runtime dependencies MUST be justified. Prefer the standard library when it is sufficient and maintainable. Development/test dependencies MUST be separated from runtime dependencies.
 
-13.4 Dependency versions MUST be constrained through project metadata and a committed lockfile. Updates MUST be reviewable and tested.
+13.4.1 Dependency versions MUST be constrained through project metadata.
+13.4.2 Dependency resolution MUST use a committed lockfile.
+13.4.3 Dependency updates MUST be reviewable and tested.
 
 13.5 Package imports MUST be stable and package-relative where appropriate. Code MUST NOT depend on the current working directory or a developer-specific absolute path.
 
 13.6 Installation, test, lint, type-check, and build commands MUST be documented and reproducible from a clean environment.
 
-13.7 License and maintenance health MUST be reviewed before adopting a dependency. Abandoned, unmaintained, or high-risk dependencies require explicit approval.
+13.7.1 License compatibility and obligations MUST be reviewed before adopting a dependency.
+13.7.2 Dependency maintenance health MUST be reviewed before adoption.
+13.7.3 Abandoned, unmaintained or high-risk dependencies MUST receive explicit approval before adoption.
 
 ## 14. Required automated quality toolchain
 
