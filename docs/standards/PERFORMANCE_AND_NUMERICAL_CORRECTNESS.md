@@ -1,7 +1,7 @@
 # Performance and Numerical Correctness Standard
 
 **Document ID:** MT5HF-STD-PERF-001  
-**Version:** 1.0.16  
+**Version:** 1.0.17  
 **Status:** Alignment review against Master Policy v1.3.26 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -32,7 +32,7 @@
 
 2.4 Performance gates MUST NOT create false confidence from unstable shared runners.
 
-2.5 Performance gates MUST use workloads representative of real critical-path behavior.
+2.5 Performance gates MUST use workloads representative of real critical-path behavior; tiny synthetic inputs alone are insufficient under §2.3 (PERF-009).
 
 2.6 A detected performance regression MUST receive investigation and an explicit accept/reject decision.
 
@@ -40,7 +40,7 @@
 
 3.1 Memory allocation and retention SHOULD be measured for long-lived processes and large datasets.
 
-3.2 Unbounded caches, queues, histories and buffers MUST NOT be used.
+3.2 Unbounded caches, queues, histories and buffers MUST NOT be used; explicit capacity limits and eviction/retention policies are governed by §3.3 (PERF-003).
 
 3.3 Resource limits and eviction/retention policies MUST be explicit; capacity bounds for caches, queues, histories and buffers are governed by §3.2 (PERF-023).
 
@@ -131,7 +131,7 @@
 7.2 Acceptance evidence MUST include profiler output for critical paths.
 7.3 Acceptance evidence MUST include memory and resource tests for applicable long-lived or resource-intensive components.
 7.4 Acceptance evidence MUST include numeric invariants for applicable numerical contracts; precision and rounding evidence is governed by §7.5 (PERF-035).
-7.5 Acceptance evidence MUST include precision and rounding tests.
+7.5 Acceptance evidence MUST include precision and rounding tests; broader numerical invariants are governed by §7.4 (PERF-017).
 7.6 Acceptance evidence MUST include unit metadata for applicable market-data contracts.
 7.7 Acceptance evidence MUST include data-freshness tests for applicable market-data contracts.
 7.8 The evidence bundle for each applicable market-data contract MUST link its unit-metadata and data-freshness artifacts.

@@ -1,7 +1,7 @@
 # Security and Software Supply Chain Standard
 
 **Document ID:** MT5HF-STD-SEC-001  
-**Version:** 1.1.16  
+**Version:** 1.1.17  
 **Status:** Alignment review against Master Policy v1.3.26 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -26,13 +26,13 @@
 
 2.5 Validation MUST be context-specific and MUST NOT be mistaken for authorization or safe query construction. Output encoding is governed separately by §5.7.
 
-2.6 Security-sensitive operations MUST default to deny; least-privilege permission scope is governed by §2.7 (SEC-041).
+2.6 Security-sensitive operations MUST default to deny; least-privilege permission scope is governed by §2.7 (SEC-041), and fail-closed behavior when security context cannot be established is governed by §2.9 (SEC-016).
 
 2.7 Security-sensitive operations MUST use explicit allowlists and minimal permissions.
 
 2.8 Security-sensitive operations MUST enforce bounded resource consumption.
 
-2.9 Security-sensitive operations MUST fail closed when authorization, identity, validation or required security context cannot be established.
+2.9 Security-sensitive operations MUST fail closed when authorization, identity, validation or required security context cannot be established; the normal authorization decision model is deny-by-default under §2.6 (SEC-040).
 
 ## 3. Secrets and sensitive data
 
@@ -60,7 +60,7 @@
 
 3.10.1 For purposes of §3.10, broker-issued credentials that authenticate exclusively to the dedicated Demo/Sandbox environment and cannot authenticate to any Live/Production account are treated as synthetic test credentials.
 
-3.10.2 Test execution environments, including local test configuration, environment variables, CI secrets, fixtures and test processes, MUST NOT receive, expose or make available credentials capable of authenticating to a Live/Production trading account.
+3.10.2 Test execution environments, including local test configuration, environment variables, CI secrets, fixtures and test processes, MUST NOT receive, expose or make available credentials capable of authenticating to a Live/Production trading account; synthetic test-credential use is governed by §3.10 (SEC-022).
 
 3.11 Sensitive data MUST be classified.
 
