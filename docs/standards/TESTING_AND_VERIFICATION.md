@@ -1,7 +1,7 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.1.19  
+**Version:** 1.1.20  
 **Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -49,6 +49,8 @@
 
 3.8 Tests MUST be repeatable.
 
+3.8.1 Repeatability is the ability to reproduce a maintained test-suite execution from a clean checkout of the exact source commit using its declared interpreter, locked dependencies, versioned test data and fixtures, documented environment inputs, and invocation. The run record MUST identify those inputs and the outcome. Repeatability concerns reproducibility of the execution context and evidence; it does not replace the deterministic-behavior requirement in §5.1.
+
 ## 4. Boundary and negative testing
 
 4.1 Test design SHOULD consider meaningful boundary values for each relevant input domain, including empty, zero, negative, None, malformed, out-of-range, duplicate, stale, reordered, oversized and adversarial values. Not every value applies to every operation; the applicable contract defines meaningful boundaries.
@@ -73,7 +75,7 @@
 
 ## 5. Determinism and isolation
 
-5.1 Unit tests MUST be deterministic.
+5.1 Unit tests MUST be deterministic: identical controlled logical inputs and test state MUST produce identical observable outcomes. This clause defines outcome stability; controls for clocks, randomness, environment-variable inputs, external responses and concurrency-sensitive scheduling are specified separately in §§5.4.1–5.4.5.
 
 5.2.1 Unit tests MUST NOT require a live MT5 terminal.
 
