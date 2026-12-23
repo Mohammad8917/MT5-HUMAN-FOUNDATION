@@ -1,7 +1,7 @@
 # Code Quality and Type Safety Standard
 
 **Document ID:** MT5HF-STD-QUAL-001  
-**Version:** 1.0.14  
+**Version:** 1.0.15  
 **Status:** Alignment review against Master Policy v1.3.25 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -50,12 +50,12 @@ The canonical quality toolchain is:
 ## 3. Mypy policy
 
 3.1 The canonical Mypy configuration MUST enable `strict = true`.
-3.2 The canonical Mypy configuration MUST explicitly define the source scope.
+3.2 The canonical Mypy configuration MUST explicitly define a source scope that covers all maintained Python code, including application code, tests, scripts, tooling and maintained Python examples.
 3.3 The canonical Mypy configuration MUST explicitly define the Python target version.
 3.4 The canonical Mypy configuration MUST explicitly define import discovery behavior.
 3.5 The canonical Mypy configuration MUST explicitly define any per-module exceptions.
 3.6 Strict mode MUST NOT be weakened globally to accommodate one legacy module.
-3.7 CI MUST run the configured Mypy check against all maintained application and test Python code.
+3.7 **Non-normative delivery cross-reference:** CI execution of the canonical strict Mypy check is owned by the Dependency, Build, Release and CI Standard §3.1.3 (canonical requirement MT5HF-DEL-045). That gate uses the complete maintained Python source scope defined by this standard §3.2. This cross-reference creates no separate CI-execution acceptance criterion.
 
 3.8 Every maintained public API MUST have complete type annotations for its parameters.
 3.9 Every maintained public API MUST have a complete return type annotation.
