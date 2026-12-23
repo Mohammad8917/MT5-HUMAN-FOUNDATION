@@ -1,7 +1,7 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.1.4  
+**Version:** 1.1.5  
 **Status:** Revision updated for alignment with Master Policy v1.3.17; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -126,7 +126,7 @@
 6.1.5 **Exclusion register.** Every eligible exclusion MUST be individually enumerated, justified, and reviewed. The exclusion controls MUST be checked against the source inventory so project-owned logic cannot be hidden behind an exclusion.
 
 6.1.6 **No coverage waivers.** No discretionary coverage waiver is permitted for maintained, project-owned production code. A waiver, suppression, or threshold reduction MUST NOT be used to accept uncovered project-owned production code.
-6.1.7 Risk-based test selection and test depth MUST NOT lower the mandatory executable-line or branch-coverage thresholds.
+6.1.9 Risk-based test selection and test depth MUST NOT lower the mandatory executable-line or branch-coverage thresholds.
 
 6.1.7 **Testable design.** If maintained, project-owned production code cannot be covered through a valid test, its design MUST be refactored behind testable boundaries rather than excluded or waived.
 
@@ -174,14 +174,14 @@ A mutation score is evidence of test sensitivity, not a correctness guarantee.
 
 8.1 Evidence includes requirement-to-test mapping.
 
-8.2 Evidence includes test reports classified by test layer.
+8.2.1 The evidence register MUST include test reports classified by test layer.
 
 8.3 Evidence includes coverage reports.
 
 8.4 Evidence includes mutation reports for selected critical paths.
 
-8.5 Evidence includes flaky-test tracking.
+8.5.1 The evidence register MUST include flaky-test tracking.
 
-8.6 Evidence includes explicit records of excluded tests.
+8.6.1 The evidence register MUST include explicit records of excluded tests.
 
 8.7 A skipped or quarantined test MUST have an owner, reason, and review/expiry date.
