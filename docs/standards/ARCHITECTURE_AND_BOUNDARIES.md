@@ -1,7 +1,7 @@
 # Architecture and Boundaries Standard
 
 **Document ID:** MT5HF-STD-ARCH-001  
-**Version:** 1.1.2  
+**Version:** 1.1.3  
 **Status:** Revision updated for alignment with Master Policy v1.3.19; owner approval of this revision pending; implementation compliance not assessed.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain; subordinate only to applicable Master Policy requirements and MUST NOT weaken them. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; any delegated domain owner MUST be explicitly recorded in the Governance ownership map.  
@@ -34,7 +34,7 @@ This standard governs software structure, module boundaries, dependency directio
 
 3.1.5 Every maintained module/package MUST declare its upstream dependencies and prohibited dependencies.
 
-3.1.6 Every maintained module/package MUST document its side effects where applicable.
+3.1.6 Every maintained module/package that performs I/O, mutates shared state, acquires or releases resources, or interacts with an external system MUST document those side effects and lifecycle boundaries.
 
 3.1.7 Every maintained module/package MUST document lifecycle ownership where applicable.
 
@@ -44,7 +44,7 @@ This standard governs software structure, module boundaries, dependency directio
 
 3.1.10 Every maintained module/package MUST declare the location of its architecture and verification evidence.
 
-3.1.11 Module/package responsibilities MUST be cohesive and sufficiently narrow to permit independent testing and change.
+3.1.11 Each module/package MUST have a cohesive responsibility narrow enough for independent testing and change, and MUST NOT include unrelated responsibilities.
 
 ### 3.2 Component responsibility and cohesion
 
@@ -143,9 +143,12 @@ Exclusive ownership, duplicate authoritative logic, shared-library boundaries, a
 
 ## 8. Architecture fitness functions
 
-8.1 Architecture rules SHOULD be executable.
+8.1 Each architecture rule that can be checked deterministically SHOULD have an automated fitness function; every rule that cannot be automated SHOULD have a documented review control and evidence path.
 
-8.2 The project SHOULD use import-linter or equivalent dependency checks, package-level tests, schema/contract tests, and graph validation where applicable.
+8.2.1 The project SHOULD use import-linter or an equivalent dependency checker to validate declared architecture dependency boundaries.
+8.2.2 The project SHOULD use package-level tests to verify package contracts and isolation.
+8.2.3 The project SHOULD use schema and contract tests for maintained public boundaries.
+8.2.4 The project SHOULD use dependency-graph validation where the architecture and tooling make it applicable.
 
 8.3.1 CI MUST fail on prohibited dependency edges once the corresponding architecture is implemented.
 
