@@ -1,18 +1,18 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.0.1  
+**Version:** 1.0.2  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Historical definition-level disposition of 52 lexical candidate components for Matrix v1.3.153. This report does **not** constitute a current lexical screen, close the full semantic-overlap gate, or establish implementation compliance.  
+**Status:** Current lexical screen and definition-level review against Matrix v1.3.157. The 52 lexical candidate components were reproduced; this report does **not** close semantic-overlap review outside those candidates, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Historical Matrix reviewed by §§1–4:** v1.3.153, blob SHA `c6125143fc3dcd0b3ecf5300f5814a544df3fe04`  
-**Reviewed Matrix state:** 708 unique rows; 679 active rows `Not assessed`; 29 `Not applicable`; no `Compliant` or `Waived` rows.
+**Current Matrix reviewed:** v1.3.157, blob SHA `2179487529a8d619223d319bd31548ba1c1ec556`, at commit `494b62dd90508c10e27a068535c5061f10841350`  
+**Reviewed Matrix state:** 709 unique rows; 680 active rows `Not assessed`; 29 `Not applicable`; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
 
 The screen compared all pairs of the 679 active Matrix rows. For each row it used the lowercase concatenation of `Scope + Acceptance Criterion`, removed backtick-delimited spans and punctuation, tokenized the remaining text, and discarded tokens of length two or fewer. A pair was flagged when combined Jaccard similarity was at least 0.45 or criterion-only Jaccard similarity was at least 0.55. A connected component is a graph component formed by the flagged pair edges.
 
-**Reproduced result:** 381 candidate edges; 52 connected components; 51 components contained rows from one canonical standard and one component crossed standards. The edge split was 380 within-standard and one cross-standard. Exact acceptance-criterion duplicates after case/whitespace normalization: zero. Duplicate active canonical-source references: zero.
+**Reproduced current result:** 381 candidate edges; 52 connected components; 51 components contain rows from one canonical standard and one component crosses standards. The edge split is 380 within-standard and one cross-standard. The candidate components contain 198 unique active rows. Exact acceptance-criterion duplicates after case/whitespace normalization: zero. Master §22.2 is the primary source for GOV-033, GOV-080 and GOV-081; these rows cover distinct propositions (joint reading, policy precedence and specialist-domain authority) with separate acceptance criteria. GOV-065 and GOV-066 now have distinct primary sources (§23.3.1 and §22.5 respectively).
 
 The sole cross-standard candidate is `DEL-045 / QUAL-054`: Delivery owns strict Mypy CI execution; Quality owns Mypy configuration and the complete maintained-Python source scope. Their responsibility, acceptance criteria and verification outputs are distinct.
 
@@ -26,7 +26,7 @@ The sole cross-standard candidate is `DEL-045 / QUAL-054`: Delivery owns strict 
 | 4 | PERF-027, PERF-047–PERF-049, PERF-062–PERF-066 | Distinct market-data contract attributes: source, symbol, timeframe, units, precision, freshness, ordering, gaps and validity. |
 | 5 | PERF-012, PERF-038–PERF-044 | Distinct numerical edge cases, including non-finite values, signed zero, overflow/underflow, rounding, precision loss, empty samples and invalid dimensions. |
 | 6 | PY-012–PY-019 | Distinct CPython compatibility-review trigger and review dimensions: language/runtime, standard library, dependency wheels/support, typing/tools, platform, performance and regression risk. |
-| 7 | QUAL-062–QUAL-070 | Distinct code-quality contract facets: explicit contracts, dependencies, side effects, determinism, errors, resource lifecycle, reproducible tooling and observable tests. |
+| 7 | QUAL-062–QUAL-065; QUAL-067–QUAL-070 | Distinct code-quality contract facets: explicit contracts, dependencies, side effects, determinism, errors, resource lifecycle, reproducible tooling and observable tests. QUAL-066 is not part of this lexical component; it owns input validation at untrusted boundaries. |
 | 8 | QUAL-084, QUAL-085, QUAL-087–QUAL-090, QUAL-092 | Distinct API/design recommendations. The shared API scope does not make their individual design properties or review criteria interchangeable. |
 | 9 | REL-034–REL-036, REL-063–REL-066 | Distinct named concurrency/failure scenarios. The general race-condition control REL-012 was separately narrowed to residual race interleavings not already enumerated by these scenarios. |
 | 10 | QUAL-111–QUAL-116 | Distinct public-API documentation dimensions: purpose, contract, parameters, returns, exceptions and side effects. |
@@ -89,7 +89,7 @@ The following ambiguities were clarified in canonical standards and correspondin
 
 This review establishes **definition-level dispositions for the 52 lexical candidate components only**. It does not prove that no semantic overlap exists outside those components, does not replace a full transitive dependency/ownership analysis, and does not validate runtime state, side effects or actual imports. No Python implementation, test suite, dependency graph or CI workflow exists in the reviewed repository snapshot to provide implementation-level evidence.
 
-All 679 active Matrix requirements remain `Not assessed`. The full Governance §§9.2–9.6 review must still verify responsibility, inputs, outputs, state ownership, side effects, dependencies, acceptance criteria, evidence and transitive overlap across the complete requirement set. Independent acceptance and Repository/Project Owner approval remain separate WB-001 exit gates. WB-002 and WB-003 remain queued.
+All 680 active Matrix requirements remain `Not assessed`. The full Governance §§9.2–9.6 review must still verify responsibility, inputs, outputs, state ownership, side effects, dependencies, acceptance criteria, evidence and transitive overlap across the complete requirement set. Independent acceptance and Repository/Project Owner approval remain separate WB-001 exit gates. WB-002 and WB-003 remain queued.
 
 
 ## 5. Subsequent canonical-source remediation checkpoint
