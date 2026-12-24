@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.11  
+**Version:** 1.2.12  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current lexical screen and definition-level review against Matrix v1.3.176. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -456,3 +456,21 @@ These distinctions are recorded in the source clauses and Matrix cross-reference
 **Source-attribution correction:** Matrix v1.3.175 described Master §23.4 as a “supporting lead-owner rule” for GOV-020. The exact text of Master §23.4 allocates document/domain authority and identifies the Matrix as the canonical requirement/evidence register; it does not state a lead-owner rule. Matrix v1.3.176 therefore removes that unsupported supporting-source attribution from GOV-020. Its canonical source remains Governance §9.3.1. This is a source-metadata correction only: no source clause, requirement ID, normative class, owner, acceptance criterion, enforcement class or status changed.
 
 **Disposition and limits:** No requirement is merged, deleted, waived or marked compliant. The 12 §9.2–§9.6 mappings are definition-level reviewed, but GOV-020/GOV-066 owner semantics remain unresolved. All 685 active Matrix rows remain Not assessed. This review does not prove implementation, operational ownership, dependency-graph correctness, consumer migration, CI enforcement or independent acceptance. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+
+## 32. Lead-owner role and traceability-schema reconciliation (2026-12-24)
+
+**Scope and method:** Re-read the complete Governance role definitions and ownership map (§§9.0–9.1), Governance §§9.2–9.6, the complete Matrix header/schema, and the canonical rows GOV-020, GOV-066 and GOV-101. Searched the Governance source for every occurrence of “lead owner”, “requirement owner”, “accountable requirement owner” and “canonical owner”; separately checked the Matrix schema and the corresponding requirement rows.
+
+**Directly observed source facts:**
+- Governance §9.0 defines a **Requirement Owner** as accountable for interpretation, implementation path and evidence of one requirement, with exactly one accountable owner recorded in the Matrix. It does not define a separate **Lead Owner** role.
+- Governance §9.3.1 is the only occurrence of the term “lead owner” in the complete Governance document: a legitimate cross-domain requirement MUST have one lead owner. No clause states whether that lead owner is the Requirement Owner, a delegated/specialized Requirement Owner, or a coordination role with separate decision rights.
+- The Matrix has one owner column, **Accountable requirement owner**; it has no separate Lead Owner field or explicit role-mapping field.
+- GOV-020's acceptance criterion requires exactly one lead owner, while its verification control says “Cross-domain ownership assignment in the matrix.” GOV-066 separately requires one stable ID and exactly one accountable requirement owner, with owner-mapping validation.
+- GOV-101 prohibits role overlap from creating shared or ambiguous canonical ownership; it constrains role overlap but does not define the missing Lead Owner relationship.
+
+**Disposition:** This is a confirmed **role-definition and traceability-schema ambiguity**, not enough evidence to classify GOV-020 and GOV-066 as either duplicate or distinct. The current Matrix appears to route GOV-020's lead-owner assignment through the same single accountable-owner register field used by GOV-066, but the governing text does not explicitly authorize that equivalence. Conversely, adding a second owner field without a decision could violate GOV-101 and Master §22.5. No new role, Matrix column, requirement ID, owner, acceptance criterion or status is inferred or created.
+
+**Required authoritative resolution:** The Repository/Project Owner must define whether (a) Lead Owner is the same canonical Requirement Owner for cross-domain requirements, (b) it is a formally defined specialization/delegation of that owner with one accountable owner retained, or (c) it is a coordination role distinct from canonical accountability, including decision rights and how its assignment is represented without shared ownership. Until that decision is recorded in Governance and reflected consistently in the Matrix schema/controls, GOV-020/GOV-066 remain unresolved and neither may be marked distinct, duplicate or compliant.
+
+**Evidence boundary:** This is a definition/schema review only. It does not prove operational assignments, implementation, dependency-graph correctness, CI enforcement or independent acceptance. All 685 active Matrix rows remain Not assessed; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
