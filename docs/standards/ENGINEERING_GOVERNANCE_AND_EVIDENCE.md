@@ -1,8 +1,8 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.1.15  
-**Status:** Proposed owner-authorized decomposition; formal document acceptance and alignment with the accepted Master Policy v1.3.25 remain pending. Master Policy v1.3.27 contains proposed non-normative cross-references for §§23.6–23.7 but remains unaccepted. Implementation compliance is not assessed.  
+**Version:** 1.1.16  
+**Status:** Proposed owner-authorized decomposition and cross-reference alignment; formal document acceptance and alignment with the accepted Master Policy v1.3.25 remain pending. Proposed Master Policy v1.3.29 remains unaccepted. Implementation compliance is not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
@@ -152,13 +152,13 @@ The following map assigns one canonical document owner for each specialist subje
 
 9.1.2 **Non-normative policy cross-reference:** The single canonical source-clause rule is defined in Master §23.3.1.
 
-9.1.3 **Non-normative policy cross-reference:** The stable requirement-ID and canonical source-clause rule is defined in Master §23.3.1.
+9.1.3 **Non-normative policy cross-reference:** The stable requirement-ID rule is defined in Master §23.3.1.1; the single canonical source-clause rule is defined in Master §23.3.1.
 
-9.1.4 **Non-normative policy cross-reference:** Cross-document references and non-normative summaries are governed by Master §§23.3.2–23.3.3.
+9.1.4 **Non-normative policy cross-reference:** Cross-document references and restrictions on independent restatements are governed by Master §§23.3.2–23.3.2.3; non-normative summaries and their stable-ID/direct-link requirements are governed by Master §§23.3.3–23.3.3.2.
 
 9.2.1 Before adding a file, module, standard, API, abstraction or requirement, reviewers MUST search the existing repository for an equivalent responsibility or requirement. The proposal MUST explain why the existing canonical owner cannot satisfy the need; creating a second owner merely to avoid modifying an existing contract is prohibited.
 
-9.2.2 Similar wording with different IDs MUST be treated as a potential duplicate until proven distinct. Other documents MAY reference a canonical requirement but MUST NOT restate it with a second acceptance criterion, alternate threshold or conflicting interpretation.
+9.2.2 Similar wording with different IDs MUST be treated as a potential duplicate until proven distinct. **Non-normative policy cross-reference:** Prohibitions on second acceptance criteria, alternate thresholds and conflicting interpretations are defined in Master §§23.3.2.1–23.3.2.3.
 
 9.3.1 A requirement that legitimately spans domains MUST have exactly one designated Lead Owner for coordination, recorded in the Requirements Traceability Matrix. The Lead Owner MAY be the same person or accountable role as the Accountable Requirement Owner. If they differ, the Lead Owner coordinates participating domains, dependencies and consolidated progress but MUST NOT replace, duplicate or dilute the exactly-one Accountable Requirement Owner's responsibility for the requirement's interpretation, implementation path, acceptance evidence and closure. Every requirement MUST retain exactly one Accountable Requirement Owner under Governance §3.1 and Master §22.5. Lead Owner designation alone MUST NOT confer authority to change the canonical source clause, acceptance criteria, waive a control or accept compliance; such authority must arise separately from the applicable approved decision rights.
 
