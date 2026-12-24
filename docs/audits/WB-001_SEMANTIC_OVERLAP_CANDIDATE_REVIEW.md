@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.29  
+**Version:** 1.2.30  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current lexical screen and definition-level review against Matrix v1.3.181 and Governance v1.1.13. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. The follow-up review in §34 flags GOV-023, GOV-070 and GOV-072 for atomicity disposition; §40 flags a Governance/Delivery CI-enforcement overlap across GOV-008, DEL-025 and DEL-026. §41 resolves the definition-level role ambiguity between Lead Owner, Accountable Requirement Owner and canonical source clause, and adds a dedicated Matrix field; operational assignment and cross-domain applicability review remain open. No GOV-001/GOV-066 ID or criterion was changed in this batch. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -698,7 +698,7 @@ GOV-017's canonical source, Governance §3.4, is specifically the atomicity rule
 
 **DEL-026 boundary:** Delivery §3.3's technical attachment/configuration check is a coherent, independently verifiable outcome. Its overlap with GOV-008 is not resolved merely by different domain owners. The eventual owner decision must specify which row owns the normative policy/approval outcome and which owns technical attachment/configuration evidence, without duplicate acceptance criteria or loss of either control.
 
-**Historical-evidence correction:** Section 40's `protected=false` observation is tied to the historical repository snapshot it names (`b79d8d266404f0af888b6a2f9544c1b0b921064d`); it is not a fresh protection-state read for the current `main` SHA. The available GitHub connector operations in this review did not expose a branch-protection/ruleset read endpoint. Current protection state is therefore **not re-verified** here and must remain Not assessed; do not repeat the historical value as current fact.
+**Historical-evidence correction:** Section 40's `protected=false` observation is tied to the historical repository snapshot it names (`b79d8d266404f0af888b6a2f9544c1b0b921064d`); it is not a fresh protection-state read for the current `main` SHA. A fresh GET of the repository rulesets endpoint returned an empty array; a fresh GET of Actions workflow runs returned `total_count: 0`; the repository `.github` contents path returned 404. The branch-protection endpoint returned 403 `Resource not accessible by integration`, so the current protection object itself could not be read. Therefore: zero repository rulesets are visible through the successful endpoint, zero workflow runs are returned, and current branch-protection state remains **not verified** (403 is not evidence that protection is disabled). Do not repeat the historical `protected=false` value as current fact.
 
 **Disposition:** GOV-008, DEL-025 and DEL-026 remain `Not assessed`; no IDs, source mappings, owners, atomicity labels, statuses or Matrix rows were changed. No branch protection, ruleset or workflow was changed. The Repository/Project Owner must authorize the canonical policy/technical allocation and any decomposition before edits. The accepted Master v1.3.25 source is now recovered and used as the normative comparison baseline.
 
@@ -742,3 +742,15 @@ WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
 **Disposition:** The prior §34 atomicity findings remain supported. New source-mapping/overlap issues are recorded for GOV-023 and GOV-072: their Matrix supporting-source annotations incorrectly call normative Master clauses non-normative, and the actual parent/specialist acceptance boundary needs an owner decision. GOV-070's relationship-inventory and conflict-prevention outputs remain independently falsifiable, with a specific unresolved boundary against GOV-071. No Matrix ID, source field, owner, atomicity label, status or row was changed. No source clause was amended. The Repository/Project Owner must decide whether to retain a testable indivisible outcome rationale or authorize a controlled decomposition/source reconciliation under Governance §3.4 and Master §23.3.2.
 
 **Evidence boundary:** Source-text and Matrix-row read-back only. No implementation, ownership-map validation, dependency-graph validation, CI enforcement, migration execution, deprecation evidence or independent acceptance was performed. GOV-023, GOV-070 and GOV-072 remain `Not assessed`; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+
+## 46. Fresh repository CI and protection-state evidence (2026-12-24)
+
+**Snapshot:** Current main head at the time of this check: `5a7a38490e9d488703ae16cb7e15b5ccde914783`.
+
+- `GET /repos/Mohammad8917/MT5-HUMAN-FOUNDATION/rulesets?per_page=100` returned `[]`: no repository rulesets are visible in the successful response.
+- `GET /repos/Mohammad8917/MT5-HUMAN-FOUNDATION/actions/runs?per_page=100` returned `{"total_count":0,"workflow_runs":[]}`: no GitHub Actions workflow runs are recorded in the returned collection.
+- `GET /repos/Mohammad8917/MT5-HUMAN-FOUNDATION/contents/.github?ref=main` returned 404; the repository `.github` directory was not found at this ref. The direct Actions workflows collection endpoint was rejected by the connector allowlist, so no workflow inventory is claimed beyond the `.github` path result and zero run result.
+- `GET /repos/Mohammad8917/MT5-HUMAN-FOUNDATION/branches/main/protection` returned 403 `Resource not accessible by integration`. This is an access limitation, not evidence that protection is absent or disabled. Current branch-protection state remains Not assessed.
+
+**Disposition:** No workflow, ruleset or branch-protection setting was changed. Do not claim CI enforcement, required-check blocking, or branch protection is operational. The observed empty ruleset collection and zero workflow-run count are current evidence; the branch-protection object remains unverified. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
