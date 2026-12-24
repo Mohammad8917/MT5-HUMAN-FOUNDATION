@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.1.16  
+**Version:** 1.1.17  
 **Status:** Proposed owner-authorized decomposition and cross-reference alignment; formal document acceptance and alignment with the accepted Master Policy v1.3.25 remain pending. Proposed Master Policy v1.3.31 remains unaccepted. Implementation compliance is not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -86,7 +86,11 @@
 
 6.2 The target branch MUST require the configured number and type of independent reviews before merge.
 
-6.3 All mandatory status checks MUST be configured as required checks on the protected target branch; a failed mandatory status check MUST prevent merge and acceptance of the affected change.
+6.3.1 All mandatory status checks MUST be configured as required checks on the protected target branch. The configured required-check set MUST cover every mandatory CI status check applicable to the change.
+
+6.3.2 A failed mandatory status check MUST prevent merge and acceptance of the affected change.
+
+6.3.3 **Non-normative cross-reference:** The prohibition on disabling mandatory checks and the conditions for any approved deviation are governed by Master §§17.7 and 18.1–18.2. This cross-reference creates no separate prohibition, exception or acceptance criterion.
 
 6.4 Bypass MUST be restricted to explicitly authorized principals.
 
