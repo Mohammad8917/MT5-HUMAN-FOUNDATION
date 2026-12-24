@@ -1,8 +1,8 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.27  
-**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 is a separate proposed/pending review artifact  
+**Version:** 1.3.28  
+**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 and v1.3.27 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
@@ -600,9 +600,9 @@ B.1 A missing implementation or missing evidence MUST be reported as **Not asses
 
 23.5 **Non-normative process cross-reference:** The canonical repository-search and duplicate-proposal review process is defined in Governance §9.2 (MT5HF-GOV-019 and related controls).
 
-23.6 **Non-normative process cross-reference:** The canonical same-change update and direct/transitive overlap-review process is defined in Governance §§9.4 and 9.6 (MT5HF-GOV-021 and MT5HF-GOV-023).
+23.6 **Non-normative process cross-reference:** The canonical same-change update and direct/transitive overlap-review process is defined in Governance §§9.4 and 9.6 (MT5HF-GOV-021, MT5HF-GOV-023, MT5HF-GOV-112 and MT5HF-GOV-114).
 
-23.7 **Non-normative process cross-reference:** Canonical-owner selection, consumer/evidence migration, deprecation and duplicate-resolution acceptance are governed by Governance §9.5 (MT5HF-GOV-022 and MT5HF-GOV-072–074).
+23.7 **Non-normative process cross-reference:** Canonical-owner selection, consumer/evidence migration, deprecation and duplicate-resolution acceptance are governed by Governance §9.5 (MT5HF-GOV-022, MT5HF-GOV-072–074 and MT5HF-GOV-113).
 
 ## 24. Acceptance model: requirement, enforcement, evidence
 
