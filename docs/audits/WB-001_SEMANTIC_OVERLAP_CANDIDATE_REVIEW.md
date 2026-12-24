@@ -1,11 +1,11 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.16  
+**Version:** 1.2.17  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current lexical screen and definition-level review against Matrix v1.3.176. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. The follow-up review in §34 additionally flags GOV-023, GOV-070 and GOV-072 for atomicity disposition; no Matrix split or status change has been made. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
+**Status:** Current lexical screen and definition-level review against Matrix v1.3.177. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. The follow-up review in §34 additionally flags GOV-023, GOV-070 and GOV-072 for atomicity disposition; no Matrix split or status change has been made. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Current Matrix reviewed:** v1.3.176; the version change corrects one unsupported supporting-source attribution for GOV-020 and does not change any normative requirement or status.  
+**Current Matrix reviewed:** v1.3.177; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrows GOV-017 to atomicity after confirming implementation/evidence mapping and critical-gap reporting remain owned by GOV-001 and GOV-047. No normative requirement was removed or weakened.  
 **Reviewed Matrix state:** 716 unique rows; 685 active rows `Not assessed`; 31 `Not applicable`; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
@@ -527,3 +527,27 @@ These distinctions are recorded in the source clauses and Matrix cross-reference
 **Disposition:** No duplicate is confirmed among GOV-023, GOV-070, GOV-072 or their adjacent controls. However, the current `Atomic` classifications for GOV-023, GOV-070 and GOV-072 are not adequately justified under Governance §3.4 because their criteria combine separately falsifiable outputs. Treat them as unresolved atomicity candidates alongside GOV-066 and GOV-067. An authoritative owner decision must either (a) explain why each pair of outputs is one indivisible governed outcome, with a testable rationale, or (b) decompose the canonical source clause and Matrix record(s) while preserving stable identity, unique ownership, consumers, references and evidence. Do not silently split, rename, add IDs, change source mappings or change statuses in this review.
 
 **Evidence boundary:** Definition-level source/criterion analysis only. GOV-023, GOV-070 and GOV-072 remain `Not assessed`; no implementation, CI enforcement or independent acceptance is proven. The Matrix was not modified. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+
+## 35. GOV-017 partial semantic overlap and atomicity correction (2026-12-24)
+
+**Scope and method:** Compared Governance §§3.1–3.4, Master §§23.3.1 and 24.5, and the current Matrix rows GOV-001, GOV-017, GOV-047 and GOV-084. The source documents were read at Governance blob `a37f59257c2e4ab956144ac89bacf9b51c4b8ae3` and Master blob `fd3d442be17f716d159dc601484c7961e2621b26`; the Matrix was read at v1.3.177, blob `565470a03b0d071b81df8477645cf767aa54fb58`.
+
+**Confirmed overlap in the former GOV-017 criterion:**
+
+- **Implementation/evidence linkage** was repeated in GOV-017 ("is linked to implementation and evidence") while GOV-001 already owns the requirement that every MUST requirement maps to its implementation and evidence and that the sole Matrix records the complete requirement/evidence fields (Governance §3.1; Master §24.1).
+- **Critical-gap and anti-aggregation reporting** was repeated in GOV-017 ("identifies gaps ... and does not rely on aggregate percentages") while GOV-047 canonically owns severity counts, identification of blocking requirements and the prohibition on aggregate percentages obscuring critical gaps (Governance §3.2; Master §24.5).
+- **Grouped/family-row status** is separately owned by GOV-084 under Governance §3.3: every Family row remains Not assessed until its independently testable obligations are decomposed. GOV-017 need not duplicate that status rule.
+
+GOV-017's canonical source, Governance §3.4, is specifically the atomicity rule: before readiness/compliance claims, every independently testable obligation must have its own atomic requirement ID, acceptance criterion, verification control and accountable owner. Master §24.5 and §23.3.1 support decomposition and stable identity. The previous GOV-017 criterion and verification method combined this atomicity control with already-owned traceability and reporting controls; its `Atomic` classification was therefore not justified by its actual acceptance scope.
+
+**Controlled Matrix correction in v1.3.177:**
+
+- GOV-017's scope now covers every independently testable obligation in the Matrix, including obligations initially represented by grouped/family rows.
+- Its acceptance criterion is limited to one coherent outcome: each independently testable obligation has its own atomic ID, acceptance criterion, verification control and exactly one accountable requirement owner before readiness/compliance is claimed.
+- Its verification method is now an atomicity and grouped-obligation decomposition audit; implementation/evidence mapping and critical-gap reporting are not repeated there.
+- GOV-001, GOV-047 and GOV-084 remain unchanged and retain their distinct canonical responsibilities. The implementation/evidence, critical-gap reporting and Family-row status obligations therefore remain present and owned; no requirement or capability was removed or weakened.
+
+**Verification:** Matrix version advanced from v1.3.176 to v1.3.177. The controlled commit changed only `docs/standards/REQUIREMENTS_TRACEABILITY.md`; read-back confirmed the exact GOV-017 row and unchanged GOV-001/GOV-047/GOV-084 rows. The Matrix still has 716 rows and 716 unique IDs, 685 active rows and 31 historical `Not applicable` rows; all 685 active rows remain `Not assessed`. Exact normalized active acceptance-criterion duplicates remain zero. No new ID, owner, normative class, enforcement class, status or source clause was introduced or changed.
+
+**Evidence boundary:** This is a definition/traceability correction only. It does not prove that the Matrix is implemented, that requirement-to-code/evidence links exist, that CI enforces these controls, or that independent acceptance has occurred. GOV-001, GOV-017, GOV-047 and GOV-084 remain `Not assessed`. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
