@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.31  
+**Version:** 1.2.32  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current lexical screen and definition-level review against Matrix v1.3.181 and Governance v1.1.13. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. The follow-up review in §34 flags GOV-023, GOV-070 and GOV-072 for atomicity disposition; §40 flags a Governance/Delivery CI-enforcement overlap across GOV-008, DEL-025 and DEL-026. §41 resolves the definition-level role ambiguity between Lead Owner, Accountable Requirement Owner and canonical source clause, and adds a dedicated Matrix field; operational assignment and cross-domain applicability review remain open. No GOV-001/GOV-066 ID or criterion was changed in this batch. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -775,3 +775,25 @@ WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
 **Disposition and safeguards:** The six source annotations are factually misclassified as non-normative. No requirement ID, source field, owner, atomicity label, acceptance criterion, status or Matrix row was changed. No source clause was removed, weakened, split or remapped. The exact canonical-source allocation and any decomposition remain subject to Repository/Project Owner decision under Governance §3.4 and Master §§23.3.1–23.3.2. Do not treat different document ownership as sufficient proof of non-overlap.
 
 **Evidence boundary:** Source-text and Matrix-row read-back only. No implementation, migration, deprecation, ownership-register/dependency-graph validation, CI enforcement or independent acceptance was performed. All affected active rows remain `Not assessed`; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+
+## 48. GOV-070 / GOV-071 preventive-traceability versus overlap-review boundary (2026-12-24)
+
+**Authoritative inputs:** Governance v1.1.13 §§9.3.3, 9.4.1 and 9.4.2 (blob `8e4de89ddf53560891a4711726d3bd6b477ab107`); Matrix v1.3.181 rows GOV-068–GOV-071 (blob `bc6e2d7c20aad4f8811143914eebfc6ffb70bb19`); accepted Master v1.3.25 §§23.3.1–23.3.3 and 23.4 (blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`). The review is limited to definition-level responsibility and independently falsifiable outcomes.
+
+**GOV-070 source and criterion:** Governance §9.3.3 is the sole current Matrix source. Its criterion contains two independently falsifiable outcomes:
+1. the traceability matrix identifies applicable cross-domain relationships among requirements, standards and work stages; and
+2. conflicting acceptance criteria are prevented from being defined or retained across those relationships.
+A relationship inventory can be complete while contradictory criteria remain; conversely, criteria may be consistent by coincidence while relationships are missing. The current single `Atomic` row therefore combines distinct observable outcomes unless an owner supplies a testable indivisibility rationale.
+
+**GOV-071 boundary:** Governance §9.4.2 requires an overlap review to compare canonical acceptance criteria and verification evidence. This is a review-time comparison for each detected/potential responsibility overlap. GOV-070's relationship inventory is broader and ongoing: it identifies which requirements/standards/stages are cross-domain linked. GOV-071 can provide evidence used to detect a conflict, but it does not by itself prove that the relationship inventory is complete. Conversely, inventorying relationships does not prove that the canonical criteria and evidence have been compared. The controls are related but not demonstrated duplicates.
+
+**GOV-068 boundary:** Governance §9.2.2 classifies potential duplicates and requires a prove-distinct-or-consolidate disposition. That is a duplicate-resolution decision, not a general inventory of cross-domain relationships. It may consume relationship/overlap information but should not be assumed to own GOV-070's complete relationship register.
+
+**Master boundary:** Master §23.3.2–23.3.3 controls canonical-source authority and non-normative repetition; Master §23.4 allocates specialist ownership and assigns Governance the overlap/conflict-resolution process. These clauses provide hierarchy and process context, but do not erase the two separately testable outputs in Governance §9.3.3. No additional Master source is inserted into GOV-070: the current canonical source remains Governance §9.3.3.
+
+**Owner decision still required:** Decide whether GOV-070 should be decomposed into (a) cross-domain relationship identification/register completeness and (b) prevention/detection/resolution of conflicting acceptance criteria, or whether the two outcomes are one indivisible governed control with a testable rationale. If decomposed, decide whether the conflict-prevention outcome belongs to GOV-070 or is already fully covered by a distinct existing control; specifically define the interface with GOV-071 without transferring GOV-071's overlap-review comparison obligation or weakening either source clause. No new ID, source remapping or owner is inferred.
+
+**Disposition:** GOV-070 remains `Not assessed`, with its existing ID, source, accountable owner, `Atomic` label, criterion and verification method unchanged. GOV-071 and GOV-068 are unchanged. No Matrix edit, split, merge, waiver, status change or compliance claim was made. This section refines the previously recorded §45 finding; it does not close it.
+
+**Evidence boundary:** Source-text and Matrix-row read-back only. No live relationship inventory, acceptance-conflict scan, ownership register, dependency graph, implementation, CI execution or independent acceptance was performed. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
