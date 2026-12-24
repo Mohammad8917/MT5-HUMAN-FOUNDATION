@@ -1,7 +1,7 @@
 # Dependency, Build, Release and CI Standard
 
 **Document ID:** MT5HF-STD-DEL-001  
-**Version:** 1.0.28  
+**Version:** 1.0.29  
 **Status:** Alignment review against proposed Master Policy v1.3.31 is pending; Master Policy v1.3.25 remains the last accepted baseline. This header update records the current review target only; it does not assert semantic alignment, owner acceptance or implementation compliance.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -75,9 +75,13 @@
 
 3.1.9 CI MUST run architecture fitness functions wherever architecture constraints exist.
 
-3.2 Every skipped job, allowed failure or path exclusion MUST be explicit, justified and visible, and MUST NOT be used solely to make the pipeline appear green or conceal a failing mandatory check.
+3.2.1 Every permitted skip of a non-mandatory CI job, allowed failure for a non-mandatory job, or path exclusion affecting non-mandatory CI execution MUST be explicit, justified and visible, and MUST identify the exact affected job, check or path and its scope.
 
-3.3 Every required check MUST be attached to the protected target branch; a workflow file existing in the repository does not prove branch protection requires it.
+3.2.2 A skip, allowed failure or path exclusion MUST NOT be used solely to make the pipeline appear green or conceal a failing mandatory check.
+
+3.3.1 For every mandatory CI gate, the version-controlled Delivery CI inventory MUST record the exact workflow/job and emitted status-check context name, and map that context to the gate it represents. The inventory MUST be reconciled against the required-check names read from effective protected-branch settings; missing, ambiguous or unmatched mappings MUST be recorded as unresolved and MUST NOT be treated as evidence of successful enforcement.
+
+3.3.2 **Non-normative cross-reference:** The policy requirements that mandatory status checks are configured as required on the protected target branch and that failed mandatory checks block merge and acceptance are governed by Governance §§6.3.1–6.3.2. This cross-reference creates no separate Delivery acceptance criterion.
 
 3.4 For every tool used by a mandatory CI quality, security, test, or build gate, its exact version and configuration MUST be version-controlled and reviewed. The review record MUST identify enabled rules, ignored paths, suppressions, exclusions, and disabled checks, and MUST link each exception to its canonical approval/control record. This inventory and review requirement does not replace the detailed acceptance criteria for suppressions, exclusions, skipped jobs, or disabled mandatory checks in their owning standards.
 
