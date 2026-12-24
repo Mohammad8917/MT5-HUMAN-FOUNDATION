@@ -1,8 +1,8 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.29  
-**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26, v1.3.27 and v1.3.28 are prior proposed/pending review artifacts  
+**Version:** 1.3.30  
+**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.29 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
@@ -48,16 +48,6 @@ This document is the authoritative parent policy for Python coding in MT5-HUMAN-
 2.0.7 Code MUST be reproducible to install, lint, type-check, test and build.
 2.0.8 Code MUST be documented where behavior, constraints, side effects or public contracts are not self-evident.
 2.0.9 The project SHOULD prefer the simplest design that satisfies verified requirements and SHOULD NOT add abstractions, frameworks, generic layers or speculative extension points without a concrete need.
-
-1. Correct, explicit, deterministic where practical, and testable.
-2. Readable by another engineer without relying on undocumented author knowledge.
-3. Small in scope, cohesive, and low in unnecessary coupling.
-4. Typed at public boundaries and validated at untrusted boundaries.
-5. Safe in its handling of errors, resources, concurrency, data, and secrets.
-6. Covered by tests proportionate to risk, with the mandatory 100% executable-line and branch-coverage gate for all maintained project-owned production code defined in §2.1.
-7. Reproducible to install, lint, type-check, test, and build.
-8. Documented where behavior, constraints, side effects, or public contracts are not self-evident.
-
 
 ## 2.1 Mandatory production-code coverage baseline
 
@@ -397,16 +387,6 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 15.9 A failed mandatory check MUST block acceptance.
 15.10 Skips and exclusions MUST be visible, justified, scoped and reviewed.
 15.11 Green CI is valid evidence only for the exact commit and configuration tested.
-
-1. Formatting check.
-2. Ruff lint and import checks.
-3. Strict static type checking.
-4. Unit and relevant integration/contract tests.
-5. Exact-commit coverage report proving 100.0% executable-line and 100.0% branch coverage across the complete in-scope production source inventory.
-6. Dependency and security scans.
-7. Build/package validation.
-8. Supported Python-version and OS matrix checks.
-
 
 ## 16. Code review standard
 
