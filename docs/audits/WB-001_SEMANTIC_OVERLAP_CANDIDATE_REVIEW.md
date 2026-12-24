@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.44  
+**Version:** 1.2.45  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current documented review snapshot against Matrix v1.3.188 and Governance v1.1.16; proposed Master Policy v1.3.31 remains pending acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen and its dispositions; §60 records a fresh screen of all 695 active rows and the resulting candidate deltas. The fresh lexical screen is not proof of semantic closure. Full semantic-overlap review, implementation evidence and independent acceptance remain open.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -1006,3 +1006,16 @@ Current Matrix v1.3.188 remains at 726 unique rows, 695 active `Not assessed`, 3
 - The GOV-116–GOV-120 source mappings are against proposed Master v1.3.31 and remain pending acceptance. The accepted Master baseline remains v1.3.25. These dispositions do not establish that the proposed clauses have been accepted or implemented.
 
 **Status and non-change boundary:** All six newly flagged Matrix rows remain `Not assessed`; no Matrix row, requirement ID, source, owner, normative class, atomicity label, enforcement class, status or evidence reference was changed by this review. No implementation, CI, runtime, branch-protection, ruleset or independent-acceptance evidence is established. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+
+## 61. Governance v1.1.16 Lead Owner / Accountable Requirement Owner boundary revalidation (2026-12-24)
+
+**Inputs:** Governance v1.1.16, blob SHA 54e58566ec49a3e9f09e38023c7d60678f3d67d7; Matrix v1.3.188, blob SHA 2f5877fb57f4c5c93579c9a171732db20cf22d36; proposed Master Policy v1.3.31, blob SHA 539a009577e0b0b686b56c77bbe9f34f86a5e5ca. The accepted Master baseline remains v1.3.25.
+
+**Source-level result:** Governance §9.3.1 now explicitly defines the Lead Owner as a cross-domain coordination role. It may be assigned to the same person/accountable role as the Accountable Requirement Owner; if different, it coordinates participating domains, dependencies and consolidated progress, but MUST NOT replace, duplicate or dilute the exactly-one Accountable Requirement Owner's responsibility. The Lead Owner has no independent authority to change canonical sources or acceptance criteria, waive a control, or accept compliance unless that authority is separately granted by an applicable approved decision right. Governance §9.0.3 / GOV-101 continues to prohibit role overlap from creating shared or ambiguous canonical ownership.
+
+**Matrix boundary:** GOV-020 is canonical to Governance §9.3.1 and requires exactly one designated Lead Owner for each legitimate cross-domain requirement, recorded in the dedicated field. GOV-066 is canonical to accepted Master §22.5 and requires exactly one Accountable Requirement Owner for each detailed requirement. These are distinct coordination versus final-accountability outcomes; the earlier role-definition ambiguity recorded in the historical GOV-020/GOV-066 review is resolved at the source-definition level by Governance v1.1.16. GOV-065 remains the separate one-canonical-source/one-definition control.
+
+**Remaining gate:** All 695 active Matrix rows still have Lead Owner applicability/assignment recorded as Not yet assessed; this is not evidence that all requirements are cross-domain or that no Lead Owner is needed. The actual row-by-row applicability decision and any required Lead Owner assignments remain open. All 695 active requirements remain Not assessed, and all active evidence references remain Not yet recorded. No Matrix row, owner, source, status, or evidence field was changed by this review.
+
+**Disposition:** GOV-020 and GOV-066 are definitionally distinct under current Governance v1.1.16; the prior role-definition ambiguity is closed at the policy-definition level only. Matrix applicability/assignment, evidence, implementation, CI, branch protection and independent WB-001 acceptance remain unproven. WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED and MUST NOT start.
