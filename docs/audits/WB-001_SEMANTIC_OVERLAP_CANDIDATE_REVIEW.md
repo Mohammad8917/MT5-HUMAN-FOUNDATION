@@ -1,11 +1,11 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.17  
+**Version:** 1.2.18  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current lexical screen and definition-level review against Matrix v1.3.177. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. The follow-up review in §34 additionally flags GOV-023, GOV-070 and GOV-072 for atomicity disposition; no Matrix split or status change has been made. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
+**Status:** Current lexical screen and definition-level review against Matrix v1.3.178. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. The follow-up review in §34 additionally flags GOV-023, GOV-070 and GOV-072 for atomicity disposition; no Matrix split or status change has been made. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Current Matrix reviewed:** v1.3.177; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrows GOV-017 to atomicity after confirming implementation/evidence mapping and critical-gap reporting remain owned by GOV-001 and GOV-047. No normative requirement was removed or weakened.  
+**Current Matrix reviewed:** v1.3.178; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion. No normative requirement was removed or weakened.  
 **Reviewed Matrix state:** 716 unique rows; 685 active rows `Not assessed`; 31 `Not applicable`; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
@@ -546,8 +546,23 @@ GOV-017's canonical source, Governance §3.4, is specifically the atomicity rule
 - GOV-017's scope now covers every independently testable obligation in the Matrix, including obligations initially represented by grouped/family rows.
 - Its acceptance criterion is limited to one coherent outcome: each independently testable obligation has its own atomic ID, acceptance criterion, verification control and exactly one accountable requirement owner before readiness/compliance is claimed.
 - Its verification method is now an atomicity and grouped-obligation decomposition audit; implementation/evidence mapping and critical-gap reporting are not repeated there.
-- GOV-001, GOV-047 and GOV-084 remain unchanged and retain their distinct canonical responsibilities. The implementation/evidence, critical-gap reporting and Family-row status obligations therefore remain present and owned; no requirement or capability was removed or weakened.
+- GOV-001, GOV-047 and GOV-084 retain their distinct canonical responsibilities. GOV-001's verification method is separately clarified in §36. The implementation/evidence, critical-gap reporting and Family-row status obligations therefore remain present and owned; no requirement or capability was removed or weakened.
 
 **Verification:** Matrix version advanced from v1.3.176 to v1.3.177. The controlled commit changed only `docs/standards/REQUIREMENTS_TRACEABILITY.md`; read-back confirmed the exact GOV-017 row and unchanged GOV-001/GOV-047/GOV-084 rows. The Matrix still has 716 rows and 716 unique IDs, 685 active rows and 31 historical `Not applicable` rows; all 685 active rows remain `Not assessed`. Exact normalized active acceptance-criterion duplicates remain zero. No new ID, owner, normative class, enforcement class, status or source clause was introduced or changed.
 
 **Evidence boundary:** This is a definition/traceability correction only. It does not prove that the Matrix is implemented, that requirement-to-code/evidence links exist, that CI enforces these controls, or that independent acceptance has occurred. GOV-001, GOV-017, GOV-047 and GOV-084 remain `Not assessed`. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+
+## 36. GOV-001 verification-control coverage alignment (2026-12-24)
+
+**Scope and method:** Compared Governance §3.1, Master §24.1 and §23.1, and Matrix GOV-001 at v1.3.177. Governance §3.1 requires the sole Matrix to contain each requirement's stable ID, exact source clause, normative class, scope, one accountable owner, acceptance criterion, enforcement/control details, evidence reference, status and verification/review fields. Master §24.1 separately requires every MUST requirement to map to implementation/review controls, a deterministic acceptance criterion, an evidence source and an accountable owner.
+
+**Finding:** GOV-001's acceptance criterion covered both the required Matrix fields and the mapping of every MUST requirement to implementation and evidence. Its prior verification method, "Matrix schema validation and required-field/enum checks", only verified structural field presence and allowed values; it did not explicitly verify the semantic requirement-to-implementation/evidence mapping required by Master §24.1. This was a verification-control coverage gap, not evidence that the underlying mapping existed.
+
+**Controlled correction in Matrix v1.3.178:** GOV-001's verification method now retains schema/required-field/enum validation and adds a review audit confirming that each MUST requirement maps to its implementation or review controls, deterministic acceptance criterion, evidence source and accountable owner. The canonical source mapping, scope, acceptance criterion, normative class, enforcement class, owner and status remain unchanged. The row remains `Not assessed`; no evidence is claimed.
+
+**Atomicity disposition:** GOV-001 remains one traceability-register completeness control. Its required fields and mappings are attributes of the same canonical requirement record; the control is now explicitly required to verify both structural completeness and semantic linkage. The earlier GOV-017 overlap was different: it repeated implementation/evidence linkage and critical-gap reporting already owned by GOV-001 and GOV-047, and was narrowed accordingly in v1.3.177.
+
+**Verification:** Matrix v1.3.178, blob SHA `4bdcab44ca5bd934df8efa3eb5e0d4f96f76b86f`. The update commit changed only `docs/standards/REQUIREMENTS_TRACEABILITY.md`; read-back confirmed the exact GOV-001 row. The Matrix remains at 716 rows/716 unique IDs, 685 active rows and 31 historical `Not applicable` rows; all active rows remain `Not assessed`. No new requirement ID or status change was introduced.
+
+**Evidence boundary:** The verification method is now specified but has not been executed. This does not prove implementation links, evidence links, CI enforcement or independent acceptance. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
