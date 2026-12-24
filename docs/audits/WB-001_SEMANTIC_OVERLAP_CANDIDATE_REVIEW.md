@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.13  
+**Version:** 1.2.14  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current lexical screen and definition-level review against Matrix v1.3.176. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -353,15 +353,30 @@ No Matrix row, requirement ID, normative class or status changed. The Matrix rem
 
 ## 24. Active Matrix source-cardinality and normative-class screening (2026-12-24)
 
-A fresh parse of Matrix v1.3.175 and all nine normative source documents produced the following checks:
+**Reproducible source snapshot:** This recheck was performed against `main` at `15317d754e7cf8f8af1ef68d53177a46809b3cab`, using Matrix v1.3.176 (blob `2de9e3cca20c0dd03eefb8c6cb83f71eb8ea0bf1`) and all nine normative source documents at the exact blob revisions listed below. The Master Policy is v1.3.27 (proposed; v1.3.26 remains the accepted baseline); specialist alignment and owner approval remain pending.
 
-- The Matrix contains 716 unique requirement IDs: 685 active rows and 31 historical `Not applicable` rows.
-- Every one of the 685 active rows resolves to exactly one canonical numbered source clause under the Matrix rule (explicit `(canonical)` marker; otherwise the first semicolon-delimited source field). Zero active rows have a missing or multiple canonical-clause mapping.
-- Thirteen `Not applicable` historical grouping records retain section-level source pointers because their original grouped requirements have been decomposed into current atomic rows. None of these is active or used as current compliance evidence.
-- A modal/class screening across active rows found zero simple mismatches: no Mandatory row was mapped solely to a SHOULD/MAY source clause, no Recommended row was mapped solely to a MUST source clause, and no Optional row was mapped to a MUST/SHOULD source clause. Mixed-modal clauses remain subject to the separate clause-level semantic review; this screening is not a substitute for owner acceptance.
-- The 807 modal-bearing source clauses remain fully mapped; 99 are multi-modal. The active-primary-source scan still identifies only the intentional Master §22.2 triple mapping (GOV-033/080/081), with distinct propositions and acceptance criteria. Exact normalized active acceptance-criterion duplicates remain zero.
+| Source document | Version | Blob SHA |
+|---|---:|---|
+| Master Policy | 1.3.27 | `fd3d442be17f716d159dc601484c7961e2621b26` |
+| Architecture and Boundaries | 1.1.13 | `fcbcfdb0bb83f1a0d8a7e128dcb2ec16a7dd4f4b` |
+| Dependency, Build, Release and CI | 1.0.27 | `f38143d5a23bb36fed000b94eb77fbf92e9c9653` |
+| Engineering Governance and Evidence | 1.1.12 | `a37f59257c2e4ab956144ac89bacf9b51c4b8ae3` |
+| Performance and Numerical Correctness | 1.0.17 | `72ededec91d57b07f4a85e6704fe4a49d509615c` |
+| Quality and Typing | 1.0.24 | `46f1e1eab0b6a3c5e7369e170662e4de8f936e82` |
+| Reliability, Concurrency and Observability | 1.0.13 | `f5fbdf591f6914d1e35b3b1cac1ba1ec3f2ee99a` |
+| Security and Supply Chain | 1.1.17 | `17ddd5901bf79ba6cd8b048a21cfbe2d2cf984b4` |
+| Testing and Verification | 1.1.24 | `2fb547dd17ed789ca1eb0bf3abd8f274f64724a6` |
 
-This closes the current source-cardinality and simple normative-class screening checks only. It does not close full semantic review outside the 50 lexical components, implementation evidence, independent review or Repository/Project Owner acceptance.
+**Reproduced structural checks:**
+
+- The Matrix contains 716 rows and 716 unique requirement IDs: 685 active rows and 31 historical `Not applicable` rows. All 685 active rows remain `Not assessed`; there are no `Compliant` or `Waived` rows.
+- A fresh numbered-clause parse of all nine source documents found 807 modal-bearing clauses, of which 99 contain more than one normative modal. All 807 modal-bearing source clauses have at least one textual reference in the current Matrix source fields.
+- Every active Matrix row resolves to exactly one existing canonical numbered source clause. There are 683 distinct canonical source positions across the 685 active rows. The only active-primary-source reuse is the intentional Master §22.2 triple mapping to GOV-033/GOV-080/GOV-081, whose propositions and acceptance criteria were separately reviewed. No active row has a missing or unresolvable canonical source.
+- Thirteen of the 31 historical `Not applicable` grouping records retain section-level source pointers because their original grouped requirements have been decomposed into current atomic rows. They are not active compliance evidence.
+- Simple normative-class screening found zero mismatch flags: no Mandatory row is mapped solely to a SHOULD/MAY source clause, no Recommended row solely to a MUST source clause, and no Optional row to a MUST/SHOULD source clause. Four Recommended Python rows (PY-034–PY-037) deliberately map to unmodalized imperative clauses in Master §§4.4, 5.4, 5.8 and 13.1; Master §1.1.2 explicitly interprets such imperatives as SHOULD unless a canonical requirement ID establishes a mandatory control. These four are therefore not class mismatches.
+- Exact normalized acceptance-criterion comparison across the 685 active rows found 685 distinct criteria and zero exact duplicates.
+
+These checks close the current source-cardinality, source-reference-presence, row-integrity, exact-criterion-duplicate and simple normative-class screens for the stated snapshot only. They do **not** close semantic atomicity or semantic-overlap review, including review of independently falsifiable predicates within individual criteria. Full semantic review outside the 50 lexical components, implementation evidence, independent review and Repository/Project Owner acceptance remain open.
 
 
 ## 25. Master §14.2 tool-configuration and evidence ownership review (2026-12-24)
