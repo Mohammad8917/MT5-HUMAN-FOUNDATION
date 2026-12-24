@@ -2,7 +2,7 @@
 
 **Document ID:** MT5HF-STD-PY-001  
 **Version:** 1.3.27  
-**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.26 remains the last accepted baseline  
+**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 is a separate proposed/pending review artifact  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
