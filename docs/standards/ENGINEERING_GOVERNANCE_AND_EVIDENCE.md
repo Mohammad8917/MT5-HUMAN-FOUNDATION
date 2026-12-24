@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.1.12  
+**Version:** 1.1.13  
 **Status:** Alignment review against Master Policy v1.3.26 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -122,7 +122,9 @@
 
 - **Repository/Project Owner:** accountable for repository-level policy approval, resourcing, and receiving material escalation. This role does not replace specialist technical ownership.
 - **Document Owner:** accountable for the accuracy, scope, review date, and controlled change history of one document. The Repository/Project Owner remains the owner unless delegation is explicitly recorded here or in the document metadata.
-- **Requirement Owner:** accountable for the interpretation, implementation path, and evidence of one requirement. Each requirement has exactly one accountable owner recorded in the traceability register.
+- **Accountable Requirement Owner:** the single owner accountable for the interpretation, implementation path, acceptance evidence and closure of one detailed requirement. Every requirement MUST have exactly one Accountable Requirement Owner recorded in the traceability register; coordination or contribution by other roles does not create shared accountability.
+- **Lead Owner:** the single coordination lead for a requirement that legitimately spans domains. The Lead Owner coordinates participating domains and cross-domain dependencies; this role does not replace or dilute the Accountable Requirement Owner and does not acquire authority over canonical source clauses, acceptance criteria, waivers or compliance acceptance merely by being designated.
+- **Canonical source clause:** the single authoritative normative clause that defines a detailed requirement. It is a document location, not a human ownership role. The traceability register records the exact clause and the Accountable Requirement Owner separately.
 9.0.6 The Independent Approver reviews decisions where independence is required, especially waivers or exceptions affecting their own work, and MUST NOT solely approve their own exception.
 
 9.0.1 The same person MAY hold multiple governance roles where no applicable independence rule is violated.
@@ -158,7 +160,7 @@ The following map assigns one canonical document owner for each specialist subje
 
 9.2.2 Similar wording with different IDs MUST be treated as a potential duplicate until proven distinct. Other documents MAY reference a canonical requirement but MUST NOT restate it with a second acceptance criterion, alternate threshold or conflicting interpretation.
 
-9.3.1 A requirement that legitimately spans domains MUST have one lead owner.
+9.3.1 A requirement that legitimately spans domains MUST have exactly one designated Lead Owner for coordination, recorded in the Requirements Traceability Matrix. The Lead Owner MAY be the same person or accountable role as the Accountable Requirement Owner. If they differ, the Lead Owner coordinates participating domains, dependencies and consolidated progress but MUST NOT replace, duplicate or dilute the exactly-one Accountable Requirement Owner's responsibility for the requirement's interpretation, implementation path, acceptance evidence and closure. Every requirement MUST retain exactly one Accountable Requirement Owner under Governance §3.1 and Master §22.5. Lead Owner designation alone MUST NOT confer authority to change the canonical source clause, acceptance criteria, waive a control or accept compliance; such authority must arise separately from the applicable approved decision rights.
 
 9.3.2 Supporting standards MAY define their own domain-specific control only when the controls are genuinely distinct.
 
