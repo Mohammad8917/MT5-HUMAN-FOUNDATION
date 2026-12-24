@@ -1,8 +1,8 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.1.14  
-**Status:** Alignment review against Master Policy v1.3.26 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
+**Version:** 1.1.15  
+**Status:** Proposed owner-authorized decomposition; formal document acceptance and alignment with the accepted Master Policy v1.3.25 remain pending. Master Policy v1.3.27 contains proposed non-normative cross-references for §§23.6–23.7 but remains unaccepted. Implementation compliance is not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
@@ -174,13 +174,19 @@ The following map assigns one canonical document owner for each specialist subje
 
 9.5.1 A detected duplicate MUST be resolved by choosing one canonical owner.
 
-9.5.2 Consumers and evidence MUST be migrated to the canonical requirement.
+9.5.2 All affected consumers MUST be migrated to the canonical requirement.
+
+9.5.2.1 All associated evidence MUST be migrated to the canonical requirement.
 
 9.5.3 The non-canonical duplicate MUST be deprecated.
 
 9.5.4 Cross-links or renaming alone MUST NOT be treated as resolving duplicate responsibility.
 
-9.6.1 Any change to document scope, requirement ownership or responsibility boundaries MUST update the ownership map, dependency graph, affected contracts and traceability matrix in the same change. The review MUST verify both direct and transitive overlap.
+9.6.1 Any change to document scope, requirement ownership or responsibility boundaries MUST update the ownership map, dependency graph, affected contracts and traceability matrix in the same change.
+
+9.6.2 The review of each such change MUST identify and evaluate all direct responsibility overlaps.
+
+9.6.3 The review of each such change MUST identify and evaluate all transitive responsibility overlaps.
 
 ## 10. Acceptance evidence for non-overlap
 
