@@ -2,7 +2,7 @@
 
 **Document ID:** MT5HF-REG-001  
 **Version:** 1.3.188  
-**Status:** Alignment proposal against proposed Master Policy v1.3.29 (pending repository-owner acceptance); Master Policy v1.3.25 remains the last accepted baseline — implementation evidence not yet assessed  
+**Status:** Alignment proposal against proposed Master Policy v1.3.31 (pending repository-owner acceptance); Master Policy v1.3.25 remains the last accepted baseline — implementation evidence not yet assessed  
 **Authority:** Sole canonical register for requirement IDs, source mappings, applicability, accountable requirement owners, cross-domain Lead Owner assignments, normative classifications, enforcement classes, compliance statuses, verification controls and evidence references under Master Policy §§22–24 and Governance §§2–3, 9. Governance owns the process and approval decisions, not a parallel copy of these records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
