@@ -662,7 +662,7 @@ GOV-017's canonical source, Governance §3.4, is specifically the atomicity rule
 
 ## 42. GOV-066 / GOV-067 atomicity and source-to-criterion reconciliation (2026-12-24)
 
-**Scope and authoritative inputs:** Re-read the current Matrix v1.3.181 (blob `bc6e2d7c20aad4f8811143914eebfc6ffb70bb19`), Governance v1.1.13 (blob `8e4de89ddf53560891a4711726d3bd6b477ab107`) and accepted Master Policy v1.3.26 (blob `fd3d442be17f716d159dc601484c7961e2621b26`). This is a bounded definition-level review of GOV-066 and GOV-067 and their direct schema/ownership neighbors GOV-001, GOV-065 and GOV-020. No source or Matrix record was changed.
+**Scope and authoritative inputs:** Re-read the current Matrix v1.3.181 (blob `bc6e2d7c20aad4f8811143914eebfc6ffb70bb19`) and Governance v1.1.13 (blob `8e4de89ddf53560891a4711726d3bd6b477ab107`). The Master Policy v1.3.26 artifact recovered from `wb-001/master-policy-1.3.26-review` (blob `149f82fac779a567a25fa297c17dbf4335c0ef23`) explicitly identifies itself as proposed and pending independent review, policy-owner approval and merge; it states v1.3.25 remains accepted until then. It is therefore a review candidate, not an accepted normative baseline. This is a bounded definition-level review of GOV-066 and GOV-067 and their direct schema/ownership neighbors GOV-001, GOV-065 and GOV-020. No source or Matrix record was changed.
 
 **GOV-066 — confirmed composite acceptance criterion; atomicity remains unresolved.**
 
@@ -703,3 +703,16 @@ GOV-017's canonical source, Governance §3.4, is specifically the atomicity rule
 **Disposition:** GOV-008, DEL-025 and DEL-026 remain `Not assessed`; no IDs, source mappings, owners, atomicity labels, statuses or Matrix rows were changed. No branch protection, ruleset or workflow was changed. The Repository/Project Owner must authorize the canonical policy/technical allocation and any decomposition before edits. The exact accepted Master v1.3.26 source must also be recovered before using it as a normative comparison baseline.
 
 **Evidence boundary:** Current document and Matrix source-text review only. No branch-protection/ruleset state, workflow execution, CI result, negative enforcement test or independent acceptance was obtained. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+
+## 44. Master Policy acceptance-baseline correction (2026-12-24)
+
+**Finding:** The previous §42 incorrectly described Master Policy v1.3.26 as accepted and cited the `main` blob `fd3d442be17f716d159dc601484c7961e2621b26`. A fresh read shows that blob is v1.3.27, marked proposed/pending. The exact v1.3.26 artifact was recovered from branch `wb-001/master-policy-1.3.26-review`, blob `149f82fac779a567a25fa297c17dbf4335c0ef23`; its own status explicitly says proposed, pending independent review, explicit policy-owner approval and merge, and that v1.3.25 remains accepted until then.
+
+**Corrected baseline:** On the evidence recovered here, v1.3.25 is the latest accepted Master Policy baseline. Neither v1.3.26 nor v1.3.27 may be represented as accepted. The v1.3.26 branch artifact is a review candidate only. No PR state was changed; PR #3 remains outside this work and must not be merged, rebased, rewritten or closed without separate explicit authorization.
+
+**Impact and containment:** The v1.3.26 text cited in §42 was not used as an accepted authority; the GOV-066/GOV-067 findings must be revalidated against accepted v1.3.25 before any normative disposition, source remapping or decomposition. The prior review's conclusion that GOV-066/GOV-067 combine independently falsifiable predicates remains a document-level observation, but its source-authority comparison is not yet a valid accepted-baseline comparison. All related Matrix statuses and ownership fields remain unchanged.
+
+**Evidence boundary:** GitHub `main` read-back confirms Master v1.3.27/blob `fd3d442be17f716d159dc601484c7961e2621b26`; review-branch read-back confirms v1.3.26/blob `149f82fac779a567a25fa297c17dbf4335c0ef23` and its pending status. The v1.3.25 accepted status is stated in both recovered version headers/history; a separate acceptance event record has not yet been independently recovered. Therefore v1.3.25 is the latest accepted baseline evidenced by the repository artifacts inspected, not an assertion that all historical approval metadata has been independently audited. No policy acceptance, CI, runtime or independent review was performed.
+
+WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
