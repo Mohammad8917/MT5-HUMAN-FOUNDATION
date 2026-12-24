@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.25  
+**Version:** 1.2.26  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current lexical screen and definition-level review against Matrix v1.3.181 and Governance v1.1.13. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. The follow-up review in §34 flags GOV-023, GOV-070 and GOV-072 for atomicity disposition; §40 flags a Governance/Delivery CI-enforcement overlap across GOV-008, DEL-025 and DEL-026. §41 resolves the definition-level role ambiguity between Lead Owner, Accountable Requirement Owner and canonical source clause, and adds a dedicated Matrix field; operational assignment and cross-domain applicability review remain open. No GOV-001/GOV-066 ID or criterion was changed in this batch. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -659,3 +659,26 @@ GOV-017's canonical source, Governance §3.4, is specifically the atomicity rule
 **Non-change boundary:** GOV-001 and GOV-066 were not merged, split, renamed or status-changed. This role clarification does not settle their remaining semantic boundary (Matrix schema validation versus substantive stable-ID/owner assignment) or the separate GOV-008/DEL-025/DEL-026 overlap. No Master Policy amendment was made because Governance owns role definitions under Master §23.4 and Master v1.3.27 is still proposed/pending acceptance.
 
 **Verification and limitations:** Both changed documents were read back from `main`; the Matrix recount confirmed 716 rows, 716 unique IDs, 14 fields per row, 685 Lead Owner values of `Not yet assessed` and 31 of `Not applicable`. No source code, tests, CI, branch protection, runtime or independent acceptance was performed or established. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+## 42. GOV-066 / GOV-067 atomicity and source-to-criterion reconciliation (2026-12-24)
+
+**Scope and authoritative inputs:** Re-read the current Matrix v1.3.181 (blob `bc6e2d7c20aad4f8811143914eebfc6ffb70bb19`), Governance v1.1.13 (blob `8e4de89ddf53560891a4711726d3bd6b477ab107`) and accepted Master Policy v1.3.26 (blob `fd3d442be17f716d159dc601484c7961e2621b26`). This is a bounded definition-level review of GOV-066 and GOV-067 and their direct schema/ownership neighbors GOV-001, GOV-065 and GOV-020. No source or Matrix record was changed.
+
+**GOV-066 — confirmed composite acceptance criterion; atomicity remains unresolved.**
+
+- Current canonical source: Master §22.5, which requires one canonical owner for each detailed requirement/responsibility. Supporting source: Master §23.3.1, which separately requires one canonical source clause and one stable requirement ID.
+- Current criterion: “Each detailed requirement has one stable requirement ID and exactly one accountable requirement owner.”
+- These are independently falsifiable assertions: (a) stable-ID assignment/uniqueness and (b) exactly-one accountable-owner assignment. A requirement can satisfy either assertion while failing the other. The source clauses also establish distinct policy propositions (§22.5 ownership; §23.3.1 canonical source/ID).
+- GOV-001 is not automatically a duplicate: its criterion is about Matrix field/schema completeness and MUST-to-implementation/evidence traceability; GOV-066 is intended to assert substantive per-requirement identity/ownership. That distinction is viable only if GOV-001's validation is limited to schema/record completeness and GOV-066 owns the semantic uniqueness/assignment outcome. The current GOV-066 still combines two semantic outcomes.
+- GOV-065's current “defined once in the canonical standards set” criterion is not a substitute for an explicit stable-ID uniqueness criterion. Its relationship to Master §23.3.1 must be included in the eventual owner disposition; do not silently transfer or duplicate that predicate.
+
+**GOV-067 — confirmed multi-predicate criterion; atomicity remains unresolved.**
+
+- Current canonical source: Master §23.3.3; supporting sources: Master §§23.3.1–23.3.2.
+- Current criterion combines (a) references using the stable canonical requirement ID and link, and (b) repeated explanatory text being explicitly non-normative and not creating another acceptance criterion.
+- These can fail independently: a reference may use the correct ID/link while the repeated text remains normative, or repeated text may be correctly marked while a reference is missing/incorrect. Master §23.3.2 separately prohibits competing restatement; §23.3.3 governs unavoidable repetition and its canonical link.
+- GOV-067 is therefore an atomicity candidate, not proven atomic merely because both controls serve cross-document consistency.
+
+**Disposition and safe next action:** GOV-066 and GOV-067 remain `Not assessed` and retain their current IDs, sources, owners, classifications and statuses. The evidence supports treating both as unresolved atomicity candidates under Governance §3.4, not silently accepting their current `Atomic` labels. Before any split or source remapping, the Repository/Project Owner must decide whether to (1) amend the canonical source into independently numbered subclauses under the applicable policy-change process, or (2) preserve the existing clause and provide a testable rationale showing why each paired predicate is one indivisible governed outcome. Any split must reconcile GOV-001/GOV-065, preserve exactly one Accountable Requirement Owner per resulting requirement, update all consumers/references/evidence, and avoid duplicate acceptance criteria. No new ID, row split, source change, owner change, status change or Master Policy amendment is authorized by this analysis alone.
+
+**Evidence boundary:** Source-text and Matrix-definition review only. No schema validator, implementation, CI, branch protection, runtime or independent acceptance was executed. GOV-066/GOV-067 remain `Not assessed`; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
