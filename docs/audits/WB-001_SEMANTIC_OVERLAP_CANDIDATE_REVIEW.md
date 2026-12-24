@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.43  
+**Version:** 1.2.44  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current documented review snapshot against Matrix v1.3.188 and Governance v1.1.16; proposed Master Policy v1.3.31 remains pending acceptance and v1.3.25 remains the accepted baseline. The lexical-screen results in §1 and historical checkpoints are not current Matrix-wide results and have not been recomputed for the 695 active requirements. This report does not close semantic-overlap review across all 695 active requirements, implementation evidence or independent acceptance.  
+**Status:** Current documented review snapshot against Matrix v1.3.188 and Governance v1.1.16; proposed Master Policy v1.3.31 remains pending acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen and its dispositions; §60 records a fresh screen of all 695 active rows and the resulting candidate deltas. The fresh lexical screen is not proof of semantic closure. Full semantic-overlap review, implementation evidence and independent acceptance remain open.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Current Matrix reviewed:** v1.3.188; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.16 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and decomposes consumer/evidence migration and same-change/direct/transitive-overlap controls. No normative requirement was removed or weakened.  
 **Reviewed Matrix state:** 726 unique rows; 695 active rows `Not assessed`; 31 `Not applicable`; no `Compliant` or `Waived` rows.
@@ -978,3 +978,31 @@ Following explicit Repository/Project Owner authorization, proposed Master Polic
 This report advances to v1.2.43 to make the 689-active-row lexical result and associated 689-row status statement explicitly historical, clarify that they were not recomputed for current Matrix v1.3.188 (695 active rows), and relabel §54 and §56 as historical snapshots. The 385-edge/52-component/200-row lexical result remains historical; no new lexical graph result is claimed for the current 695 active rows.
 
 Current Matrix v1.3.188 remains at 726 unique rows, 695 active `Not assessed`, 31 `Not applicable`, and zero `Compliant` or `Waived`. No Matrix row, implementation, CI workflow, runtime behavior, branch-protection setting, ruleset, branch, or pull request was changed by this report update. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+
+## 60. Current Matrix v1.3.188 lexical-screen refresh and candidate delta (2026-12-24)
+
+**Exact input:** Requirements Traceability Matrix v1.3.188, blob SHA `2f5877fb57f4c5c93579c9a171732db20cf22d36`. The input contains 726 unique rows, of which 695 are active `Not assessed` and 31 are `Not applicable`. All 695 active rows were included; requirement IDs were unique.
+
+**Reproduction method:** For each active row, lowercase the concatenated `Applicability / scope + Acceptance criterion`; remove backtick-delimited spans and punctuation; tokenize; discard tokens of length two or fewer; compare every unordered pair using Jaccard similarity over token sets. Flag a pair when combined scope-plus-criterion Jaccard is at least 0.45 OR criterion-only Jaccard is at least 0.55. A candidate component is a connected component containing at least one flagged edge. Exact acceptance-criterion duplicates were checked separately after case/whitespace normalization.
+
+**Fresh result for the 695-row input:**
+- 389 candidate edges: 388 within-standard edges and one cross-standard edge.
+- 54 connected components containing candidate edges, covering 206 unique active requirement IDs.
+- Zero exact acceptance-criterion duplicates.
+- The only cross-standard edge remains `DEL-045 / QUAL-054`; its previously recorded boundary remains Delivery's strict Mypy CI execution versus Quality's Mypy configuration and maintained-Python source scope.
+- The result is a lexical screening signal only. It does not prove semantic duplication or distinctness, complete source-to-criterion alignment, unique ownership, implementation compliance or independent acceptance.
+
+**Delta against the §2 historical disposition table (689-row input; 52 components; 202 candidate IDs):**
+- 200 candidate IDs remain in the current screen.
+- Six IDs newly enter the candidate set: `GOV-066`, `GOV-116`, `GOV-117`, `GOV-118`, `GOV-119` and `GOV-120`.
+- Two formerly listed IDs no longer meet the current lexical thresholds: `QUAL-066` and `REL-012`. Their absence from this screen is not evidence that all semantic overlap or source-alignment questions are closed.
+- The old §2 table remains a historical disposition record; it is not represented as a complete table for the current 695-row screen.
+
+**Definition-level disposition of the newly flagged pairs:**
+- `GOV-065 / GOV-066` (combined Jaccard 0.474): distinct outcomes. GOV-065 owns the one-canonical-source/one-definition rule (Master §23.3.1); GOV-066 owns exactly-one Accountable Requirement Owner assignment (Master §22.5). The current GOV-066 criterion no longer includes stable-ID uniqueness; that is separately represented by GOV-115. This lexical edge does not settle any separately recorded cross-domain Lead Owner applicability/assignment review.
+- `GOV-116 / GOV-117` (combined Jaccard 0.500): distinct summary-integrity outcomes. GOV-116 requires the stable requirement ID to be identified; GOV-117 requires a direct link to the canonical source clause (proposed Master §§23.3.3.1–23.3.3.2).
+- `GOV-118 / GOV-120` (combined Jaccard 0.471) and `GOV-119 / GOV-120` (combined Jaccard 0.643): distinct cross-document safeguards. GOV-118 prohibits a second acceptance criterion; GOV-119 prohibits an alternate threshold; GOV-120 prohibits a conflicting interpretation (proposed Master §§23.3.2.1–23.3.2.3). Each has a separately falsifiable outcome and a separate canonical source clause.
+- The GOV-116–GOV-120 source mappings are against proposed Master v1.3.31 and remain pending acceptance. The accepted Master baseline remains v1.3.25. These dispositions do not establish that the proposed clauses have been accepted or implemented.
+
+**Status and non-change boundary:** All six newly flagged Matrix rows remain `Not assessed`; no Matrix row, requirement ID, source, owner, normative class, atomicity label, enforcement class, status or evidence reference was changed by this review. No implementation, CI, runtime, branch-protection, ruleset or independent-acceptance evidence is established. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
