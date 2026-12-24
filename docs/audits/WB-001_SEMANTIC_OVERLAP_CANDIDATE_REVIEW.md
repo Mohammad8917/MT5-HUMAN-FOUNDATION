@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.30  
+**Version:** 1.2.31  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current lexical screen and definition-level review against Matrix v1.3.181 and Governance v1.1.13. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. The follow-up review in §34 flags GOV-023, GOV-070 and GOV-072 for atomicity disposition; §40 flags a Governance/Delivery CI-enforcement overlap across GOV-008, DEL-025 and DEL-026. §41 resolves the definition-level role ambiguity between Lead Owner, Accountable Requirement Owner and canonical source clause, and adds a dedicated Matrix field; operational assignment and cross-domain applicability review remain open. No GOV-001/GOV-066 ID or criterion was changed in this batch. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -754,3 +754,24 @@ WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
 - `GET /repos/Mohammad8917/MT5-HUMAN-FOUNDATION/branches/main/protection` returned 403 `Resource not accessible by integration`. This is an access limitation, not evidence that protection is absent or disabled. Current branch-protection state remains Not assessed.
 
 **Disposition:** No workflow, ruleset or branch-protection setting was changed. Do not claim CI enforcement, required-check blocking, or branch protection is operational. The observed empty ruleset collection and zero workflow-run count are current evidence; the branch-protection object remains unverified. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+
+## 47. Master §§23.6–23.7 source-attribution reconciliation across Governance §§9.4–9.5 (2026-12-24)
+
+**Scope and method:** Re-read accepted Master Policy v1.3.25 §§22.5, 23.4, 23.6 and 23.7 (blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`), Governance v1.1.13 §§9.4.1–9.5.4 (blob `8e4de89ddf53560891a4711726d3bd6b477ab107`), and Matrix v1.3.181 rows GOV-021, GOV-022, GOV-023, GOV-070–GOV-074 (blob `bc6e2d7c20aad4f8811143914eebfc6ffb70bb19`). This is a source-force and responsibility-boundary review; no Matrix edit was made.
+
+**Confirmed source-attribution defect:** Matrix source annotations label Master §§23.6/23.7 as “non-normative process cross-reference” in GOV-021, GOV-022, GOV-023, GOV-072, GOV-073 and GOV-074. The accepted Master clauses contain explicit MUST requirements and are normative. Those labels therefore misstate their normative force. The Master source references must not be described as non-normative merely because Governance owns the detailed overlap-review and duplicate-resolution process under Master §23.4.
+
+**Row-by-row boundary:**
+- **GOV-021 / Master §23.6:** Governance §9.4.1 specifies the comparison dimensions (responsibility, inputs, outputs, state ownership, side effects and dependencies). Master §23.6 separately requires same-change updates to governance records and review of direct and transitive overlap. The Master clause is a normative parent-level obligation, not a non-normative reference; the detailed comparison dimensions are specialist process detail. The extent of any duplicated acceptance outcome remains for owner disposition.
+- **GOV-022 / Master §23.7:** Governance §9.5.1 requires selection of one canonical owner for a detected duplicate. Master §23.7 normatively requires identification of the canonical owner and the migration/consumer/compatibility/deprecation plan where components or standards overlap. This is at least a normative supporting/partially overlapping source, not a non-normative reference. The scope distinction between a detected duplicate requirement and overlapping components/standards must be retained in the owner decision.
+- **GOV-023 / Master §23.6:** Both clauses require same-change synchronization of ownership/dependency/contract/traceability records and review of direct/transitive overlap. This is materially overlapping normative text, not merely supporting process context. Governance §9.6.1 remains the specialist operational clause unless an authorized owner decision changes canonical allocation; no unilateral remapping is made.
+- **GOV-072 / Master §23.7:** Governance §9.5.2 requires migration of both consumers and evidence. Master §23.7 requires a migration path and identification of affected consumers and compatibility impact, but does not state evidence migration in the same explicit terms. This is a normative partial overlap; the evidence-migration predicate remains a potentially distinct Governance detail.
+- **GOV-073 / Master §23.7:** Governance §9.5.3 requires deprecation of the non-canonical duplicate. Master §23.7 requires identification of a removal/deprecation plan. Planning and execution are not automatically identical outcomes; preserve this distinction pending owner disposition.
+- **GOV-074 / Master §23.7:** Governance §9.5.4 rejects cross-links or renaming alone as resolution. Master §23.7 likewise rejects declaring overlap resolved merely by renaming or moving the duplicate. This is direct normative overlap requiring canonical-source/acceptance-boundary disposition.
+
+**Adjacent control retained:** GOV-070 has no Master §23.6/§23.7 supporting-source annotation in its current Matrix row. Its relationship-inventory versus conflicting-criteria atomicity concern and boundary with GOV-071 remain as recorded in §45; this section does not reclassify it.
+
+**Disposition and safeguards:** The six source annotations are factually misclassified as non-normative. No requirement ID, source field, owner, atomicity label, acceptance criterion, status or Matrix row was changed. No source clause was removed, weakened, split or remapped. The exact canonical-source allocation and any decomposition remain subject to Repository/Project Owner decision under Governance §3.4 and Master §§23.3.1–23.3.2. Do not treat different document ownership as sufficient proof of non-overlap.
+
+**Evidence boundary:** Source-text and Matrix-row read-back only. No implementation, migration, deprecation, ownership-register/dependency-graph validation, CI enforcement or independent acceptance was performed. All affected active rows remain `Not assessed`; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
