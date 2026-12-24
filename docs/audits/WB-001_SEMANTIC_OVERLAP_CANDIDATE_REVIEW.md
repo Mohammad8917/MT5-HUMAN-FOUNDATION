@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.10  
+**Version:** 1.2.11  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current lexical screen and definition-level review against Matrix v1.3.176. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -431,7 +431,7 @@ These distinctions are recorded in the source clauses and Matrix cross-reference
 
 **Reviewed item:** PR #3, `WB-001: disambiguate Master Policy non-normative summaries (v1.3.26)`, head `3f067892d61c54ad903a04830caa877af3dcb949`, base `d06eb1157025735272daa42ca75d7c93afa05ae2`.
 
-**Main baseline at the time of PR #3 disposition:** `e2c867b1ffd805be19e9daf5a3729a6b785ca0e2`. At the latest live comparison against the current main (`44e5fc65520fdac647be93fbaf68799891d429c4`), the PR branch is **1 commit ahead and 62 commits behind**; the merge base is `d06eb1157025735272daa42ca75d7c93afa05ae2`. The PR-specific diff remains limited to `docs/standards/PYTHON_CODING_STANDARD_MASTER.md`. The current Master Policy on `main` is v1.3.27, marked as a proposed amendment pending Repository/Project Owner acceptance; v1.3.26 is identified there as the last accepted baseline. PR #3 remains OPEN and DRAFT, and the GitHub pull-request response reports `mergeable=false`. The mergeability result is recorded as observed; no cause is inferred.
+**Main baseline at the time of PR #3 disposition:** `e2c867b1ffd805be19e9daf5a3729a6b785ca0e2`. As of main SHA `40a4fdc4477dfcc44215a27b5e7f98132843d082`, the PR branch is **1 commit ahead and 63 commits behind**; the merge base remains `d06eb1157025735272daa42ca75d7c93afa05ae2`. The PR-specific diff remains limited to `docs/standards/PYTHON_CODING_STANDARD_MASTER.md`. The current Master Policy on `main` is v1.3.27, marked as a proposed amendment pending Repository/Project Owner acceptance; v1.3.26 is identified there as the last accepted baseline. PR #3 remains OPEN and DRAFT, and the GitHub pull-request response reports `mergeable=false`. The mergeability result is recorded as observed; no cause is inferred.
 
 **Semantic comparison:** PR #3's purpose—making the two repeated explanatory lists explicitly non-normative—is still relevant. However, its proposed text was authored against the older v1.3.25 source. In the current v1.3.27 Master Policy, §2.0.6 no longer owns or states the 100% coverage thresholds; it requires risk-proportionate tests and points to Testing §§6.1.1.1–6.1.1.2 for the distinct executable-line and branch thresholds. PR #3's first proposed summary still says the 100% gate is defined in Master §2.1. That statement is stale relative to the current canonical source and must not be transplanted unchanged. The current Master also contains later changes in §2.1 and §15, so the complete proposed summary text requires a fresh comparison against the exact target revision, not a blind application of the old patch.
 
