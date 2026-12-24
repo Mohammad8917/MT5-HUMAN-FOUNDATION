@@ -278,9 +278,9 @@ WB-001 is `IN_PROGRESS`; the source-inventory syntax and row-integrity recount h
 
 ### WB-001 GOV-066 / GOV-067 source-to-criterion atomicity reconciliation (2026-12-24)
 
-- Semantic-overlap review v1.2.26 adds a bounded comparison against accepted Master Policy v1.3.26, Governance v1.1.13 and Matrix v1.3.181. GOV-066 combines independently falsifiable stable-ID and exactly-one accountable-owner assertions; GOV-067 combines reference/link correctness and non-normative repeated-text controls. Both remain unresolved atomicity candidates under Governance §3.4.
+- Semantic-overlap review v1.2.26 originally described v1.3.26 as accepted; report v1.2.28 corrects this: the recovered v1.3.26 artifact is proposed/pending, and v1.3.25 is the latest accepted baseline evidenced by the version headers. GOV-066/GOV-067 must be revalidated against v1.3.25 before normative disposition. GOV-066 combines independently falsifiable stable-ID and exactly-one accountable-owner assertions; GOV-067 combines reference/link correctness and non-normative repeated-text controls. Both remain unresolved atomicity candidates under Governance §3.4.
 - GOV-001 and GOV-065 were considered as direct neighbors; their schema-completeness and canonical-definition scopes must be reconciled before any split or source remapping. No requirement ID, source, owner, atomicity label, status or Matrix row was changed. No Master Policy amendment was made.
-- Active WB-001 review pointer synchronized to report v1.2.27, blob SHA `edfdc34590764e5650ba6794ce4771adcd5b9e02`.
+- Active WB-001 review pointer synchronized to report v1.2.28, blob SHA `ba7969607f3f39af298df2b583d998a6e5c4b303`.
 - WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
 
 ### WB-001 current-source revalidation — GOV-008 / DEL-025 / DEL-026 (2026-12-24)
@@ -289,3 +289,11 @@ WB-001 is `IN_PROGRESS`; the source-inventory syntax and row-integrity recount h
 - DEL-025 also combines independently verifiable skip/exception visibility, disabled/omitted mandatory-check handling and anti-suppression controls; its `Atomic` classification requires owner rationale or controlled decomposition. DEL-026 remains a coherent technical required-check attachment control but overlaps GOV-008 until the policy-versus-technical acceptance boundary is explicit.
 - Corrected evidence boundary: the Master file currently fetched at blob `fd3d442be17f716d159dc601484c7961e2621b26` is v1.3.27 proposed/pending, not the accepted v1.3.26 content. The exact accepted v1.3.26 blob remains to be recovered. The historical `protected=false` observation is not a fresh current-state read; current branch-protection/ruleset state remains Not assessed because no read endpoint was available.
 - No Matrix row, source mapping, owner, atomicity label or status changed. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+
+### WB-001 Master Policy acceptance-baseline correction (2026-12-24)
+
+- Corrected the report's false claim that Master Policy v1.3.26 was accepted. The exact v1.3.26 artifact recovered on `wb-001/master-policy-1.3.26-review` is explicitly proposed/pending independent review, policy-owner approval and merge; it states v1.3.25 remains accepted until then. The `main` blob previously cited is v1.3.27 proposed/pending. v1.3.25 is therefore the latest accepted baseline evidenced by the recovered version headers, subject to independent recovery of the approval event record.
+- The GOV-066/GOV-067 source comparison must be revalidated against accepted v1.3.25 before any normative disposition, source remapping or decomposition. No Matrix IDs, owners, classifications, statuses or rows were changed. PR #3 was not modified.
+- Active WB-001 review pointer synchronized to report v1.2.28, blob SHA `ba7969607f3f39af298df2b583d998a6e5c4b303`.
+- WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
