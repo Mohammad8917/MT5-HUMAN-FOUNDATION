@@ -322,3 +322,11 @@ WB-001 is `IN_PROGRESS`; the source-inventory syntax and row-integrity recount h
 - No Matrix field, requirement ID, owner, atomicity label, criterion, status or row was changed. No canonical-source allocation or decomposition was inferred; owner disposition remains required.
 - Active WB-001 review pointer synchronized to report v1.2.31, blob SHA `ba91843c59397f5dc277abfb5c2fd296649be038`.
 - WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+
+### WB-001 GOV-070 / GOV-071 boundary refinement (2026-12-24)
+
+- Semantic-overlap review v1.2.32 distinguishes GOV-070's cross-domain relationship-inventory outcome from its independently falsifiable conflict-prevention outcome, and distinguishes both from GOV-071's review-time comparison of canonical acceptance criteria and verification evidence. GOV-068 remains the potential-duplicate prove-distinct-or-consolidate disposition.
+- GOV-070's current Atomic classification remains unsupported absent an owner-provided, testable indivisibility rationale or authorized decomposition. No Matrix row, source, owner, ID, criterion, status or verification method changed.
+- Active WB-001 review pointer synchronized to report v1.2.32, blob SHA `eed372072de9d93467e408c550aee5c5225a8ef1`.
+- WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
