@@ -1,8 +1,8 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.30  
-**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.29 are prior proposed/pending review artifacts  
+**Version:** 1.3.31  
+**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.30 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
@@ -51,7 +51,7 @@ This document is the authoritative parent policy for Python coding in MT5-HUMAN-
 
 ## 2.1 Mandatory production-code coverage baseline
 
-2.1.1 **Non-normative summary:** The independent executable-line and branch coverage thresholds are specified in §§2.1.1.1 and 2.1.1.2; neither threshold compensates for the other. This summary creates no additional requirement or acceptance criterion.
+2.1.1 **Non-normative summary:** The independent executable-line and branch coverage thresholds are defined solely by [MT5HF-TEST-005 (Testing §6.1.1.1)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/b021d03c4604eb70d940c2327fd912dbdc2cc10b/docs/standards/TESTING_AND_VERIFICATION.md#L145) and [MT5HF-TEST-078 (Testing §6.1.1.2)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/b021d03c4604eb70d940c2327fd912dbdc2cc10b/docs/standards/TESTING_AND_VERIFICATION.md#L146); neither threshold compensates for the other. This summary creates no additional requirement or acceptance criterion.
 2.1.1.1 **Non-normative cross-reference:** The mandatory executable-line coverage threshold is defined solely in Testing §6.1.1.1 (MT5HF-TEST-005). This reference creates no independent threshold or acceptance criterion.
 2.1.1.2 **Non-normative cross-reference:** The mandatory branch-coverage threshold is defined solely in Testing §6.1.1.2 (MT5HF-TEST-078). This reference creates no independent threshold or acceptance criterion.
 2.1.2 The Testing and Verification Standard owns the detailed measurement, source-inventory, exclusion and CI-enforcement rules for this coverage baseline.
@@ -131,7 +131,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 ## 5. Type system and API contracts
 
-5.1 **Non-normative summary:** Public API parameter and return annotation controls are specified in §§5.1.1–5.1.2; internal annotation guidance is specified in §5.1.3. This summary creates no additional requirement or acceptance criterion.
+5.1 **Non-normative summary:** The maintained-public-API parameter-annotation requirement is canonical at [MT5HF-QUAL-060 (Quality §3.8)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/b021d03c4604eb70d940c2327fd912dbdc2cc10b/docs/standards/QUALITY_AND_TYPING.md#L62); the return-annotation requirement is canonical at [MT5HF-QUAL-061 (Quality §3.9)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/b021d03c4604eb70d940c2327fd912dbdc2cc10b/docs/standards/QUALITY_AND_TYPING.md#L63); internal-code annotation guidance is canonical at [MT5HF-QUAL-127 (Master §5.1.3)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/b021d03c4604eb70d940c2327fd912dbdc2cc10b/docs/standards/PYTHON_CODING_STANDARD_MASTER.md#L137). This summary creates no additional requirement or acceptance criterion.
 5.1.1 Public functions, methods, classes and module-level APIs MUST have complete type annotations for all parameters.
 5.1.2 Public functions, methods, classes and module-level APIs MUST have complete return type annotations where a return value exists.
 5.1.3 Internal code SHOULD be annotated wherever doing so improves correctness or reviewability.
