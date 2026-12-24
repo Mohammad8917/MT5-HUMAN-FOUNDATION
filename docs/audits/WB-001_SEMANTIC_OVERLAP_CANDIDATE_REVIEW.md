@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.19  
+**Version:** 1.2.20  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current lexical screen and definition-level review against Matrix v1.3.178. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. The follow-up review in §34 additionally flags GOV-023, GOV-070 and GOV-072 for atomicity disposition; GOV-001/GOV-066 owner and stable-identity scope also requires semantic disposition; no further Matrix split or status change has been made. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -588,3 +588,21 @@ GOV-017's canonical source, Governance §3.4, is specifically the atomicity rule
 **Required owner decision:** Define whether (a) canonical owner, accountable requirement owner and cross-domain lead owner are the same single Requirement Owner; (b) lead owner is a formally defined specialization/delegation of that owner with one accountable owner retained; or (c) these are distinct roles with explicit decision rights and a non-ambiguous representation. Also state whether GOV-001 is limited to Matrix field completeness while GOV-066 owns substantive owner/ID cardinality, or whether the overlapping predicates should be consolidated under one canonical requirement.
 
 **Evidence boundary:** Definition-level role/schema review only. No duplicate is confirmed, no requirement ID or Matrix field is changed, and all affected rows remain `Not assessed`. GOV-001's v1.3.178 verification-method correction is specified but not yet executed. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+
+## 38. Delivery non-lexical responsibility-boundary recheck (2026-12-24)
+
+**Scope and method:** Re-read Delivery §§1.6–1.11.2, §3.4, §4.1 and §§6.1.7–6.1.8; compared Matrix rows DEL-003, DEL-009, DEL-015, DEL-016, DEL-035, DEL-041, DEL-048, DEL-053, DEL-055, DEL-056 and DEL-057 with Master §§13.6, 14.1, 14.2 and 13.7.3. This was a targeted check of plausible shared outputs outside the previously documented Delivery boundary pairs, not a full Delivery-domain closure.
+
+**Distinct responsibilities established:**
+
+- **DEL-003 / DEL-009 — reproducible build output versus reproducible developer commands.** Delivery §4.1 requires builds to be repeatable from a clean, documented environment; Master §13.6 requires installation/test/lint/type-check/build commands to be documented and reproducible from a clean environment. The first verifies repeatability of the build result/process; the second verifies the documented command interface and its clean-environment execution. Their shared clean-environment context does not make the acceptance outputs interchangeable.
+- **DEL-015 / DEL-016 — dependency-change rationale versus dependency risk review and testing.** DEL-015 records why a dependency is needed and material alternatives; DEL-016 reviews license, maintenance, supported-Python compatibility, security and transitive impact, then tests affected integrations or records evidence-backed non-applicability. The rationale record and risk/compatibility/test review are distinct outputs.
+- **DEL-035 / DEL-041 — rollback versus release-incident handling.** Delivery §§6.1.7 and 6.1.8 separately require rollback actions and release-incident handling. A rollback procedure does not define the complete incident response, and incident handling does not by itself provide executable rollback actions.
+- **DEL-048 / DEL-053 — CI audit enforcement versus pre-adoption approval.** DEL-048 verifies that required security/dependency audits run and cannot be disabled/omitted without an approved exception. DEL-053 requires explicit approval before adopting abandoned, unmaintained or high-risk dependencies. One is an ongoing CI gate; the other is a dependency-adoption decision.
+- **DEL-055 / DEL-056 — pinned tool state versus controlled tool upgrades.** DEL-055 owns exact version pinning/lock resolution; DEL-056 owns review of each version update, compatibility impact and validation evidence. A pinned version does not prove that its upgrade was reviewed, and a reviewed upgrade does not prove that the resulting version is pinned.
+- **DEL-055 / DEL-057 — version pinning versus configuration inventory/review.** DEL-055 owns the canonical exact-version pin/lock. DEL-057 owns version-controlled configuration and review evidence for enabled rules, ignored paths, suppressions, exclusions and disabled checks. DEL-057's exact-version field identifies the configuration being reviewed; it does not create a second version-pinning mechanism. The two controls are complementary, with the canonical pin remaining under DEL-055.
+
+**Disposition:** No confirmed duplicate or missing canonical owner was established in these focused pairs. The cited acceptance outputs and verification records are distinguishable. No source text, Matrix row, requirement ID, normative class, owner or status changed.
+
+**Evidence boundary:** This is a focused definition-level boundary recheck only. It does not close the remaining Delivery domain or semantic review outside the existing lexical components. All affected active rows remain `Not assessed`; implementation, CI execution and independent acceptance are not proven. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
