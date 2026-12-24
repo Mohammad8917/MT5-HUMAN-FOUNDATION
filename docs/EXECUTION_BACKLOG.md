@@ -1,7 +1,7 @@
 # Controlled Execution Backlog
 
 **Register ID:** MT5HF-OPS-BACKLOG-001  
-**Version:** 1.3.152  
+**Version:** 1.3.153  
 **Status:** Active operational register — latest Matrix snapshot: v1.3.188 (726 unique rows; 695 active `Not assessed`, 31 `Not applicable`); semantic-overlap review v1.2.45; Governance v1.1.16; proposed Master Policy v1.3.31 (pending acceptance; v1.3.25 remains the accepted baseline). GOV-066/GOV-067/GOV-068 boundaries and GOV-115–GOV-120 decompositions are recorded in the current review v1.2.45; all six new records remain `Not assessed`. GOV-070/GOV-111 remain separate cross-domain relationship-inventory and conflict-prevention controls. GOV-023/GOV-112/GOV-114 and GOV-072/GOV-113 retain their documented decompositions. Accepted Master v1.3.25 §§23.6–23.7 remain authoritative; proposed v1.3.31 is not accepted and does not close the open source-alignment gates. Source inventory: 817 modal-bearing numbered clauses and 98 multi-modal clauses across nine normative documents, plus five unmodalized imperatives; syntactic mapping is not semantic proof. All 695 active rows remain `Not assessed`; implementation evidence, CI execution and independent acceptance remain open. The latest repository API audit explicitly reports `main` unprotected, required-status-check enforcement off, zero repository rulesets, zero Actions workflow runs and zero commit-status contexts; merge-gate protection is a confirmed blocker. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
 **Accountable owner:** Repository/Project Owner. A named delivery owner MUST be recorded before an item enters `IN_PROGRESS`.  
 **Authority boundary:** This file schedules and tracks remediation work. It is not a requirements register, compliance register, waiver register, or substitute for the Governance Standard. Requirement IDs, compliance status and evidence remain canonical in `docs/standards/REQUIREMENTS_TRACEABILITY.md`; process and approval authority remain in `docs/standards/ENGINEERING_GOVERNANCE_AND_EVIDENCE.md`.
@@ -457,3 +457,11 @@ WB-001 is `IN_PROGRESS`; the source-inventory syntax and row-integrity recount h
 - GOV-020 (Lead Owner coordination) and GOV-066 (exactly-one Accountable Requirement Owner) are definitionally distinct. The earlier GOV-020/GOV-066 role-definition ambiguity is closed at the source-definition level; this does not establish operational assignment.
 - All 695 active Matrix rows still have Lead Owner applicability/assignment marked Not yet assessed. Row-by-row applicability decisions and any required assignments remain open. No Matrix row or evidence field changed.
 - WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED. Current report: v1.2.45, blob SHA 394fa338f1baa5548d8c4be63ea3fea795608aa5.
+
+
+### WB-001 fresh GitHub governance and PR #3 read-back (2026-12-24)
+
+- Exact main HEAD checked: 7517a6fc6206aff191259e24257d3a3320fe6886. The GitHub branch object reports `protected=false`, `protection.enabled=false`, and required-status-check `enforcement_level=off` with no required contexts/checks. The dedicated branch-protection endpoint returned 403 to this integration, but the branch object itself exposes the unprotected state.
+- Repository rulesets endpoint returned an empty list. Actions workflow-runs endpoint returned `total_count=0`. Commit-status endpoint for the exact HEAD returned an empty list.
+- PR #3 remains open, draft, unmerged and `mergeable=false`; base is `main`, head is `wb-001/master-policy-1.3.26-review` at 3f067892d61c54ad903a04830caa877af3dcb949. No PR, branch, merge or ruleset was changed.
+- These are live governance blockers. They do not change WB-001's documentation-only findings and do not authorize starting WB-002 or WB-003. WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
