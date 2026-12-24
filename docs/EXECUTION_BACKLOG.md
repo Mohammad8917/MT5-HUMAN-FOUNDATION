@@ -313,3 +313,12 @@ WB-001 is `IN_PROGRESS`; the source-inventory syntax and row-integrity recount h
 - No workflow, ruleset or protection setting was changed. CI enforcement and required-check blocking remain unproven.
 - Active WB-001 review pointer synchronized to report v1.2.30, blob SHA `f92f7987a2e816c3bae8e385230b51cfd376e627`.
 - WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
+
+
+### WB-001 Master §§23.6–23.7 normative source-attribution reconciliation (2026-12-24)
+
+- Semantic-overlap review v1.2.31 rechecked accepted Master v1.3.25, Governance v1.1.13 and Matrix v1.3.181. It identifies six inaccurate Matrix source annotations that label normative Master §§23.6/23.7 as non-normative cross-references: GOV-021, GOV-022, GOV-023, GOV-072, GOV-073 and GOV-074.
+- The report distinguishes exact/material overlap (GOV-023 and GOV-074), partial parent/specialist overlap (GOV-021, GOV-022 and GOV-072), and plan-versus-execution distinction (GOV-073). GOV-070 remains a separate atomicity/boundary issue with GOV-071.
+- No Matrix field, requirement ID, owner, atomicity label, criterion, status or row was changed. No canonical-source allocation or decomposition was inferred; owner disposition remains required.
+- Active WB-001 review pointer synchronized to report v1.2.31, blob SHA `ba91843c59397f5dc277abfb5c2fd296649be038`.
+- WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
