@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.1.13  
+**Version:** 1.1.14  
 **Status:** Alignment review against Master Policy v1.3.26 is pending. The prior v1.3.19 alignment statement is historical and does not establish current alignment; owner approval of this revision is pending; implementation compliance is not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -164,7 +164,9 @@ The following map assigns one canonical document owner for each specialist subje
 
 9.3.2 Supporting standards MAY define their own domain-specific control only when the controls are genuinely distinct.
 
-9.3.3 The traceability matrix MUST identify cross-domain relationships and prevent conflicting acceptance criteria.
+9.3.3 The traceability matrix MUST identify and record applicable cross-domain relationships among requirements, standards and work stages.
+
+9.3.4 The traceability matrix MUST prevent conflicting acceptance criteria from being defined or retained across the identified cross-domain relationships.
 
 9.4.1 Overlap review MUST compare responsibility, inputs, outputs, state ownership, side effects and dependencies; the separate comparison of canonical acceptance criteria and verification evidence is governed by §9.4.2 (GOV-071).
 
