@@ -297,3 +297,11 @@ WB-001 is `IN_PROGRESS`; the source-inventory syntax and row-integrity recount h
 - GOV-066/GOV-067 have now been revalidated against accepted v1.3.25; their atomicity findings remain open, and no normative disposition, source remapping or decomposition was performed. No Matrix IDs, owners, classifications, statuses or rows were changed. PR #3 was not modified.
 - Active WB-001 review pointer synchronized to report v1.2.28, blob SHA `2b5d43351361830fc5305d7ec335ad063fb0df1b`.
 - WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+
+### WB-001 GOV-023 / GOV-070 / GOV-072 accepted-baseline revalidation (2026-12-24)
+
+- Semantic-overlap review v1.2.29 re-read Governance v1.1.13, Matrix v1.3.181 and accepted Master Policy v1.3.25. GOV-023 and GOV-072 Matrix annotations incorrectly characterize normative Master §§23.6 and 23.7 as non-normative process cross-references; their overlap with Governance §§9.6.1 and 9.5.2 requires explicit owner disposition. GOV-070 still combines relationship inventory and conflict prevention, with its boundary against GOV-071 unresolved.
+- GOV-023, GOV-070 and GOV-072 retain their IDs, source fields, owners, Atomic labels and Not assessed statuses. No split, remapping, waiver or compliance claim was made. Implementation, migration, deprecation and independent acceptance remain unproven.
+- Active WB-001 review pointer synchronized to report v1.2.29, blob SHA `aadbb11f1369e77818d9ebdfc26a9dfedd9df411`.
+- WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
