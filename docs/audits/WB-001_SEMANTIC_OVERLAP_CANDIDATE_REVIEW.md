@@ -1,11 +1,11 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.20  
+**Version:** 1.2.21  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current lexical screen and definition-level review against Matrix v1.3.178. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. The follow-up review in §34 additionally flags GOV-023, GOV-070 and GOV-072 for atomicity disposition; GOV-001/GOV-066 owner and stable-identity scope also requires semantic disposition; no further Matrix split or status change has been made. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
+**Status:** Current lexical screen and definition-level review against Matrix v1.3.179. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. The follow-up review in §34 additionally flags GOV-023, GOV-070 and GOV-072 for atomicity disposition; GOV-001/GOV-066 owner and stable-identity scope also requires semantic disposition; no further Matrix split or status change has been made. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Current Matrix reviewed:** v1.3.178; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion. No normative requirement was removed or weakened.  
+**Current Matrix reviewed:** v1.3.179; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014. No normative requirement was removed or weakened.  
 **Reviewed Matrix state:** 716 unique rows; 685 active rows `Not assessed`; 31 `Not applicable`; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
@@ -606,3 +606,16 @@ GOV-017's canonical source, Governance §3.4, is specifically the atomicity rule
 **Disposition:** No confirmed duplicate or missing canonical owner was established in these focused pairs. The cited acceptance outputs and verification records are distinguishable. No source text, Matrix row, requirement ID, normative class, owner or status changed.
 
 **Evidence boundary:** This is a focused definition-level boundary recheck only. It does not close the remaining Delivery domain or semantic review outside the existing lexical components. All affected active rows remain `Not assessed`; implementation, CI execution and independent acceptance are not proven. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+
+## 39. DEL-012 lockfile-presence versus CI-consistency verification boundary (2026-12-24)
+
+**Scope and method:** Compared Delivery §§1.3, 1.5 and 3.1.1, Master §§13.2.2–13.2.3 and 13.4.2, and Matrix rows DEL-002, DEL-012 and DEL-014. Matrix v1.3.178 was read before the correction; the updated row was read back at v1.3.179, blob SHA `62cc64c480ce24511e6ac4a9b6a1c829c8ab9823`.
+
+**Finding:** DEL-012's acceptance criterion is only that the canonical dependency lockfile is committed. Its former verification method also included lock consistency, which is independently owned by DEL-002 (CI verifies environment/lock consistency on Python-code changes) and DEL-014 (CI and documented developer workflows use the same policy and install from the committed lockfile in frozen/reproducible mode). The previous DEL-012 verification method therefore crossed into the controls owned by DEL-002/DEL-014.
+
+**Controlled correction in Matrix v1.3.179:** DEL-012's verification method now checks version-control and clean-checkout evidence that the canonical lockfile is committed and present. Consistency verification remains under DEL-002; frozen-install and CI/developer-workflow parity remain under DEL-014. No acceptance criterion, source mapping, normative class, owner, enforcement class or status changed.
+
+**Verification:** The update commit changed only `docs/standards/REQUIREMENTS_TRACEABILITY.md`; read-back confirmed the exact DEL-012 row. The Matrix remains at 716 rows/716 unique IDs, 685 active rows and 31 historical `Not applicable` rows; all active rows remain `Not assessed`. Exact normalized active acceptance-criterion duplicates remain zero.
+
+**Evidence boundary:** This correction aligns the defined verification responsibilities; it does not prove a lockfile exists, that CI runs consistency checks, or that frozen installs pass. DEL-002, DEL-012 and DEL-014 remain `Not assessed`. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
