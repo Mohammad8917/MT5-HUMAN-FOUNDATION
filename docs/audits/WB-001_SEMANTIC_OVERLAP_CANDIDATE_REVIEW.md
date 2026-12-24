@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.14  
+**Version:** 1.2.15  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current lexical screen and definition-level review against Matrix v1.3.176. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -138,7 +138,7 @@ The revised lexical screen still yields 381 candidate edges and 52 connected com
 
 ## 8. Multi-modal source-clause mapping review (2026-12-24)
 
-**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against Matrix v1.3.175. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
+**Scope:** All 99 numbered source clauses containing more than one normative modal occurrence across the nine normative standards, reconciled against the Matrix v1.3.175 review snapshot. The review checked each clause's active canonical requirement mapping, supporting references, and the coverage of distinct obligations by the linked acceptance criteria.
 
 | Canonical standard | Multi-modal clauses reviewed | Disposition |
 |---|---:|---|
@@ -156,6 +156,8 @@ The revised lexical screen still yields 381 candidate edges and 52 connected com
 **Reproduction rule:** Modal occurrences are counted on numbered source-clause lines using the five normative tokens defined by the Matrix source-inventory gate. For each Matrix row, the canonical source is the explicitly marked `(canonical)` field; if no field is explicitly marked, the first semicolon-delimited source field is canonical. All remaining source fields are supporting references only and do not create another acceptance criterion or owner.
 
 The current Matrix reparse reproduces the same 99-clause distribution: 42 Master clauses (14 directly mapped to Master-canonical IDs and 28 mapped as supporting parent-policy references to specialist canonical controls) and 57 specialist-standard clauses (each with exactly one active canonical requirement ID). No clause is unmapped. Master §22.2 is the sole active-active repeated primary-source reference: GOV-033, GOV-080 and GOV-081 have separate propositions and acceptance criteria; GOV-082 is a supporting reference. The report intentionally does not duplicate the 99 mapping rows; the Matrix remains the sole canonical mapping register.
+
+The subsequent Matrix v1.3.176 amendment (commit `44e5fc65520fdac647be93fbaf68799891d429c4`) changed only GOV-020's unsupported supporting-source attribution. It did not change any of the 99 clauses' canonical mapping, linked acceptance criteria, normative class, accountable owner or status; the 99-clause mapping and atomicity disposition therefore remain applicable to Matrix v1.3.176.
 
 The 28 Master parent-policy clauses without a Master-owned canonical detail ID were individually checked against their supporting Matrix rows. Their detailed obligations are assigned to specialist owners rather than duplicated as a second Master acceptance criterion. Examples include normative-language interpretation and duplicate prevention (Governance), stable interpreter range and type-checking controls (Python/Delivery/Quality), concurrency and lock behavior (Reliability), exact numerical/data behavior (Performance), secrets/logging/dependency controls (Security), and test repeatability/coverage (Testing).
 
@@ -300,7 +302,7 @@ The current Quality/Typing controls were checked against their canonical clauses
 - **Complexity:** QUAL-093/094 are Recommended measurement practices; QUAL-129 is the Mandatory focused-review trigger when concrete complexity signals appear; QUAL-130 is the Recommended automation of thresholds. Automated metrics remain review inputs, not a substitute for engineering judgment.
 - **Tool exclusions:** QUAL-105 owns explicit, justified, owner-assigned and reviewed Ruff exclusions; it does not duplicate suppression scope or the general CI gate.
 
-No Matrix row, ID, normative class or status changed in this review. The current Matrix remains v1.3.175 with 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The 379-edge/50-component/194-row lexical reconciliation remains unchanged. This review is a definition-level boundary check; all affected requirements remain unassessed until implementation evidence is produced.
+No Matrix row, ID, normative class or status changed in this review. At this section's review snapshot, Matrix v1.3.175 had 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The subsequent v1.3.176 change corrected only GOV-020's unsupported supporting-source attribution; it did not alter any Quality/Typing control, acceptance criterion, normative class or status. The 379-edge/50-component/194-row lexical reconciliation remains unchanged. This review is a definition-level boundary check; all affected requirements remain unassessed until implementation evidence is produced.
 
 
 ## 20. Testing anti-gaming versus general test-quality boundary (2026-12-24)
@@ -348,7 +350,7 @@ The current Performance and Reliability controls were reviewed together to disti
 - **State-change guarantees:** REL-028 owns atomicity; REL-048 consistency; REL-049 recovery behavior; REL-029 detection of partial completion; REL-050 reconciliation of partial state.
 - **Time and nondeterminism:** Performance §6.3 uses monotonic clocks for benchmark/performance-duration measurement; Reliability §2.1.1 (REL-020) owns monotonic elapsed-time behavior for runtime timeouts/deadlines. Clock control and randomness control remain separate test-determinism dimensions under TEST-065/066.
 
-No Matrix row, requirement ID, normative class or status changed. The Matrix remains v1.3.175 with 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The 379-edge/50-component/194-row lexical reconciliation remains unchanged. This is a definition-level boundary review only; implementation evidence and independent acceptance remain open.
+No Matrix row, requirement ID, normative class or status changed. At this section's review snapshot, Matrix v1.3.175 had 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The subsequent v1.3.176 change corrected only GOV-020's unsupported supporting-source attribution; it did not alter any Performance or Reliability control, acceptance criterion, normative class or status. The 379-edge/50-component/194-row lexical reconciliation remains unchanged. This is a definition-level boundary review only; implementation evidence and independent acceptance remain open.
 
 
 ## 24. Active Matrix source-cardinality and normative-class screening (2026-12-24)
@@ -388,7 +390,7 @@ Master §14.2 contains two separate controls: a tool result is not proof of over
 - **QUAL-051** owns Ruff's canonical linter/import-sorter role and stable import-order configuration; **DEL-044** owns CI execution of Ruff format/lint checks.
 - **QUAL-057** owns explicit per-module Mypy exceptions; **QUAL-103** owns the suppression/ignore evidence inventory; **QUAL-105** owns the justified, owner-assigned Ruff exclusion inventory; **QUAL-042** owns the CI gate that rejects invalid suppressions or disabled mandatory checks.
 
-These are separate governance-claim, tool-inventory, tool-configuration, CI-execution, exception-evidence and enforcement responsibilities. No Matrix row, requirement ID, normative class or status changed. The Matrix remains v1.3.175; all 685 active rows remain `Not assessed`. Implementation evidence and independent acceptance remain open.
+These are separate governance-claim, tool-inventory, tool-configuration, CI-execution, exception-evidence and enforcement responsibilities. No Matrix row, requirement ID, normative class or status changed. At this section's review snapshot, Matrix v1.3.175 had 685 active rows, all `Not assessed`. The subsequent v1.3.176 change corrected only GOV-020's unsupported supporting-source attribution and did not alter the tool-configuration or evidence-ownership controls reviewed here. Implementation evidence and independent acceptance remain open.
 
 
 ## 26. Governance stage-lifecycle and escalation boundary review (2026-12-24)
@@ -439,7 +441,7 @@ The following one-modal source clauses are referenced by multiple active control
 - **TEST-004 / TEST-023:** TEST-004 is Mandatory mutation testing for critical decision logic; TEST-023 is Recommended mutation testing or a documented deviation for high-risk logic outside that critical subset.
 - **TEST-027 / TEST-086:** TEST-027 classifies test reports by test layer; TEST-086 defines the additional evidence fields and redaction requirements for broker/account/real-terminal-connected test executions.
 
-These distinctions are recorded in the source clauses and Matrix cross-references where applicable. No Matrix row, requirement ID, normative class or status changed. The Matrix remains v1.3.175 with 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The 379-edge/50-component/194-row lexical reconciliation remains unchanged. Implementation evidence and independent acceptance remain open.
+These distinctions are recorded in the source clauses and Matrix cross-references where applicable. No Matrix row, requirement ID, normative class or status changed. At this section's review snapshot, Matrix v1.3.175 had 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The subsequent v1.3.176 change corrected only GOV-020's unsupported supporting-source attribution; no Reliability, Security or Testing control, acceptance criterion, normative class or status changed. The 379-edge/50-component/194-row lexical reconciliation remains unchanged. Implementation evidence and independent acceptance remain open.
 
 
 ## 30. Stale Master Policy summary PR — independent disposition (2026-12-24)
