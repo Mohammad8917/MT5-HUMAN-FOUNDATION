@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.7  
+**Version:** 1.2.8  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current lexical screen and definition-level review against Matrix v1.3.175. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -425,3 +425,16 @@ The following one-modal source clauses are referenced by multiple active control
 - **TEST-027 / TEST-086:** TEST-027 classifies test reports by test layer; TEST-086 defines the additional evidence fields and redaction requirements for broker/account/real-terminal-connected test executions.
 
 These distinctions are recorded in the source clauses and Matrix cross-references where applicable. No Matrix row, requirement ID, normative class or status changed. The Matrix remains v1.3.175 with 716 unique rows (685 active `Not assessed`, 31 `Not applicable`). The 379-edge/50-component/194-row lexical reconciliation remains unchanged. Implementation evidence and independent acceptance remain open.
+
+
+## 30. Stale Master Policy summary PR — independent disposition (2026-12-24)
+
+**Reviewed item:** PR #3, `WB-001: disambiguate Master Policy non-normative summaries (v1.3.26)`, head `3f067892d61c54ad903a04830caa877af3dcb949`, base `d06eb1157025735272daa42ca75d7c93afa05ae2`.
+
+**Current main baseline:** `e2c867b1ffd805be19e9daf5a3729a6b785ca0e2`. The current Master Policy on `main` is v1.3.27, marked as a proposed amendment pending Repository/Project Owner acceptance; v1.3.26 is identified there as the last accepted baseline. PR #3 remains OPEN and DRAFT, and the GitHub pull-request response reports `mergeable=false`. The mergeability result is recorded as observed; no cause is inferred.
+
+**Semantic comparison:** PR #3's purpose—making the two repeated explanatory lists explicitly non-normative—is still relevant. However, its proposed text was authored against the older v1.3.25 source. In the current v1.3.27 Master Policy, §2.0.6 no longer owns or states the 100% coverage thresholds; it requires risk-proportionate tests and points to Testing §§6.1.1.1–6.1.1.2 for the distinct executable-line and branch thresholds. PR #3's first proposed summary still says the 100% gate is defined in Master §2.1. That statement is stale relative to the current canonical source and must not be transplanted unchanged. The current Master also contains later changes in §2.1 and §15, so the complete proposed summary text requires a fresh comparison against the exact target revision, not a blind application of the old patch.
+
+**Disposition:** Do not merge or transplant PR #3 as-is. Keep it OPEN and DRAFT; do not close, rebase, rewrite or merge it as part of this review. A future remediation must be based on the then-current Master Policy, preserve the current canonical ownership of coverage thresholds in the Testing Standard, and label both repeated lists as non-normative without changing normative clauses, requirement ownership, thresholds or acceptance criteria. Any policy amendment remains subject to the existing owner-approval and independent-review gates.
+
+**Boundary:** This finding records a stale proposed change and its merge risk. It does not approve Master Policy v1.3.27, accept v1.3.26, change any Matrix ID/status, or close Master-to-specialist semantic alignment. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
