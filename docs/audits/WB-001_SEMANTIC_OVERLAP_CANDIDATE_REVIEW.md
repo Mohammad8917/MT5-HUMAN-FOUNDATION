@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.28  
+**Version:** 1.2.29  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current lexical screen and definition-level review against Matrix v1.3.181 and Governance v1.1.13. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. The follow-up review in §34 flags GOV-023, GOV-070 and GOV-072 for atomicity disposition; §40 flags a Governance/Delivery CI-enforcement overlap across GOV-008, DEL-025 and DEL-026. §41 resolves the definition-level role ambiguity between Lead Owner, Accountable Requirement Owner and canonical source clause, and adds a dedicated Matrix field; operational assignment and cross-domain applicability review remain open. No GOV-001/GOV-066 ID or criterion was changed in this batch. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -514,7 +514,7 @@ These distinctions are recorded in the source clauses and Matrix cross-reference
 
 ## 34. Governance §§9.2–9.6 atomicity follow-up — GOV-023, GOV-070 and GOV-072 (2026-12-24)
 
-**Scope and method:** Re-read Governance §3.4 and §§9.2.2, 9.3.3, 9.4.1–9.4.2, 9.5.2–9.5.4 and 9.6.1; compared the exact source clauses with Matrix rows GOV-019, GOV-021, GOV-023, GOV-068, GOV-070, GOV-071, GOV-072, GOV-073 and GOV-074, and checked Master §§23.3.2–23.3.3. The Matrix preamble explicitly warns that row-level `Atomic` classification is not proof of source-clause semantic atomicity.
+**Scope and method:** Re-read Governance v1.1.13 §§3.4, 9.2.2, 9.3.3, 9.4.1–9.4.2, 9.5.2–9.5.4 and 9.6.1; compared the exact source clauses with Matrix v1.3.181 rows GOV-019, GOV-021, GOV-023, GOV-068, GOV-070, GOV-071, GOV-072, GOV-073 and GOV-074; and checked accepted Master Policy v1.3.25 §§23.3.2–23.3.3 and 23.6–23.7 (blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`). The Matrix preamble explicitly warns that row-level `Atomic` classification is not proof of source-clause semantic atomicity.
 
 **Additional atomicity candidates:**
 
@@ -718,3 +718,27 @@ GOV-017's canonical source, Governance §3.4, is specifically the atomicity rule
 **Evidence boundary:** GitHub read-back confirms accepted v1.3.25/blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`, proposed v1.3.26/blob `149f82fac779a567a25fa297c17dbf4335c0ef23`, and proposed v1.3.27/blob `fd3d442be17f716d159dc601484c7961e2621b26`. This is source/version-status verification, not new policy approval, CI, runtime or independent acceptance. Current branch-protection/ruleset state remains Not assessed.
 
 WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+
+## 45. Revalidation of GOV-023 / GOV-070 / GOV-072 against accepted Master v1.3.25 (2026-12-24)
+
+**Authoritative inputs:** Governance v1.1.13, blob `8e4de89ddf53560891a4711726d3bd6b477ab107`; Matrix v1.3.181, blob `bc6e2d7c20aad4f8811143914eebfc6ffb70bb19`; accepted Master Policy v1.3.25, blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`. The current Matrix rows and source clauses were read back from GitHub. This is a definition/source-mapping review only.
+
+**GOV-023 — atomicity concern confirmed; additional normative source overlap found.**
+- Matrix criterion combines (a) same-change updates to ownership map, dependency graph, affected contracts and traceability matrix, and (b) review of both direct and transitive overlap. Governance §9.6.1 states these as two separately testable MUST outcomes.
+- Accepted Master §23.6 independently states that responsibility-boundary changes MUST update the ownership register, dependency graph, contracts and traceability matrix in the same change, and that review MUST verify direct and transitive overlap. This is normative text, not a non-normative cross-reference. The Matrix source annotation `Master §23.6 (non-normative process cross-reference)` therefore mischaracterizes the normative force of the accepted clause.
+- Governance §9.6.1 and Master §23.6 prescribe materially the same two outcomes. The intended parent-policy versus specialist-process boundary is not established merely by the different document owners or by labeling one source a non-normative cross-reference. Under Master §23.3.2, canonical ownership and any permissible specialist elaboration require explicit disposition. Do not silently remove either source or remap the Matrix row.
+
+**GOV-070 — composite criterion confirmed; boundary with GOV-071 remains material.**
+- Current Matrix criterion and Governance §9.3.3 combine (a) identifying applicable cross-domain relationships and (b) preventing conflicting acceptance criteria across those relationships. Either outcome can fail while the other succeeds.
+- Governance §9.4.2 / GOV-071 separately owns the overlap-review comparison of canonical acceptance criteria and verification evidence. That comparison may provide evidence for conflict prevention, but it does not itself establish that the complete cross-domain relationship inventory exists. GOV-068's duplicate classification/disposition process is also adjacent but not equivalent to relationship inventory.
+- The owner must define whether GOV-070's conflict-prevention outcome is a distinct preventive control, a result verified through GOV-071, or a duplicate acceptance criterion. No such decision is inferred here.
+
+**GOV-072 — composite migration criterion confirmed; Master §23.7 is normative supporting overlap, not a non-normative reference.**
+- Governance §9.5.2 and the current Matrix criterion combine consumer migration and associated-evidence migration. Each can be incomplete independently.
+- Accepted Master §23.7 is normative: for overlapping components or standards, the change MUST identify the canonical owner, migration path, affected consumers, compatibility impact and removal/deprecation plan. It overlaps the consumer/migration-planning portion of GOV-072 but does not expressly state the evidence-migration outcome in the same terms. The Matrix annotation `Master §23.7 (non-normative process cross-reference)` therefore mischaracterizes the source clause's normative force and the partial overlap must be explicitly resolved.
+- GOV-073 owns actual deprecation of the non-canonical duplicate; GOV-074 is the anti-shortcut acceptance rule. Neither should be silently absorbed into GOV-072.
+
+**Disposition:** The prior §34 atomicity findings remain supported. New source-mapping/overlap issues are recorded for GOV-023 and GOV-072: their Matrix supporting-source annotations incorrectly call normative Master clauses non-normative, and the actual parent/specialist acceptance boundary needs an owner decision. GOV-070's relationship-inventory and conflict-prevention outputs remain independently falsifiable, with a specific unresolved boundary against GOV-071. No Matrix ID, source field, owner, atomicity label, status or row was changed. No source clause was amended. The Repository/Project Owner must decide whether to retain a testable indivisible outcome rationale or authorize a controlled decomposition/source reconciliation under Governance §3.4 and Master §23.3.2.
+
+**Evidence boundary:** Source-text and Matrix-row read-back only. No implementation, ownership-map validation, dependency-graph validation, CI enforcement, migration execution, deprecation evidence or independent acceptance was performed. GOV-023, GOV-070 and GOV-072 remain `Not assessed`; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
