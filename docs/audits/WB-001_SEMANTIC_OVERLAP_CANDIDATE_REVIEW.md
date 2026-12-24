@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.18  
+**Version:** 1.2.19  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current lexical screen and definition-level review against Matrix v1.3.178. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. The follow-up review in §34 additionally flags GOV-023, GOV-070 and GOV-072 for atomicity disposition; no Matrix split or status change has been made. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
+**Status:** Current lexical screen and definition-level review against Matrix v1.3.178. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. The follow-up review in §34 additionally flags GOV-023, GOV-070 and GOV-072 for atomicity disposition; GOV-001/GOV-066 owner and stable-identity scope also requires semantic disposition; no further Matrix split or status change has been made. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Current Matrix reviewed:** v1.3.178; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion. No normative requirement was removed or weakened.  
 **Reviewed Matrix state:** 716 unique rows; 685 active rows `Not assessed`; 31 `Not applicable`; no `Compliant` or `Waived` rows.
@@ -566,3 +566,25 @@ GOV-017's canonical source, Governance §3.4, is specifically the atomicity rule
 **Verification:** Matrix v1.3.178, blob SHA `4bdcab44ca5bd934df8efa3eb5e0d4f96f76b86f`. The update commit changed only `docs/standards/REQUIREMENTS_TRACEABILITY.md`; read-back confirmed the exact GOV-001 row. The Matrix remains at 716 rows/716 unique IDs, 685 active rows and 31 historical `Not applicable` rows; all active rows remain `Not assessed`. No new requirement ID or status change was introduced.
 
 **Evidence boundary:** The verification method is now specified but has not been executed. This does not prove implementation links, evidence links, CI enforcement or independent acceptance. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+
+## 37. GOV-001 / GOV-066 owner and stable-identity boundary (2026-12-24)
+
+**Scope and method:** Compared Governance §§3.1 and 9.0, Master §§1.2.5, 22.5 and 23.3.1, and Matrix rows GOV-001, GOV-065, GOV-066, GOV-020 and GOV-101. The exact source snapshot is Governance blob `a37f59257c2e4ab956144ac89bacf9b51c4b8ae3`, Master blob `fd3d442be17f716d159dc601484c7961e2621b26`, and Matrix v1.3.178 blob `4bdcab44ca5bd934df8efa3eb5e0d4f96f76b86f`.
+
+**Directly observed source and register facts:**
+
+- Governance §3.1 requires every Matrix record to contain exactly one accountable owner.
+- Governance §9.0 defines the Requirement Owner as accountable for interpretation, implementation path and evidence of one requirement, with exactly one accountable owner recorded in the register.
+- Master §1.2.5 requires each detailed requirement to have one accountable owner; Master §22.5 requires each detailed requirement and responsibility to have one canonical owner.
+- Master §23.3.1 requires one canonical source clause and one stable requirement ID.
+- The Matrix has one owner field, `Accountable requirement owner`; it has no separate canonical-owner field.
+- GOV-001 owns the Matrix's required-field/schema and requirement-to-implementation/evidence record. Its criterion includes a stable ID and one accountable owner as required fields.
+- GOV-066 combines one stable requirement ID with exactly one accountable requirement owner, using Master §§22.5 and 23.3.1 as its canonical/supporting sources. Its owner predicate therefore overlaps the owner-field obligation in GOV-001 at the wording level; its stable-ID predicate also overlaps the required stable-ID field in GOV-001.
+- GOV-020 separately requires one lead owner for a cross-domain requirement. Governance §9.0 does not define Lead Owner as a separate role or explicitly equate it with Requirement Owner. GOV-101 prohibits role overlap from creating shared or ambiguous canonical ownership.
+
+**Disposition:** This is an unresolved canonical-owner/accountable-owner and stable-ID scope boundary, not a confirmed duplicate. A plausible interpretation is that Master "canonical owner" and Governance "Requirement Owner"/"accountable owner" describe the same single accountable person, while GOV-001 validates the Matrix record and GOV-066 validates substantive identity/ownership cardinality. The current source text does not explicitly define that separation, and the same Matrix field is used for both. Treating them as distinct without an explicit boundary risks duplicate acceptance criteria; treating them as identical without an authoritative definition risks silently collapsing separate governance concepts. Do not add a second owner field or change GOV-001/GOV-066/GOV-020 until the Repository/Project Owner defines the intended role mapping and the exact boundary between schema completeness, stable identity and substantive owner assignment.
+
+**Required owner decision:** Define whether (a) canonical owner, accountable requirement owner and cross-domain lead owner are the same single Requirement Owner; (b) lead owner is a formally defined specialization/delegation of that owner with one accountable owner retained; or (c) these are distinct roles with explicit decision rights and a non-ambiguous representation. Also state whether GOV-001 is limited to Matrix field completeness while GOV-066 owns substantive owner/ID cardinality, or whether the overlapping predicates should be consolidated under one canonical requirement.
+
+**Evidence boundary:** Definition-level role/schema review only. No duplicate is confirmed, no requirement ID or Matrix field is changed, and all affected rows remain `Not assessed`. GOV-001's v1.3.178 verification-method correction is specified but not yet executed. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
