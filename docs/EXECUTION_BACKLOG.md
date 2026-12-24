@@ -305,3 +305,11 @@ WB-001 is `IN_PROGRESS`; the source-inventory syntax and row-integrity recount h
 - GOV-023, GOV-070 and GOV-072 retain their IDs, source fields, owners, Atomic labels and Not assessed statuses. No split, remapping, waiver or compliance claim was made. Implementation, migration, deprecation and independent acceptance remain unproven.
 - Active WB-001 review pointer synchronized to report v1.2.29, blob SHA `aadbb11f1369e77818d9ebdfc26a9dfedd9df411`.
 - WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
+
+
+### WB-001 fresh CI and protection-state evidence (2026-12-24)
+
+- At main head `5a7a38490e9d488703ae16cb7e15b5ccde914783`, the repository rulesets endpoint returned an empty array and Actions workflow runs returned `total_count: 0`. The `.github` contents path returned 404. The branch-protection GET returned 403 `Resource not accessible by integration`; therefore current branch-protection state is not verified, and 403 must not be interpreted as disabled protection.
+- No workflow, ruleset or protection setting was changed. CI enforcement and required-check blocking remain unproven.
+- Active WB-001 review pointer synchronized to report v1.2.30, blob SHA `f92f7987a2e816c3bae8e385230b51cfd376e627`.
+- WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
