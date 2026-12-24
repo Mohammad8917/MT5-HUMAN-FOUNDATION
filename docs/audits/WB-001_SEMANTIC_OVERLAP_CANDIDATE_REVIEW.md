@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.12  
+**Version:** 1.2.13  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current lexical screen and definition-level review against Matrix v1.3.176. The screen was recomputed against all 685 active rows after ARCH-017 supersession and ARCH-093 addition: 379 edges, 50 components and 194 active candidate rows. The component-member table was updated and reconciled to the reproduced graph. All 99 multi-modal source clauses retain their clause-to-Matrix mapping and atomicity disposition. This report does **not** close semantic-overlap review across all 685 active requirements, implementation evidence or independent acceptance.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -474,3 +474,22 @@ These distinctions are recorded in the source clauses and Matrix cross-reference
 **Required authoritative resolution:** The Repository/Project Owner must define whether (a) Lead Owner is the same canonical Requirement Owner for cross-domain requirements, (b) it is a formally defined specialization/delegation of that owner with one accountable owner retained, or (c) it is a coordination role distinct from canonical accountability, including decision rights and how its assignment is represented without shared ownership. Until that decision is recorded in Governance and reflected consistently in the Matrix schema/controls, GOV-020/GOV-066 remain unresolved and neither may be marked distinct, duplicate or compliant.
 
 **Evidence boundary:** This is a definition/schema review only. It does not prove operational assignments, implementation, dependency-graph correctness, CI enforcement or independent acceptance. All 685 active Matrix rows remain Not assessed; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+
+## 33. GOV-065–067 canonical-source, ownership and reference atomicity review (2026-12-24)
+
+**Scope and method:** Compared Matrix rows GOV-065, GOV-066 and GOV-067 with Master §§1.2.5, 22.5 and 23.3.1–23.3.3, Governance §§3.1 and 3.4, and the Matrix atomicity preamble and GOV-017. Also checked GOV-101 and GOV-020 to distinguish ownership assignment from role-overlap prevention.
+
+**Distinct control purposes (no duplicate disposition established):**
+- **GOV-065 — canonical-source uniqueness:** Its criterion requires each detailed requirement to be defined once in the canonical standards set. This represents the one-canonical-source-clause part of Master §23.3.1. Its source inventory/duplicate-review control is not the same operation as assigning an accountable owner or validating downstream references.
+- **GOV-066 — stable identity and accountable ownership:** Its canonical owner source is Master §22.5; its Matrix criterion currently combines one stable requirement ID with exactly one accountable requirement owner. The owner-cardinality part is also stated in Master §1.2.5. The stable-ID part comes from Master §23.3.1. This is not a duplicate of GOV-065's one-source criterion, but the row's internal atomicity needs separate scrutiny (see below).
+- **GOV-067 — cross-document reference and summary discipline:** Its canonical source is Master §23.3.3, with §§23.3.1–23.3.2 as supporting context. It governs how other documents reference the canonical requirement and how unavoidable repeated text is marked and constrained. This is downstream reference behavior, not canonical-source selection or owner assignment.
+- **GOV-020 / GOV-101:** GOV-020 assigns one lead owner to a legitimate cross-domain requirement; GOV-101 prevents overlapping governance roles from creating shared or ambiguous canonical ownership. Assignment and ambiguity-prevention are complementary controls, not duplicates. The previously recorded unresolved definition of “lead owner” remains open.
+
+**Atomicity finding — GOV-066 and GOV-067 require disposition:** Governance §3.4 requires every independently testable obligation to have its own atomic requirement ID, acceptance criterion, verification control and accountable owner. The current GOV-066 acceptance criterion contains two independently falsifiable predicates: (1) a stable requirement ID exists, and (2) exactly one accountable owner is assigned. A record can satisfy either predicate while failing the other. GOV-067 likewise combines independently checkable reference/identity behavior (stable canonical ID and link) with repeated-text behavior (explicit non-normative marking and no second acceptance criterion). These rows are marked Atomic, but the current row-level label and the Matrix's narrative assertion that GOV-065/GOV-066 are distinct do not prove semantic atomicity. The Matrix preamble itself correctly states that row-level Atomic classification is not proof of source-clause semantic atomicity.
+
+**Disposition:** No confirmed duplicate is established among GOV-065, GOV-066 and GOV-067; their principal lifecycle purposes are distinguishable. However, the current Atomic classification for GOV-066 and GOV-067 is not adequately justified under Governance §3.4. This is an atomicity/traceability defect candidate requiring controlled decomposition or an authoritative explanation of why each conjunction is one indivisible obligation. Do not silently split, rename, add IDs, change source mappings or change statuses in this review: those operations require preserving the one-canonical-source rule, unique ownership, consumers, references and evidence. GOV-065 remains separately identifiable as the canonical-source uniqueness control.
+
+**Related boundary:** GOV-101 is a role-overlap constraint, not a second assignment mechanism for GOV-020. GOV-017 supplies the general atomic-decomposition gate; it does not remove the need to test whether a specific row actually contains multiple independently falsifiable obligations.
+
+**Evidence boundary:** Definition-level and row-structure review only. All three rows remain Not assessed; no implementation, CI enforcement or independent acceptance is proven. All 685 active Matrix rows remain Not assessed; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
