@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.48  
+**Version:** 1.3.49  
 **Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.43 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -354,14 +354,14 @@ New abstractions, speculative frameworks and duplicate infrastructure remain gov
 
 13.4.1 Dependency versions MUST be constrained through project metadata.
 13.4.2 **Non-normative cross-reference:** Lockfile commitment and frozen/reproducible installation from that lockfile are defined solely in Delivery §§1.3 and 1.5 (MT5HF-DEL-012 and DEL-014). This reference creates no separate lockfile-use acceptance criterion.
-13.4.3 **Non-normative cross-reference:** Dependency-change review and affected-integration test evidence are defined solely in Delivery §1.7 (MT5HF-DEL-016). This reference creates no separate dependency-review acceptance criterion.
+13.4.3 **Non-normative cross-reference:** Dependency-change review and affected-integration test evidence are defined solely in Delivery §§1.7.1–1.7.2 (MT5HF-DEL-016 and DEL-061). This reference creates no separate dependency-review or integration-test acceptance criterion.
 
 13.5 **Non-normative cross-reference:** Stable package-relative imports and independence from the current working directory or developer-specific absolute paths are defined solely in Delivery §§4.5.1–4.5.2 (MT5HF-DEL-008 and DEL-052). This reference creates no separate import/path-independence acceptance criterion.
 
 13.6 Installation, test, lint, type-check, and build commands MUST be documented and reproducible from a clean environment.
 
 13.7.1 **Non-normative security cross-reference:** License compatibility and obligations are defined solely in Security §6.3 (MT5HF-SEC-057). This reference creates no separate license-review acceptance criterion.
-13.7.2 **Non-normative cross-reference:** Dependency maintenance health is part of the canonical dependency-change review in Delivery §1.7 (MT5HF-DEL-016). This reference creates no separate maintenance-review acceptance criterion.
+13.7.2 **Non-normative cross-reference:** Dependency maintenance health is part of the canonical dependency-change review in Delivery §1.7.1 (MT5HF-DEL-016). This reference creates no separate maintenance-review acceptance criterion.
 13.7.3 **Non-normative cross-reference:** Explicit approval for abandoned, unmaintained or high-risk dependencies is defined solely in Delivery §1.10 (MT5HF-DEL-053). This reference creates no separate dependency-approval acceptance criterion.
 
 ## 14. Required automated quality toolchain

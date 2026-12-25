@@ -1,8 +1,8 @@
 # Dependency, Build, Release and CI Standard
 
 **Document ID:** MT5HF-STD-DEL-001  
-**Version:** 1.0.32  
-**Status:** Alignment review against proposed Master Policy v1.3.48 is pending; Master Policy v1.3.25 remains the last accepted baseline. This header update records the current review target only; it does not assert semantic alignment, owner acceptance or implementation compliance.  
+**Version:** 1.0.33  
+**Status:** Alignment review against proposed Master Policy v1.3.49 is pending; Master Policy v1.3.25 remains the last accepted baseline. This header update records the current review target only; it does not assert semantic alignment, owner acceptance or implementation compliance.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
@@ -22,7 +22,9 @@
 
 1.6 Every dependency change MUST record its purpose and material alternatives considered.
 
-1.7 Dependency changes MUST be reviewed and tested before acceptance. The Delivery review MUST cover maintenance, supported-Python compatibility and transitive dependency impact. Dependency vulnerability review, license compatibility and security-finding triage MUST be assessed solely under Security §§6.2, 6.3 and 6.8 (MT5HF-SEC-005, SEC-057 and SEC-012); the Delivery review MUST consume and link applicable Security assessment results and MUST NOT create duplicate security acceptance criteria. Test evidence MUST exercise affected dependency integrations or document why a runtime test is not applicable.
+1.7.1 Every dependency or lockfile change MUST receive a documented Delivery review before acceptance. The review MUST cover maintenance health, supported-Python compatibility and non-security transitive dependency impact. Dependency vulnerability review, license compatibility and security-finding triage MUST be assessed solely under Security §§6.2, 6.3 and 6.8 (MT5HF-SEC-005, SEC-057 and SEC-012); the Delivery review MUST consume and link applicable Security assessment results and MUST NOT create duplicate security acceptance criteria.
+
+1.7.2 Every dependency or lockfile change MUST have test evidence before acceptance. The evidence MUST exercise affected dependency integrations through integration/compatibility tests; mock-only tests MUST NOT be presented as proof of a real affected integration. Where runtime testing is not applicable, the record MUST document a scope-specific rationale.
 
 1.8 Unused dependencies MUST be removed.
 

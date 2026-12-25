@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.40  
+**Version:** 1.3.41  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
-**Status:** Current review snapshot: Matrix v1.3.258 (730 unique rows; 699 active `Not assessed`, 31 `Not applicable`); proposed Master Policy v1.3.48 and Delivery v1.0.32 are pending acceptance/alignment review. §§124–148 retain prior semantic and structural findings; §149 resolves the canonical ownership boundary for dependency security and license assessments between Security and Delivery. The accepted Master Policy v1.3.25 remains authoritative. No implementation compliance is inferred; WB-001 remains `IN_PROGRESS`.
+**Status:** Current review snapshot: Matrix v1.3.259 (731 unique rows; 700 active `Not assessed`, 31 `Not applicable`); proposed Master Policy v1.3.49 and Delivery v1.0.33 are pending acceptance/alignment review. §§124–148 retain prior semantic and structural findings; §149 resolves canonical Security/Delivery ownership for dependency security and license assessments; §150 separates dependency review from integration-test acceptance and records the Security-to-Delivery evidence handoff. The accepted Master Policy v1.3.25 remains authoritative. No implementation compliance is inferred; WB-001 remains `IN_PROGRESS`.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Historical initial Matrix review baseline:** v1.3.230; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 730 unique rows; 699 active rows `Not assessed`; 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
@@ -3712,3 +3712,43 @@ These four cases may still warrant clearer Source-field relationship wording if 
 - No compliance status, waiver, implementation evidence or runtime security result was changed or inferred. DEL-016 remains `Not assessed`; SEC-005, SEC-057 and SEC-012 retain their existing statuses.
 - No requirement ID was added, deleted, merged or reassigned. Integration/compatibility test evidence remains mandatory under Delivery §1.7.
 - This disposition resolves the identified duplicate security/license ownership boundary only. It does not close DEL-016's separate compound-acceptance/atomicity question, the other §103–§148 semantic candidates, or WB-001 as a whole. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+
+## 150. Delivery §1.7 / DEL-016 atomicity, integration-test separation and Security evidence-boundary resolution (2026-12-25)
+
+**Exact review base:** main HEAD `1734e8c5d65012a966aeb63ffb1658a264f0d40a`; Master v1.3.48 blob `627fd285585b2b882a0e7e45bafe436c7fbce76e`; Delivery v1.0.32 blob `297cd362290d037d3afc0cdd2ba79cfe72578ef8`; Matrix v1.3.258 blob `c03840c118df0dcb9831ca06424bcbb5a641ec1d`; Security v1.1.19 blob `53c3a9e557f1a30e123cfd03fb2f8c3a892ed2ab`; Testing v1.1.27 blob `271259ceda85a81268bfb04006ac6c78f316fbf6`; Governance v1.1.19 blob `15d0e17b5f87117c4ef7d58b82f7c97694a01e42`.
+
+### A. Confirmed defects and boundaries
+
+1. Delivery §1.7 and Matrix DEL-016 bundled two independently falsifiable outcomes: a documented dependency-change review and affected dependency integration/compatibility test evidence (or a reasoned non-applicability decision). A completed review does not prove that the affected integration test passed or was run; a passing test does not prove that the required review was completed. This confirms the compound-verification concern recorded in §104.
+2. The review itself remains one coherent acceptance control: maintenance health, supported-Python compatibility and non-security transitive dependency impact are required dimensions of the same dependency-change review record and overall pre-acceptance review gate. These dimensions are not separately accepted outcomes and do not authorize independent acceptance of the dependency change.
+3. The phrase "transitive dependency impact" was insufficiently bounded beside Security §6.2's "transitive security impact." Delivery's review scope is now explicitly non-security transitive dependency impact; Security retains vulnerability and transitive-security assessment.
+4. Matrix SEC-005's evidence field included "maintenance review" and "dependency ownership inventory", although Security §6.2 / SEC-005 owns known-vulnerability and transitive-security-impact review. Maintenance health belongs to Delivery §1.7.1 / DEL-016; accountable dependency ownership belongs to Delivery §1.9 / DEL-018 and the existing XDOM-006 handoff. This was an evidence-scope contamination, not a transfer of Security ownership.
+5. Delivery §3.1.4 / DEL-046 requires CI unit and relevant integration/contract tests for Python-code changes. It does not cover every dependency/lockfile-only change. Where both triggers apply, the same exact-commit test report may be reused only if it independently satisfies both acceptance criteria. Testing §2.3 / TEST-007 prevents mock-only tests from being represented as proof of real integration.
+6. Master §3.7.4 / PY-015 requires dependency-wheel/support compatibility review when a new stable CPython release is published. DEL-016 is triggered by dependency/lockfile changes. The triggers are complementary; a compatibility record may serve both only when it addresses the exact event and scope required by each.
+
+### B. Adopted definition-level resolution
+
+- Delivery §1.7 is decomposed into §1.7.1 (documented non-security dependency-change review) and §1.7.2 (affected dependency integration/compatibility test evidence or evidence-backed runtime-test non-applicability).
+- Existing DEL-016 is retained and narrowed to the review outcome only. New DEL-061 is allocated to the independently verifiable integration-test outcome; the complete existing Delivery ID range ended at DEL-060, and no DEL-061 collision exists in the reviewed Matrix.
+- Both requirements retain the same dependency/lockfile-change trigger and Delivery domain owner, but have separate acceptance criteria, verification methods and evidence artifacts. Mock-only evidence cannot prove the real affected integration, consistent with TEST-007; unrelated mocks are not prohibited.
+- Master §13.4.3 cross-references both Delivery controls without creating a parent acceptance criterion. Master §13.7.2 points only to the maintenance/review control DEL-016.
+- Matrix SEC-005 evidence is narrowed to the Security-owned dependency vulnerability audit. Maintenance evidence remains with DEL-016; dependency ownership evidence remains with DEL-018.
+- Matrix XDOM-031 records the Security-assessment producer / Delivery-review consumer handoff, the distinct DEL-061 test obligation, the conditional evidence reuse with DEL-046 and PY-015, and the TEST-007 mock boundary. Existing XDOM-006 remains the separate dependency-ownership handoff.
+- No existing requirement ID is deleted, merged or reassigned. One new ID, DEL-061, is added because the integration-test outcome is independently falsifiable and no existing requirement fully covers its dependency-change trigger.
+
+### C. Register and source reconciliation
+
+**Proposed read-back blob identities:** Master v1.3.49 `19ee753d8422a8b455137c1b2c7c9a3d709d1de7`; Delivery v1.0.33 `cc3f6f57db0ed6eed5133adeb8440a80378ac6af`; Matrix v1.3.259 `d61662c4765dc39293c497a3ae7be76195400898`.
+
+
+- Proposed Master v1.3.49, Delivery v1.0.33, Matrix v1.3.259 and this report v1.3.41 are aligned to the same definition-level split. The accepted Master v1.3.25 remains authoritative until formal repository-owner acceptance.
+- Matrix contains 731 unique requirement rows: 700 active `Not assessed`, 31 `Not applicable`, 640 Mandatory, 88 Recommended and 3 Optional; no row is Compliant or Waived. XDOM relationship records increase from 30 to 31. The new DEL-061 row is Mandatory and remains Not assessed.
+- Splitting Delivery §1.7 into two numbered modal-bearing clauses increases the source inventory from 758 to 759 modal-bearing clauses; Delivery's count increases from 57 to 58, and the multi-modal-clause count increases from 86 to 87. The Matrix source mapping is updated for both new canonical Delivery subclauses.
+- No compliance status, waiver, evidence reference, implementation result or owner assignment is inferred or changed. The new row has no implementation evidence.
+
+### D. Proof limits and remaining gates
+
+- No actual dependency-change record, dependency audit, license review, vulnerability scan, security-finding triage, dependency integration test, runtime test, or CI run was executed or verified. Security assessment consumption is structurally defined but remains unproven in a real change record.
+- DEL-016, DEL-061, SEC-005, SEC-057, SEC-012 and DEL-018 remain Not assessed. The change is a proposed standards/traceability correction, not implementation compliance.
+- WB-001 remains `IN_PROGRESS`; other semantic/atomicity, ownership, accepted-baseline and evidence gaps remain open. WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
