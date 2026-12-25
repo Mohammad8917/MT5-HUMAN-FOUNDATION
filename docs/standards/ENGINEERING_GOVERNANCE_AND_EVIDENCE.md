@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.1.18  
+**Version:** 1.1.19  
 **Status:** Proposed owner-authorized decomposition and cross-reference alignment; formal document acceptance and alignment with the accepted Master Policy v1.3.25 remain pending. Proposed Master Policy v1.3.31 remains unaccepted. Implementation compliance is not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -56,7 +56,7 @@
 
 3.4 Before implementation readiness or compliance can be claimed, every independently testable obligation MUST have its own atomic requirement ID, acceptance criterion, verification control and accountable owner.
 
-3.5 Status MUST use the closed vocabulary: Compliant, Non-compliant, Not assessed, Not applicable or Waived. Missing configuration, missing run evidence, inaccessible repository settings or unverified behavior MUST be reported as Not assessed, never Compliant.
+3.5 Status MUST use the closed vocabulary: Compliant, Non-compliant, Not assessed, Not applicable or Waived. Compliant means evidence shows the applicable requirement is met; Non-compliant means evidence shows the requirement is violated; Not assessed means no adequate review or execution evidence exists; Not applicable means the rule does not apply and a rationale is recorded; Waived means a valid approved exception exists and has not expired. Missing configuration, missing run evidence, inaccessible repository settings or unverified behavior MUST be reported as Not assessed, never Compliant.
 
 ## 4. Change and review governance
 
