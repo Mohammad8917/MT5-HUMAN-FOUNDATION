@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.27  
+**Version:** 1.3.28  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
 **Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records); §96 rechecks Matrix v1.3.250 and reconciles the active multi-standard Source-field candidate IDs against the existing audit sections; §97 registers the accepted Master/Architecture ownership-and-contract overlap as XDOM-029 in Matrix v1.3.251 (29 XDOM records); §98 registers the accepted Master/Quality typing-and-quality overlap as XDOM-030 in Matrix v1.3.253 (30 XDOM records). §99 records an independently reproduced current Source-field parser comparison (broad 299/339/21; first-mention-per-semicolon-segment 297/337/21); the historical 298/338 result is not adopted because its generating parser is unverified. Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight canonical Quality control ID links plus two supporting evidence/gate ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Section 100 extends Master §5.3 with explicit supporting links to QUAL-103 and QUAL-042 in proposed Master v1.3.47. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; §104 records the Delivery §1.7/DEL-016 compound-verification and specialist-overlap finding; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.47 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -3386,3 +3386,25 @@ No XDOM dependency, stage status, exit criterion, owner, requirement ID, or Matr
 - GOV-070 remains Not assessed. Closure still requires clause-by-clause classification of all 299 candidates: direct technical relationship, explicit non-normative pointer, supporting parent-policy reference, consumer/dependency handoff, or mere co-occurrence; each disposition must identify canonical owner, acceptance-criterion boundary, verification/evidence allocation and whether an XDOM record is required.
 - GOV-111 remains Not assessed. Pair-family coverage and lexical candidate counts do not prove global absence of duplicate acceptance criteria, conflicting thresholds, contradictory failure predicates or incompatible evidence requirements. The XDOM-014 accepted-Master classification correction in §134 and the XDOM-015 GOV-063 mapping mismatch in §127 remain concrete unresolved examples.
 - No new XDOM ID is justified by this pair-family screen. No Matrix row, XDOM record, source clause, requirement ID, owner, acceptance criterion, enforcement class, compliance status or waiver changed. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+
+## 137. Matrix single-canonical Source-field invariant revalidation for the 299 active candidates (2026-12-25)
+
+**Exact review base:** main HEAD `82c9fe6f5c2df37ac0eb67e7cfff10af3d895e55`; Matrix v1.3.257 blob `6c928830d453e221d8b77d6aec65eccbb06081b2`.
+
+### A. Reproduction of the Matrix source-selection rule
+
+Matrix §1 states that every multi-source Source field has exactly one canonical source; if no source is explicitly marked `(canonical)`, the first semicolon-delimited source is canonical and all subsequent sources are supporting context only.
+
+Applying that rule to the 299 active multi-standard candidate rows identified in §136 produced:
+- 220 rows with an explicit `(canonical)` marker.
+- 79 rows with no explicit canonical marker, for which the first source segment is the default canonical source.
+- Zero rows with more than one explicit `(canonical)` marker.
+- Zero default-first rows whose first source segment was itself labelled `(supporting)` or `non-normative`.
+
+### B. Interpretation and limits
+
+- The bounded structural check found no multi-canonical-marker violation and no first-source/default conflict in the 299 candidate rows. The Matrix's single-canonical-source selection rule is internally consistent for this candidate set.
+- A canonical source plus one or more supporting/non-normative references is not, by itself, proof of a direct semantic relationship, duplicate acceptance criterion or need for a separate XDOM record. This explains why 299 syntactic candidate rows do not imply 299 missing relationship records.
+- This check does not compare the semantic meaning of every supporting clause with its canonical criterion, prove that supporting references are accurate, or close the clause-level dispositions required by GOV-070. It also does not prove global conflict absence under GOV-111.
+- No Source field, canonical source, requirement ID, owner, acceptance criterion, enforcement class, compliance status, XDOM record or waiver changed. GOV-070 and GOV-111 remain Not assessed; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
