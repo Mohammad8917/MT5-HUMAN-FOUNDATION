@@ -1,8 +1,8 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.38  
-**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.37 are prior proposed/pending review artifacts  
+**Version:** 1.3.39  
+**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.38 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
@@ -333,24 +333,24 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 13.1 Use `pyproject.toml` as the canonical project/tool configuration where supported.
 
 13.2.1 The project MUST use uv for environment and dependency management unless an approved repository decision selects another tool.
-13.2.2 The project MUST commit the dependency lockfile.
-13.2.3 CI and documented developer workflows MUST use the same dependency-resolution policy.
+13.2.2 **Non-normative cross-reference:** The committed dependency-lockfile requirement is defined solely in Delivery §1.3 (MT5HF-DEL-012). This reference creates no separate lockfile-commit acceptance criterion.
+13.2.3 **Non-normative cross-reference:** The shared dependency-resolution policy and frozen installation requirements for CI/developer workflows are defined solely in Delivery §1.5 (MT5HF-DEL-014). This reference creates no separate dependency-resolution acceptance criterion.
 
-13.3.1 Runtime dependencies MUST have a documented purpose and justification, including material alternatives considered.
+13.3.1 **Non-normative cross-reference:** The purpose and material-alternatives record for every dependency change, including runtime dependencies, is defined solely in Delivery §1.6 (MT5HF-DEL-015). This reference creates no separate dependency-justification acceptance criterion.
 13.3.2 The project SHOULD prefer the standard library when it is sufficient and maintainable.
-13.3.3 Development and test dependencies MUST be separated from runtime dependencies.
+13.3.3 **Non-normative cross-reference:** Separation of runtime, development, test and build dependency groups is defined solely in Delivery §1.4 (MT5HF-DEL-013). This reference creates no separate dependency-group acceptance criterion.
 
 13.4.1 Dependency versions MUST be constrained through project metadata.
-13.4.2 Dependency resolution MUST use a committed lockfile.
-13.4.3 Dependency updates MUST be reviewable and tested.
+13.4.2 **Non-normative cross-reference:** Lockfile commitment and frozen/reproducible installation from that lockfile are defined solely in Delivery §§1.3 and 1.5 (MT5HF-DEL-012 and DEL-014). This reference creates no separate lockfile-use acceptance criterion.
+13.4.3 **Non-normative cross-reference:** Dependency-change review and affected-integration test evidence are defined solely in Delivery §1.7 (MT5HF-DEL-016). This reference creates no separate dependency-review acceptance criterion.
 
-13.5 Package imports MUST be stable and package-relative where appropriate. Code MUST NOT depend on the current working directory or a developer-specific absolute path.
+13.5 **Non-normative cross-reference:** Stable package-relative imports and independence from the current working directory or developer-specific absolute paths are defined solely in Delivery §§4.5.1–4.5.2 (MT5HF-DEL-008 and DEL-052). This reference creates no separate import/path-independence acceptance criterion.
 
 13.6 Installation, test, lint, type-check, and build commands MUST be documented and reproducible from a clean environment.
 
-13.7.1 License compatibility and obligations MUST be reviewed before adopting a dependency.
-13.7.2 Dependency maintenance health MUST be reviewed before adoption.
-13.7.3 Abandoned, unmaintained or high-risk dependencies MUST receive explicit approval before adoption.
+13.7.1 **Non-normative cross-reference:** License compatibility and obligations are part of the canonical dependency-change review in Delivery §1.7 (MT5HF-DEL-016). This reference creates no separate license-review acceptance criterion.
+13.7.2 **Non-normative cross-reference:** Dependency maintenance health is part of the canonical dependency-change review in Delivery §1.7 (MT5HF-DEL-016). This reference creates no separate maintenance-review acceptance criterion.
+13.7.3 **Non-normative cross-reference:** Explicit approval for abandoned, unmaintained or high-risk dependencies is defined solely in Delivery §1.10 (MT5HF-DEL-053). This reference creates no separate dependency-approval acceptance criterion.
 
 ## 14. Required automated quality toolchain
 
@@ -382,7 +382,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 15.7 Every pull request that changes Python code MUST pass build/package validation, as applicable.
 15.8 Every pull request that changes Python code MUST pass supported Python-version and OS matrix checks, as applicable.
 15.9 **Non-normative cross-reference:** The failed-mandatory-check merge/acceptance gate is defined solely in Governance §6.3.2 (MT5HF-GOV-121). This reference creates no separate failed-check acceptance criterion.
-15.10 Skips and exclusions MUST be visible, justified, scoped and reviewed.
+15.10 **Non-normative cross-reference:** The exact scope, justification, visibility and review record for permitted non-mandatory CI skips, allowed failures and path exclusions are defined solely in Delivery §3.2.1 (MT5HF-DEL-025). This reference creates no separate CI-skip acceptance criterion.
 15.11 Green CI is valid evidence only for the exact commit and configuration tested.
 
 ## 16. Code review standard
