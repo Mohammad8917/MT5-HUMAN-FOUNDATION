@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.32  
+**Version:** 1.3.33  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
 **Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records); §96 rechecks Matrix v1.3.250 and reconciles the active multi-standard Source-field candidate IDs against the existing audit sections; §97 registers the accepted Master/Architecture ownership-and-contract overlap as XDOM-029 in Matrix v1.3.251 (29 XDOM records); §98 registers the accepted Master/Quality typing-and-quality overlap as XDOM-030 in Matrix v1.3.253 (30 XDOM records). §99 records an independently reproduced current Source-field parser comparison (broad 299/339/21; first-mention-per-semicolon-segment 297/337/21); the historical 298/338 result is not adopted because its generating parser is unverified. Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight canonical Quality control ID links plus two supporting evidence/gate ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Section 100 extends Master §5.3 with explicit supporting links to QUAL-103 and QUAL-042 in proposed Master v1.3.47. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; §104 records the Delivery §1.7/DEL-016 compound-verification and specialist-overlap finding; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.47 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -3534,3 +3534,21 @@ No Matrix Source field, XDOM row, Master clause, requirement ID, owner, acceptan
 - XDOM-022 remains open for owner confirmation that one record satisfies both controls in the overlap scope, explicit handling of legacy-only exceptions, GOV-068 duplicate disposition, GOV-071 side-by-side acceptance/evidence comparison, GOV-111 conflict disposition, formal Governance acceptance and actual waiver/legacy-exception records.
 - GOV-006 and GOV-052 remain Not assessed. No actual waiver or legacy-exception record, approval artifact, expiry monitoring result or legacy-exception inventory was generated or verified.
 - No Matrix row, XDOM record, source clause, requirement ID, owner, acceptance criterion, verification method, enforcement class, status or waiver changed. No new XDOM ID is justified. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+
+## 142. Current Matrix Not-applicable row rationale and completeness audit (2026-12-25)
+
+**Exact review base:** main HEAD `1044de26aa85c8b51b6b05edc32d3e787f7cff0b`; Matrix v1.3.257 blob `6c928830d453e221d8b77d6aec65eccbb06081b2`.
+
+### A. Full 31-row Not-applicable review
+
+- The current Matrix has 730 unique requirement IDs, 699 `Not assessed` active rows and 31 `Not applicable` rows.
+- All 31 Not-applicable rows were individually checked for non-empty Source, Applicability/Scope, Accountable Owner, Acceptance Criterion, Verification Method, Evidence Reference, Last Verified and Next Review Trigger fields.
+- Result: all 31/31 have all eight fields populated; all 31/31 include an explicit superseded/duplicate/decomposed/not-applicable rationale in the criterion or evidence field; none uses an empty or “Not yet recorded/assessed/verified” placeholder for those required fields.
+- The recorded rationales identify historical duplicates, superseded controls, or grouped rows decomposed into named successor IDs. Their Next Review Triggers identify the relevant successor/source/policy change that would require reopening the historical row.
+
+### B. Disposition and limits
+
+- No missing Not-applicable rationale or required-field defect was found in this bounded 31-row review.
+- This closes the structural rationale/completeness check for the current Not-applicable rows only. It does not prove that every supersession mapping is semantically correct, that every successor is compliant, or that all active 699 requirements have adequate implementation evidence.
+- No Matrix row, status, requirement ID, owner, criterion, verification method, evidence field or waiver changed. No active requirement was marked Not applicable. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
