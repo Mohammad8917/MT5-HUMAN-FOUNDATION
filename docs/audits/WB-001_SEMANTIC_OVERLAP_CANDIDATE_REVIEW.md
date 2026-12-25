@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.72  
+**Version:** 1.2.73  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current documented review snapshot against Matrix v1.3.229, Governance v1.1.19, Testing v1.1.26, Delivery v1.0.30, Security v1.1.19, Performance v1.0.18, Reliability v1.0.14, Architecture v1.1.14 and Quality v1.0.26; proposed Master Policy v1.3.44 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot; §§64–72 record the eight Master source families and Delivery–Security; §§73–75 record Quality–Security, Delivery–Quality and Security–Testing; §76 records Architecture–Quality, Governance–Security and Performance–Reliability. The current Source-field screen identifies 278 active multi-standard rows, 300 pair incidences and 18 pair families; the 15 original families are classified in §§64–76, Delivery↔Governance in §79, and Architecture↔Governance plus Delivery↔Testing in §80. These 278 rows are discovery candidates, not 278 confirmed relationships. This lexical/source-pair review does not prove GOV-070 completeness, close GOV-111 conflict prevention, or replace responsibility/acceptance/evidence comparison. Implementation evidence and independent acceptance remain open.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -1853,3 +1853,20 @@ A normalized scan of all 699 active Matrix rows found **zero exact duplicate acc
 This is exact-text and family-level screening, not proof that no semantic duplicates or conflicting criteria exist.
 
 **Status:** XDOM-022 is a potential relationship with a proposed but unaccepted disposition. GOV-068, GOV-071 and GOV-111 remain `Not assessed`; no Matrix status or evidence reference was promoted. Matrix remains 730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, zero `Compliant` and zero `Waived`. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+## 84. Cross-domain acceptance-criterion similarity and conflict-triage scan (2026-12-25)
+
+**Exact review snapshot:** Main HEAD before this report update: `b407ea8e81cca1b38f4d933bfa3b6ad7439eb432`. Matrix v1.3.229 blob `21aa2d2c63873b27814c26f65b54fa111e530225`.
+
+**Method:** Normalized the acceptance-criterion text for all 699 active rows. The exact-string comparison found zero duplicate acceptance criteria. A pairwise token-similarity screen restricted to the 278 active Source-field candidate rows produced 52 pairs at Jaccard similarity ≥0.45. All 52 pairs were triaged by their actual acceptance-criterion dimensions.
+
+**Triage results:**
+
+- Coverage pairs distinguish executable-line from branch coverage and their corresponding fail-under thresholds (TEST-005/TEST-078, TEST-079/TEST-080, DEL-047/DEL-054).
+- Governance overlap pairs distinguish direct from transitive responsibility overlap (GOV-112/GOV-114), and alternate thresholds from conflicting interpretations (GOV-119/GOV-120).
+- Reliability and Testing pairs distinguish deadlock, lost-update, shutdown, ordering, timeout, cancellation, partial-completion and recovery behaviors.
+- Performance pairs distinguish source, symbol, timeframe, validity, freshness, delivery latency and ordering fields/behaviors.
+- Quality pairs distinguish parameter from return annotations, recursion from complexity, suppression scope from justification/review, and Mypy execution from Mypy configuration scope (DEL-045/QUAL-054).
+- The repeated wording reflects shared test methods or parallel atomic dimensions; no identical acceptance criterion or contradictory threshold was identified among the 52 screened pairs. The GOV-006/GOV-052 waiver/legacy-exception overlap remains the one identified scope overlap requiring an explicit disposition, recorded in §83.
+
+**Limits and decision:** This is a targeted similarity triage of candidate rows, not a proof that every possible semantic conflict has been found. Low lexical similarity can still conceal incompatible outcomes, and the screen does not replace a requirement-owner review of all 278 candidates. GOV-111 therefore remains `Not assessed`; no acceptance criterion was promoted or waived. GOV-068, GOV-071, GOV-021/GOV-112/GOV-114 and GOV-070 remain open. Matrix remains 730 unique rows, 699 active `Not assessed`, 31 `Not applicable`, zero `Compliant` and zero `Waived`. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
