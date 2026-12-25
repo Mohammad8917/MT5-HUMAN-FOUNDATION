@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.13  
+**Version:** 1.3.14  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
 **Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records); §96 rechecks Matrix v1.3.250 and reconciles the active multi-standard Source-field candidate IDs against the existing audit sections; §97 registers the accepted Master/Architecture ownership-and-contract overlap as XDOM-029 in Matrix v1.3.251 (29 XDOM records); §98 registers the accepted Master/Quality typing-and-quality overlap as XDOM-030 in Matrix v1.3.253 (30 XDOM records). §99 records an independently reproduced current Source-field parser comparison (broad 299/339/21; first-mention-per-semicolon-segment 297/337/21); the historical 298/338 result is not adopted because its generating parser is unverified. Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight canonical Quality control ID links plus two supporting evidence/gate ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Section 100 extends Master §5.3 with explicit supporting links to QUAL-103 and QUAL-042 in proposed Master v1.3.47. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; §104 records the Delivery §1.7/DEL-016 compound-verification and specialist-overlap finding; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.47 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -2994,3 +2994,40 @@ The Matrix's GOV-070 evidence remains partial and its status remains `Not assess
 4. Preserve XDOM-001–030 historical evidence snapshots; refresh or supplement provenance only after authorized review of the affected current source clauses. Do not rewrite historical snapshots as if they were current evidence.
 
 No new XDOM ID was allocated. No Matrix Source field, XDOM row, normative source, requirement ID, owner, acceptance criterion, enforcement class or compliance status changed. No implementation, build, test, CI workflow, branch-protection, runtime or terminal evidence was generated. GOV-070 and GOV-111 remain `Not assessed`; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+
+## 123. XDOM-030 current-source, candidate-boundary and provenance revalidation (2026-12-25)
+
+**Exact review base:** `main` HEAD `20d5dd4491981da0a6615453f4ce50dc8578fb4e`. Matrix v1.3.257 blob `6c928830d453e221d8b77d6aec65eccbb06081b2`; accepted Master v1.3.25 blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`; proposed Master v1.3.47 blob `7a21a02acbe64f877b3aa32b94e799d2e28f3e16`; prior proposed Master v1.3.46 blob `5a0ff028524b5ef05f712de2a6e9835590f7d46a`; Quality v1.0.26 blob `035d556357daa1f3550dfb2c3b1b320a91eaaeba`; Delivery v1.0.31 blob `cfe5138bd45d2112dd80b4b9e85e1e7ea4d5f70b`.
+
+### A. Reproduction of the current Master↔Quality candidate family
+
+A fresh filter of the 699 active Matrix rows, requiring both a clause-bearing Master reference and a clause-bearing Quality reference in the Source field, reproduces **53** candidates, consistent with Audit §98. This is a co-occurrence discovery set, not 53 direct Master↔Quality relationships.
+
+The 50-row classification in Audit §64 is historical (Matrix v1.3.197). The three additional current co-occurrence rows are:
+
+- `MT5HF-DEL-055`: Delivery §1.11.1 is canonical; Quality §1.3 is a non-normative tool-version cross-reference; Master §14.1 is supporting toolchain-version-pinning context. This is a tool-version inventory/traceability relationship, not a second typing or quality acceptance criterion.
+- `MT5HF-DEL-056`: Delivery §1.11.2 is canonical; Quality §1.3 is a non-normative tool-version cross-reference; Master §14.1 is supporting reviewed-tool-update context. This is a tool-upgrade review relationship, not a second typing or quality acceptance criterion.
+- `MT5HF-TEST-046`: Testing §3.1 is canonical; Master §11.1 is a non-normative cross-reference; Quality §7.9 is supporting production-requirement test traceability. This is a test-assertion/traceability relationship, not a second typing or quality acceptance criterion.
+
+These three rows explain why a current Source-field family count must not be interpreted as a direct semantic relationship count. They do not establish three missing XDOM records and are not added to XDOM-030's ten accepted-baseline typing/quality overlap groupings.
+
+### B. Current accepted/proposed clause boundary
+
+The accepted Master v1.3.25 clauses remain normative and authoritative. The current proposed Master v1.3.47 continues to convert the ten detailed overlap groupings recorded in Audit §98 into non-normative specialist cross-references/summaries while preserving separate Master obligations: §4.2.3 review-efficiency guidance (GOV-110), §5.4.1 narrowest-useful-type guidance (PY-035), §6.4.1 design heuristics (PY-041), and §12.1.1 useful-public-docstring obligation (QUAL-029). Quality retains detailed typing/suppression/type-guidance/complexity/docstring/prohibited-practice criteria; Delivery retains formatter and strict-Mypy CI execution ownership, including the separate XDOM-010 Mypy handoff.
+
+A line-level comparison of proposed Master v1.3.46 and v1.3.47 found only the version change and the §5.3 addition of direct immutable links to QUAL-103 (Quality §8.4) and QUAL-042 (Quality §7.10), explicitly labelled as supporting evidence/enforcement-gate controls. The eight pre-existing canonical-control links and the substantive clause text are unchanged. Audit §100 confirms that those two controls add no separate suppression acceptance criterion. This is a traceability/provenance improvement in the proposed document only; it does not amend accepted Master v1.3.25 or resolve XDOM-030.
+
+### C. XDOM-030 evidence/provenance gap
+
+The current XDOM-030 row correctly identifies the accepted Master/specialist overlap and the Delivery ownership split, but its stored evidence still cites proposed Master v1.3.46 blob `5a0ff028524b5ef05f712de2a6e9835590f7d46a`, Quality v1.0.26 and Delivery v1.0.31, plus a pre-registration Matrix v1.3.252 snapshot. The current proposed Master is v1.3.47; its only delta from v1.3.46 is the §5.3 supporting-link addition described above. The XDOM-030 Evidence field also points to Audit v1.2.88 §§64, 94 and 96–97, while the actual XDOM-030 registration and its ten-grouping disposition are documented in Audit §98. This is a bounded provenance/completeness concern: historical snapshots must remain intact, but the current Matrix evidence pointer does not directly identify the registration section and current proposed Master snapshot.
+
+The exact current Quality and Delivery blobs match the versions named in XDOM-030; no source-content drift was found for those two specialist documents in this review. No evidence was found that the proposed Master v1.3.47 change alters any XDOM-030 acceptance criterion, owner, scope or normative classification.
+
+### D. Disposition and no-change boundary
+
+XDOM-030 remains a valid record of the accepted-baseline normative/partial overlap, with proposed de-duplication still unaccepted. Its current-source semantic mapping remains materially consistent, but its Master provenance and registration-evidence pointer are stale/incomplete and require owner-authorized refresh. The three additional co-occurrence rows are supporting/non-normative context, not newly confirmed direct relationships.
+
+GOV-070 remains `Not assessed`: one family-level revalidation and three contextual candidate classifications do not complete clause-level disposition of all 299 Source candidates or the other 20 pair families. GOV-111 remains `Not assessed`: no global acceptance-criteria/threshold/failure-predicate/evidence comparison or independent owner review has been established. No new XDOM ID is justified by this bounded review.
+
+No Matrix row, XDOM record, source clause, requirement ID, owner, acceptance criterion, enforcement class, compliance status or waiver changed. No implementation, build, test, CI workflow, branch-protection, runtime or terminal evidence was generated. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
