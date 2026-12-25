@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.44  
+**Version:** 1.3.45  
 **Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.43 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -140,7 +140,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 5.2 **Non-normative cross-reference:** The canonical Mypy selection, strict configuration, maintained-source scope, Python target, import discovery, per-module exceptions and second-checker restriction are defined solely in Quality §§1.5 and 3.1–3.6 (MT5HF-QUAL-053–058, MT5HF-QUAL-126 and MT5HF-QUAL-131). CI execution against the complete maintained Python source inventory is defined solely in Delivery §3.1.3 (MT5HF-DEL-045). These references create no separate type-checker, configuration or CI-execution acceptance criterion.
 
-5.3 **Non-normative summary:** The canonical controls for bounded `Any`, complete public API annotations, suppression scope, justification, review, removal conditions and approved file-wide/project-wide ignores are defined in Quality §2.15 and §§3.8–3.15 (MT5HF-QUAL-007, QUAL-060–061, QUAL-120–123 and QUAL-133). This summary creates no separate acceptance criterion.
+5.3 **Non-normative summary:** The canonical controls for bounded `Any`, complete public API annotations, suppression scope, justification, review, removal conditions and approved file-wide/project-wide ignores are defined in Quality §2.15 and §§3.8–3.15 ([MT5HF-QUAL-133 (Quality §2.15)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/21ad5f8ab3c7ddaf2d243bbda69d86372f9cbb49/docs/standards/QUALITY_AND_TYPING.md#L45), [MT5HF-QUAL-060 (Quality §3.8)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/21ad5f8ab3c7ddaf2d243bbda69d86372f9cbb49/docs/standards/QUALITY_AND_TYPING.md#L62), [MT5HF-QUAL-061 (Quality §3.9)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/21ad5f8ab3c7ddaf2d243bbda69d86372f9cbb49/docs/standards/QUALITY_AND_TYPING.md#L63), [MT5HF-QUAL-007 (Quality §3.10)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/21ad5f8ab3c7ddaf2d243bbda69d86372f9cbb49/docs/standards/QUALITY_AND_TYPING.md#L65), [MT5HF-QUAL-120 (Quality §3.11)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/21ad5f8ab3c7ddaf2d243bbda69d86372f9cbb49/docs/standards/QUALITY_AND_TYPING.md#L66), [MT5HF-QUAL-121 (Quality §3.12)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/21ad5f8ab3c7ddaf2d243bbda69d86372f9cbb49/docs/standards/QUALITY_AND_TYPING.md#L67), [MT5HF-QUAL-122 (Quality §3.13)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/21ad5f8ab3c7ddaf2d243bbda69d86372f9cbb49/docs/standards/QUALITY_AND_TYPING.md#L68), [MT5HF-QUAL-123 (Quality §3.14)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/21ad5f8ab3c7ddaf2d243bbda69d86372f9cbb49/docs/standards/QUALITY_AND_TYPING.md#L69)). This summary creates no separate acceptance criterion.
 
 5.4.1 The project SHOULD use the narrowest useful type.
 5.4.2 **Non-normative cross-reference:** Specific guidance for dataclasses, `Protocol`, `TypedDict`, `Enum` and `Literal` is owned by Quality §§4.3–4.6 (MT5HF-QUAL-086–089). This reference creates no separate type-specific acceptance criterion.
