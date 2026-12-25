@@ -1,8 +1,8 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.37  
-**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.36 are prior proposed/pending review artifacts  
+**Version:** 1.3.38  
+**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.37 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
@@ -303,7 +303,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 11.8.5 **Non-normative cross-reference:** Coverage anti-gaming, including the prohibition on meaningless assertions, is defined solely in Testing §6.1.8 (MT5HF-TEST-035). This reference creates no separate anti-gaming criterion.
 11.8.6 **Non-normative cross-reference:** Coverage-exclusion enumeration, justification, review and anti-gaming controls are defined solely in Testing §§6.1.5 and 6.1.8 (MT5HF-TEST-032 and TEST-035). This reference creates no separate exclusion or anti-gaming criterion.
 
-11.9.1 **Non-normative cross-reference:** Test names MUST communicate the behavior and condition being verified under Testing §3.4 (MT5HF-TEST-049). This reference creates no separate test-naming criterion.
+11.9.1 **Non-normative cross-reference:** Test-name semantics and the required communication of behavior/condition are defined solely in Testing §3.4 (MT5HF-TEST-049). This reference creates no separate test-naming criterion.
 11.9.2 **Non-normative cross-reference:** Tests' use of implementation details, internal invariants and interaction assertions is governed solely by Testing §3.3 (MT5HF-TEST-048). This reference creates no separate implementation-detail test criterion.
 
 ## 12. Documentation and comments
