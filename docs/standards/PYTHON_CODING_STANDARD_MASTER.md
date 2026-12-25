@@ -1,8 +1,8 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.40  
-**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.39 are prior proposed/pending review artifacts  
+**Version:** 1.3.41  
+**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.40 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
@@ -258,10 +258,10 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 10.1 **Non-normative security cross-reference:** The requirement to treat files, configuration, IPC, plugin output, terminal data, user input and external responses as untrusted until validated is defined solely in Security §2.1 (MT5HF-SEC-037). This reference creates no separate trust-state acceptance criterion.
 
-10.2.1 Secrets MUST NOT be committed to source control.
-10.2.2 **Non-normative cross-reference:** Test material is included in the source-control secret prohibition in §10.2.1; this clause creates no separate secret-prohibition requirement.
-10.2.3 Secrets MUST NOT be written to logs.
-10.2.4 Secrets MUST NOT be placed in ordinary configuration files; approved secret-injection mechanisms MUST be used.
+10.2.1 **Non-normative security cross-reference:** The repository-history secret prohibition, including tracked source, configuration and test material, is defined solely in Security §3.2 (MT5HF-SEC-051). This reference creates no separate source-control secret acceptance criterion.
+10.2.2 **Non-normative security cross-reference:** Test material is included in the canonical repository secret prohibition in Security §3.2 (MT5HF-SEC-051); this reference creates no separate test-material secret acceptance criterion.
+10.2.3 **Non-normative security cross-reference:** Secret and sensitive account/user-data log redaction is defined solely in Security §3.4 (MT5HF-SEC-018). This reference creates no separate log-secret acceptance criterion.
+10.2.4 **Non-normative security cross-reference:** Ordinary-configuration secret prohibition and approved secret injection are defined solely in Security §§3.1.1–3.1.2 (MT5HF-SEC-071 and SEC-002). This reference creates no separate secret-storage or injection acceptance criterion.
 
 10.3 **Non-normative cross-reference:** Prohibited unsafe code and command execution, including the reviewed-exception process, are defined solely in Security §4.1 (MT5HF-SEC-003).
 
@@ -273,11 +273,11 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 10.6 **Non-normative cross-reference:** Canonical file-system path, permission, race, temporary-file, partial-write and atomic-replacement controls are defined solely in Security §§5.3–5.6 (MT5HF-SEC-025 through MT5HF-SEC-027).
 
-10.7 Logs MUST redact secrets and sensitive account or user data. Log access and retention MUST be appropriate to the sensitivity of the evidence.
+10.7 **Non-normative security cross-reference:** Log redaction, access control and sensitivity-based retention are defined solely in Security §§3.4, 3.14.1 and 3.15.1 (MT5HF-SEC-018, SEC-033 and SEC-068). This reference creates no separate log-protection acceptance criterion.
 
-10.8 Dependencies MUST be checked for known vulnerabilities and license compatibility. Security findings MUST be triaged, not silently ignored.
+10.8 **Non-normative security cross-reference:** Dependency vulnerability review, license compatibility and security-finding triage are defined solely in Security §§6.2, 6.3 and 6.8 (MT5HF-SEC-005, SEC-057 and SEC-012). This reference creates no separate dependency-security or finding-triage acceptance criterion.
 
-10.9 Security-sensitive operations MUST fail closed when authorization, identity, or validation cannot be established.
+10.9 **Non-normative security cross-reference:** Fail-closed behavior when authorization, identity, validation or required security context cannot be established is defined solely in Security §2.9 (MT5HF-SEC-016). This reference creates no separate fail-closed acceptance criterion.
 
 ## 11. Testing requirements
 
