@@ -1,11 +1,11 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.61  
+**Version:** 1.2.62  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current documented review snapshot against Matrix v1.3.215, Governance v1.1.19, Testing v1.1.26, Delivery v1.0.30, Security v1.1.19, Performance v1.0.18, Reliability v1.0.14, Architecture v1.1.14 and Quality v1.0.26; proposed Master Policy v1.3.44 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot; §§64–72 record the Master–Quality, Master–Governance, Master–Testing, Master–Delivery, Master–Security, Master–Performance, Master–Reliability, Master–Architecture, and Delivery–Security families; §73 records the current Quality–Security family. The current 276 multi-standard source rows are discovery candidates, not 276 confirmed relationships. Semantic disposition of the remaining source-pair families, complete relationship-inventory proof, implementation evidence and independent acceptance remain open.  
+**Status:** Current documented review snapshot against Matrix v1.3.216, Governance v1.1.19, Testing v1.1.26, Delivery v1.0.30, Security v1.1.19, Performance v1.0.18, Reliability v1.0.14, Architecture v1.1.14 and Quality v1.0.26; proposed Master Policy v1.3.44 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot; §§64–72 record the Master–Quality, Master–Governance, Master–Testing, Master–Delivery, Master–Security, Master–Performance, Master–Reliability, Master–Architecture, and Delivery–Security families; §73 records Quality–Security; §74 records Delivery–Quality. The current 276 multi-standard source rows are discovery candidates, not 276 confirmed relationships. Semantic disposition of the remaining source-pair families, complete relationship-inventory proof, implementation evidence and independent acceptance remain open.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Current Matrix reviewed:** v1.3.215; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
+**Current Matrix reviewed:** v1.3.216; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 730 unique rows; 699 active rows `Not assessed`; 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
@@ -1593,3 +1593,28 @@ Matrix source mappings were corrected for ARCH-021, ARCH-033, ARCH-045 and ARCH-
 - GOV-070 relationship-inventory completeness remains Not assessed; the existence of nine records does not establish that all applicable relationships have been found.
 
 **Remaining boundary:** No shell commands, SQL statements, subprocesses, database calls, security tests or runtime paths were executed by this document audit. No requirement was promoted to Compliant or Waived. Ten source-pair families have now been reviewed (eight Master families plus Delivery↔Security and Quality↔Security); five source-pair families remain. GOV-070, GOV-111, GOV-021/GOV-112/GOV-114, GOV-071, GOV-068 and full WB-001 exit evidence remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+## 74. Delivery–Quality source-pair review and Mypy configuration-to-CI handoff (2026-12-25)
+
+**Exact review snapshot:** Main HEAD before this report update: `041662716bc523d5994b1c7627d7a6ce675c1dba`. Matrix v1.3.216, blob `9c85599b31c1b1b49f4d3bb7da3c9b765383a34d`; Quality and Type Safety v1.0.26, blob `035d556357daa1f3550dfb2c3b1b320a91eaaeba`; Delivery v1.0.30, blob `0afd55e098bef7d2795c952a06b5506acad79466`.
+
+**Current integrity and source state:**
+
+- Matrix remains 730 unique IDs; 699 active `Not assessed`, 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional. All active evidence references remain `Not yet recorded`; all active Lead Owner fields remain `Not yet assessed`.
+- Current Source screen remains 276 active multi-standard rows and 292 pair incidences across 15 pairs. The Delivery↔Quality family has two rows: DEL-045 and QUAL-054.
+- Current lexical screen remains 388 candidate edges (387 within-standard; one cross-standard DEL-045/QUAL-054), 53 components, 204 IDs in components and zero exact acceptance-criterion duplicates. This relationship-register-only revision did not change acceptance criteria.
+- Current source inventory remains 758 modal-bearing numbered clauses, 86 multi-modal clause lines and zero additional unmodalized imperatives.
+
+**Clause-level classification:**
+
+- Quality §3.2/QUAL-054 owns the canonical Mypy configuration source scope, including application code, tests, scripts, tooling and maintained Python examples.
+- Delivery §3.1.3/DEL-045 owns the CI execution gate: for every maintained-Python change, CI must run the canonical strict Mypy check against the complete source scope defined by Quality §3.2.
+- Quality §3.7 explicitly cross-references Delivery §3.1.3 and states that it creates no separate CI-execution criterion. Delivery §3.1.3 reciprocally points to Quality §3.2. Matrix DEL-045 and QUAL-054 preserve the producer/consumer boundary: Quality owns configuration/scope; Delivery owns CI execution. This is a confirmed cross-domain dependency/handoff, not a duplicate requirement or ownership conflict.
+
+**Relationship-register expansion:**
+
+- Matrix v1.3.216 adds XDOM-010, linking Quality §3.2/§3.7/QUAL-054 to Delivery §3.1.3/DEL-045.
+- The relationship register now contains ten initial records (XDOM-001–XDOM-010). XDOM-010 does not create a new requirement ID, duplicate owner or second acceptance criterion.
+- GOV-070 completeness remains Not assessed; the ten records are a confirmed initial subset, not a complete relationship inventory.
+
+**Remaining boundary:** No Mypy command, CI job, type-check run, source scan or test was executed by this document audit. No requirement was promoted to Compliant or Waived. Eleven source-pair families have now been reviewed (eight Master families plus Delivery–Security, Quality–Security and Delivery–Quality); four source-pair families remain. GOV-070, GOV-111, GOV-021/GOV-112/GOV-114, GOV-071, GOV-068 and full WB-001 exit evidence remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
