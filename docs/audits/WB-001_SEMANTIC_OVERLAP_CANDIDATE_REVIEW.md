@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.78  
+**Version:** 1.2.79  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
 **Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link audit: Matrix v1.3.236 (blob `af3497a8ba8ab739ecaa372b7bd60d383cbf0e6d`), with 730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records and 298 active multi-standard Source-field rows / 338 pair incidences / 21 pair families. Section 87 classifies all 28 lexical candidates from the v1.3.231 screen; section 88 reconciles 152 explicit cross-standard requirement-ID reference occurrences and six missing Source mappings; section 89 audits non-normative summaries and adds canonical IDs/direct links to four summaries in Delivery and Testing. Master §5.3, Master §6.10 and the Architecture §3.2.10 navigation summary remain open for further disposition. Full implicit semantic completeness, owner decisions and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.44 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -2109,3 +2109,13 @@ The scan also encountered non-normative cross-references that are not labelled a
 ### D. Status and limits
 
 The four summary corrections are documentation traceability improvements only. No requirement ID, canonical source clause, scope, acceptance criterion, owner, Lead Owner, normative class, enforcement class, verification outcome, waiver or compliance status changed. GOV-116 and GOV-117 remain `Not assessed` because the full summary inventory is not closed; Master §5.3, Master §6.10 and Architecture §3.2.10 remain open. All 699 active Matrix rows remain `Not assessed`; 31 remain `Not applicable`; zero are `Compliant` and zero are `Waived`. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start. No implementation, build, test, CI workflow, branch-protection change, runtime integration or terminal evidence was generated.
+
+## 90. Master §5.3 canonical direct-link correction (2026-12-25)
+
+**Review base:** Main HEAD `21ad5f8ab3c7ddaf2d243bbda69d86372f9cbb49`; proposed Master Policy v1.3.44 blob `0cf734619e38958b441e242a9ef25598be81ecf8`; Quality Standard v1.0.26 blob `035d556357daa1f3550dfb2c3b1b320a91eaaeba`; Matrix v1.3.237 blob `66ff752700e34d2479ed05265a7e1d634b6a0615`. The review compared the exact Master §5.3 summary and its eight existing requirement IDs against their canonical Quality clauses and Matrix source mappings.
+
+**Correction:** Proposed Master Policy was updated to v1.3.45. The summary retains its existing scope and wording and now links each existing ID directly to its verified canonical Quality clause: MT5HF-QUAL-133 → Quality §2.15; MT5HF-QUAL-060 → §3.8; MT5HF-QUAL-061 → §3.9; MT5HF-QUAL-007 → §3.10; MT5HF-QUAL-120 → §3.11; MT5HF-QUAL-121 → §3.12; MT5HF-QUAL-122 → §3.13; and MT5HF-QUAL-123 → §3.14. All eight Markdown links target exact line anchors in the immutable source snapshot `21ad5f8ab3c7ddaf2d243bbda69d86372f9cbb49`. The Master file was fetched again after the write; version, exact §5.3 text and all eight links matched the intended content. Resulting Master blob: `e74d25280418268a16315efd791b734871c15ac1`; update commit: `f85703cdd11919a12f2cc4125b3d05b68c0c3c59`.
+
+**Limits:** This is a traceability-only correction to a proposed policy. No requirement ID, canonical clause, scope, acceptance criterion, owner, Lead Owner, normative class, enforcement class, verification outcome, waiver or compliance status changed. The accepted Master baseline remains v1.3.25; v1.3.45 remains pending repository-owner acceptance. Master §6.10 remains unresolved because its broad multi-domain scope has no verified complete ID/link set. Architecture §3.2.10 remains unresolved pending classification and exact target-clause determination. GOV-116 and GOV-117 remain `Not assessed`; their full summary inventory is not closed.
+
+All 699 active Matrix rows remain `Not assessed`; 31 remain `Not applicable`; zero are `Compliant` and zero are `Waived`. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start. No implementation, build, test, CI workflow, branch-protection change, runtime integration or terminal evidence was generated.
