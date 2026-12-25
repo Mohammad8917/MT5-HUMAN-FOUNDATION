@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.34  
+**Version:** 1.3.35  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
 **Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records); §96 rechecks Matrix v1.3.250 and reconciles the active multi-standard Source-field candidate IDs against the existing audit sections; §97 registers the accepted Master/Architecture ownership-and-contract overlap as XDOM-029 in Matrix v1.3.251 (29 XDOM records); §98 registers the accepted Master/Quality typing-and-quality overlap as XDOM-030 in Matrix v1.3.253 (30 XDOM records). §99 records an independently reproduced current Source-field parser comparison (broad 299/339/21; first-mention-per-semicolon-segment 297/337/21); the historical 298/338 result is not adopted because its generating parser is unverified. Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight canonical Quality control ID links plus two supporting evidence/gate ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Section 100 extends Master §5.3 with explicit supporting links to QUAL-103 and QUAL-042 in proposed Master v1.3.47. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; §104 records the Delivery §1.7/DEL-016 compound-verification and specialist-overlap finding; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.47 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -3577,3 +3577,14 @@ No Matrix Source field, XDOM row, Master clause, requirement ID, owner, acceptan
 - For each active requirement, the authorized owner must decide whether cross-domain coordination is genuinely required. If yes, assign exactly one Lead Owner; if no, record `Not applicable` with a rationale. Do not bulk-fill or infer a lead from the Source field, current accountable owner or XDOM relationship.
 - No Lead Owner was assigned or changed in this audit. No Matrix row, source, requirement ID, owner, acceptance criterion, enforcement class, status, XDOM record or waiver changed.
 - This is an open WB-001 governance/ownership debt. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+
+## 144. Accountable Requirement Owner prefix-to-domain consistency audit (2026-12-25)
+
+**Exact review base:** main HEAD `9013f5afc26a0b83a82708d5e8af5580fbb30999`; Matrix v1.3.257 blob `6c928830d453e221d8b77d6aec65eccbb06081b2`.
+
+- All 730 requirement rows were checked by requirement-ID domain prefix against the Accountable Requirement Owner field.
+- Result: 730/730 owner fields match their ID's domain mapping; zero prefix-to-domain mismatches and zero missing owner fields.
+- All rows consistently use Repository/Project Owner as the acting domain owner until delegation, with the correct domain-specific role label for ARCH, DEL, GOV, PERF, PY, QUAL, REL, SEC and TEST.
+- This verifies structural mapping consistency only. It does not establish named specialist delegation, independent review, or formal acceptance of Governance v1.1.19. The separate Lead Owner applicability/assignment gap remains: all 699 active rows are still `Not yet assessed` as recorded in §143.
+- No owner, Lead Owner, Matrix row, source, requirement ID, criterion, status, XDOM record or waiver changed. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
