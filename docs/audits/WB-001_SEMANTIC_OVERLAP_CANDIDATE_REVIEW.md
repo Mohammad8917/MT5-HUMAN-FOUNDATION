@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.74  
-**Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current documented review snapshot against Matrix v1.3.230, Governance v1.1.19, Testing v1.1.26, Delivery v1.0.30, Security v1.1.19, Performance v1.0.18, Reliability v1.0.14, Architecture v1.1.14 and Quality v1.0.26; proposed Master Policy v1.3.44 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot; §§64–72 record the eight Master source families and Delivery–Security; §§73–75 record Quality–Security, Delivery–Quality and Security–Testing; §76 records Architecture–Quality, Governance–Security and Performance–Reliability. The current Source-field screen identifies 278 active multi-standard rows, 300 pair incidences and 18 pair families; the 15 original families are classified in §§64–76, Delivery↔Governance in §79, and Architecture↔Governance plus Delivery↔Testing in §80. These 278 rows are discovery candidates, not 278 confirmed relationships. This lexical/source-pair review does not prove GOV-070 completeness, close GOV-111 conflict prevention, or replace responsibility/acceptance/evidence comparison. Implementation evidence and independent acceptance remain open.  
+**Version:** 1.2.75  
+**Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
+**Status:** Review snapshot: Matrix v1.3.231 (blob `96613ebede9a5875dda620bfa3fce5ce9b39f8f6`), Governance v1.1.19, Testing v1.1.26, Delivery v1.0.30, Security v1.1.19, Performance v1.0.18, Reliability v1.0.14, Architecture v1.1.14, Quality v1.0.26 and proposed Master Policy v1.3.44; accepted Master v1.3.25 remains authoritative. The 278 Source-field candidates, 300 pair incidences and 18 pair families remain discovery candidates, not 278 confirmed relationships. Section 86 adds an all-row cross-domain screen and records controlled source-mapping corrections carried by Matrix v1.3.232. The prior §81 conclusion that every requirement-level cross-standard reference was represented in Matrix Source fields is superseded; full clause-level reconciliation and implicit semantic completeness remain open. No implementation evidence or independent acceptance is claimed.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Current Matrix reviewed:** v1.3.230; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 730 unique rows; 699 active rows `Not assessed`; 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
@@ -1886,3 +1886,88 @@ The Matrix Evidence reference cells for seven open Governance controls now point
 - GOV-114 → §82: partial transitive-overlap control mapping; actual dependency-path evidence and same-change review absent.
 
 **No compliance status changed:** all seven controls remain `Not assessed`; verification remains `Not yet verified`; Lead Owner remains `Not yet assessed`. The report references are partial review artifacts, not implementation proof or owner acceptance. Of the 699 active rows, seven now have partial audit-artifact references and 692 still have `Not yet recorded` in the Evidence reference field. Matrix remains 730 unique rows, 699 active `Not assessed`, 31 `Not applicable`, zero `Compliant` and zero `Waived`. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+## 86. Independent all-row cross-domain screening and source-mapping reconciliation (2026-12-25)
+
+**Exact review snapshot:** Main HEAD before this audit update: `b1580b726c58f96caeca653842198c4d67356744`. Matrix v1.3.231 blob `96613ebede9a5875dda620bfa3fce5ce9b39f8f6`; prior report v1.2.74 blob `30e96524a245b8298310a58cbc4dc70f37824f74`. The source documents were re-read from that same `main` snapshot.
+
+### A. Full-row cross-domain lexical screen
+
+**Method:** The 699 active Matrix rows were compared pairwise across different canonical source standards. For each row, the screening text combined Applicability / scope, Acceptance criterion and Control / verification method; text was lowercased, backticks and punctuation were replaced with spaces, tokens of length two or fewer and the recorded stop-word set were excluded, and Jaccard similarity was calculated. This is a discovery heuristic only: it does not understand negation, normative force, numeric thresholds, source authority or the semantic distinction between a test obligation and the behavior being tested.
+
+**Results:**
+
+| Measure | Result |
+|---|---:|
+| Active rows screened | 699 |
+| Cross-canonical-standard row pairs compared | 215,544 |
+| Candidate pairs at Jaccard ≥ 0.28 | 39 |
+| Candidate pairs at Jaccard ≥ 0.45 | 5 |
+| Candidate pairs at Jaccard ≥ 0.60 | 0 |
+| Candidate pairs already showing a cross-standard reference in at least one of the two Source fields | 11 |
+| Candidate pairs without the other row's canonical standard in either Source field | 28 |
+
+Four of the five ≥0.45 pairs already have relationship coverage in the existing register: DEL-045 ↔ QUAL-054 (XDOM-010), DEL-047 ↔ TEST-079 and DEL-054 ↔ TEST-080 (XDOM-020), and DEL-029 ↔ SEC-067 (XDOM-007). The fifth, REL-029 ↔ TEST-055 (0.450), is not represented by a cross-standard Source link or a dedicated XDOM record in Matrix v1.3.231.
+
+The 28 no-Source-link candidates are retained below for manual clause-level disposition. They are not confirmed relationships and must not be added as accepted dependencies solely because of lexical similarity.
+
+| Similarity | Candidate pair | Initial review priority |
+|---:|---|---|
+| 0.450 | REL-029 ↔ TEST-055 | High — partial-completion behavior and its test obligation |
+| 0.444 | QUAL-066 ↔ SEC-038 | High — trust-boundary input validation |
+| 0.385 | PY-002 ↔ TEST-030 | High — supported-interpreter CI gate and per-interpreter coverage gate |
+| 0.385 | REL-034 ↔ TEST-054 | High — concurrency cancellation and cancellation tests |
+| 0.381 | REL-050 ↔ TEST-055 | High — partial-completion reconciliation and test evidence |
+| 0.375 | SEC-031 ↔ TEST-002 | Low/triage — security-test scope and test automation |
+| 0.368 | REL-001 ↔ TEST-057 | High — recovery-state requirements and recovery tests |
+| 0.357 | REL-036 ↔ TEST-053 | Triage — partial-failure concurrency versus timeout tests; semantic fit unproven |
+| 0.353 | QUAL-070 ↔ TEST-046 | High — requirement-to-test traceability and observable assertions |
+| 0.353 | REL-049 ↔ TEST-057 | High — recovery behavior and recovery tests |
+| 0.350 | TEST-019 ↔ TEST-088 | High — Master fixture recommendation and canonical fixture rule |
+| 0.333 | QUAL-053 ↔ TEST-002 | Low/triage — strict type-check configuration and test automation |
+| 0.324 | DEL-022 ↔ PY-004 | High — interpreter end-of-life policy and support-matrix maintenance; source mapping corrected below |
+| 0.320 | DEL-021 ↔ TEST-030 | High — support declaration evidence and per-interpreter coverage |
+| 0.316 | ARCH-087 ↔ TEST-002 | Low/triage — contract-test recommendation and test automation |
+| 0.316 | SEC-063 ↔ TEST-002 | Low/triage — dependency-security tests and test automation |
+| 0.308 | DEL-004 ↔ TEST-030 | High — supported CPython CI matrix and coverage execution on every supported version |
+| 0.308 | REL-026 ↔ TEST-011 | Triage — production resource lifecycle versus test cleanup; scope distinction required |
+| 0.308 | REL-035 ↔ TEST-054 | Triage — duplicate-work concurrency versus cancellation tests; semantic fit unproven |
+| 0.308 | REL-036 ↔ TEST-054 | Triage — partial-failure concurrency versus cancellation tests; semantic fit unproven |
+| 0.300 | ARCH-039 ↔ SEC-064 | High — boundary security/authorization contract and fail-closed security tests |
+| 0.286 | ARCH-036 ↔ PERF-046 | Low/triage — timeout/cancellation contract versus numeric overflow; likely lexical noise |
+| 0.286 | ARCH-086 ↔ TEST-002 | Low/triage — package-test recommendation and test automation |
+| 0.286 | PERF-041 ↔ SEC-060 | Low/triage — numerical rounding tests versus trust-boundary security tests; likely lexical noise |
+| 0.286 | REL-049 ↔ TEST-055 | Triage — recovery behavior versus partial-completion tests; scope distinction required |
+| 0.286 | REL-065 ↔ TEST-054 | Triage — shutdown concurrency versus cancellation tests; scope distinction required |
+| 0.286 | REL-066 ↔ TEST-054 | Triage — event ordering versus cancellation tests; scope distinction required |
+| 0.280 | GOV-036 ↔ GOV-051 | High — policy-history preservation and auditable policy history |
+
+### B. Explicit cross-standard Source-field omissions
+
+A targeted clause-to-row recheck found the following active requirement rows whose canonical source clauses explicitly reference another standard, but whose own Matrix Source fields did not record the referenced supporting clause. The corrections below are source-attribution only; they do not change the canonical source, acceptance criterion, owner, normative class, status or verification outcome.
+
+| Matrix row(s) | Explicit source-clause reference | Missing supporting mapping |
+|---|---|---|
+| DEL-022 | Delivery §2.5 | Master §3.3.1 and §§21.4.3–21.4.4 |
+| DEL-059 | Delivery §2.7.3 | Master §14 |
+| GOV-068 | Governance §9.2.2 | Master §§23.3.2.1–23.3.2.3 |
+| PY-002, DEL-047, DEL-054 | Master §2.1.3 | Testing §6.1.3 |
+| TEST-019 | Master §11.2.2 | Testing §3.5 |
+| TEST-083 | Master §11.4 | Testing §5.8.6.1 |
+| SEC-049 | Master §17.11 | Security §4.8 |
+| GOV-021 | Master §23.6 | Governance §9.4.1 |
+| GOV-001 | Master §24.5 | Governance §3.1 |
+| GOV-033 | Governance §1.6 | Master §§1.2.1–1.2.4 |
+| GOV-080 | Governance §1.7 | Master §1.2 |
+
+The scan also encountered references in non-normative summaries, superseded grouping rows or broader clauses whose target requirements were already mapped through their canonical source clauses. Those are not counted as active omissions above. This is a targeted verified set, not a claim that no further omissions exist.
+
+**Correction to §81:** The earlier conclusion that no requirement-level cross-standard clause reference was missing from Matrix Source fields is withdrawn. The earlier 172-reference count is not revalidated by this targeted pass and must not be used as proof of complete Source-field coverage. The complete reference inventory must be regenerated with exact clause/range expansion and reconciled against every affected Matrix row.
+
+### C. Controlled source-attribution correction
+
+Matrix v1.3.232 applies the supporting-source corrections in the table above. The existing GOV-070 Evidence reference now points to this report version and explicitly retains the partial-audit limitation. No new requirement ID, work item, waiver, compliance status or owner assignment was created. No implementation, build, test, workflow, branch-protection or runtime evidence was generated.
+
+The 28 no-Source-link pairs remain a manual semantic-review queue. In particular, the Reliability–Testing, Quality–Testing, Quality–Security, Architecture–Security and supported-CPython-matrix candidate families require clause-level classification before any new XDOM relationship is declared confirmed. The existing XDOM register remains an initial confirmed subset, not a completeness proof.
+
+**Status:** GOV-070, GOV-111, GOV-021/GOV-112/GOV-114, GOV-071 and GOV-068 remain `Not assessed`. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start. No requirement was promoted to `Compliant` or `Waived`.
