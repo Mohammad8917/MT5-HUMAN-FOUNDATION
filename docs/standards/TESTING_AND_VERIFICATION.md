@@ -1,8 +1,8 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.1.27  
-**Status:** Alignment review against proposed Master Policy v1.3.44 is pending; Master Policy v1.3.25 remains the last accepted baseline. This header update records the current review target only; it does not assert semantic alignment, owner acceptance or implementation compliance.  
+**Version:** 1.1.28  
+**Status:** Alignment review against proposed Master Policy v1.3.50 is pending; Master Policy v1.3.25 remains the last accepted baseline. This header update records the current review target only; it does not assert semantic alignment, owner acceptance or implementation compliance.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
@@ -43,7 +43,7 @@
 
 3.5 Fixtures MUST be explicit and understandable.
 
-3.6 Hidden global state in shared fixtures and test setup SHOULD be avoided unless a documented test-design reason justifies it; broad autouse-fixture guidance is governed by Master §11.2.2 (TEST-019).
+3.6 Shared mutable global state in fixtures and test setup SHOULD be avoided unless a documented test-design reason justifies it; broad global `autouse`-fixture guidance is governed by Master §11.2.2 (TEST-019).
 
 3.7 Tests MUST be automated.
 

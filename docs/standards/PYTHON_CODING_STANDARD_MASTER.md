@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.49  
+**Version:** 1.3.50  
 **Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.43 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -296,7 +296,7 @@ New abstractions, speculative frameworks and duplicate infrastructure remain gov
 11.1 **Non-normative cross-reference:** Test automation, repeatability, observable assertions and failure-on-violation behavior are defined solely in Testing §§3.1, 3.2, 3.7 and 3.8 (MT5HF-TEST-046, TEST-047, TEST-002 and TEST-075). This reference creates no separate test-automation or assertion acceptance criterion.
 
 11.2.1 Pytest SHOULD be used as the standard test runner for the maintained test suite.
-11.2.2 **Non-normative cross-reference:** Fixture explicitness and understandability are mandatory under Testing §3.5. Hidden fixture behavior and excessive global `autouse` fixtures SHOULD be avoided.
+11.2.2 **Non-normative cross-reference:** Fixture explicitness and understandability are mandatory under Testing §3.5. Implicit or opaque fixture behavior and broad global `autouse` fixtures SHOULD be avoided.
 
 11.3 **Non-normative cross-reference:** The canonical risk-based test-layer selection and layer-specific strategy are defined solely in Testing §2.1 (MT5HF-TEST-044). This reference creates no separate test-layer selection criterion.
 

@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.41  
+**Version:** 1.3.42  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
-**Status:** Current review snapshot: Matrix v1.3.259 (731 unique rows; 700 active `Not assessed`, 31 `Not applicable`); proposed Master Policy v1.3.49 and Delivery v1.0.33 are pending acceptance/alignment review. §§124–148 retain prior semantic and structural findings; §149 resolves canonical Security/Delivery ownership for dependency security and license assessments; §150 separates dependency review from integration-test acceptance and records the Security-to-Delivery evidence handoff. The accepted Master Policy v1.3.25 remains authoritative. No implementation compliance is inferred; WB-001 remains `IN_PROGRESS`.
+**Status:** Current review snapshot: Matrix v1.3.260 (731 unique rows; 700 active `Not assessed`, 31 `Not applicable`); proposed Master Policy v1.3.50, Testing v1.1.28 and Delivery v1.0.33 are pending acceptance/alignment review. §§124–148 retain prior semantic and structural findings; §149 resolves canonical Security/Delivery ownership for dependency security and license assessments; §150 separates dependency review from integration-test acceptance and records the Security-to-Delivery evidence handoff; §151 distinguishes fixture-opacity/autouse guidance from shared mutable-state control. The accepted Master Policy v1.3.25 remains authoritative. No implementation compliance is inferred; WB-001 remains `IN_PROGRESS`.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Historical initial Matrix review baseline:** v1.3.230; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 730 unique rows; 699 active rows `Not assessed`; 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
@@ -3752,3 +3752,35 @@ These four cases may still warrant clearer Source-field relationship wording if 
 - No actual dependency-change record, dependency audit, license review, vulnerability scan, security-finding triage, dependency integration test, runtime test, or CI run was executed or verified. Security assessment consumption is structurally defined but remains unproven in a real change record.
 - DEL-016, DEL-061, SEC-005, SEC-057, SEC-012 and DEL-018 remain Not assessed. The change is a proposed standards/traceability correction, not implementation compliance.
 - WB-001 remains `IN_PROGRESS`; other semantic/atomicity, ownership, accepted-baseline and evidence gaps remain open. WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+
+## 151. TEST-019 / TEST-050 semantic boundary and acceptance-evidence separation (2026-12-25)
+
+**Exact review base:** main HEAD `ccb45bd12543a6bd54bd2f5b128700179553f268`; Master v1.3.49 blob `19ee753d8422a8b455137c1b2c7c9a3d709d1de7`; Testing v1.1.27 blob `271259ceda85a81268bfb04006ac6c78f316fbf6`; Matrix v1.3.259 blob `d61662c4765dc39293c497a3ae7be76195400898`; Audit v1.3.41 blob `fb993cf23b8625036a97219f019705d115d6ca0f`; Backlog v1.3.253 blob `b470075a6c855e4ee12cc11518a39619822988b6`.
+
+### A. Reassessment
+
+**Proposed read-back blob identities:** Master v1.3.50 `af67a3b699d55f4609db2865e5373e803f87dcaf`; Testing v1.1.28 `7d31f51f0b276e96d87eead8f4aee97275ae384d`; Matrix v1.3.260 `be97bb3a354ba826a9ec4aaab1a362af2b198a39`.
+
+
+1. TEST-019 is canonical to Master §11.2.2 and recommends avoiding implicit/opaque fixture behavior and broad global `autouse` fixtures. Testing §3.5 remains the supporting mandatory requirement that fixtures be explicit and understandable.
+2. TEST-050 is canonical to Testing §3.6 and concerns shared mutable global state in fixtures and test setup, including state leakage across test cases. Its exception remains a documented test-design reason.
+3. The prior wording blurred two distinct failure predicates: a fixture can have implicit setup/side effects or overly broad automatic activation without sharing mutable global state; conversely, an explicit and understandable fixture can still expose shared mutable state across tests. The controls therefore have independently observable scopes and should remain separate recommendations.
+4. Both are within the Testing domain. No cross-domain XDOM record is justified. No merge, split, new requirement ID, owner reassignment, normative-force change or compliance-status change is warranted.
+
+### B. Applied wording boundary
+
+- Master §11.2.2 now says "Implicit or opaque fixture behavior and broad global `autouse` fixtures SHOULD be avoided." The separate mandatory fixture-explicitness rule remains owned by Testing §3.5.
+- Testing §3.6 now says "Shared mutable global state in fixtures and test setup SHOULD be avoided unless a documented test-design reason justifies it"; broad global `autouse`-fixture guidance remains delegated to TEST-019.
+- Matrix TEST-019 now has an acceptance criterion and evidence artifact focused on fixture opacity, implicit setup/side effects, fixture dependency/scope visibility and broad global `autouse` usage.
+- Matrix TEST-050 now has an acceptance criterion and evidence artifact focused on shared mutable state and cross-test state leakage, with a documented test-design justification where applicable.
+- Existing IDs, canonical sources, owners, Recommended classification, enforcement class, status and trigger are preserved. No new Matrix row or XDOM relationship is added.
+
+### C. Repository evidence and proof limits
+
+- The live `main` tree at the review base contains 16 entries: README plus documentation only. No maintained Python source, test directory, `pyproject.toml`, dependency lockfile, or `.github/workflows` path is present. The GitHub code-search requests returned no indexed code results; the tree inventory, not code search, is the primary absence evidence.
+- The latest documentation commit has no associated push workflow run and no commit status checks returned. This is consistent with the absence of a workflow path; it does not prove that no external CI system exists.
+- Consequently, the semantic distinction is definition-level only. No real fixture graph, autouse usage, shared-state leak, test execution or CI result could be inspected. TEST-019 and TEST-050 remain `Not assessed`; no implementation compliance is claimed.
+- Matrix row count remains 731 unique requirement IDs, with 700 active `Not assessed` and 31 `Not applicable`; 640 Mandatory, 88 Recommended and 3 Optional. Source modal-bearing clause counts do not change because no numbered normative clause or modal occurrence was added or removed.
+- WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`. This resolves only the semantic boundary candidate and does not close WB-001 or authorize the next work package.
+
