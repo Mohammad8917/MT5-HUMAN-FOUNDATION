@@ -1,8 +1,8 @@
 # Engineering Requirements Traceability Matrix
 
 **Document ID:** MT5HF-REG-001  
-**Version:** 1.3.249  
-**Status:** Alignment proposal against proposed Master Policy v1.3.45 (pending repository-owner acceptance); Architecture v1.1.15, Governance v1.1.19, Testing v1.1.27, Delivery v1.0.31, Security v1.1.19, Performance v1.0.18, Reliability v1.0.14 and Quality v1.0.26 are the current specialist sources; Master Policy v1.3.25 remains the last accepted baseline — implementation evidence not yet assessed  
+**Version:** 1.3.250  
+**Status:** Alignment proposal against proposed Master Policy v1.3.46 (pending repository-owner acceptance); Architecture v1.1.15, Governance v1.1.19, Testing v1.1.27, Delivery v1.0.31, Security v1.1.19, Performance v1.0.18, Reliability v1.0.14 and Quality v1.0.26 are the current specialist sources; Master Policy v1.3.25 remains the last accepted baseline — implementation evidence not yet assessed  
 **Authority:** Sole canonical register for requirement IDs, source mappings, applicability, accountable requirement owners, cross-domain Lead Owner assignments, normative classifications, enforcement classes, compliance statuses, verification controls and evidence references under Master Policy §§22–24 and Governance §§2–3, 9. Governance owns the process and approval decisions, not a parallel copy of these records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map.  
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
