@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.24  
+**Version:** 1.3.25  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
 **Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records); §96 rechecks Matrix v1.3.250 and reconciles the active multi-standard Source-field candidate IDs against the existing audit sections; §97 registers the accepted Master/Architecture ownership-and-contract overlap as XDOM-029 in Matrix v1.3.251 (29 XDOM records); §98 registers the accepted Master/Quality typing-and-quality overlap as XDOM-030 in Matrix v1.3.253 (30 XDOM records). §99 records an independently reproduced current Source-field parser comparison (broad 299/339/21; first-mention-per-semicolon-segment 297/337/21); the historical 298/338 result is not adopted because its generating parser is unverified. Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight canonical Quality control ID links plus two supporting evidence/gate ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Section 100 extends Master §5.3 with explicit supporting links to QUAL-103 and QUAL-042 in proposed Master v1.3.47. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; §104 records the Delivery §1.7/DEL-016 compound-verification and specialist-overlap finding; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.47 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -3301,3 +3301,34 @@ No Matrix row, XDOM record, source clause, requirement ID, owner, acceptance cri
 ### C. No-change boundary
 
 No XDOM dependency, stage status, exit criterion, owner, requirement ID, or Matrix row changed. No WB-002/WB-003 work was started. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+
+## 134. XDOM-014 / ARCH-007 accepted-Master authority correction and import-time overlap revalidation (2026-12-25)
+
+**Exact review base:** main HEAD `fb56acbdc0a5897e208e05d820721ce109e2ebb4`; Matrix v1.3.257 blob `6c928830d453e221d8b77d6aec65eccbb06081b2`; accepted Master v1.3.25 blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`; proposed Master v1.3.47 blob `7a21a02acbe64f877b3aa32b94e799d2e28f3e16`; Architecture v1.1.15 blob `1afa2e06d3e63e4971d97aef6b6edb882efadfec`; Quality v1.0.26 blob `035d556357daa1f3550dfb2c3b1b320a91eaaeba`.
+
+### A. Accepted versus proposed Master source classification
+
+- Accepted Master v1.3.25 §4.6 is normative: a module must not perform meaningful work merely because it is imported; runtime startup, I/O, terminal connections, thread creation and user interaction must occur through explicit entry points or lifecycle methods.
+- Accepted Master v1.3.25 §17.13 is also normative: hidden import-time side effects are prohibited.
+- Current Architecture v1.1.15 §6.5 / ARCH-007 is the specialist canonical control and expands the prohibited import-time work to network access, persistent-state mutation, background thread/task/process creation and other meaningful side effects. Quality §5.10 is an explicit non-normative cross-reference to Architecture §6.5.
+- Proposed Master v1.3.47 §§4.6 and 17.13 recast those two Master clauses as non-normative cross-references to Architecture §6.5 and explicitly disclaim independent acceptance criteria. Both proposed clauses are textually unchanged from proposed Master v1.3.44. The proposal remains unaccepted; accepted Master v1.3.25 remains authoritative.
+
+### B. Confirmed Matrix/XDOM authority-classification defect
+
+- Current Matrix ARCH-007 Source field labels Master §§4.6 and 17.13 as non-normative cross-references. Current XDOM-014 is titled “Explicit non-normative import-time-side-effect cross-reference” and its disposition says no duplicate owner or acceptance criterion was identified.
+- Those labels are true only for the unaccepted proposed Master v1.3.47 text. They are false for the accepted Master v1.3.25 baseline, where both clauses are normative. The current Matrix does not qualify the source labels by Master version or distinguish accepted from proposed text.
+- Therefore, the current ARCH-007 Source classification and XDOM-014 relationship disposition understate the accepted-baseline normative overlap. This is a confirmed authority-classification/semantic-overlap debt. The precise disposition—whether the accepted Master parent clauses remain independent repository-wide obligations, are treated as parent-level reinforcement of ARCH-007, or are changed only after formal Master acceptance—requires explicit owner decision. No exact duplicate acceptance criterion is declared without that decision.
+- XDOM-014's Evidence field cites Architecture v1.1.14, Quality v1.0.26 and Matrix v1.3.217, but does not cite either the accepted Master v1.3.25 blob or the proposed Master snapshot. It therefore does not evidence the accepted-versus-proposed authority distinction that determines the relationship classification.
+
+### C. Correction to the earlier audit disposition
+
+- Audit §76's statement that Master §§4.6 and 17.13 are non-normative cross-references is limited to the proposed Master snapshot reviewed there. It must not be read as a description of the accepted Master v1.3.25 baseline.
+- The prior conclusion that XDOM-014 is only an explicit non-normative cross-reference is withdrawn for the accepted baseline. XDOM-014 remains the correct relationship record; no new XDOM ID is justified. The Matrix Source field, XDOM title/disposition and Evidence pointer require owner-authorized reconciliation.
+- This correction does not itself authorize a Matrix edit, Master amendment, source-clause deletion, owner reassignment, requirement merge or compliance-status change.
+
+### D. Open proof obligations and no-change boundary
+
+- ARCH-007 remains Not assessed. XDOM-014 remains open for accepted-baseline overlap disposition, formal proposed-Master acceptance/rejection, source-version-qualified classification, evidence-provenance refresh and GOV-068/GOV-071/GOV-111 review.
+- No implementation/import-safety test, static import-side-effect scan or exact-commit architecture evidence was generated in this document review. No Matrix row, XDOM record, source clause, requirement ID, owner, acceptance criterion, enforcement class, compliance status or waiver changed.
+- GOV-070 and GOV-111 remain Not assessed; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
