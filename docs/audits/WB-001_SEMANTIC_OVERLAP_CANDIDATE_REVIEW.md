@@ -1,11 +1,11 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.50  
+**Version:** 1.2.51  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current documented review snapshot against Matrix v1.3.192, Governance v1.1.17 and Delivery v1.0.30; proposed Master Policy v1.3.31 remains pending acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen and its dispositions; §60 records a prior lexical screen of 695 active rows and is not a current screen for the 698 active rows in Matrix v1.3.192. §62 records the current CI policy/technical ownership resolution. No current lexical graph recomputation is claimed. Full semantic-overlap review, implementation evidence and independent acceptance remain open.  
+**Status:** Current documented review snapshot against Matrix v1.3.195, Governance v1.1.17 and Delivery v1.0.30; proposed Master Policy v1.3.31 remains pending acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen. §62 records CI policy/technical ownership resolution; §63 records a fresh lexical recomputation for all 698 active rows, a source-field relationship-candidate screen, and the initial five-record cross-domain relationship register. The 270 multi-standard source rows are discovery candidates, not 270 confirmed relationships. Full clause-level semantic disposition, complete relationship-inventory proof, implementation evidence and independent acceptance remain open.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Current Matrix reviewed:** v1.3.192; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.17 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
+**Current Matrix reviewed:** v1.3.195; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.17 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 729 unique rows; 698 active rows `Not assessed`; 31 `Not applicable`; 639 Mandatory, 87 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
@@ -1039,4 +1039,68 @@ Current Matrix v1.3.188 remains at 726 unique rows, 695 active `Not assessed`, 3
 
 **Verification and limitations:** GitHub read-back matched the exact complete contents of all four changed files. No branch protection, ruleset, required-check setting, workflow, CI run, negative enforcement test, source code, runtime behavior, PR or branch was changed or tested. No current repository enforcement state is asserted by this amendment. The earlier §43 API-access limitation remains tied to its historical snapshot and was not refreshed here. No compliance or independent acceptance is established. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
 
-**Register synchronization boundary:** Execution Backlog v1.3.153 was not changed under this four-document authorization. Its header still points to Report v1.2.45 and Matrix v1.3.188 and retains the earlier source-inventory counts. That operational pointer/header is now stale and requires a separate, narrowly scoped synchronization; this report does not silently amend the Backlog.
+**Register synchronization boundary (historical at the time of this section):** Execution Backlog v1.3.153 had not been changed under the four-document authorization for this section. A subsequent owner-authorized Backlog-only synchronization produced v1.3.154, whose current header points to Report v1.2.50 and Matrix v1.3.192. The current review and Matrix changes recorded in §63 require another narrow Backlog synchronization; the Backlog is not silently amended by this report.
+
+## 63. Current 698-row lexical recomputation, cross-standard source-candidate screen and relationship-register correction (2026-12-25)
+
+**Exact review snapshot:** Main HEAD before this report update: `6c1e822585cddca1850772bcd249b90898d185e3`. Matrix v1.3.195, blob `1d9ec3f4cc8929dab81d38908769063158431533`; Governance v1.1.17, blob `ed0327f2a5daf5c91acabf8ffa36816101c3f757`; accepted Master Policy v1.3.25, blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`; proposed Master Policy v1.3.31, blob `539a009577e0b0b686b56c77bbe9f34f86a5e5ca`; Delivery v1.0.30, blob `0afd55e098bef7d2795c952a06b5506acad79466`; Execution Backlog v1.3.154, blob `ae10cbb41f9c90f9544328b35a646ff09d3b0b75`. The accepted Master baseline remains v1.3.25; proposed v1.3.31 has not been accepted.
+
+**Current lexical recomputation (all 698 active Matrix rows):**
+
+- Input: all 698 rows with status `Not assessed` in Matrix v1.3.195; 729 total unique requirement IDs, 31 `Not applicable`.
+- Reproduction method: lowercase `Applicability / scope + Acceptance criterion`; remove backtick-delimited spans and punctuation; tokenize; discard tokens of length two or fewer; compare every unordered pair using Jaccard similarity over token sets. Flag a pair when combined scope-plus-criterion Jaccard is at least 0.45 OR criterion-only Jaccard is at least 0.55. Exact criterion duplicates are checked separately after case/whitespace normalization.
+- Result: 389 candidate edges (388 within-standard and one cross-standard); 54 connected components containing candidate edges; 206 unique active requirement IDs in those components; zero exact acceptance-criterion duplicates.
+- The only cross-standard lexical edge remains `MT5HF-DEL-045 / MT5HF-QUAL-054`. Its recorded boundary is Delivery's strict Mypy CI execution versus Quality's Mypy configuration and maintained-Python source scope. The lexical edge is not proof of duplicate responsibility or a conflicting acceptance criterion.
+- This is a lexical screen only. It does not prove semantic distinctness, canonical-source accuracy, full requirement atomicity, unique ownership, implementation compliance or independent acceptance.
+
+**Cross-standard Source-field candidate screen (all 698 active rows):**
+
+The reproducible counting rule extracts the distinct named normative standards referenced in each active row's Source cell. A row is a multi-standard source candidate when at least two distinct standards occur. For each such row, each unordered pair of distinct standards is counted once; repeated clauses from the same standard in one row do not create extra pair incidences.
+
+- 270 active rows contain references to more than one of the nine normative standards.
+- Those rows produce 284 distinct-standard pair incidences across 15 standard pairs.
+- Pair incidences by standard pair:
+
+| Standard pair | Active-row incidences |
+|---|---:|
+| Architecture ↔ Master | 27 |
+| Architecture ↔ Quality | 1 |
+| Delivery ↔ Master | 30 |
+| Delivery ↔ Quality | 1 |
+| Delivery ↔ Security | 3 |
+| Governance ↔ Master | 50 |
+| Governance ↔ Security | 1 |
+| Master ↔ Performance | 20 |
+| Master ↔ Quality | 47 |
+| Master ↔ Reliability | 26 |
+| Master ↔ Security | 25 |
+| Master ↔ Testing | 45 |
+| Performance ↔ Reliability | 1 |
+| Quality ↔ Security | 4 |
+| Security ↔ Testing | 3 |
+| **Total** | **284** |
+
+- Source-annotation marker counts across the 270 candidate rows are overlapping, not mutually exclusive: 102 rows contain an explicit `(canonical)` marker; 192 contain a `supporting` marker; 101 contain a `non-normative` marker; 25 contain none of those three explicit markers. For rows without an explicit canonical marker, Matrix §1's first-source rule selects the first semicolon-delimited source as canonical and treats subsequent sources as supporting context.
+- **Correction to the earlier 304 figure:** the earlier pair-incidence total is not reproduced under the explicit distinct-standard-per-row counting rule above. The reproducible total is 284. It supersedes the earlier 304 figure and earlier pair counts. This correction does not change the 270 candidate-row count.
+- A multi-standard Source cell is not, by itself, proof of an applicable cross-domain relationship. Supporting context and non-normative navigation references must not be promoted into independent requirements or owners. The 270 candidates have been screened syntactically; complete clause-by-clause semantic disposition across all 15 pair families remains open. No blanket conversion of these 270 rows into relationship records is justified.
+
+**Relationship register and source corrections:**
+
+- Matrix v1.3.193 introduced the first in-Matrix relationship register and five initial records; v1.3.194 made the control-specific review state and exact evidence snapshot explicit; v1.3.195 corrected the readiness mapping described below.
+- `XDOM-001` records the confirmed accepted-Master §23.6 ↔ Governance §§9.6.1–9.6.3 relationship (GOV-023, GOV-112, GOV-114). The relationship is confirmed; source-to-criterion allocation and responsibility-overlap, acceptance/evidence and conflict review are still Not assessed.
+- `XDOM-002` records the confirmed accepted-Master §23.7 ↔ Governance §§9.5.1–9.5.4 relationship (GOV-022, GOV-072, GOV-113, GOV-073, GOV-074). Parent-policy planning and specialist process execution are related but not interchangeable. Duplicate disposition, migration/deprecation evidence and overlap/conflict review remain Not assessed.
+- `XDOM-003`–`XDOM-005` record the three explicit stage dependencies: WB-002 depends on WB-001; WB-003 depends on WB-001 and WB-002. These dependencies remain blocking; WB-001 is IN_PROGRESS and WB-002/WB-003 are QUEUED.
+- Matrix v1.3.195 corrected the stale active-evidence count from 695 to 698 and corrected eight proposed-Master source-version annotations from v1.3.29 to v1.3.31: GOV-022, GOV-023, GOV-112, GOV-114, GOV-072, GOV-113, GOV-073 and GOV-074. The accepted source remains Master v1.3.25; this version-reference correction does not accept proposed v1.3.31 or close the accepted-baseline overlap.
+- Matrix v1.3.195 added ARCH-050 to the evidence mapping for Architecture readiness criterion 5, with an explicit note that resource acquisition/use/release/cleanup ownership is distinct from component lifecycle ownership. This corrects the missing resource-ownership mapping without merging ARCH-050 into ARCH-012.
+- ARCH-050, REL-002, REL-026 and REL-045 still have no recorded evidence reference. The current 13-file repository tree contains no source modules or resource inventory artifact. This is an architecture/evidence readiness gap; it is not evidence of an actual runtime resource leak. The resource inventory must be produced when maintained modules/resources exist and must identify each resource, acquiring component, accountable resource owner, lifecycle-owner reference, shutdown/cleanup path and exact verification evidence.
+
+**Fresh GitHub governance and implementation boundary:**
+
+- Exact current `main` HEAD at review time: `6c1e822585cddca1850772bcd249b90898d185e3`.
+- GitHub branch API: `protected=false`, `protection.enabled=false`, required-status-check `enforcement_level=off`, and no required contexts/checks.
+- Repository rulesets API: empty list (`[]`).
+- Actions workflow-runs API: `total_count=0`.
+- Recursive repository tree: 13 tracked files, not truncated; all are README/Markdown governance, standards, matrix, backlog or audit documents. No source-code, test or GitHub Actions workflow file is present in the current tree.
+- These facts confirm that repository enforcement and implementation/CI evidence are not currently available. They do not prove a specific runtime defect. WB-002 remains QUEUED and is the governed stage for effective GitHub protection; WB-003 remains QUEUED and is the governed stage for reproducible implementation/CI baseline.
+
+**Status and non-change boundary:** All 698 active Matrix requirements remain `Not assessed`; all 698 active evidence references remain `Not yet recorded`; all 698 Lead Owner applicability/assignment fields remain `Not yet assessed`. No row is `Compliant` or `Waived`. GOV-070 relationship-inventory completeness, GOV-111 acceptance-conflict prevention, GOV-021/GOV-112/GOV-114 responsibility-overlap review, GOV-071 acceptance/evidence comparison, GOV-068 duplicate disposition and independent acceptance remain open. No implementation, tests, CI workflow, runtime behavior, branch-protection setting or ruleset was changed or tested by this review. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
