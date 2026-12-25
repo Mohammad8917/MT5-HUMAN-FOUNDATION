@@ -2169,3 +2169,46 @@ The mappings were checked against the exact canonical source clauses and Matrix 
 This closes the identified classification/ID/direct-link defect for the Architecture §3.2.10 navigation sentence only. It does not close the full non-normative-summary inventory. Master §6.10 remains unresolved because its broad engineering-foundation summary spans multiple specialist domains and its complete canonical ID/link set has not yet been proven. GOV-067, GOV-116 and GOV-117 therefore remain `Not assessed`; no global summary-completeness claim is made.
 
 No requirement ID, canonical source clause, scope, acceptance criterion, owner, normative class, enforcement class, status or implementation evidence changed. All 699 active Matrix rows remain `Not assessed`; 31 remain `Not applicable`; zero are `Compliant` and zero are `Waived`. No implementation, build, test, CI workflow, branch-protection, runtime integration or terminal evidence was generated. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+
+## 93. Master §6.10 cross-domain canonical-ID scope review (2026-12-25)
+
+**Review base:** Main HEAD `e3a08e5c46e3e4b971a3d82cc7c7ca1e640ffb14`; proposed Master Policy v1.3.45 blob `e74d25280418268a16315efd791b734871c15ac1`; Matrix v1.3.243 blob `a8bac660f949b72b543ca57ac6f979d882e832cc`; Architecture v1.1.15 blob `1afa2e06d3e63e4971d97aef6b6edb882efadfec`; Quality v1.0.26 blob `035d556357daa1f3550dfb2c3b1b320a91eaaeba`; Reliability v1.0.14 blob `05828f1f0a30c2db7c7edb75bae8df618d29549a`; Security v1.1.19 blob `53c3a9e557f1a30e123cfd03fb2f8c3a892ed2ab`; Delivery v1.0.31 blob `cfe5138bd45d2112dd80b4b9e85e1e7ea4d5f70b`; Testing v1.1.27 blob `271259ceda85a81268bfb04006ac6c78f316fbf6`. The accepted Master baseline remains v1.3.25. This review is a proposed-policy traceability analysis only.
+
+### A. Canonical rule and existing decomposition
+
+Master §6.10 expressly labels itself a **Non-normative engineering-foundation summary** and states that it creates no additional requirement or acceptance criterion. Its nine themes are module boundaries and ownership, dependency inversion, strict typing, deterministic behavior, validated inputs, explicit errors and side effects, secure resource lifecycle, reproducible tooling, and tests tied to observable requirements. It names six specialist standards plus the Requirements Traceability Matrix as the detailed-control sources.
+
+The Matrix contains one historical grouping row directly sourced to Master §6.10: MT5HF-QUAL-005. That row is already `Not applicable` and explicitly superseded/decomposed into MT5HF-QUAL-062 through MT5HF-QUAL-071, which map Quality §7.1–§7.9 and §7.11. The ten successor rows cover the Quality-owned foundation controls: explicit contracts, dependencies and side effects; determinism; boundary input validation; explicit errors; secure/deterministic resource lifecycle; reproducible tooling; tests tied to observable requirements; and the quality gate for single-responsibility architecture. QUAL-005 is not an active requirement and must not be reactivated or assessed separately.
+
+### B. Cross-standard scope confirmed
+
+The summary is not exhausted by QUAL-062–QUAL-071. Direct canonical examples in the named specialist standards include:
+
+- Module boundaries/ownership: ARCH-002, ARCH-008, ARCH-012, ARCH-021, ARCH-027, ARCH-050, ARCH-055 and ARCH-078.
+- Dependency inversion/direction: ARCH-003, ARCH-030, ARCH-031, ARCH-032, ARCH-053, ARCH-065, ARCH-067 and ARCH-068.
+- Strict typing: QUAL-053–QUAL-058, with related API annotation and suppression controls in QUAL-007, QUAL-060–QUAL-061 and QUAL-120–QUAL-123; CI execution is separately represented by DEL-045.
+- Deterministic behavior: QUAL-065; runtime time/deadline correctness and test determinism are separately controlled by REL-020 and TEST-003/TEST-065–TEST-070.
+- Validated inputs: ARCH-004, QUAL-066 and SEC-006, with negative/boundary verification in TEST-008 and TEST-051.
+- Explicit errors/side effects: ARCH-027 and boundary error-contract control ARCH-034, together with QUAL-064/QUAL-067 and applicable Reliability controls.
+- Secure resource lifecycle: ARCH-012/ARCH-050, QUAL-068/QUAL-090, REL-002/REL-026 and applicable Security controls.
+- Reproducible tooling: QUAL-069 and Delivery controls including DEL-001/DEL-002/DEL-003/DEL-009/DEL-045.
+- Tests tied to observable requirements: QUAL-070 and Testing controls including TEST-001/TEST-044/TEST-046/TEST-047/TEST-075.
+
+These are **verified examples and category anchors, not a closed or exhaustive ID set**. Some listed controls are supporting, implementation, CI, or verification controls rather than the primary normative control for the theme. The Matrix's Source field and canonical clause remain authoritative; a thematic association does not create a new source relationship or direct pairwise cross-domain dependency.
+
+### C. Why a complete ID/link set is not yet proven
+
+The nine phrases are broad engineering concepts, not atomic requirements with a defined boundary. For example, “strict typing” could mean only the strict-mode/source-scope controls or also public API annotations, suppression governance, type-check CI, and typed boundary contracts. “Deterministic behavior” could mean production-code behavior alone or additionally clock/randomness/environment/external-response/concurrency controls for tests. “Secure resource lifecycle” spans architectural ownership, operational cleanup, filesystem permissions, authorization, bounded resource use and security evidence. The six named specialist standards contain detailed clauses across those distinctions.
+
+A broad lexical search cannot settle inclusion: it returns many semantically adjacent rows and false positives, and it cannot distinguish primary canonical controls from supporting/verification controls. Conversely, limiting the map to QUAL-062–QUAL-071 would omit direct Architecture, Reliability, Security, Delivery and Testing controls expressly named by §6.10. The Matrix contains 730 unique rows (699 active `Not assessed`, 31 `Not applicable`); the row inventory alone does not define the intended summary boundary.
+
+The applicable proposed Master rules are §§23.3.3–23.3.3.2 and Matrix controls GOV-067/GOV-116/GOV-117. They require explicit non-normative classification and, where a text is a summary of canonical requirements, stable IDs and direct canonical-clause links. The unresolved interpretive question is whether §6.10 is intended as (1) a concise thematic overview with a bounded set of primary canonical entry-point IDs, or (2) an exhaustive index of every canonical, supporting and verification control contributing to each theme. The current text does not define that boundary, and the standards do not declare a unique one-to-one mapping for the nine phrases.
+
+### D. Disposition and required owner decision
+
+No ID list or links were inserted into Master §6.10 in this pass. Choosing a partial list and presenting it as complete would create false traceability; enumerating every semantically adjacent control would overstate the summary and could imply relationships not established by canonical Source fields. The proposed Master remains v1.3.45 and unaccepted; no change to the accepted Master baseline is made.
+
+To close the finding, the Repository/Project Owner must define whether §6.10 is a bounded thematic navigation index or an exhaustive multi-domain requirement index. If bounded, the owner must approve the rule for selecting primary IDs and separately labelling supporting/verification links. If exhaustive, the owner must approve the inclusion boundary for all six standards and the Matrix. After that decision, the map can be validated clause-by-clause, linked to immutable canonical clauses, independently reviewed, and reflected in the Matrix evidence. Until then, GOV-116 and GOV-117 remain `Not assessed`; GOV-067's global summary classification inventory remains open. This section records the blocker and partial analysis only; it does not claim summary completeness or compliance.
+
+No requirement ID, canonical source clause, scope, acceptance criterion, owner, Lead Owner, normative class, enforcement class, status, waiver or implementation evidence changed. All 699 active Matrix rows remain `Not assessed`; 31 remain `Not applicable`; zero are `Compliant` and zero are `Waived`. No implementation, build, test, CI workflow, branch-protection change, runtime integration or terminal evidence was generated. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
