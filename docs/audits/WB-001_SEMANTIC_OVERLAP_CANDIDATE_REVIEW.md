@@ -1,11 +1,11 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.56  
+**Version:** 1.2.57  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current documented review snapshot against Matrix v1.3.210, Governance v1.1.19, Testing v1.1.26, Delivery v1.0.30 and Security v1.1.19; proposed Master Policy v1.3.41 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot; §§64–67 record the Master–Quality, Master–Governance, Master–Testing and Master–Delivery families; §68 records the current Master–Security family. The current 276 multi-standard source rows are discovery candidates, not 276 confirmed relationships. Semantic disposition of the remaining source-pair families, complete relationship-inventory proof, implementation evidence and independent acceptance remain open.  
+**Status:** Current documented review snapshot against Matrix v1.3.211, Governance v1.1.19, Testing v1.1.26, Delivery v1.0.30, Security v1.1.19 and Performance v1.0.18; proposed Master Policy v1.3.42 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot; §§64–68 record the Master–Quality, Master–Governance, Master–Testing, Master–Delivery and Master–Security families; §69 records the current Master–Performance family. The current 276 multi-standard source rows are discovery candidates, not 276 confirmed relationships. Semantic disposition of the remaining source-pair families, complete relationship-inventory proof, implementation evidence and independent acceptance remain open.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Current Matrix reviewed:** v1.3.210; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
+**Current Matrix reviewed:** v1.3.211; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 730 unique rows; 699 active rows `Not assessed`; 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
@@ -1410,3 +1410,47 @@ Master §10.1 was already a non-normative cross-reference to Security §2.1/SEC-
 - GOV-063 remains Governance-primary for classifying governance logs/evidence artifacts and linking to applicable canonical Security controls; it does not create a second Security redaction or retention policy.
 
 **Accepted-baseline boundary:** These are proposed Master corrections. Accepted Master v1.3.25 remains authoritative until the Repository/Project Owner accepts proposed v1.3.41. Security v1.1.19 is the current specialist source for the revised log-redaction rule. No secrets, production credentials or logs were handled; no runtime security tests, scans or CI checks were executed by this document audit. All affected requirements remain `Not assessed`; the other ten Source-pair families still require clause-level classification. GOV-070, GOV-111, GOV-021/GOV-112/GOV-114, GOV-071, GOV-068 and full WB-001 exit evidence remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+## 69. Master–Performance source-pair clause review and market-data canonicalization (2026-12-25)
+
+**Exact review snapshot:** Main HEAD before this report update: `13fc00953eab7da48538c6b010a0722d5f3a7497`. Matrix v1.3.211, blob `38f4d4c0bccdd307dff67bc330f6a0144f3d28a1`; proposed Master Policy v1.3.42, blob `a324407857e5d0babc59a46b113aadf5ed8721a3`; Performance and Numerical Correctness v1.0.18, blob `7c54149c82c36c5abf6de4580211f1d716585f39`; accepted Master baseline v1.3.25, blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`.
+
+**Current integrity, lexical, source and modal-inventory state:**
+
+- Matrix: 730 unique requirement IDs; 699 active `Not assessed`, 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional. All 699 active evidence references remain `Not yet recorded`; all 699 active Lead Owner fields remain `Not yet assessed`.
+- Lexical recomputation over all 699 active rows: 388 candidate edges (387 within-standard; one cross-standard DEL-045/QUAL-054), 53 components, 204 IDs in components and zero exact acceptance-criterion duplicates.
+- Current Source-field screen: 276 active multi-standard rows, 292 pair incidences across 15 pairs. The Master↔Performance family has 20 rows; all 20 are Performance-primary under the Matrix first-source rule.
+- Current source inventory: 774 numbered clause lines containing at least one normative modal token, 87 multi-modal clause lines and zero additional unmodalized imperatives. Per-document modal-bearing counts: Master 192; Architecture 87; Delivery 57; Governance 77; Performance 59; Quality 88; Reliability 61; Security 68; Testing 85. This is syntactic inventory only.
+
+**Master↔Performance family: 20 active source-pair rows**
+
+The exact IDs are `PERF-002`, `PERF-005`, `PERF-006`, `PERF-012`, `PERF-020`, `PERF-025`–`PERF-028`, `PERF-030`, `PERF-035`, `PERF-038`, `PERF-040`, `PERF-047`, `PERF-050`, `PERF-052`, `PERF-053`, `PERF-058`, `PERF-062` and `PERF-066`.
+
+**Direct duplicate controls normalized in proposed Master v1.3.42:**
+
+| Proposed Master clause | Canonical Performance clause | Matrix requirement(s) | Disposition |
+|---|---|---|---|
+| §9.6.1 | §6.5.1 | PERF-027 | Market-data source provenance is owned by Performance. |
+| §9.6.2 | §6.5.2 | PERF-047 | Market-data symbol identity is owned by Performance. |
+| §9.6.3 | §6.5.3 | PERF-062 | Market-data timeframe identity is owned by Performance. |
+| §9.6.4 | §6.4 | PERF-050 | Event-time and receive-time separation is owned by Performance. |
+| §9.6.5 | §6.5.9 | PERF-066 | Market-data validity metadata is owned by Performance. |
+| §9.6.6 | §5.9.1 | PERF-005 | Missing/unavailable market-data handling is owned by Performance. |
+| §9.6.7 | §6.6.1 | PERF-028 | Stale-event detection or explicit contractual tolerance is owned by Performance. |
+| §9.6.8 | §6.6.3 | PERF-052 | Delayed-event detection or explicit contractual tolerance is owned by Performance. |
+| §9.6.9 | §6.6.4 | PERF-053 | Out-of-order-event detection or explicit contractual tolerance is owned by Performance. |
+| §9.7 | §§5.9.1 and 5.11 | PERF-005, PERF-030 | Missing/unavailable data and look-ahead/data-leakage prevention/testing are owned by Performance. |
+
+Matrix source mappings were updated for all ten affected requirement records. These Master clauses now point to the exact specialist acceptance controls and create no second acceptance criterion.
+
+**Distinct parent-policy controls retained:**
+
+- Master §9.1 remains a parent numeric-representation safety principle; Master §17.16 separately prohibits exact financial/tick comparisons based on binary-floating-point equality. Performance §4.1 selects numeric representation by domain semantics. The Master prohibition remains a distinct parent constraint.
+- Master §9.2 remains a parent policy on when floating point is suitable and why tolerances must be justified; Performance §§4.1/4.6 provide the domain-specific representation and error-budget method. The Master clause is retained as supporting context, not a second detailed tolerance acceptance test.
+- Master §9.3 remains a parent unit-integrity principle; Performance §4.5 owns the detailed prohibition on silently mixing or comparing incompatible units, while Performance §§6.5.2/6.5.4/6.5.5 define symbol, unit and precision metadata.
+- Master §9.4 and §17.15 were already non-normative cross-references to Performance §§6.1–6.2 for timezone-aware boundaries and UTC storage/interchange.
+- Master §9.5 remains the broader monotonic-clock rule for elapsed-time and timeout logic; Performance §6.3 owns benchmark/performance-duration measurement and Reliability §2.1.1 owns runtime timeout/deadline elapsed-time behavior.
+- Master §§9.8.2–9.8.5 remain SHOULD-level numerical-test recommendations. Performance §§5.1–5.4 impose stricter MUST-level NaN, infinity, signed-zero, overflow/underflow and related numerical test controls. This is an allowed specialist strengthening, not a duplicate acceptance criterion.
+- Master §9.8.1 remains a general SHOULD-level boundary/malformed-input testing recommendation; it is not used to weaken Performance's mandatory numerical test cases.
+
+**Accepted-baseline boundary:** These are proposed Master corrections. Accepted Master v1.3.25 remains authoritative until the Repository/Project Owner accepts proposed v1.3.42. Performance v1.0.18 remains the current specialist source. No market data, numerical algorithms, benchmarks or runtime behavior were executed or modified by this document audit. All affected requirements remain `Not assessed`; the other nine Source-pair families still require clause-level classification. GOV-070, GOV-111, GOV-021/GOV-112/GOV-114, GOV-071, GOV-068 and full WB-001 exit evidence remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
