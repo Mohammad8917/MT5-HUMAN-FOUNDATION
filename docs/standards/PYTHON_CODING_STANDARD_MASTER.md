@@ -1,8 +1,8 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.43  
-**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.42 are prior proposed/pending review artifacts  
+**Version:** 1.3.44  
+**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.43 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
@@ -559,10 +559,10 @@ B.1 **Non-normative cross-reference:** Missing or unverified implementation/evid
 
 23.1 Every architectural component, module, package, business rule, authoritative state, interface contract, policy requirement, and normative document MUST have one clearly identified canonical owner. Shared ownership without a defined decision authority is prohibited.
 
-23.2.1 A responsibility MUST NOT be implemented in multiple components as competing or duplicate sources of truth.
-23.2.2 Common behavior MUST be owned by one component.
-23.2.3 The owning component MUST expose common behavior through an explicit contract.
-23.2.4 Consumers MUST depend on that contract rather than copying or reimplementing the same rule.
+23.2.1 **Non-normative architecture cross-reference:** Single authoritative ownership for each business capability, rule, lifecycle, transformation and decision is defined solely in Architecture §11.1 (MT5HF-ARCH-021). This reference creates no separate duplicate-source-of-truth acceptance criterion.
+23.2.2 **Non-normative architecture cross-reference:** Single authoritative ownership of common behavior is defined solely in Architecture §11.1 (MT5HF-ARCH-021). This reference creates no separate common-behavior ownership acceptance criterion.
+23.2.3 **Non-normative architecture cross-reference:** Common behavior's output schema/invariants and its published cross-component contract are defined solely in Architecture §§5.2 and 11.2.2 (MT5HF-ARCH-033 and ARCH-045). This reference creates no separate common-contract acceptance criterion.
+23.2.4 **Non-normative architecture cross-reference:** Consumer dependence on the owning component's published contract, without copying or reimplementing the same rule, is defined solely in Architecture §11.2.2 (MT5HF-ARCH-045). This reference creates no separate consumer-dependency acceptance criterion.
 
 23.3.1 Each detailed normative requirement MUST have one canonical source clause.
 23.3.1.1 Each detailed normative requirement MUST have one stable requirement ID.
