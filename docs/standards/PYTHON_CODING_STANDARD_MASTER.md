@@ -1,8 +1,8 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.42  
-**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.41 are prior proposed/pending review artifacts  
+**Version:** 1.3.43  
+**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.42 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
@@ -194,10 +194,10 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 7.4.1 Exceptions SHOULD NOT be used for ordinary branching when a normal return type expresses the outcome more clearly.
 
-7.5 Retry MUST be bounded, selective, and observable. Retry only operations known to be safe to repeat or protected by idempotency. Use backoff and jitter where repeated remote or external attempts could synchronize.
+7.5 **Non-normative reliability cross-reference:** Bounded/observable retry, idempotency protection, and backoff/jitter are defined solely in Reliability §§2.5–2.7 (MT5HF-REL-005, REL-006 and REL-041). This reference creates no separate retry-policy acceptance criterion.
 
-7.6.1 Timeouts MUST be explicit for operations that can block on external systems.
-7.6.2 Cancellation MUST be propagated rather than silently ignored.
+7.6.1 **Non-normative reliability cross-reference:** Explicit deadlines/timeouts for external or potentially blocking operations are defined solely in Reliability §2.1 (MT5HF-REL-004). This reference creates no separate timeout acceptance criterion.
+7.6.2 **Non-normative reliability cross-reference:** Cooperative cancellation propagation through owned and nested work is defined solely in Reliability §2.3 (MT5HF-REL-039). This reference creates no separate cancellation-propagation acceptance criterion.
 
 7.7 Files, sockets, locks, subprocesses, and other acquired resources MUST have deterministic cleanup. Prefer context managers and `try/finally` where appropriate.
 
@@ -208,19 +208,19 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 8.1.1 The implementation SHOULD choose synchronous code, threads, processes or asyncio based on measured workload and the actual behavior of dependencies.
 8.1.2 The implementation SHOULD NOT introduce concurrency merely to appear modern.
 
-8.2 An event loop MUST NOT be blocked by synchronous, long-running I/O or CPU-heavy work. Use an appropriate executor or process boundary when necessary.
+8.2 **Non-normative reliability cross-reference:** Blocking I/O and CPU-heavy work are prohibited directly in event-loop code under Reliability §4.6 (MT5HF-REL-010). This reference creates no separate event-loop blocking acceptance criterion.
 
-8.3.1 Shared mutable state MUST have an explicit synchronization/ownership model.
-8.3.2 Race conditions MUST be considered and tested in applicable critical flows.
-8.3.3 Deadlocks MUST be considered and tested in applicable critical flows.
-8.3.4 Lost updates MUST be considered and tested in applicable critical flows.
+8.3.1 **Non-normative reliability cross-reference:** Ownership or synchronization models for shared mutable state are defined solely in Reliability §4.1 (MT5HF-REL-008). This reference creates no separate shared-state acceptance criterion.
+8.3.2 **Non-normative reliability cross-reference:** Dedicated tests for applicable race conditions in critical flows are defined solely in Reliability §4.9.1 (MT5HF-REL-012). This reference creates no separate race-test acceptance criterion.
+8.3.3 **Non-normative reliability cross-reference:** Dedicated tests for applicable deadlock behavior in critical flows are defined solely in Reliability §4.9.2 (MT5HF-REL-063). This reference creates no separate deadlock-test acceptance criterion.
+8.3.4 **Non-normative reliability cross-reference:** Dedicated tests for applicable lost-update behavior in critical flows are defined solely in Reliability §4.9.3 (MT5HF-REL-064). This reference creates no separate lost-update-test acceptance criterion.
 8.3.5 Unsafe cross-thread GUI calls MUST be considered and tested; applicable platform and thread-affinity constraints MUST be documented.
 
-8.4 Locks MUST protect the smallest necessary critical section. Lock ordering and ownership MUST be documented when deadlock risk is non-trivial.
+8.4 **Non-normative reliability cross-reference:** Minimal lock critical sections and documented lock ordering/ownership are defined solely in Reliability §§4.3–4.4 (MT5HF-REL-009 and REL-032). This reference creates no separate lock-scope or lock-ordering acceptance criterion.
 
-8.5 Tasks, threads, and processes MUST have explicit owners, cancellation behavior, shutdown behavior, and failure propagation. Fire-and-forget work without lifecycle management is prohibited.
+8.5 **Non-normative reliability cross-reference:** Ownership, cancellation, shutdown, supervision and failure propagation for tasks, threads, processes and background work are defined solely in Reliability §§2.3–2.4, 3.1 and 3.3–3.7.3 (MT5HF-REL-002, REL-025, REL-027 and REL-039). This reference creates no separate lifecycle-ownership acceptance criterion.
 
-8.6 Do not mix asyncio and thread/process models casually. Cross-model communication MUST use documented, thread-safe mechanisms.
+8.6 **Non-normative reliability cross-reference:** Cross-thread and cross-process communication mechanisms are defined solely in Reliability §4.7 (MT5HF-REL-011). This reference creates no separate cross-model communication acceptance criterion.
 
 8.7 Tests MUST not depend on execution order or timing luck. Concurrency-sensitive behavior MUST have dedicated tests.
 
@@ -234,7 +234,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 9.4 **Non-normative cross-reference:** Timezone-aware timestamp boundaries and the UTC storage/interchange recommendation are defined solely in Performance §§6.1–6.2 (MT5HF-PERF-006 and MT5HF-PERF-020).
 
-9.5 Use a monotonic clock for elapsed-time measurement and timeout logic. Wall-clock time MUST NOT be used to measure durations.
+9.5 **Non-normative reliability/performance cross-reference:** Monotonic-clock use for runtime deadlines/timeouts is defined solely in Reliability §2.1.1 (MT5HF-REL-020); benchmark and performance-duration measurement is defined in Performance §6.3 (MT5HF-PERF-058). This reference creates no separate clock-source acceptance criterion.
 
 9.6.1 **Non-normative cross-reference:** Market-data source provenance is defined solely in Performance §6.5.1 (MT5HF-PERF-027). This reference creates no separate provenance acceptance criterion.
 9.6.2 **Non-normative cross-reference:** Market-data symbol identity is defined solely in Performance §6.5.2 (MT5HF-PERF-047). This reference creates no separate symbol-identity acceptance criterion.
@@ -435,8 +435,8 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 17.19 **Non-normative cross-reference:** Skipped/quarantined test controls are owned by Testing §8.7 (MT5HF-TEST-016); security-finding suppression is owned by Security §6.9 (MT5HF-SEC-058); and CI skip/allowed-failure/path-exclusion controls are owned by Delivery §3.2.2 (MT5HF-DEL-060). This reference creates no separate suppression or green-pipeline acceptance criterion.
 17.20 Large unrelated refactors MUST NOT be bundled with a behavior change without a clear, documented reason.
 
-17.21 Blocking calls inside an event loop are prohibited.
-17.22 Unmanaged background threads, tasks or processes are prohibited.
+17.21 **Non-normative reliability cross-reference:** Blocking I/O and CPU-heavy work are prohibited directly in event-loop code under Reliability §4.6 (MT5HF-REL-010). This reference creates no separate prohibition or acceptance criterion.
+17.22 **Non-normative reliability cross-reference:** Background-work supervision and explicit lifecycle management are defined solely in Reliability §§3.7.1 and 3.7.3 (MT5HF-REL-027). This reference creates no separate prohibition or acceptance criterion.
 
 ## 18. Exceptions and waivers
 
