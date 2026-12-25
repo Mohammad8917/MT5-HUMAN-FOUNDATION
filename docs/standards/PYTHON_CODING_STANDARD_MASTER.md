@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.31  
+**Version:** 1.3.32  
 **Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.30 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -109,7 +109,9 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 4.1.1 The project SHOULD use four spaces per indentation level.
 4.1.2 Tabs MUST NOT be used for Python indentation.
 
-4.2 Ruff Formatter MUST be the canonical formatter. Formatting MUST be automated; reviewers SHOULD NOT spend review time on mechanically fixable formatting.
+4.2.1 **Non-normative cross-reference:** Ruff Formatter is the canonical formatter under Quality §1.1 (MT5HF-QUAL-050). This reference creates no separate formatter-selection criterion.
+4.2.2 **Non-normative cross-reference:** Formatting checks are owned by Delivery §3.1.2 (MT5HF-DEL-044). This reference creates no separate formatting-automation criterion.
+4.2.3 Reviewers SHOULD NOT spend review time on mechanically fixable formatting.
 
 4.3 The default maximum line length MUST be 88 characters unless a repository-wide configuration explicitly selects another consistent limit. Long URLs, literals, and generated data MAY exceed the limit when wrapping would reduce clarity.
 
@@ -132,15 +134,16 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 ## 5. Type system and API contracts
 
 5.1 **Non-normative summary:** The maintained-public-API parameter-annotation requirement is canonical at [MT5HF-QUAL-060 (Quality §3.8)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/b021d03c4604eb70d940c2327fd912dbdc2cc10b/docs/standards/QUALITY_AND_TYPING.md#L62); the return-annotation requirement is canonical at [MT5HF-QUAL-061 (Quality §3.9)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/b021d03c4604eb70d940c2327fd912dbdc2cc10b/docs/standards/QUALITY_AND_TYPING.md#L63); internal-code annotation guidance is canonical at [MT5HF-QUAL-127 (Master §5.1.3)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/b021d03c4604eb70d940c2327fd912dbdc2cc10b/docs/standards/PYTHON_CODING_STANDARD_MASTER.md#L137). This summary creates no additional requirement or acceptance criterion.
-5.1.1 Public functions, methods, classes and module-level APIs MUST have complete type annotations for all parameters.
-5.1.2 Public functions, methods, classes and module-level APIs MUST have complete return type annotations where a return value exists.
+5.1.1 **Non-normative cross-reference:** Complete public API parameter annotations are defined solely in Quality §3.8 (MT5HF-QUAL-060). This reference creates no separate parameter-annotation criterion.
+5.1.2 **Non-normative cross-reference:** Complete public API return annotations are defined solely in Quality §3.9 (MT5HF-QUAL-061). This reference creates no separate return-annotation criterion.
 5.1.3 Internal code SHOULD be annotated wherever doing so improves correctness or reviewability.
 
-5.2 The project MUST use **Mypy in strict mode** as its canonical static type checker for maintained application and test code. The canonical configuration MUST set `strict = true`; CI MUST run the configured Mypy check against all maintained Python code. Pyright MUST NOT be added as a second mandatory checker unless a documented gap analysis demonstrates material value and the policy owner approves the added maintenance cost.
+5.2 **Non-normative cross-reference:** The canonical Mypy selection, strict configuration, maintained-source scope, Python target, import discovery, per-module exceptions and second-checker restriction are defined solely in Quality §§1.5 and 3.1–3.6 (MT5HF-QUAL-053–058, MT5HF-QUAL-126 and MT5HF-QUAL-131). CI execution against the complete maintained Python source inventory is defined solely in Delivery §3.1.3 (MT5HF-DEL-045). These references create no separate type-checker, configuration or CI-execution acceptance criterion.
 
-5.3 Unrestricted `Any`, untyped public APIs, broad type ignores, and blanket checker suppressions MUST NOT be introduced. Each suppression MUST be narrow, include a reason, and be removable when the underlying limitation is resolved.
+5.3 **Non-normative summary:** The canonical controls for bounded `Any`, complete public API annotations, suppression scope, justification, review, removal conditions and approved file-wide/project-wide ignores are defined in Quality §§3.8–3.15 (MT5HF-QUAL-007, QUAL-060–061, QUAL-120–123 and QUAL-133). This summary creates no separate acceptance criterion.
 
-5.4 Use the narrowest useful type. Prefer concrete types, `Protocol` for structural interfaces, `TypedDict` for dictionary-shaped contracts, `Enum` for finite symbolic values, and dataclasses for suitable data containers.
+5.4.1 The project SHOULD use the narrowest useful type.
+5.4.2 **Non-normative cross-reference:** Specific guidance for dataclasses, `Protocol`, `TypedDict`, `Enum` and `Literal` is owned by Quality §§4.3–4.6 (MT5HF-QUAL-086–089). This reference creates no separate type-specific acceptance criterion.
 
 5.5 Use `None` and optional types explicitly. Code MUST distinguish “missing”, “unknown”, “empty”, and “invalid” where those states have different meanings.
 
@@ -159,7 +162,8 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 6.3.1 Composition SHOULD be preferred over inheritance unless a genuine substitutable “is-a” relationship exists.
 6.3.2 Every inheritance relationship MUST preserve behavioral substitutability.
 
-6.4 Apply SOLID, DRY, KISS, and YAGNI as design heuristics, not as excuses for excessive indirection. Duplication SHOULD be removed when the duplicated behavior is genuinely the same and likely to change together.
+6.4.1 The project SHOULD apply SOLID, DRY, KISS and YAGNI as design heuristics, not as excuses for excessive indirection.
+6.4.2 **Non-normative cross-reference:** Removal of duplicated behavior that is genuinely the same and likely to change together is defined solely in Quality §6.6 (MT5HF-QUAL-098). This reference creates no separate duplication-removal acceptance criterion.
 
 6.5.1 Side effects MUST be visible in the API or documentation.
 6.5.2 Pure calculation logic SHOULD be separated from I/O and external system interaction when practical.
@@ -173,7 +177,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 6.8.1 Constants with domain significance MUST be named and centralized at the narrowest appropriate scope.
 6.8.2 The project SHOULD NOT create a global constants module that becomes an unrelated dumping ground.
 
-6.9 Complexity MUST be controlled. Deep nesting, excessive branching, very long functions, and high cyclomatic complexity MUST trigger review. Thresholds SHOULD be enforced with automated tooling and tuned to the codebase rather than treated as substitutes for judgment.
+6.9 **Non-normative cross-reference:** Complexity review triggers and required review records are defined solely in Quality §6.9 (MT5HF-QUAL-129); automated complexity-threshold guidance is defined solely in Quality §6.9.1 (MT5HF-QUAL-130). These references create no separate complexity-review or threshold acceptance criterion.
 
 6.10 **Non-normative engineering-foundation summary:** The project's engineering foundation is expressed through the canonical requirements for module boundaries and ownership, dependency inversion, strict typing, deterministic behavior, validated inputs, explicit errors and side effects, secure resource lifecycle, reproducible tooling, and tests tied to observable requirements. The detailed controls are defined by the Architecture, Quality and Typing, Reliability, Security, Dependency/Build/CI and Testing standards and the Requirements Traceability Matrix. New abstractions, speculative frameworks and duplicate infrastructure are governed by Master §2.0.9 and Governance §§9.2.1 and 23.5; this summary creates no additional requirement or acceptance criterion.
 
@@ -312,7 +316,8 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 ## 12. Documentation and comments
 
-12.1 Public modules, classes, and functions MUST have useful docstrings. Follow PEP 257 and use one consistent docstring convention.
+12.1.1 Public modules, classes and functions MUST have useful docstrings.
+12.1.2 **Non-normative cross-reference:** PEP 257 conformance and the single consistently applied docstring convention are defined solely in Quality §4.10 (MT5HF-QUAL-128). This reference creates no separate docstring-formatting criterion.
 
 12.2.1 Public API docstrings SHOULD explain the purpose of the documented API.
 12.2.2 Public API docstrings SHOULD explain the relevant contract.
@@ -421,16 +426,16 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 17.2 **Non-normative cross-reference:** See Quality §5.2 (MT5HF-QUAL-044). This summary creates no independent prohibition or acceptance criterion.
 17.3 **Non-normative cross-reference:** See Quality §5.3 (MT5HF-QUAL-009). This summary creates no independent prohibition or acceptance criterion.
 17.4 Unbounded retries are prohibited.
-17.5 Unjustified `Any` usage is prohibited.
-17.6 Broad type ignores are prohibited.
+17.5 **Non-normative cross-reference:** The bounded-`Any` requirement is defined solely in Quality §3.10 (MT5HF-QUAL-007). This reference creates no independent prohibition or acceptance criterion.
+17.6 **Non-normative cross-reference:** Type-check and lint suppression controls are defined solely in Quality §§3.11–3.14 (MT5HF-QUAL-120–123). This reference creates no independent prohibition or acceptance criterion.
 17.7 Disabled checks are prohibited.
 17.8 **Non-normative cross-reference:** See Quality §5.5 (MT5HF-QUAL-010). This summary creates no independent prohibition or acceptance criterion.
-17.9 Mutable collection defaults are prohibited.
+17.9 **Non-normative cross-reference:** The mutable-collection-default prohibition is defined solely in Quality §5.1 (MT5HF-QUAL-004). This reference creates no independent prohibition or acceptance criterion.
 17.10 **Non-normative cross-reference:** See Security §4.1 (MT5HF-SEC-003). This summary creates no independent prohibition or acceptance criterion.
 17.11 **Non-normative cross-reference:** The executable-deserialization prohibition is defined in Security §4.7.1 (MT5HF-SEC-024); explicit-schema controls are separately defined in Security §4.8 (MT5HF-SEC-049) and the YAML-specific schema control in §4.6 (MT5HF-SEC-048).
 17.12 **Non-normative cross-reference:** See Security §§5.3–5.4 (MT5HF-SEC-025). This summary creates no independent prohibition or acceptance criterion.
 17.13 **Non-normative cross-reference:** See Architecture §6.5 (MT5HF-ARCH-007). This summary creates no independent prohibition or acceptance criterion.
-17.14 Unbounded recursion is prohibited.
+17.14 **Non-normative cross-reference:** The unbounded-recursion prohibition is defined solely in Quality §5.8 (MT5HF-QUAL-013). This reference creates no independent prohibition or acceptance criterion.
 17.15 **Non-normative cross-reference:** See Performance §6.1 (MT5HF-PERF-006). This summary creates no independent prohibition or acceptance criterion.
 17.16 Exact financial or tick comparisons based on binary floating-point equality are prohibited.
 17.17 **Non-normative cross-reference:** The prohibition on every test interacting with a Live/Production account, including read-only interaction, is defined solely in Testing §5.8.6.1 (MT5HF-TEST-083). Credential isolation is a separate Security control in §3.10.2 (MT5HF-SEC-070).
