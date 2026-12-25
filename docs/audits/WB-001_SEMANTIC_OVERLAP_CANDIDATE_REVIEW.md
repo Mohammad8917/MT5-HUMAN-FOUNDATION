@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.18  
+**Version:** 1.3.19  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
 **Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records); §96 rechecks Matrix v1.3.250 and reconciles the active multi-standard Source-field candidate IDs against the existing audit sections; §97 registers the accepted Master/Architecture ownership-and-contract overlap as XDOM-029 in Matrix v1.3.251 (29 XDOM records); §98 registers the accepted Master/Quality typing-and-quality overlap as XDOM-030 in Matrix v1.3.253 (30 XDOM records). §99 records an independently reproduced current Source-field parser comparison (broad 299/339/21; first-mention-per-semicolon-segment 297/337/21); the historical 298/338 result is not adopted because its generating parser is unverified. Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight canonical Quality control ID links plus two supporting evidence/gate ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Section 100 extends Master §5.3 with explicit supporting links to QUAL-103 and QUAL-042 in proposed Master v1.3.47. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; §104 records the Delivery §1.7/DEL-016 compound-verification and specialist-overlap finding; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.47 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -3158,3 +3158,25 @@ No Matrix row, XDOM record, source clause, requirement ID, owner, acceptance cri
 
 - XDOM-015 remains open for formal Governance acceptance/alignment, owner disposition of the SEC-033 access-control mapping mismatch, any required atomicity disposition, GOV-068/GOV-071/GOV-111 review, and actual artifact-classification, access, redaction and retention evidence.
 - No Matrix row, XDOM record, source clause, requirement ID, owner, acceptance criterion, enforcement class, compliance status or waiver changed. No new XDOM ID is justified by this bounded review. GOV-070 and GOV-111 remain Not assessed; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+
+## 128. XDOM-016 current-source monotonic-clock boundary revalidation (2026-12-25)
+
+**Exact review base:** main HEAD `b4556eab335e66cd6630204667c5e42f966cc7a1`; Matrix v1.3.257 blob `6c928830d453e221d8b77d6aec65eccbb06081b2`; accepted Master v1.3.25 blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`; proposed Master v1.3.47 blob `7a21a02acbe64f877b3aa32b94e799d2e28f3e16`; Performance v1.0.18 blob `7c54149c82c36c5abf6de4580211f1d716585f39`; Reliability v1.0.14 blob `7f7eb4de54fb375e9cb08c0a8d0a0194f353b957`.
+
+### A. Current-source mapping
+
+- XDOM-016 remains present. Performance §6.3 / PERF-058 owns monotonic-clock use for benchmark and performance-duration measurement. Reliability §2.1.1 / REL-020 owns monotonic-clock use for runtime deadlines, timeout expiry and elapsed-time calculations, and expressly prohibits wall-clock time for elapsed duration or timeout expiry.
+- Accepted Master v1.3.25 §9.5 remains the binding parent requirement: monotonic clock for elapsed-time measurement and timeout logic; wall-clock time must not measure durations. The two specialist clauses distinguish benchmark measurement from runtime deadline/timeout behavior without changing that parent outcome.
+- Proposed Master v1.3.47 §9.5 explicitly cross-references both specialist clauses as non-normative and disclaims a separate clock-source criterion. The exact §9.5 text is unchanged from proposed Master v1.3.44. The proposed document remains unaccepted; accepted Master v1.3.25 remains authoritative.
+- Current Performance and Reliability source blobs match the blobs cited in XDOM-016. Their headers still name proposed Master v1.3.44 as the alignment target, while the current proposal is v1.3.47. The bounded clauses themselves are unchanged; this is the already-recorded alignment-target metadata drift, not a substantive source change.
+
+### B. Relationship and evidence disposition
+
+- The two specialist requirements have separate scopes and accountable domain owners. Their shared monotonic-clock property does not create duplicate ownership or interchangeable acceptance criteria. No exact duplicate criterion, threshold conflict or new atomicity defect was found in this bounded comparison.
+- XDOM-016's static relationship classification remains materially correct. Its stored Matrix evidence references the historical v1.3.218 review snapshot; this revalidation is recorded here without rewriting the historical snapshot or the Matrix Evidence field.
+- No benchmark clock abstraction, runtime deadline/timeout implementation, deterministic timeout test, or performance-duration test was executed or inspected. PERF-058 and REL-020 remain Not assessed; no implementation or compliance conclusion is supported.
+
+### C. No-change boundary
+
+No Matrix row, XDOM record, source clause, requirement ID, owner, acceptance criterion, enforcement class, compliance status or waiver changed. No new XDOM ID is justified. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
