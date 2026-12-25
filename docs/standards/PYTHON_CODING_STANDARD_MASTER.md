@@ -1,8 +1,8 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.39  
-**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.38 are prior proposed/pending review artifacts  
+**Version:** 1.3.40  
+**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.39 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
@@ -115,7 +115,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 4.3 The default maximum line length MUST be 88 characters unless a repository-wide configuration explicitly selects another consistent limit. Long URLs, literals, and generated data MAY exceed the limit when wrapping would reduce clarity.
 
-4.4 Follow PEP 8 naming conventions:
+4.4 The project SHOULD follow PEP 8 naming conventions:
 - `snake_case` for modules, packages, functions, methods, and variables.
 - `PascalCase` for classes and exception types.
 - `UPPER_SNAKE_CASE` for module-level constants.
@@ -151,7 +151,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 5.7 Public contracts MUST document meaningful preconditions, postconditions, failure modes, side effects, and cancellation/timeout behavior where applicable.
 
-5.8 Avoid boolean parameters that obscure call intent. Prefer named options, enums, or distinct operations when they make the API clearer.
+5.8 The project SHOULD avoid boolean parameters that obscure call intent. It SHOULD prefer named options, enums, or distinct operations when they make the API clearer.
 
 ## 6. Functions, classes, and design quality
 
@@ -256,7 +256,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 ## 10. Security and safe coding
 
-10.1 Treat files, configuration, IPC, plugin output, terminal data, user input, and external responses as untrusted until validated.
+10.1 **Non-normative security cross-reference:** The requirement to treat files, configuration, IPC, plugin output, terminal data, user input and external responses as untrusted until validated is defined solely in Security §2.1 (MT5HF-SEC-037). This reference creates no separate trust-state acceptance criterion.
 
 10.2.1 Secrets MUST NOT be committed to source control.
 10.2.2 **Non-normative cross-reference:** Test material is included in the source-control secret prohibition in §10.2.1; this clause creates no separate secret-prohibition requirement.
@@ -330,7 +330,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 ## 13. Dependencies, packaging, and reproducibility
 
-13.1 Use `pyproject.toml` as the canonical project/tool configuration where supported.
+13.1 The project SHOULD use `pyproject.toml` as the canonical project/tool configuration where the relevant tool supports it.
 
 13.2.1 The project MUST use uv for environment and dependency management unless an approved repository decision selects another tool.
 13.2.2 **Non-normative cross-reference:** The committed dependency-lockfile requirement is defined solely in Delivery §1.3 (MT5HF-DEL-012). This reference creates no separate lockfile-commit acceptance criterion.
