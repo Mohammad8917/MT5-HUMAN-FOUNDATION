@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.1.20  
+**Version:** 1.1.21  
 **Status:** Proposed owner-authorized decomposition and cross-reference alignment; formal document acceptance and alignment with the accepted Master Policy v1.3.25 remain pending. Proposed Master Policy v1.3.51 remains unaccepted. Implementation compliance is not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -74,7 +74,7 @@
 
 5.1 Any deviation from an applicable standard or mandatory control MUST be processed as a formally approved, recorded waiver; informal deviations are prohibited. A waiver MUST identify the exact deviation, have one accountable owner and be approved by the correct authority.
 
-5.2 Every deviation or waiver MUST be recorded in the same canonical waiver record, including the exact standard clause and affected file/path, technical reason and alternatives considered, risk and impact, compensating controls or tests, responsible owner, approval authority, supporting evidence, and expiry or review date.
+5.2 Every deviation or waiver MUST be recorded in the same canonical waiver record, including the exact standard clause and affected file/path, technical reason and alternatives considered, risk and impact, compensating controls or tests, and supporting evidence. The accountable owner and approval authority (under §5.1) and the approved scope and expiry/review date (under §5.4) are also fields of that same record.
 
 5.3 An expired waiver MUST automatically become non-compliance.
 
