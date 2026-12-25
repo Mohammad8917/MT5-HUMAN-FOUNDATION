@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.48  
+**Version:** 1.3.49  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
-**Status:** Current review snapshot: Matrix v1.3.266 (731 unique rows; 700 active `Not assessed`, 31 `Not applicable`); proposed Master Policy v1.3.51, Governance v1.1.21, Testing v1.1.28 and Delivery v1.0.33 remain pending formal acceptance/alignment review. §§149–155 retain the current Security/Delivery, Testing and waiver-control findings; §156 records the fresh GOV-068/GOV-071/GOV-111 review against the live `main` baseline, including unresolved duplicate dispositions, partial acceptance/evidence comparisons and the limits of any global conflict-free conclusion. The accepted Master Policy v1.3.25 remains authoritative. No implementation compliance is inferred; WB-001 remains `IN_PROGRESS`.
+**Status:** Current review snapshot: Matrix v1.3.267 (731 unique rows; 700 active `Not assessed`, 31 `Not applicable`); proposed Master Policy v1.3.51 and Governance v1.1.21 remain pending formal acceptance; specialist-standard alignment targets are not yet synchronized to Master v1.3.51. §§149–156 retain the prior findings; §157 records bounded current-source revalidation of XDOM-028/029/030 and the differing Master-version targets in specialist-standard headers. The accepted Master Policy v1.3.25 remains authoritative. No implementation compliance is inferred; WB-001 remains `IN_PROGRESS`.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Historical initial Matrix review baseline:** v1.3.230; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 731 unique rows; 700 active rows `Not assessed`; 31 `Not applicable`; 640 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
@@ -3942,3 +3942,55 @@ The targeted 52-pair similarity triage and selected XDOM comparisons found no co
 - The root tree contains documentation only; no implementation, test suite, waiver registry/evaluator or Actions workflow is present. No runtime, test, CI or compliance proof is claimed.
 - Matrix counts remain 731 unique requirement rows, 700 active `Not assessed`, 31 `Not applicable`, and 31 XDOM relationships. GOV-068, GOV-071 and GOV-111 remain `Not assessed`; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
 
+
+
+
+## 157. Current-source revalidation of XDOM-028/029/030 and specialist baseline-target drift (2026-12-25)
+
+**Exact review base:** live `main` HEAD `b4cbd3131ab0b3dd828ef9c895ad75dedcbdd259`; root tree `53762f921757aa8221fc3731889dc2f64a4603d7`. Matrix v1.3.266 blob `11235dfcee65b4186f79f5269ddfd11a07434a86`; prior Audit v1.3.48 blob `e5b6c3eb7e5545876bdc2305665026e0cfc6df3d`; Backlog v1.3.260 blob `35bc1eaf043c3c1cef0fe23828d6dc041266dac9`. Current source snapshots re-read from that same HEAD: accepted Master v1.3.25 `f2e3cf65e862bd9938f51c5de7c503bf49304745`; proposed Master v1.3.51 `43474e75480507a7b09848cbf9442c41c9264579`; Governance v1.1.21 `e77f11d5d2999aeedf4fc1cb494a39d239f9b694`; Architecture v1.1.15 `1afa2e06d3e63e4971d97aef6b6edb882efadfec`; Quality v1.0.26 `035d556357daa1f3550dfb2c3b1b320a91eaaeba`; Delivery v1.0.33 `cc3f6f57db0ed6eed5133adeb8440a80378ac6af`.
+
+### A. XDOM-028 — policy-history preservation and auditability
+
+- Accepted Master v1.3.25 §21.5 and current proposed Master v1.3.51 §21.5 retain the explicit successor, traceable-change, policy-owner-approval and prior-version-history safeguards.
+- Current proposed Governance v1.1.21 §4.5 remains the broader statement: policy history MUST remain auditable. Its text is unchanged from the previously reviewed Governance v1.1.19 §4.5.
+- This is a partial textual/scope overlap, not evidence that the two controls have identical acceptance outcomes. Governance v1.1.21 is still proposed and pending formal acceptance. Do not describe this as two simultaneously accepted binding requirements or as a resolved duplicate.
+- No successor approval, policy-owner approval record or actual policy-history audit result is present in the reviewed repository evidence. GOV-036/GOV-051 and XDOM-028 remain open; GOV-068/GOV-071/GOV-111 remain Not assessed.
+
+### B. XDOM-029 — Master/Architecture ownership and contract controls
+
+- Accepted Master v1.3.25 §§23.2.1–23.2.4 retain four normative outcomes: no competing/duplicate source of truth, one owner for common behavior, explicit owner contract, and consumer dependence on that contract.
+- Current Architecture v1.1.15 §§11.1, 5.2 and 11.2.2 retain the specialist controls for component ownership, output schema/invariants and published cross-component contracts; §3.2.8 / ARCH-062 remains a related change-rejection gate, not a substitute for the broader ownership outcome.
+- Proposed Master v1.3.51 §§23.2.1–23.2.4 are non-normative Architecture cross-references. A direct content comparison of the proposed Master v1.3.46 blob previously cited by XDOM-029 with current v1.3.51 shows these four clauses are unchanged. The proposal is still unaccepted; therefore the accepted Master obligations remain in force. No consolidation or duplicate resolution is claimed.
+- Architecture's current header still identifies proposed Master v1.3.44 as its alignment target. The bounded clause comparison above does not establish full-document alignment to v1.3.51.
+
+### C. XDOM-030 — Master/Quality typing and quality controls, with Delivery CI ownership
+
+- Accepted Master v1.3.25 retains the normative baseline across §§4.2, 5.1–5.4, 6.4, 6.9, 12.1 and 17.5–17.14. Current Quality v1.0.26 retains detailed canonical controls for Ruff, Mypy, public API annotations, suppression, type selection, duplicate removal, complexity, docstrings, mutable defaults and unbounded recursion. Delivery v1.0.33 §§3.1.2–3.1.3 retains the CI execution responsibilities for Ruff and strict Mypy; XDOM-010 remains the separate Quality-to-Delivery Mypy scope/execution handoff.
+- Proposed Master v1.3.51 continues the non-normative cross-reference/summary treatment previously observed in v1.3.46 for the relevant clauses. A full line comparison between proposed v1.3.46 and v1.3.51 found six changed lines in the whole Master document; within this XDOM scope, §5.3 only adds supporting links to QUAL-103 and QUAL-042 while explicitly retaining that the summary creates no separate suppression criterion. The other five changed lines concern fixture guidance, dependency-review/license references and waiver-record references, not this XDOM's acceptance outcomes.
+- The proposal remains unaccepted; accepted Master v1.3.25 obligations therefore remain in force. No duplicate is declared resolved, and no Quality/Delivery requirement or owner is removed or reassigned.
+- Quality's current header still targets proposed Master v1.3.44; Delivery's current header targets proposed Master v1.3.49. This bounded source comparison does not establish complete alignment of either specialist standard to Master v1.3.51.
+
+### D. Cross-standard baseline-target consistency finding
+
+Current headers read from the same `main` snapshot declare these alignment targets:
+
+| Document | Current version | Header target |
+|---|---:|---:|
+| Master Policy | 1.3.51 | Current proposal; pending owner acceptance |
+| Governance | 1.1.21 | Proposed Master 1.3.51 |
+| Architecture | 1.1.15 | Proposed Master 1.3.44 |
+| Quality and Typing | 1.0.26 | Proposed Master 1.3.44 |
+| Security and Supply Chain | 1.1.19 | Proposed Master 1.3.44 |
+| Performance and Numerical Correctness | 1.0.18 | Proposed Master 1.3.44 |
+| Reliability, Concurrency and Observability | 1.0.14 | Proposed Master 1.3.44 |
+| Testing and Verification | 1.1.28 | Proposed Master 1.3.50 |
+| Dependency, Build, Release and CI | 1.0.33 | Proposed Master 1.3.49 |
+
+**Finding:** specialist headers do not yet share one declared review target. This is a confirmed metadata/provenance inconsistency, not by itself proof of a substantive requirement conflict. The headers explicitly say that their target-version declaration does not assert semantic alignment, owner acceptance or implementation compliance. Do not bulk-rewrite these targets to v1.3.51: each standard must first be reviewed against the current proposed Master and its own canonical requirements, then its target/status may be updated without implying acceptance. Repository-owner acceptance of Master v1.3.51 remains a separate gate.
+
+### E. Controlled disposition and proof limits
+
+- No XDOM ID, requirement ID, canonical source, acceptance criterion, owner, classification or compliance status changed.
+- Matrix evidence pointers for XDOM-028/029/030 are refreshed to this bounded current-source comparison while retaining their historical provenance.
+- GOV-068/GOV-071/GOV-111 remain Not assessed. No duplicate disposition, global conflict-free proof, runtime/test/CI proof or implementation compliance is claimed.
+- WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
