@@ -1,8 +1,8 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.34  
-**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.33 are prior proposed/pending review artifacts  
+**Version:** 1.3.35  
+**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.34 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
@@ -389,7 +389,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 15.6 Every pull request that changes Python code MUST pass dependency and security scans, as applicable.
 15.7 Every pull request that changes Python code MUST pass build/package validation, as applicable.
 15.8 Every pull request that changes Python code MUST pass supported Python-version and OS matrix checks, as applicable.
-15.9 **Non-normative cross-reference:** A failed mandatory status check MUST prevent merge and acceptance under Governance §6.3.2 (MT5HF-GOV-121). This reference creates no separate failed-check acceptance criterion.
+15.9 **Non-normative cross-reference:** The failed-mandatory-check merge/acceptance gate is defined solely in Governance §6.3.2 (MT5HF-GOV-121). This reference creates no separate failed-check acceptance criterion.
 15.10 Skips and exclusions MUST be visible, justified, scoped and reviewed.
 15.11 Green CI is valid evidence only for the exact commit and configuration tested.
 
