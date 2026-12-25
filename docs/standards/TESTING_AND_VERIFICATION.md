@@ -1,7 +1,7 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.1.26  
+**Version:** 1.1.27  
 **Status:** Alignment review against proposed Master Policy v1.3.44 is pending; Master Policy v1.3.25 remains the last accepted baseline. This header update records the current review target only; it does not assert semantic alignment, owner acceptance or implementation compliance.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -141,7 +141,7 @@
 
 6.1 **Coverage baseline**
 
-6.1.1 **Non-normative summary:** Every coverage evaluation must satisfy both independent thresholds; neither threshold compensates for the other. The atomic thresholds are specified in §§6.1.1.1 and 6.1.1.2.
+6.1.1 **Non-normative summary:** Every coverage evaluation must satisfy both independent thresholds; neither threshold compensates for the other. The canonical executable-line threshold is [MT5HF-TEST-005 (Testing §6.1.1.1)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/0185def5840cc38da1c9c23e03695479ab0046ea/docs/standards/TESTING_AND_VERIFICATION.md#L145); the canonical branch threshold is [MT5HF-TEST-078 (Testing §6.1.1.2)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/0185def5840cc38da1c9c23e03695479ab0046ea/docs/standards/TESTING_AND_VERIFICATION.md#L146). This summary creates no separate acceptance criterion.
 6.1.1.1 Every coverage evaluation for maintained, project-owned production code MUST report at least 100.0% executable-line coverage.
 6.1.1.2 Every coverage evaluation for maintained, project-owned production code MUST report at least 100.0% branch coverage.
 
@@ -164,7 +164,7 @@
 
 6.2 **Coverage gate mechanics**
 
-6.2.1 **Non-normative summary:** The canonical coverage-tool configuration uses branch measurement and independently enforces the executable-line and branch fail-under thresholds. The atomic configuration controls are specified in §§6.2.1.1–6.2.1.3.
+6.2.1 **Non-normative summary:** The canonical coverage-tool configuration uses branch measurement and independently enforces the executable-line and branch fail-under thresholds. Branch measurement is defined by [MT5HF-TEST-037 (Testing §6.2.1.1)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/0185def5840cc38da1c9c23e03695479ab0046ea/docs/standards/TESTING_AND_VERIFICATION.md#L168); the executable-line fail-under threshold is defined by [MT5HF-TEST-079 (Testing §6.2.1.2)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/0185def5840cc38da1c9c23e03695479ab0046ea/docs/standards/TESTING_AND_VERIFICATION.md#L169); and the branch fail-under threshold is defined by [MT5HF-TEST-080 (Testing §6.2.1.3)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/0185def5840cc38da1c9c23e03695479ab0046ea/docs/standards/TESTING_AND_VERIFICATION.md#L170). This summary creates no separate acceptance criterion.
 6.2.1.1 The canonical coverage tool MUST enable branch measurement.
 6.2.1.2 The canonical coverage tool MUST enforce a fail-under threshold of 100.0% for executable-line coverage.
 6.2.1.3 The canonical coverage tool MUST enforce a fail-under threshold of 100.0% for branch coverage.
