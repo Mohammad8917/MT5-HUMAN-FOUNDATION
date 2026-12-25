@@ -1,8 +1,8 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.36  
-**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.35 are prior proposed/pending review artifacts  
+**Version:** 1.3.37  
+**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.36 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
@@ -281,38 +281,30 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 ## 11. Testing requirements
 
-11.1 Tests MUST be automated and repeatable. A test MUST have a clear assertion and MUST fail when the behavior under test is incorrect.
+11.1 **Non-normative cross-reference:** Test automation, repeatability, observable assertions and failure-on-violation behavior are defined solely in Testing §§3.1, 3.2, 3.7 and 3.8 (MT5HF-TEST-046, TEST-047, TEST-002 and TEST-075). This reference creates no separate test-automation or assertion acceptance criterion.
 
 11.2.1 Pytest SHOULD be used as the standard test runner for the maintained test suite.
 11.2.2 **Non-normative cross-reference:** Fixture explicitness and understandability are mandatory under Testing §3.5. Hidden fixture behavior and excessive global `autouse` fixtures SHOULD be avoided.
 
-11.3 Required test layers, selected according to the component's risk:
-- Unit tests for isolated logic.
-- Integration tests for real component interactions.
-- Contract tests for boundaries and adapters.
-- End-to-end tests for critical user-visible workflows.
-- Regression tests for fixed defects.
-- Property-based tests for invariants and broad input spaces where useful.
-- Performance tests for latency, throughput, and resource-sensitive paths.
-- Security tests for trust boundaries and sensitive operations.
+11.3 **Non-normative cross-reference:** The canonical risk-based test-layer selection and layer-specific strategy are defined solely in Testing §2.1 (MT5HF-TEST-044). This reference creates no separate test-layer selection criterion.
 
 11.4 **Non-normative cross-reference:** Unit-test environment restrictions and isolated-boundary substitutes are defined solely in Testing §§5.2.1–5.2.4 and 5.3. The all-test prohibition on Live/Production account interaction is separately defined in Testing §5.8.6.1 (MT5HF-TEST-083).
 
 11.5 **Non-normative cross-reference:** Real-terminal identification, opt-in, environment isolation, controlled-Windows execution, default-deny action allowlists and separately authorized destructive-action rules are defined solely in Testing §§5.8.2–5.9 (including MT5HF-TEST-012, MT5HF-TEST-073, MT5HF-TEST-081–082 and MT5HF-TEST-087).
 
-11.6 Tests MUST cover success, invalid input, boundary conditions, expected failures, timeout/cancellation, and recovery for critical operations.
+11.6 **Non-normative cross-reference:** Positive/negative behavior, boundary-value coverage, invalid-input failures, timeout, cancellation, partial-completion, retry and recovery tests are defined solely in Testing §§4.1–4.2.5 and §6.4.2 (MT5HF-TEST-008, TEST-022, TEST-051 and TEST-053–057). This reference creates no separate test-case acceptance criterion.
 
-11.7 Tests MUST be deterministic. Control clocks, randomness, external responses, and concurrency where needed. Do not use arbitrary sleeps as synchronization.
+11.7 **Non-normative cross-reference:** Deterministic test outcomes, controlled clocks/randomness/environment/external responses/concurrency and non-sleep synchronization are defined solely in Testing §§5.1, 5.4.1–5.4.5 and 5.5–5.6 (MT5HF-TEST-003, TEST-010 and TEST-065–070). This reference creates no separate determinism or synchronization acceptance criterion.
 
-11.8.1 Coverage is diagnostic evidence and MUST NOT be represented as proof of correctness.
+11.8.1 **Non-normative cross-reference:** The interpretation of executable-line and branch coverage as execution evidence, not proof of correctness, is defined solely in Testing §6.1.9 (MT5HF-TEST-036). This reference creates no separate coverage-interpretation criterion.
 11.8.2 CI MUST publish coverage results.
 11.8.3 **Non-normative cross-reference:** The mandatory executable-line and branch-coverage thresholds and their measurement scope are defined solely in Testing §§6.1.1.1–6.1.4 (MT5HF-TEST-005, MT5HF-TEST-078 and related coverage controls).
-11.8.4 Risk-based test selection and test depth MUST NOT lower either coverage threshold.
-11.8.5 Coverage MUST NOT be met through meaningless assertions.
-11.8.6 Coverage MUST NOT be met through unjustified exclusions.
+11.8.4 **Non-normative cross-reference:** Risk-based test selection and test depth do not reduce mandatory coverage thresholds under Testing §6.1.10 (MT5HF-TEST-076). This reference creates no separate coverage-threshold criterion.
+11.8.5 **Non-normative cross-reference:** Coverage anti-gaming, including the prohibition on meaningless assertions, is defined solely in Testing §6.1.8 (MT5HF-TEST-035). This reference creates no separate anti-gaming criterion.
+11.8.6 **Non-normative cross-reference:** Coverage-exclusion enumeration, justification, review and anti-gaming controls are defined solely in Testing §§6.1.5 and 6.1.8 (MT5HF-TEST-032 and TEST-035). This reference creates no separate exclusion or anti-gaming criterion.
 
-11.9.1 Test names and organization MUST communicate the behavior and condition being verified.
-11.9.2 Tests MUST NOT rely on private implementation details unless testing a deliberately internal invariant.
+11.9.1 **Non-normative cross-reference:** Test names MUST communicate the behavior and condition being verified under Testing §3.4 (MT5HF-TEST-049). This reference creates no separate test-naming criterion.
+11.9.2 **Non-normative cross-reference:** Tests' use of implementation details, internal invariants and interaction assertions is governed solely by Testing §3.3 (MT5HF-TEST-048). This reference creates no separate implementation-detail test criterion.
 
 ## 12. Documentation and comments
 
@@ -440,7 +432,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 17.16 Exact financial or tick comparisons based on binary floating-point equality are prohibited.
 17.17 **Non-normative cross-reference:** The prohibition on every test interacting with a Live/Production account, including read-only interaction, is defined solely in Testing §5.8.6.1 (MT5HF-TEST-083). Credential isolation is a separate Security control in §3.10.2 (MT5HF-SEC-070).
 17.18 Tests MUST NOT perform uncontrolled real-world actions.
-17.19 Suppressing failing tests or security findings merely to obtain a green pipeline is prohibited.
+17.19 **Non-normative cross-reference:** Skipped/quarantined test controls are owned by Testing §8.7 (MT5HF-TEST-016); security-finding suppression is owned by Security §6.9 (MT5HF-SEC-058); and CI skip/allowed-failure/path-exclusion controls are owned by Delivery §3.2.2 (MT5HF-DEL-060). This reference creates no separate suppression or green-pipeline acceptance criterion.
 17.20 Large unrelated refactors MUST NOT be bundled with a behavior change without a clear, documented reason.
 
 17.21 Blocking calls inside an event loop are prohibited.
