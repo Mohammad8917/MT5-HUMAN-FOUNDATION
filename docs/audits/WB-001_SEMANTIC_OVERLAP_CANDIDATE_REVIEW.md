@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.93  
+**Version:** 1.2.94  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
 **Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records); §96 rechecks Matrix v1.3.250 and reconciles the active multi-standard Source-field candidate IDs against the existing audit sections; §97 registers the accepted Master/Architecture ownership-and-contract overlap as XDOM-029 in Matrix v1.3.251 (29 XDOM records); §98 registers the accepted Master/Quality typing-and-quality overlap as XDOM-030 in Matrix v1.3.253 (30 XDOM records). §99 records an independently reproduced current Source-field parser comparison (broad 299/339/21; first-mention-per-semicolon-segment 297/337/21); the historical 298/338 result is not adopted because its generating parser is unverified. Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight canonical Quality control ID links plus two supporting evidence/gate ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Section 100 extends Master §5.3 with explicit supporting links to QUAL-103 and QUAL-042 in proposed Master v1.3.47. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.47 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -2459,3 +2459,111 @@ The 758 total exactly reproduces the Matrix v1.3.257 §1 source-inventory count.
 ### C. Proof boundary and remaining debt
 
 This establishes only syntactic source-presence coverage for the current nine normative documents and this exact Matrix snapshot. It does **not** prove that each source is canonical, that each requirement ID is semantically atomic, that the acceptance criterion faithfully represents the source, that ownership is unique, that duplicate/overlap/conflict dispositions are complete, that every non-modal cross-reference or implicit dependency has been found, or that any requirement is implemented or compliant. The 86 multi-modal clauses remain subject to semantic atomicity and source-to-criterion review; clause-presence coverage does not close that review. GOV-070, GOV-111, GOV-021, GOV-068, GOV-071, GOV-067, GOV-116 and GOV-117 retain their existing open/not-assessed states. All 699 active Matrix rows remain `Not assessed`; 31 remain `Not applicable`; zero are `Compliant` and zero are `Waived`. No Matrix field, requirement ID, owner, acceptance criterion, XDOM record, status, waiver, source document or implementation artifact changed. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+
+## 103. Clause-level multi-modal atomicity candidate inventory (2026-12-25)
+
+**Exact input snapshot:** Same nine source blobs and Matrix v1.3.257 blob recorded in §102; `main` HEAD `e8cafe4f7c84d664220d3e0ffffdc471071ab6c6`. This section is a discovery and review inventory, not an atomicity verdict.
+
+### A. Reproducible candidate rule
+
+From the 758 numbered modal-bearing clauses in §102, enumerate clauses containing more than one operative normative modal occurrence. Exclude modal vocabulary mentions used as terms/labels rather than operative rules in Master §1.1.1, Governance §1.11 and Quality §6.5. This yields 86 clauses. For each clause, enumerate the Matrix requirement IDs whose Source fields reference that clause, including references carried forward within a semicolon-delimited segment and compatible numbered ranges. This scan does not infer that repeated modal verbs create multiple requirements, nor that multiple IDs sharing a source clause are duplicates.
+
+### B. Complete 86-clause mapping inventory
+
+| Source clause | Matrix requirement IDs referencing the clause | Initial mapping shape |
+|---|---|---|
+| Master §1.2.7 | GOV-065, GOV-116, GOV-117, GOV-118 | Multiple IDs |
+| Master §1.3.2 | GOV-006, GOV-108 | Multiple IDs |
+| Master §2.0.9 | ARCH-025, ARCH-060, ARCH-089, ARCH-090, GOV-019, QUAL-119 | Multiple IDs |
+| Master §3.2 | PY-007 | Single ID |
+| Master §3.3 | DEL-019, PY-002, PY-006, PY-007, PY-008, PY-022, PY-023, PY-024, PY-025 | Multiple IDs |
+| Master §3.3.5 | PY-025 | Single ID |
+| Master §3.5 | PY-002, PY-007, TEST-030 | Multiple IDs |
+| Master §3.8 | PY-006 | Single ID |
+| Master §3.10.3 | GOV-109 | Single ID |
+| Master §4.3 | QUAL-020 | Single ID |
+| Master §5.8 | PY-036 | Single ID |
+| Master §6.6.2 | REL-019 | Single ID |
+| Master §8.3.5 | REL-013, REL-016 | Multiple IDs |
+| Master §8.7 | REL-034, REL-035, REL-036, REL-065, REL-066, TEST-003, TEST-070 | Multiple IDs |
+| Master §9.2 | PERF-002, PERF-026 | Multiple IDs |
+| Master §14.2 | DEL-044, GOV-043, QUAL-051, QUAL-057, QUAL-103, QUAL-105, QUAL-042, DEL-057 | Multiple IDs |
+| Master §21.4.4 | DEL-022, PY-025 | Multiple IDs |
+| Master §21.5 | GOV-036, GOV-051 | Multiple IDs |
+| Master §21.6 | GOV-003, GOV-007, GOV-008, GOV-009 | Multiple IDs |
+| Master §21.7 | PY-026, PY-027, GOV-109 | Multiple IDs |
+| Master §22.2 | GOV-033, GOV-080, GOV-081, GOV-082 | Multiple IDs |
+| Master §22.4 | GOV-035 | Single ID |
+| Master §22.5 | GOV-018, GOV-066 | Multiple IDs |
+| Master §24.1 | GOV-001 | Single ID |
+| Master §24.2 | GOV-037 | Single ID |
+| Architecture §3.1.11 | ARCH-078 | Single ID |
+| Architecture §3.2.6 | ARCH-060 | Single ID |
+| Architecture §6.5 | ARCH-007, ARCH-093 | Multiple IDs |
+| Architecture §8.1 | ARCH-070 | Single ID |
+| Architecture §9.0.1 | ARCH-092 | Single ID |
+| Architecture §11.1 | ARCH-021, ARCH-062 | Multiple IDs |
+| Architecture §11.2.2 | ARCH-045 | Single ID |
+| Delivery §1.5 | DEL-014 | Single ID |
+| Delivery §1.7 | DEL-016 | Single ID |
+| Delivery §2.5 | DEL-022, PY-004 | Multiple IDs |
+| Delivery §2.7.1 | DEL-024 | Single ID |
+| Delivery §2.7.2 | DEL-058 | Single ID |
+| Delivery §2.7.3 | DEL-059 | Single ID |
+| Delivery §3.2.1 | DEL-025 | Single ID |
+| Delivery §3.3.1 | DEL-026, GOV-008 | Multiple IDs |
+| Delivery §3.4 | DEL-057 | Single ID |
+| Delivery §4.3.1 | DEL-029 | Single ID |
+| Delivery §5.3 | DEL-031, DEL-042 | Multiple IDs |
+| Governance §2.3 | GOV-046 | Single ID |
+| Governance §3.1 | GOV-001 | Single ID |
+| Governance §3.2 | GOV-047 | Single ID |
+| Governance §3.5 | GOV-038 | Single ID |
+| Governance §4.3 | GOV-049 | Single ID |
+| Governance §5.1 | GOV-006, GOV-122, GOV-109 | Multiple IDs |
+| Governance §6.3.1 | DEL-026, GOV-008 | Multiple IDs |
+| Governance §8.5 | GOV-063 | Single ID |
+| Governance §9.2.1 | GOV-019 | Single ID |
+| Governance §9.3.1 | GOV-020, GOV-066 | Multiple IDs |
+| Governance §11.1 | GOV-005, GOV-075 | Multiple IDs |
+| Governance §11.2 | GOV-005, GOV-075 | Multiple IDs |
+| Governance §11.3 | GOV-011, GOV-057 | Multiple IDs |
+| Governance §11.5 | GOV-012, GOV-015 | Multiple IDs |
+| Governance §11.6 | GOV-013, GOV-078 | Multiple IDs |
+| Governance §11.7 | GOV-014 | Single ID |
+| Performance §5.9.1 | PERF-005, PERF-013 | Multiple IDs |
+| Performance §5.9.2 | PERF-013, PERF-055 | Multiple IDs |
+| Performance §6.1 | PERF-006 | Single ID |
+| Quality §3.14 | QUAL-123, QUAL-041 | Multiple IDs |
+| Quality §5.6 | QUAL-011 | Single ID |
+| Quality §6.9 | QUAL-129 | Single ID |
+| Reliability §1.4 | REL-022 | Single ID |
+| Reliability §2.1.1 | PERF-058, REL-020 | Multiple IDs |
+| Reliability §7.1 | REL-007 | Single ID |
+| Security §1.2 | SEC-001 | Single ID |
+| Security §2.5 | SEC-020, SEC-039 | Multiple IDs |
+| Security §3.4 | GOV-063, SEC-011, SEC-018, SEC-044 | Multiple IDs |
+| Security §4.8 | SEC-049 | Single ID |
+| Security §5.4 | SEC-008, SEC-025 | Multiple IDs |
+| Security §5.6 | SEC-027 | Single ID |
+| Security §6.9 | SEC-058 | Single ID |
+| Testing §3.3 | TEST-048 | Single ID |
+| Testing §5.1 | TEST-003 | Single ID |
+| Testing §5.8.6.2 | TEST-084 | Single ID |
+| Testing §5.8.6.3 | TEST-085 | Single ID |
+| Testing §5.8.6.4 | TEST-086 | Single ID |
+| Testing §5.9 | TEST-074 | Single ID |
+| Testing §5.10.2 | TEST-090 | Single ID |
+| Testing §6.1.3 | DEL-004, DEL-021, DEL-047, PY-002, TEST-030, DEL-054 | Multiple IDs |
+| Testing §6.1.5 | TEST-032 | Single ID |
+| Testing §6.2.5 | TEST-041 | Single ID |
+| Testing §8.7 | TEST-016 | Single ID |
+
+**Recount:** 86 clauses total; 50 clauses have one Matrix requirement ID in the Source-field mapping and 36 clauses have multiple IDs; zero have no Matrix Source-field reference. These are mapping-shape counts only. The 50 single-ID clauses are not automatically atomic, and the 36 multi-ID clauses are not automatically duplicates or correctly decomposed.
+
+### C. Required semantic disposition
+
+Every one of the 86 clauses requires a clause-level check of (1) each independently testable proposition, (2) the exact Matrix acceptance criterion coverage, (3) whether separate IDs represent distinct outcomes or accidental overlap, (4) canonical source and owner uniqueness, and (5) evidence/verification independence. The first-pass high-risk examples include Delivery §1.7 (review and integration-test evidence), Delivery §2.7.3 (gate execution, unsupported/failed result classification and full-compatibility decision), Governance §11.7 (escalation and independent approval), Master §24.1 (requirement mapping and required register fields), and Testing §5.8.6.4 (evidence completeness and sensitive-data exclusion). These examples are review candidates, not confirmed defects; no change is authorized by this inventory alone.
+
+The Matrix `Atomic` value is a row-level declaration and does not by itself prove that the originating source clause is semantically atomic or that every proposition is independently represented. No row is marked compliant by this scan. Until each candidate receives an explicit clause-level disposition, source-clause semantic atomicity remains an open WB-001 proof obligation. No requirement ID, Source field, acceptance criterion, owner, enforcement class, status, waiver, XDOM record or normative source changed. All 699 active Matrix rows remain `Not assessed`; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
