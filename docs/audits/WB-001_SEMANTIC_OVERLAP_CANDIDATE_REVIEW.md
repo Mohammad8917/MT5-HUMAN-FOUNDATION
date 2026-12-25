@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.31  
+**Version:** 1.3.32  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
 **Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records); §96 rechecks Matrix v1.3.250 and reconciles the active multi-standard Source-field candidate IDs against the existing audit sections; §97 registers the accepted Master/Architecture ownership-and-contract overlap as XDOM-029 in Matrix v1.3.251 (29 XDOM records); §98 registers the accepted Master/Quality typing-and-quality overlap as XDOM-030 in Matrix v1.3.253 (30 XDOM records). §99 records an independently reproduced current Source-field parser comparison (broad 299/339/21; first-mention-per-semicolon-segment 297/337/21); the historical 298/338 result is not adopted because its generating parser is unverified. Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight canonical Quality control ID links plus two supporting evidence/gate ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Section 100 extends Master §5.3 with explicit supporting links to QUAL-103 and QUAL-042 in proposed Master v1.3.47. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; §104 records the Delivery §1.7/DEL-016 compound-verification and specialist-overlap finding; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.47 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -3504,3 +3504,33 @@ No Matrix row, source, requirement ID, owner, acceptance criterion, verification
 ### C. No-change boundary
 
 No Matrix Source field, XDOM row, Master clause, requirement ID, owner, acceptance criterion, normative class, compliance status or waiver changed. No source was silently reclassified as non-normative. The five proposed-target mismatches require owner disposition; the accepted-baseline overlap findings remain open pending formal acceptance/rejection. GOV-070 and GOV-111 remain Not assessed; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+
+## 141. XDOM-022 waiver-record shared-evidence, scope and atomicity revalidation (2026-12-25)
+
+**Exact review base:** main HEAD `1d81244b9bd94255b7b229b65833cc6b960ada95`; Matrix v1.3.257 blob `6c928830d453e221d8b77d6aec65eccbb06081b2`; accepted Master v1.3.25 blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`; proposed Master v1.3.47 blob `7a21a02acbe64f877b3aa32b94e799d2e28f3e16`; Governance v1.1.19 blob `15d0e17b5f87117c4ef7d58b82f7c97694a01e42`.
+
+### A. Scope and accepted/proposed authority
+
+- GOV-006 applies to every waiver or legacy exception: the record must be specific, time-limited, assigned to one accountable owner and approved by the correct authority. Master §1.3.2 supports the distinct legacy-exception tracking scope.
+- GOV-052 applies to every deviation or waiver from an applicable standard and requires the detailed record fields: exact clause and affected path, reason/alternatives, risk/impact, compensating controls/tests, responsible owner, approval authority, supporting evidence and expiry/review date.
+- Accepted Master v1.3.25 §18.1 remains a normative waiver-record requirement with substantially the same detailed fields as GOV-052. Proposed Master v1.3.47 §18.1 converts this to a non-normative pointer to Governance §5.2; proposed §18.2 similarly points to Governance §5.4. The proposed Master remains unaccepted, so accepted Master §18.1 remains binding.
+- Governance §§5.1–5.2 remain proposed/pending formal acceptance. The current Matrix's proposed source mapping is a future-state alignment, not an accepted transfer of authority.
+
+### B. Partial overlap and shared evidence
+
+- The scopes overlap for standard deviations/waivers: GOV-052's detailed fields appear to satisfy GOV-006's general requirements for specificity, time limit, accountable owner and correct approval authority. GOV-006 additionally covers legacy exceptions outside the standard-deviation scope.
+- One complete waiver record could satisfy both controls in the overlapping scope, avoiding duplicate records. The current XDOM-022 disposition correctly leaves this pending because neither standard explicitly states that a single record is sufficient or how legacy-only exceptions are mapped.
+- Both controls currently use the same Verification Method (“Complete waiver record and approval evidence”). The shared artifact is reasonable, but the evidence must demonstrate both scopes: applicable-standard deviation/waiver fields for GOV-052 and the broader legacy-exception population/owner/time-bound/approval predicates for GOV-006. A generic complete waiver record alone does not prove that the legacy-exception population is inventoried.
+
+### C. Atomicity candidate
+
+- GOV-006 is marked Atomic, but its single criterion bundles at least five separately observable outcomes: record existence, specificity, time limitation, one accountable owner and correct-authority approval. Proposed Governance §3.4 says every independently testable obligation must have its own atomic ID, criterion, verification control and accountable owner. This is a strong atomicity candidate requiring owner disposition.
+- GOV-052 is also marked Atomic and enumerates multiple required record fields. Whether this is one atomic record-completeness outcome or multiple independently testable obligations requires explicit application of proposed Governance §3.4; no split is authorized here.
+- No exact duplicate Acceptance Criterion was found in the global text screen (§138). The issue is partial semantic scope overlap, shared evidence allocation and possible composite criteria—not exact text duplication.
+
+### D. Open proof obligations and no-change boundary
+
+- XDOM-022 remains open for owner confirmation that one record satisfies both controls in the overlap scope, explicit handling of legacy-only exceptions, GOV-068 duplicate disposition, GOV-071 side-by-side acceptance/evidence comparison, GOV-111 conflict disposition, formal Governance acceptance and actual waiver/legacy-exception records.
+- GOV-006 and GOV-052 remain Not assessed. No actual waiver or legacy-exception record, approval artifact, expiry monitoring result or legacy-exception inventory was generated or verified.
+- No Matrix row, XDOM record, source clause, requirement ID, owner, acceptance criterion, verification method, enforcement class, status or waiver changed. No new XDOM ID is justified. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
