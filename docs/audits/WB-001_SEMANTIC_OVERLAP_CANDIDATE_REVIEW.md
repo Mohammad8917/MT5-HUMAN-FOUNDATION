@@ -1,12 +1,12 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.52  
+**Version:** 1.2.53  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current documented review snapshot against Matrix v1.3.197, Governance v1.1.17 and Delivery v1.0.30; proposed Master Policy v1.3.33 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot. §64 records the current 699-active-row lexical recomputation, updated source-field candidate screen, and clause-level Master–Quality classification/canonical-reference corrections. The current 273 multi-standard source rows are discovery candidates, not 273 confirmed relationships. Semantic disposition of the remaining source-pair families, complete relationship-inventory proof, implementation evidence and independent acceptance remain open.  
+**Status:** Current documented review snapshot against Matrix v1.3.201, Governance v1.1.19 and Delivery v1.0.30; proposed Master Policy v1.3.36 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot; §64 records the Master–Quality family; §65 records the current Master–Governance family and its canonical-source corrections. The current 273 multi-standard source rows are discovery candidates, not 273 confirmed relationships. Semantic disposition of the remaining source-pair families, complete relationship-inventory proof, implementation evidence and independent acceptance remain open.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Current Matrix reviewed:** v1.3.197; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.17 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
-**Reviewed Matrix state:** 729 unique rows; 698 active rows `Not assessed`; 31 `Not applicable`; 639 Mandatory, 87 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
+**Current Matrix reviewed:** v1.3.201; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
+**Reviewed Matrix state:** 730 unique rows; 699 active rows `Not assessed`; 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
 
@@ -1180,3 +1180,60 @@ The edits deliberately preserve independent Master obligations rather than delet
 - Matrix v1.3.197 records 730 unique IDs, 699 active and 31 not applicable; normative counts are 639 Mandatory, 88 Recommended and 3 Optional. No active requirement or evidence was promoted to compliant.
 
 **Acceptance and effective-authority boundary:** These are proposed-document corrections, not yet accepted policy changes. Master v1.3.25 remains the accepted baseline; until the Repository/Project Owner accepts proposed Master v1.3.33, the accepted Master clauses have not been amended. Matrix v1.3.197 records the proposed alignment and keeps all affected requirements `Not assessed`. The current source-pair classification does not close GOV-070, GOV-111, GOV-021, GOV-071, GOV-068 or the full WB-001 exit criteria. The other 14 source-pair families and the remaining cross-domain candidates still require the same clause-level disposition. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+## 65. Master–Governance source-pair clause review and duplicate-control normalization (2026-12-25)
+
+**Exact review snapshot:** Main HEAD before this report update: `ad57c2120a3ac7fd534def3cc0cf6f686b8ea499`. Matrix v1.3.201, blob `1ac773660e508dba54d6bb544bedd7dce87d1af3`; proposed Master Policy v1.3.36, blob `eb7ba4439b8554a4eee3ea7f99d9cbf12b68cd5b`; Governance v1.1.19, blob `c4c1f36162c5f0efd780af71408f0ff4185063cb`; accepted Master baseline v1.3.25, blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`.
+
+**Current integrity, lexical and source-field state:**
+
+- Matrix: 730 unique requirement IDs; 699 active `Not assessed`, 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional. All 699 active evidence references remain `Not yet recorded`; all 699 active Lead Owner fields remain `Not yet assessed`.
+- Lexical recomputation over all 699 active rows: 389 candidate edges (388 within-standard; one cross-standard DEL-045/QUAL-054), 54 connected components, 206 unique IDs in those components and zero exact acceptance-criterion duplicates. This is lexical screening only.
+- Current Source-field screen: 273 active multi-standard rows, 289 pair incidences across 15 standard pairs. The current Master↔Governance pair family has 50 rows. These counts are co-occurrence discovery signals, not 50 confirmed dependencies or 273 confirmed relationships.
+- Current source inventory after Master v1.3.36 and Governance v1.1.19: 807 numbered clause lines containing at least one normative modal token, 90 multi-modal clause lines and four unmodalized imperatives (Master §§4.4, 5.8, 10.1 and 13.1). Per-document modal-bearing counts: Master 225; Architecture 87; Delivery 57; Governance 77; Performance 59; Quality 88; Reliability 61; Security 68; Testing 85. This is syntactic inventory, not semantic proof.
+
+**Master↔Governance family: 50 active source-pair rows**
+
+The exact 50 requirement IDs are: `GOV-001`, `GOV-003`–`GOV-009`, `GOV-011`–`GOV-013`, `GOV-015`, `GOV-017`–`GOV-019`, `GOV-022`, `GOV-023`, `GOV-033`, `GOV-037`, `GOV-038`, `GOV-043`, `GOV-047`, `GOV-049`, `GOV-050`, `GOV-052`, `GOV-054`, `GOV-063`, `GOV-065`–`GOV-067`, `GOV-072`, `GOV-073`, `GOV-074`, `GOV-075`, `GOV-080`–`GOV-083`, `GOV-104`, `GOV-109`, `GOV-112`, `GOV-113`, `GOV-114`, `GOV-115`–`GOV-121`.
+
+- Primary-source classification: 35 rows are Governance-primary and 15 are Master-primary.
+- Master Source annotations across the 50 rows: 17 non-normative references/summaries, 12 supporting contexts, 6 unmarked contextual references and 15 canonical Master sources.
+- Governance Source annotations: 17 explicit canonical markers, 20 non-normative cross-references, 12 unmarked first-source/context entries and one supporting entry. The first-source rule in Matrix §1 remains the tie-breaker where a canonical marker is not written explicitly.
+- The 15 Master-primary rows largely define the parent-policy authority/non-overlap model and are correctly canonical for GOV-033, GOV-065–067, GOV-080–083, GOV-109 and GOV-115–120. Governance's corresponding entries are process or authority cross-references, not competing canonical controls.
+
+**Direct duplicate controls normalized in proposed Master v1.3.36:**
+
+| Proposed Master clause | Canonical Governance clause | Matrix requirement(s) | Disposition |
+|---|---|---|---|
+| §1.1.1–§1.1.2 | §1.11 | GOV-104 | Master now references Governance for normative force and unmodalized-imperative interpretation. Governance §1.11 explicitly includes the rule that an unmodalized imperative cannot create a separate or stronger obligation than its canonical requirement. Master §1.1.3 retains the distinct controlled-revision correction duty. |
+| §15.9 | §6.3.2 | GOV-121 | Master now cross-references the canonical failed-mandatory-check merge/acceptance gate. |
+| §18.1 | §5.2 | GOV-052 | Master no longer repeats waiver/deviation record fields; Governance owns the canonical record requirements. |
+| §18.2 | §5.4 | GOV-054 | Master no longer repeats waiver scope/time limits; Governance owns the canonical waiver boundary. |
+| §21.3.1 | §4.3 | GOV-049 | Master now references the canonical policy-amendment record/review process. |
+| §21.3.2 | §4.4 | GOV-050 | Master now references the canonical approval-before-acceptance and previously-accepted-policy rule. |
+| §24.3 | §7.2 | GOV-004 | Master now references the canonical configured-versus-executed CI evidence rule and exact-commit limitation. |
+| §24.4 and Appendix B/B.1 | §3.5 | GOV-038 | Governance now owns the closed status vocabulary, the meaning of each status and the rule that missing/unverified evidence is Not assessed. Master Appendix B is retained only as a linked non-normative summary. |
+| §24.5 | §§3.1, 3.2 and 3.4 | GOV-001, GOV-047, GOV-017 | Master now references the canonical traceability-register field set, critical-gap reporting and atomic decomposition controls. |
+| §24.6 | §§11.1–11.6, 11.8.2 and 11.9.2 | GOV-005, GOV-075, GOV-011–013, GOV-015, GOV-078 | Master now references the Governance-owned controlled lifecycle, stage gates, escalation, manual notification and corrective-warning/closure process. |
+
+The corrections preserve distinct obligations: Master §24.1 remains a parent-policy requirement-to-implementation/evidence mapping outcome; Master §24.2 retains exact enforcement-class classification while Governance §2.4 covers whether a mechanism is technically verified; Master §21.6 remains a SHOULD-level repository-enforcement recommendation while Governance §§6.1–6.5 impose stricter MUST controls; Master §1.3.2 retains legacy-exception tracking; and Master §22.5 retains the parent exactly-one-owner rule while Governance §9.3.1 defines the cross-domain Lead Owner coordination role.
+
+**Other Master↔Governance rows retained as distinct or supporting controls:**
+
+- `GOV-003`, `GOV-007`, `GOV-008` and `GOV-009`: Master §21.6 is a repository-wide SHOULD recommendation; Governance §§6.1–6.4 impose concrete mandatory branch settings. The specialist controls are stricter, not conflicting duplicates.
+- `GOV-006`: Master §1.3.2 tracks legacy exceptions and prevents them becoming precedent; Governance §5.1 owns formal waiver processing. These are related but different outcomes.
+- `GOV-037`: Master §24.2 classifies requirements lacking technical enforcement; Governance §2.4 states when a mechanism is not verified. These controls are complementary.
+- `GOV-018` and `GOV-066`: Master §§22.5/23.1 define canonical ownership; Governance §§9.1.1/9.3.1 add document-owner and cross-domain Lead Owner role boundaries. The latter does not create shared Accountable Requirement Owner responsibility.
+- `GOV-043`: Master §§11.8.1/14.2 provide coverage/tool-evidence limitations; Governance §1.5 prevents test claims beyond what a test exercises. Related, not identical.
+- `GOV-063`: Governance §8.5 owns artifact classification and canonical Security retention/redaction references; Master §10.7 is supporting log-security policy context.
+- `GOV-065`–`GOV-067`, `GOV-115`–`GOV-120`: Master §§23.3.1–23.3.3.2 remain canonical for single-source, stable-ID, non-normative-summary and no-second-acceptance/threshold/interpretation rules; Governance §§9.1.2–9.1.4 cross-reference them.
+- `GOV-033`, `GOV-080`–`GOV-083`: Master §§1.2, 22.2 and 23.4 remain canonical for authority hierarchy, specialist scope and conflict principles; Governance §§1.6–1.10 are non-normative authority/process references.
+- `GOV-109`: Master §21.7 remains canonical for blocking acceptance after a Master Policy violation; Governance §5.1 and Master §18 reference the formal waiver process. This does not merge policy-violation handling with waiver approval.
+
+**Accepted-baseline overlap remains open:**
+
+- Accepted Master v1.3.25 §§23.6–23.7 remain normative and overlap with Governance §§9.5–9.6. Proposed Master v1.3.36 changes those Master clauses to non-normative process cross-references, but it is not accepted. The effective accepted baseline therefore still contains the overlap until the Repository/Project Owner explicitly accepts the proposal.
+- `XDOM-001` and `XDOM-002` remain confirmed source relationships with unresolved acceptance, responsibility-overlap, acceptance/evidence and conflict/duplicate dispositions. `GOV-023`, `GOV-112`, `GOV-114`, `GOV-022`, `GOV-072`, `GOV-113`, `GOV-073` and `GOV-074` are not closed by the proposed text alone.
+- The remaining 14 Source-pair families still require clause-level classification. GOV-070 completeness, GOV-111 conflict prevention, GOV-021/GOV-112/GOV-114 responsibility overlap, GOV-071 acceptance/evidence comparison, GOV-068 duplicate disposition and full WB-001 exit evidence remain open.
+
+**Status boundary:** No requirement was promoted to `Compliant` or `Waived`; all 699 active requirements remain `Not assessed`, all active evidence references remain `Not yet recorded`, and all Lead Owner fields remain `Not yet assessed`. No GitHub protection, CI workflow, code, tests or runtime behavior was changed or tested. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
