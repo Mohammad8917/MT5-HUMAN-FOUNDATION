@@ -1,11 +1,11 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.58  
+**Version:** 1.2.59  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current documented review snapshot against Matrix v1.3.212, Governance v1.1.19, Testing v1.1.26, Delivery v1.0.30, Security v1.1.19, Performance v1.0.18 and Reliability v1.0.14; proposed Master Policy v1.3.43 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot; §§64–69 record the Master–Quality, Master–Governance, Master–Testing, Master–Delivery, Master–Security and Master–Performance families; §70 records the current Master–Reliability family. The current 276 multi-standard source rows are discovery candidates, not 276 confirmed relationships. Semantic disposition of the remaining source-pair families, complete relationship-inventory proof, implementation evidence and independent acceptance remain open.  
+**Status:** Current documented review snapshot against Matrix v1.3.213, Governance v1.1.19, Testing v1.1.26, Delivery v1.0.30, Security v1.1.19, Performance v1.0.18, Reliability v1.0.14 and Architecture v1.1.14; proposed Master Policy v1.3.44 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot; §§64–70 record the Master–Quality, Master–Governance, Master–Testing, Master–Delivery, Master–Security, Master–Performance and Master–Reliability families; §71 records the current Master–Architecture family. The current 276 multi-standard source rows are discovery candidates, not 276 confirmed relationships. Semantic disposition of the remaining source-pair families, complete relationship-inventory proof, implementation evidence and independent acceptance remain open.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Current Matrix reviewed:** v1.3.212; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
+**Current Matrix reviewed:** v1.3.213; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 730 unique rows; 699 active rows `Not assessed`; 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
@@ -1498,3 +1498,44 @@ Matrix source mappings were synchronized for the 18 affected requirement rows, i
 - Master §9.5 no longer creates a second clock-source acceptance criterion; Reliability owns runtime timeout/elapsed-time use and Performance owns benchmark-duration use.
 
 **Accepted-baseline boundary:** These are proposed Master corrections. Accepted Master v1.3.25 remains authoritative until the Repository/Project Owner accepts proposed v1.3.43. Reliability v1.0.14 and Performance v1.0.18 remain the current specialist sources. No threads, tasks, locks, timers, event loops, GUI calls, market-data streams, runtime cleanup or concurrency tests were executed or modified by this document audit. All affected requirements remain `Not assessed`; the other eight Source-pair families still require clause-level classification. GOV-070, GOV-111, GOV-021/GOV-112/GOV-114, GOV-071, GOV-068 and full WB-001 exit evidence remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+## 71. Master–Architecture source-pair clause review and authoritative-ownership/contract canonicalization (2026-12-25)
+
+**Exact review snapshot:** Main HEAD before this report update: `6e603728ee68609d4cac14b899cfd29711bb88c3`. Matrix v1.3.213, blob `0b7d41d057cb1167eec0f8ffab4779a117084919`; proposed Master Policy v1.3.44, blob `0cf734619e38958b441e242a9ef25598be81ecf8`; Architecture and Boundaries v1.1.14, blob `09e2b7082dc4d29f9edc45b1c4124dd6d75e1df5`; accepted Master baseline v1.3.25, blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`.
+
+**Current integrity, lexical, source and modal-inventory state:**
+
+- Matrix: 730 unique requirement IDs; 699 active `Not assessed`, 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional. All 699 active evidence references remain `Not yet recorded`; all 699 active Lead Owner fields remain `Not yet assessed`.
+- Lexical recomputation over all 699 active rows remains 388 candidate edges (387 within-standard; one cross-standard DEL-045/QUAL-054), 53 components, 204 IDs in components and zero exact acceptance-criterion duplicates. This Master/Source-only revision did not change Matrix acceptance criteria.
+- Current Source-field screen: 276 active multi-standard rows, 292 pair incidences across 15 pairs. The Master↔Architecture family has 27 rows: 26 Architecture-primary and one Master-primary (ARCH-093). Source co-occurrence is a discovery signal, not proof of 27 direct dependencies.
+- Current source inventory: 758 numbered clause lines containing at least one normative modal token, 86 multi-modal clause lines and zero additional unmodalized imperatives. Per-document modal-bearing counts: Master 176; Architecture 87; Delivery 57; Governance 77; Performance 59; Quality 88; Reliability 61; Security 68; Testing 85. This is syntactic inventory only.
+
+**Master↔Architecture family: 27 active source-pair rows**
+
+The exact IDs are `ARCH-003`, `ARCH-004`, `ARCH-007`, `ARCH-008`, `ARCH-012`, `ARCH-021`, `ARCH-025`, `ARCH-027`, `ARCH-033`, `ARCH-034`, `ARCH-035`, `ARCH-036`, `ARCH-040`, `ARCH-045`, `ARCH-054`, `ARCH-056`, `ARCH-057`, `ARCH-058`, `ARCH-060`, `ARCH-062`, `ARCH-065`, `ARCH-074`, `ARCH-078`, `ARCH-089`, `ARCH-090`, `ARCH-091` and `ARCH-093`.
+
+**Direct duplicate controls normalized in proposed Master v1.3.44:**
+
+| Proposed Master clause | Canonical Architecture clause(s) | Matrix requirement(s) | Disposition |
+|---|---|---|---|
+| §23.2.1 | §11.1 | ARCH-021 | Single authoritative ownership for each business capability, rule, lifecycle, transformation and decision is owned by Architecture. |
+| §23.2.2 | §11.1 | ARCH-021 | Single authoritative ownership of common behavior is owned by Architecture. |
+| §23.2.3 | §§5.2 and 11.2.2 | ARCH-033, ARCH-045 | Output schema/invariants and the published cross-component contract are owned by Architecture. |
+| §23.2.4 | §11.2.2 | ARCH-045 | Consumers' dependence on the owning component's published contract, without copying/reimplementing rules, is owned by Architecture. |
+
+Matrix source mappings were corrected for ARCH-021, ARCH-033, ARCH-045 and ARCH-062. ARCH-062 no longer treats Master §23.2.1 as an independent duplicate-logic rejection control; its source now identifies the Master clause only as a non-normative reference to ARCH-021. No new requirement IDs were created.
+
+**Distinct parent-policy controls retained:**
+
+- Master §23.1 remains the broad parent ownership principle for architectural components, modules/packages, business rules, authoritative state, interface contracts, policy requirements and normative documents. Architecture §§3.1, 3.2, 7.1, 7.8, 11.1 and related owner records define the domain-specific ownership granularity and lifecycle.
+- Master §5.6 remains the general rule that values crossing process/plugin/file/network/GUI/MT5 boundaries are validated; Architecture §5.1 owns the detailed boundary schema, units, encoding, identity and validation contract.
+- Master §5.7 remains the parent public-contract principle; Architecture §§5.2–5.9 define output invariants, error taxonomy, side effects, timeout/cancellation/idempotency, thread/process affinity, compatibility and pre/postconditions.
+- Master §6.5.1 remains the broad side-effect-visibility principle; Architecture §3.1.6 owns the module/package side-effect and lifecycle-boundary documentation.
+- Master §§8.1.2 and 2.0.9 remain parent-policy design principles against fashionable/speculative complexity; Architecture §§1.1–1.2 define the domain-specific architecture decision and simplicity criteria.
+- Master §6.7 remains the canonical hidden-global/service-locator/dependency-injection rule; Architecture §§6.4–6.5 point to it for broader hidden-dependency guidance while retaining their separate service-graph and import-time-side-effect controls.
+- Master §4.6 and §17.13 remain non-normative references for import-time side effects to Architecture §6.5.
+- Master §§6.1 and 6.2 remain non-normative references to Architecture's single-responsibility and cohesion rules.
+- Master §23.6 remains a non-normative process cross-reference to Governance's same-change ownership/dependency/contract/traceability synchronization and direct/transitive overlap controls; it is not an Architecture acceptance criterion.
+- Master §23.2.1–§23.2.4 now point to the canonical Architecture clauses and create no second owner or contract criterion.
+
+**Accepted-baseline boundary:** These are proposed Master corrections. Accepted Master v1.3.25 remains authoritative until the Repository/Project Owner accepts proposed v1.3.44. Architecture v1.1.14 remains the current specialist source. No source modules, dependency graphs, import graphs, runtime composition roots or architecture fitness tests were changed or executed by this document audit. All affected requirements remain `Not assessed`; the other seven Source-pair families still require clause-level classification. GOV-070, GOV-111, GOV-021/GOV-112/GOV-114, GOV-071, GOV-068 and full WB-001 exit evidence remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
