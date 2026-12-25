@@ -1,8 +1,8 @@
 # Testing and Verification Standard
 
 **Document ID:** MT5HF-STD-TEST-001  
-**Version:** 1.1.25  
-**Status:** Alignment review against proposed Master Policy v1.3.31 is pending; Master Policy v1.3.25 remains the last accepted baseline. This header update records the current review target only; it does not assert semantic alignment, owner acceptance or implementation compliance.  
+**Version:** 1.1.26  
+**Status:** Alignment review against proposed Master Policy v1.3.38 is pending; Master Policy v1.3.25 remains the last accepted baseline. This header update records the current review target only; it does not assert semantic alignment, owner acceptance or implementation compliance.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
@@ -37,7 +37,7 @@
 
 3.2 Every test MUST fail when the behavior or contract it verifies is violated.
 
-3.3 Tests MUST NOT merely repeat implementation output, mirror private implementation steps, or assert that a mock was called without verifying a meaningful outcome, unless the interaction itself is the contract. Coverage anti-gaming remains governed by §6.1.8 (TEST-035).
+3.3 Tests MUST NOT merely repeat implementation output, mirror private implementation steps, or assert that a mock was called without verifying a meaningful outcome. A test MAY inspect private implementation details only when it deliberately verifies a documented internal invariant; an interaction assertion MAY be used when the interaction itself is the contract. Coverage anti-gaming remains governed by §6.1.8 (TEST-035).
 
 3.4 Test names MUST communicate the behavior and condition being verified.
 
