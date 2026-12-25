@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.52  
+**Version:** 1.3.53  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
-**Status:** Current review snapshot: Matrix v1.3.271 (731 unique rows; 700 active `Not assessed`, 31 `Not applicable`); proposed Master Policy v1.3.51 and Governance v1.1.21 remain pending formal acceptance; specialist-standard alignment targets are not yet synchronized to Master v1.3.51. §§149–159 retain the prior findings; §160 checks current Source-pair family presence in XDOM records while excluding the broad document-level XDOM-021 and work-stage edges. The accepted Master Policy v1.3.25 remains authoritative. No implementation compliance is inferred; WB-001 remains `IN_PROGRESS`.
+**Status:** Current review snapshot: Matrix v1.3.272 (731 unique rows; 700 active `Not assessed`, 31 `Not applicable`); proposed Master Policy v1.3.51 and Governance v1.1.21 remain pending formal acceptance; specialist-standard alignment targets are not yet synchronized to Master v1.3.51. §§149–160 retain prior findings; §161 clarifies the remaining GOV-070 gap as absence of a reconciled per-row disposition index, not absence of all prior row/family reviews. The accepted Master Policy v1.3.25 remains authoritative. No implementation compliance is inferred; WB-001 remains `IN_PROGRESS`.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Historical initial Matrix review baseline:** v1.3.230; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 731 unique rows; 700 active rows `Not assessed`; 31 `Not applicable`; 640 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
@@ -4111,3 +4111,30 @@ All 21 Source-field pair families appear at least once in one or more remaining 
 - A single XDOM record may name three or more standards because it records a shared canonical-source handoff or parent-policy context. Its appearance under more than one pair in this table is source-list co-occurrence, not a claim that every possible pair is a direct dependency. The individual relationship kind and boundary remain controlling.
 - The 300 candidate rows still require per-row semantic classification, canonical-owner/acceptance/evidence review and appropriate direct/transitive disposition. GOV-070 therefore remains Not assessed; GOV-111 remains Not assessed because no global acceptance-conflict proof follows from family presence.
 - No new XDOM ID, requirement ID, Source field, owner, acceptance criterion, classification or compliance status is justified or changed. WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
+
+
+
+## 161. GOV-070 per-row disposition wording precision correction (2026-12-25)
+
+**Exact review base:** live main HEAD 6cea6405a5d77995f0c38e6d4e2a4a757b99f44c; root tree 20225c190be88fb0d00aa212538cd01459daa73d. Matrix v1.3.271 blob 515b2317b4efad3d7a9765dd84805d43e7f63cbd; Audit v1.3.52 blob b880a722f25eac891ec85780d0d7fac7047f957f.
+
+### Correction
+
+Sections 159–160 used the phrase “all 300 candidates still require clause-level classification.” That wording is too broad and is superseded here. Earlier sections 64–76, 87 and 149–158 contain substantial family-level and selected row-level clause classifications; this work is not discarded or treated as unreviewed.
+
+The precise remaining gap is that the current evidence does not provide a **single reconciled per-row disposition index covering all 300 current Source-field candidates**, with each row explicitly assigned to an evidence-backed outcome such as:
+- direct cross-domain relationship and its XDOM record;
+- non-normative cross-reference to an existing canonical control;
+- supporting parent-policy context;
+- multi-standard source co-occurrence without a direct relationship;
+- unrelated/false-positive co-occurrence; or
+- unresolved candidate requiring further clause/acceptance review.
+
+Existing family tables, lexical candidate lists and XDOM source lists provide partial coverage but are not yet reconciled into this complete row-by-row disposition register. No exact count of already individually dispositioned rows is asserted in this checkpoint.
+
+### Current disposition
+
+- Parser reproducibility is resolved under the all-reference clause-marker rule: current Matrix v1.3.269 has 300 candidate rows, 342 pair incidences and 21 pair families.
+- XDOM source-list family presence is confirmed for all 21 families after excluding XDOM-021 and work-stage XDOM-003–005; this is not proof of direct pairwise relationships or per-row completeness.
+- GOV-070 remains Not assessed until the 300-row candidate set is reconciled against the existing family/row reviews and every row has a defensible disposition. GOV-111 remains Not assessed; global conflict-free acceptance criteria cannot be inferred.
+- No Source field, requirement ID, XDOM ID, owner, acceptance criterion, classification or compliance status changes. WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
