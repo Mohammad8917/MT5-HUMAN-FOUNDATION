@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.50  
+**Version:** 1.3.51  
 **Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.43 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -452,7 +452,7 @@ New abstractions, speculative frameworks and duplicate infrastructure remain gov
 
 ## 18. Exceptions and waivers
 
-18.1 **Non-normative process cross-reference:** The canonical waiver/deviation record fields are defined in Governance §5.2 (MT5HF-GOV-052). This reference creates no separate waiver-record requirement.
+18.1 **Non-normative process cross-reference:** The canonical waiver/deviation record, approval and scope/expiry fields are defined in Governance §§5.1, 5.2 and 5.4 (MT5HF-GOV-006, GOV-052 and GOV-054). This reference creates no separate waiver-record requirement.
 
 18.2 **Non-normative process cross-reference:** Waiver scope and time-bounding are governed solely by Governance §5.4 (MT5HF-GOV-054). This reference creates no separate waiver-scope criterion.
 
