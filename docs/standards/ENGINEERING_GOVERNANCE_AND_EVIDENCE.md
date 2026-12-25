@@ -1,7 +1,7 @@
 # Engineering Governance and Compliance Evidence Standard
 
 **Document ID:** MT5HF-STD-GOV-001  
-**Version:** 1.1.17  
+**Version:** 1.1.18  
 **Status:** Proposed owner-authorized decomposition and cross-reference alignment; formal document acceptance and alignment with the accepted Master Policy v1.3.25 remain pending. Proposed Master Policy v1.3.31 remains unaccepted. Implementation compliance is not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -29,7 +29,7 @@
 1.9 **Non-normative process cross-reference:** Conflict recording and resolution before implementation are governed by Master §1.2.4 and the operational process in Governance §§9.2–9.6.
 
 1.10 **Non-normative authority cross-reference:** The authority for stricter specialist-domain controls is defined in Master §§1.2.1–1.2.2 and §22.2.
-1.11 Normative force MUST be interpreted consistently: MUST and MUST NOT are mandatory; SHOULD and SHOULD NOT are recommendations requiring a documented reason to deviate; MAY is optional. Unmodalized imperatives are interpreted as SHOULD unless the canonical requirement ID establishes a mandatory control.
+1.11 Normative force MUST be interpreted consistently: MUST and MUST NOT are mandatory; SHOULD and SHOULD NOT are recommendations requiring a documented reason to deviate; MAY is optional. Unmodalized imperatives are interpreted as SHOULD unless the canonical requirement ID establishes a mandatory control. An unmodalized imperative MUST NOT create a separate or stronger obligation than the canonical requirement it supports.
 
 ## 2. Enforcement classes
 
@@ -56,7 +56,7 @@
 
 3.4 Before implementation readiness or compliance can be claimed, every independently testable obligation MUST have its own atomic requirement ID, acceptance criterion, verification control and accountable owner.
 
-3.5 Status MUST use the closed vocabulary: Compliant, Non-compliant, Not assessed, Not applicable or Waived.
+3.5 Status MUST use the closed vocabulary: Compliant, Non-compliant, Not assessed, Not applicable or Waived. Missing configuration, missing run evidence, inaccessible repository settings or unverified behavior MUST be reported as Not assessed, never Compliant.
 
 ## 4. Change and review governance
 
