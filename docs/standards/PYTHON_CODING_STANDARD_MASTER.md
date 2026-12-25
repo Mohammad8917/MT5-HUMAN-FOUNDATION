@@ -1,8 +1,8 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.33  
-**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.30 are prior proposed/pending review artifacts  
+**Version:** 1.3.34  
+**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.33 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
@@ -22,8 +22,8 @@ This document is the authoritative parent policy for Python coding in MT5-HUMAN-
 
 ### 1.1 Normative wording and interpretation
 
-1.1.1 All binding requirements in this policy and its specialist standards MUST use the defined normative terms: MUST / MUST NOT for mandatory controls, SHOULD / SHOULD NOT for recommendations requiring a documented reason to deviate, and MAY for permitted options.
-1.1.2 A sentence written as an unmodalized imperative is a drafting defect and MUST be interpreted as SHOULD unless its canonical requirement ID explicitly establishes a mandatory control; it MUST NOT create a separate or stronger obligation than the canonical requirement it supports.
+1.1.1 **Non-normative cross-reference:** Normative force and the defined meanings of MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are governed solely by Governance §1.11 (MT5HF-GOV-104). This reference creates no separate normative-language definition.
+1.1.2 **Non-normative cross-reference:** The interpretation of unmodalized imperatives, including their SHOULD-level force and the prohibition on creating a separate or stronger obligation, is governed solely by Governance §1.11 (MT5HF-GOV-104). The separate requirement to correct unmodalized wording during controlled revision remains in §1.1.3. This reference creates no separate normative-interpretation criterion.
 1.1.3 The document owner MUST correct unmodalized imperative wording during the next controlled revision.
 1.1.4 Explanatory examples and descriptive text are non-normative unless explicitly linked to a requirement ID.
 1.1.5 Specialist standards MUST NOT introduce a different meaning for the defined normative terms.
@@ -389,7 +389,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 15.6 Every pull request that changes Python code MUST pass dependency and security scans, as applicable.
 15.7 Every pull request that changes Python code MUST pass build/package validation, as applicable.
 15.8 Every pull request that changes Python code MUST pass supported Python-version and OS matrix checks, as applicable.
-15.9 A failed mandatory check MUST block acceptance.
+15.9 **Non-normative cross-reference:** A failed mandatory status check MUST prevent merge and acceptance under Governance §6.3.2 (MT5HF-GOV-121). This reference creates no separate failed-check acceptance criterion.
 15.10 Skips and exclusions MUST be visible, justified, scoped and reviewed.
 15.11 Green CI is valid evidence only for the exact commit and configuration tested.
 
@@ -448,16 +448,9 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 ## 18. Exceptions and waivers
 
-18.1 A deviation MUST be recorded with the standard clause and affected file/path, technical reason and alternatives considered, risk and impact, compensating controls or tests, responsible owner, approval authority, and expiry or review date.
-- Standard clause and affected file/path.
-- Technical reason and alternatives considered.
-- Risk and impact.
-- Compensating controls or tests.
-- Responsible owner.
-- Approval authority.
-- Expiry or review date.
+18.1 **Non-normative process cross-reference:** The canonical waiver/deviation record fields are defined in Governance §5.2 (MT5HF-GOV-052). This reference creates no separate waiver-record requirement.
 
-18.2 Waivers MUST be narrow and time-bounded. A waiver for one file or component does not authorize repository-wide deviation.
+18.2 **Non-normative process cross-reference:** Waiver scope and time-bounding are governed solely by Governance §5.4 (MT5HF-GOV-054). This reference creates no separate waiver-scope criterion.
 
 ## 19. Adoption and compliance
 
@@ -514,13 +507,9 @@ A Python change is ready for review only when the author can answer “yes” to
 
 ## Appendix B — Compliance status vocabulary
 
-- **Compliant:** Evidence shows the applicable requirement is met.
-- **Non-compliant:** Evidence shows the requirement is violated.
-- **Not assessed:** No adequate review or execution evidence exists.
-- **Not applicable:** The rule does not apply, with a recorded rationale.
-- **Waived:** A valid approved exception exists and has not expired.
+**Non-normative summary:** The canonical compliance-status vocabulary and status-assignment rules are defined in [MT5HF-GOV-038 (Governance §3.5)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/main/docs/standards/ENGINEERING_GOVERNANCE_AND_EVIDENCE.md#L59). This appendix is a navigation summary and creates no separate status definition or acceptance criterion.
 
-B.1 A missing implementation or missing evidence MUST be reported as **Not assessed**, not as compliant.
+B.1 **Non-normative cross-reference:** Missing or unverified implementation/evidence is assigned `Not assessed` under Governance §3.5 (MT5HF-GOV-038). This reference creates no separate status-assignment criterion.
 
 ## 21. Policy lock, authority, and change control
 
@@ -528,8 +517,8 @@ B.1 A missing implementation or missing evidence MUST be reported as **Not asses
 
 21.2 This policy is **locked against informal replacement, silent weakening, local override, or circumvention**. No individual file, module, package, branch, pull request, team convention, tool configuration, or contributor instruction may supersede or reduce its requirements.
 
-21.3.1 A proposed amendment MUST be handled as a formal, reviewable policy change and MUST identify the exact clauses changed, the reason, affected files and components, compatibility impact, risks, migration plan, and evidence that the change does not silently weaken safety or quality.
-21.3.2 A proposed amendment MUST receive explicit approval from the repository's designated policy owner(s) before acceptance. Until approval and merge, the existing approved policy remains in force.
+21.3.1 **Non-normative process cross-reference:** The required content and review record for a policy amendment are defined solely in Governance §4.3 (MT5HF-GOV-049). This reference creates no separate policy-amendment record criterion.
+21.3.2 **Non-normative process cross-reference:** Approval before acceptance and continued authority of the previously accepted policy are defined solely in Governance §4.4 (MT5HF-GOV-050). This reference creates no separate policy-approval criterion.
 
 21.4.1 No amendment may lower the Python minimum below 3.13.
 21.4.2 No amendment may remove the obligation to evaluate and adopt the latest stable CPython release.
@@ -608,10 +597,10 @@ B.1 A missing implementation or missing evidence MUST be reported as **Not asses
 
 24.2 A requirement without a technical enforcement mechanism MUST be explicitly classified as `Review-enforced` or `Evidence-only`. It MUST NOT be represented as automatically enforced.
 
-24.3 A control that is configured but not executed in CI is not a passing control. A successful CI run proves only the checks actually executed against the exact commit and environment.
+24.3 **Non-normative cross-reference:** The rule that a configured but unexecuted control is not passing, and the exact-commit/evidence limits of CI results, are defined solely in Governance §7.2 (MT5HF-GOV-004). This reference creates no separate CI-evidence acceptance criterion.
 
-24.4 Compliance status MUST use the vocabulary in Appendix B. Missing configuration, missing run evidence, inaccessible repository settings, or unverified behavior MUST be reported as Not assessed, not Compliant.
+24.4 **Non-normative cross-reference:** Compliance-status vocabulary and the Not assessed treatment of missing or unverified evidence are defined solely in Governance §3.5 (MT5HF-GOV-038). This reference creates no separate status vocabulary or evidence-status acceptance criterion.
 
-24.5 The repository MUST maintain the [Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY.md), linking every mandatory requirement to its implementation and evidence. The matrix MUST identify gaps and MUST NOT use aggregate percentages to hide critical unimplemented controls. Its initial grouped rows MUST be decomposed into atomic IDs before claiming complete compliance.
+24.5 **Non-normative cross-reference:** The canonical traceability-register field set, critical-gap reporting and atomic-requirement decomposition are defined in Governance §§3.1, 3.2 and 3.4 (MT5HF-GOV-001, MT5HF-GOV-047 and MT5HF-GOV-017) and recorded in the Requirements Traceability Matrix. This reference creates no separate register, gap-reporting or atomic-decomposition acceptance criterion.
 
-24.6 All work MUST follow the evidence-gated, stage-by-stage execution and owner-escalation controls defined in the Governance and Compliance Evidence Standard. No dependent stage may proceed through a blocking failure or missing evidence; the repository/project owner MUST be notified and MUST issue and track corrective warnings for deviations.
+24.6 **Non-normative process cross-reference:** The controlled lifecycle, stage-entry/exit criteria, dependent-stage blocking, owner notification and corrective-warning/closure process are defined in Governance §§11.1–11.6, 11.8.2 and 11.9.2 (MT5HF-GOV-005, GOV-075, GOV-011–013, GOV-015 and GOV-078). This reference creates no separate lifecycle or escalation acceptance criterion.
