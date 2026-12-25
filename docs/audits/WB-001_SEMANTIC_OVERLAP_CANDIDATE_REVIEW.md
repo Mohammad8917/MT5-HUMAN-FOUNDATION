@@ -1,11 +1,11 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.53  
+**Version:** 1.2.54  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current documented review snapshot against Matrix v1.3.201, Governance v1.1.19 and Delivery v1.0.30; proposed Master Policy v1.3.36 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot; §64 records the Master–Quality family; §65 records the current Master–Governance family and its canonical-source corrections. The current 273 multi-standard source rows are discovery candidates, not 273 confirmed relationships. Semantic disposition of the remaining source-pair families, complete relationship-inventory proof, implementation evidence and independent acceptance remain open.  
+**Status:** Current documented review snapshot against Matrix v1.3.204, Governance v1.1.19, Testing v1.1.26 and Delivery v1.0.30; proposed Master Policy v1.3.38 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot; §64 records the Master–Quality family; §65 records the Master–Governance family; §66 records the current Master–Testing family. The current 275 multi-standard source rows are discovery candidates, not 275 confirmed relationships. Semantic disposition of the remaining source-pair families, complete relationship-inventory proof, implementation evidence and independent acceptance remain open.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Current Matrix reviewed:** v1.3.201; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
+**Current Matrix reviewed:** v1.3.204; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 730 unique rows; 699 active rows `Not assessed`; 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
@@ -1237,3 +1237,65 @@ The corrections preserve distinct obligations: Master §24.1 remains a parent-po
 - The remaining 14 Source-pair families still require clause-level classification. GOV-070 completeness, GOV-111 conflict prevention, GOV-021/GOV-112/GOV-114 responsibility overlap, GOV-071 acceptance/evidence comparison, GOV-068 duplicate disposition and full WB-001 exit evidence remain open.
 
 **Status boundary:** No requirement was promoted to `Compliant` or `Waived`; all 699 active requirements remain `Not assessed`, all active evidence references remain `Not yet recorded`, and all Lead Owner fields remain `Not yet assessed`. No GitHub protection, CI workflow, code, tests or runtime behavior was changed or tested. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+## 66. Master–Testing source-pair clause review and canonical test-control normalization (2026-12-25)
+
+**Exact review snapshot:** Main HEAD before this report update: `a0be877354fa8c1e77024205be09d0041802a279`. Matrix v1.3.204, blob `5f01178fcea165381f8d1f2c455e8f14dbccd197`; proposed Master Policy v1.3.38, blob `48f6bf6c850065011a507bc8bd1c5290f7e757e9`; Testing and Verification v1.1.26, blob `77b47c4d9add6ead049cf9d1740dfc297277469c`; Governance v1.1.19, blob `c4c1f36162c5f0efd780af71408f0ff4185063cb`; accepted Master baseline v1.3.25, blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`.
+
+**Current integrity, lexical and source-field state:**
+
+- Matrix remains 730 unique IDs: 699 active `Not assessed`, 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional. All 699 active evidence references remain `Not yet recorded`; all 699 active Lead Owner fields remain `Not yet assessed`.
+- Lexical recomputation over all 699 active rows remains 389 candidate edges (388 within-standard; one cross-standard DEL-045/QUAL-054), 54 components, 206 IDs in components and zero exact acceptance-criterion duplicates. The updated TEST-048 acceptance wording did not change these aggregate results. Lexical screening is not semantic proof.
+- Current Source-field screen: 275 active multi-standard rows, 291 pair incidences across 15 pairs. The Master↔Testing family now has 47 rows. The increase from 273/289 and 45 Master↔Testing rows is explained by correcting source attribution for TEST-035 and TEST-067 and removing the unrelated Master §11.8.5 source from TEST-048; it does not represent two newly created implementation dependencies.
+- Current source inventory: 798 modal-bearing numbered clauses, 90 multi-modal clause lines and four unmodalized imperatives (Master §§4.4, 5.8, 10.1 and 13.1). Per-document modal-bearing counts: Master 216; Architecture 87; Delivery 57; Governance 77; Performance 59; Quality 88; Reliability 61; Security 68; Testing 85. This is syntactic inventory only.
+
+**Master↔Testing family: 47 active source-pair rows**
+
+The exact IDs are `TEST-002`, `TEST-003`, `TEST-005`, `TEST-008`, `TEST-009`, `TEST-010`, `TEST-016`, `TEST-022`, `TEST-032`, `TEST-035`, `TEST-036`, `TEST-044`, `TEST-046`, `TEST-047`, `TEST-048`, `TEST-049`, `TEST-050`, `TEST-051`, `TEST-053`–`TEST-057`, `TEST-061`–`TEST-076`, and `TEST-078`–`TEST-084`, plus `TEST-087`.
+
+- All 47 rows are Testing-primary under the Matrix first-source rule.
+- Thirty rows explicitly mark a Testing source canonical; eleven additional rows use Testing as their first source and are canonical under Matrix §1; six Testing references are non-normative cross-references to other Testing requirements.
+- Master entries in this family are non-normative cross-references or retained parent-policy support; none creates a competing canonical test-design acceptance criterion.
+
+**Duplicate-control corrections in proposed Master v1.3.38:**
+
+| Proposed Master clause | Canonical Testing clause(s) | Matrix requirement(s) | Disposition |
+|---|---|---|---|
+| §11.1 | §§3.1, 3.2, 3.7, 3.8 | TEST-002, TEST-046, TEST-047, TEST-075 | Automation, repeatability, observable assertions and failure-on-violation behavior are owned by Testing. |
+| §11.3 | §2.1 | TEST-044 | Risk-based test-layer selection is owned by Testing; Master no longer repeats the layer list. |
+| §11.6 | §§4.1–4.2.5 and §6.4.2 | TEST-008, TEST-022, TEST-051, TEST-053–057 | Boundary, positive/negative, invalid-input, timeout, cancellation, partial-completion, retry and recovery cases are owned by Testing. |
+| §11.7 | §§5.1, 5.4.1–5.4.5, 5.5–5.6 | TEST-003, TEST-010, TEST-065–070 | Determinism, controlled clocks/randomness/environment/external responses/concurrency and non-sleep synchronization are owned by Testing. |
+| §11.8.1 | §6.1.9 | TEST-036 | Coverage is execution evidence, not proof of correctness. |
+| §11.8.4 | §6.1.10 | TEST-076 | Risk-based selection cannot lower mandatory coverage thresholds. |
+| §11.8.5 | §6.1.8 | TEST-035 | Meaningless-assertion and coverage anti-gaming controls are owned by Testing. Source attribution was corrected from TEST-048 to TEST-035. |
+| §11.8.6 | §§6.1.5 and 6.1.8 | TEST-032, TEST-035 | Coverage-exclusion enumeration, justification, review and anti-gaming are owned by Testing. |
+| §11.9.1 | §3.4 | TEST-049 | Test-name semantics are owned by Testing. |
+| §11.9.2 | §3.3 | TEST-048 | Private implementation details, internal-invariant exceptions and interaction assertions are owned by Testing. |
+
+**Three-way suppression/green-pipeline rule normalized:**
+
+Master §17.19 is now a non-normative cross-reference to the three specialist owners rather than a second mixed-domain prohibition:
+
+- Testing §8.7 / TEST-016 owns skipped and quarantined test controls.
+- Security §6.9 / SEC-058 owns security-finding suppression controls.
+- Delivery §3.2.2 / DEL-060 owns CI skip, allowed-failure and path-exclusion controls.
+
+The Matrix source fields for TEST-016, SEC-058 and DEL-060 were updated to reflect these separate canonical controls. This avoids assigning a security or CI suppression rule to the Testing requirement.
+
+**Testing §3.3 clarification and source-attribution correction:**
+
+- Testing v1.1.26 now states that private implementation details MAY be inspected only when deliberately verifying a documented internal invariant; interaction assertions MAY be used when the interaction itself is the contract. The prohibition on tests that merely mirror implementation output/private steps or assert meaningless mock calls remains mandatory.
+- This preserves the legitimate internal-invariant exception previously present in Master §11.9.2 while making Testing §3.3 the single canonical detailed rule. Master §11.9.2 is now a non-normative cross-reference.
+- TEST-035 now correctly carries Master §11.8.5 as a non-normative cross-reference for coverage anti-gaming. TEST-048 no longer incorrectly claims Master §11.8.5 as a source for implementation-detail assertions.
+- TEST-067 now correctly records Master §11.7 as a non-normative cross-reference for environment-variable control within deterministic tests.
+
+**Distinct parent-policy controls retained:**
+
+- Master §8.7 remains supporting context for dedicated concurrency tests and avoiding timing luck; Testing §5.6 owns the detailed synchronization mechanism.
+- Master §9.8.1 remains supporting input-boundary context for Testing §4.1 boundary-value selection.
+- Master §§2.0.1 and 2.0.6 remain broader deterministic-quality and risk-proportionate testing principles.
+- Master §17.18 remains a broader parent-policy prohibition on uncontrolled real-world actions; Testing §§5.8.5.1–5.8.5.2 own the per-test allowlist and default-deny implementation controls.
+- Master §11.8.2 remains distinct from Testing: CI coverage publication/execution is owned by Delivery §§3.1.5.1–3.1.5.2 (DEL-047/DEL-054); Testing owns the measurement definitions and thresholds.
+- Master §§11.4, 11.5, 11.2.2, 11.8.3 and 17.17 were already explicit non-normative cross-references and remain so.
+
+**Accepted-baseline boundary:** These are proposed Master corrections. Accepted Master v1.3.25 remains authoritative until the Repository/Project Owner accepts proposed v1.3.38. The Testing v1.1.26 changes clarify the canonical test-design exception, but they do not prove any test has run or passed. All affected requirements remain `Not assessed`; no test, CI workflow or runtime evidence was created by this document audit. The other 13 Source-pair families still require clause-level classification. GOV-070, GOV-111, GOV-021, GOV-071, GOV-068 and full WB-001 exit evidence remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
