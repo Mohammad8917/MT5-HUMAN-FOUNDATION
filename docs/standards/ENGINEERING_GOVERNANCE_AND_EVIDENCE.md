@@ -2,7 +2,7 @@
 
 **Document ID:** MT5HF-STD-GOV-001  
 **Version:** 1.1.19  
-**Status:** Proposed owner-authorized decomposition and cross-reference alignment; formal document acceptance and alignment with the accepted Master Policy v1.3.25 remain pending. Proposed Master Policy v1.3.44 remains unaccepted. Implementation compliance is not assessed.  
+**Status:** Proposed owner-authorized decomposition and cross-reference alignment; formal document acceptance and alignment with the accepted Master Policy v1.3.25 remain pending. Proposed Master Policy v1.3.46 remains unaccepted. Implementation compliance is not assessed.  
 **Authority:** Canonical authority for governance roles, approvals, waivers, evidence gates, ownership-map maintenance and conflict resolution. It does not own specialist technical controls or the traceability data itself.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
