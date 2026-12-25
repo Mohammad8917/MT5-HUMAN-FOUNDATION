@@ -1,8 +1,8 @@
 # Security and Software Supply Chain Standard
 
 **Document ID:** MT5HF-STD-SEC-001  
-**Version:** 1.1.18  
-**Status:** Alignment review against proposed Master Policy v1.3.31 is pending; Master Policy v1.3.25 remains the last accepted baseline. This header update records the current review target only; it does not assert semantic alignment, owner acceptance or implementation compliance.  
+**Version:** 1.1.19  
+**Status:** Alignment review against proposed Master Policy v1.3.41 is pending; Master Policy v1.3.25 remains the last accepted baseline. This header update records the current review target only; it does not assert semantic alignment, owner acceptance or implementation compliance.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
@@ -44,7 +44,7 @@
 
 3.3 **Non-normative cross-reference:** Test fixtures are included in the repository secret prohibition in §3.2; this clause creates no separate secret-prohibition requirement.
 
-3.4 Secrets MUST NOT appear in logs.
+3.4 Secrets and sensitive account or user data MUST NOT appear in logs; redaction MUST occur before the log entry is persisted.
 
 3.5 Secrets MUST NOT appear in screenshots.
 
