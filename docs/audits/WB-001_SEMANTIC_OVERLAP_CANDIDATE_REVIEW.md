@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.45  
+**Version:** 1.3.46  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
-**Status:** Current review snapshot: Matrix v1.3.263 (731 unique rows; 700 active `Not assessed`, 31 `Not applicable`); proposed Master Policy v1.3.51, Governance v1.1.21, Testing v1.1.28 and Delivery v1.0.33 are pending acceptance/alignment review. §§124–148 retain prior semantic and structural findings; §149 resolves canonical Security/Delivery ownership for dependency security and license assessments; §150 separates dependency review from integration-test acceptance and records the Security-to-Delivery evidence handoff; §151 distinguishes fixture-opacity/autouse guidance from shared mutable-state control; §152 aligns waiver-record, approval and scope/time-boundary ownership across Master and Governance; §153 removes duplicated ownership of owner/approval/scope/expiry fields from GOV-052's technical-content criterion. The accepted Master Policy v1.3.25 remains authoritative. No implementation compliance is inferred; WB-001 remains `IN_PROGRESS`.
+**Status:** Current review snapshot: Matrix v1.3.264 (731 unique rows; 700 active `Not assessed`, 31 `Not applicable`); proposed Master Policy v1.3.51, Governance v1.1.21, Testing v1.1.28 and Delivery v1.0.33 are pending acceptance/alignment review. §§124–148 retain prior semantic and structural findings; §149 resolves canonical Security/Delivery ownership for dependency security and license assessments; §150 separates dependency review from integration-test acceptance and records the Security-to-Delivery evidence handoff; §151 distinguishes fixture-opacity/autouse guidance from shared mutable-state control; §152 aligns waiver-record, approval and scope/time-boundary ownership across Master and Governance; §153 removes duplicated ownership of owner/approval/scope/expiry fields from GOV-052's technical-content criterion; §154 aligns waiver-control scope, review triggers and supporting-source mapping. The accepted Master Policy v1.3.25 remains authoritative. No implementation compliance is inferred; WB-001 remains `IN_PROGRESS`.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Historical initial Matrix review baseline:** v1.3.230; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 730 unique rows; 699 active rows `Not assessed`; 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
@@ -3840,4 +3840,33 @@ These four cases may still warrant clearer Source-field relationship wording if 
 - GOV-006/GOV-052/GOV-054 still have multi-part criteria marked Atomic; the present refinement clarifies which requirement owns each field but does not close their atomicity review under Governance §3.4.
 - XDOM-022 remains open pending repository-owner acceptance, formal Governance/Master acceptance, GOV-068/GOV-071/GOV-111 disposition and actual waiver/legacy-exception records. Its current Matrix version pointer is synchronized to Governance v1.1.21 and Matrix v1.3.263; the baseline identities above remain historical.
 - No actual record, approval, expiry/review or renewal evidence exists in the documentation-only repository. All linked requirements remain Not assessed; WB-001 remains `IN_PROGRESS`.
+
+
+
+## 154. Waiver-control scope, review-trigger and supporting-source reconciliation (2026-12-25)
+
+**Exact review base:** main HEAD `d9d992e7be1ccacff12c552ad3ff44da45eb9409`; Governance v1.1.21 blob `e77f11d5d2999aeedf4fc1cb494a39d239f9b694`; Matrix v1.3.263 blob `34b05c2911059bcf18ec6b00b3d712fa5e471848`; Audit v1.3.45 blob `a04ddbe6d8008703383731dd44bfce38011f565d`; Backlog v1.3.257 blob `520aca0923db3d93da7ad314518d5fa7e62886d7`.
+
+### A. Confirmed register defects
+
+**Current Matrix blob:** `014ff5dbca698fb47201c2e5e939a005e165ccf7`.
+
+
+- GOV-006 covered every waiver or legacy exception, but its next-review trigger named only waiver creation/amendment.
+- GOV-052 covered every standard deviation or waiver, but its next-review trigger named only waiver creation/amendment.
+- GOV-054's source clause §5.4 governs waivers, while its Matrix scope was broader ("all waivers and exception decisions") and its trigger omitted initial waiver creation.
+- The previous GOV-054 Source field omitted Master §17.0, which provides the supporting approved-exception condition already present in the prior mapping. The canonical source remains Governance §5.4; Master §17.0 is supporting context only.
+
+### B. Applied corrections
+
+- GOV-006 trigger now includes waiver and legacy-exception creation/amendment.
+- GOV-052 trigger now includes standard-deviation and waiver creation/amendment.
+- GOV-054 scope is narrowed to every waiver and its trigger includes creation, renewal, expiry and design decisions.
+- Master §17.0 is restored as a supporting approved-exception source for GOV-054; Governance §5.4 remains its sole canonical source. Master §§18.1–18.2 remain non-normative cross-references.
+- XDOM-022's Matrix version pointer is synchronized to v1.3.264.
+
+### C. Proof limits
+
+- These are scope/trigger/source-mapping corrections only. No actual waiver or legacy-exception record, approval, expiry/review, renewal or implementation evidence was found. GOV-006, GOV-052 and GOV-054 remain Not assessed.
+- GOV-006/GOV-052/GOV-054 atomicity, shared-record owner acceptance, GOV-068/GOV-071/GOV-111 disposition and formal Master/Governance acceptance remain open. No compliance status or requirement ID changed. WB-001 remains `IN_PROGRESS`.
 
