@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.69  
+**Version:** 1.2.70  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current documented review snapshot against Matrix v1.3.227, Governance v1.1.19, Testing v1.1.26, Delivery v1.0.30, Security v1.1.19, Performance v1.0.18, Reliability v1.0.14, Architecture v1.1.14 and Quality v1.0.26; proposed Master Policy v1.3.44 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot; §§64–72 record the eight Master source families and Delivery–Security; §§73–75 record Quality–Security, Delivery–Quality and Security–Testing; §76 records Architecture–Quality, Governance–Security and Performance–Reliability. The current Source-field screen identifies 278 active multi-standard rows, 300 pair incidences and 18 pair families; the 15 original families are classified in §§64–76, Delivery↔Governance in §79, and Architecture↔Governance plus Delivery↔Testing in §80. These 278 rows are discovery candidates, not 278 confirmed relationships. This lexical/source-pair review does not prove GOV-070 completeness, close GOV-111 conflict prevention, or replace responsibility/acceptance/evidence comparison. Implementation evidence and independent acceptance remain open.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -1785,3 +1785,40 @@ The 277 candidates covered by §§64–79 remain represented; ARCH-092 is the ad
 - The Source-field candidate inventory remains unchanged: 278 active candidate rows, 300 pair incidences and 18 pair families. XDOM-021 adds a document-level relationship record, not a requirement-level Source-field candidate.
 
 **Status and limits:** Matrix v1.3.227 contains 730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, zero `Compliant` and zero `Waived`. The XDOM register now contains 21 records. This scan proves coverage of explicit cross-standard clause references and requirement-ID references in the inspected documents; it does not prove that no implicit semantic dependency, responsibility overlap or acceptance conflict exists. GOV-070 relationship-inventory completeness, GOV-111 conflict prevention, GOV-021/GOV-112/GOV-114 responsibility overlap, GOV-071 acceptance/evidence comparison, GOV-068 duplicate disposition, implementation evidence, independent review and owner acceptance remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+## 82. Side-by-side acceptance and verification comparison for accepted Master §§23.6–23.7 (2026-12-25)
+
+**Exact review snapshot:** Main HEAD before this report update: `d9a28ce6b0a2afb7f32e9284e8bdb1652053b518`. Matrix v1.3.227 blob `bb038f2e6e654790bd77b690092fb0a9d7586364`; accepted Master Policy v1.3.25 blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`; proposed Master Policy v1.3.44 blob `0cf734619e38958b441e242a9ef25598be81ecf8`; Governance v1.1.19 blob `b627c69f66cb52cf534c8417bebc0a964daa9cfb`.
+
+### XDOM-001 — Master §23.6 ↔ Governance §§9.6.1–9.6.3
+
+| Accepted parent-policy text/outcome | Governance atomic control | Matrix ID | Verification evidence required by the Matrix |
+|---|---|---|---|
+| Master §23.6 sentence 1: update ownership register, dependency graph, contracts and traceability matrix in the same change when responsibility boundaries change | Governance §9.6.1: same-change synchronization of ownership map, dependency graph, affected contracts and traceability matrix | GOV-023 | Same-change diff confirming all four artifacts are updated for the in-scope change |
+| Master §23.6 sentence 2: review both direct and transitive overlap | Governance §9.6.2: identify/evaluate every direct responsibility overlap | GOV-112 | Direct-overlap analysis identifying affected requirements/components and a recorded disposition |
+| Master §23.6 sentence 2: review both direct and transitive overlap | Governance §9.6.3: identify/evaluate every transitive responsibility overlap | GOV-114 | Transitive-overlap analysis identifying affected dependency paths and a recorded disposition |
+
+**Comparison result:** The accepted Master clause is a composite parent-policy outcome. Governance decomposes it into three independently falsifiable process controls. The static text does not show opposite outcomes or contradictory thresholds; the difference is decomposition and process specificity. The accepted Master §23.6 remains normative, while proposed Master v1.3.44 turns it into a non-normative Governance cross-reference. Until that proposal is accepted, the accepted baseline still contains both the parent prescription and Governance's detailed prescriptions.
+
+**Unresolved evidence:** The ownership map, dependency graph, affected contracts, same-change diffs and direct/transitive overlap-review records are still `Not yet recorded`. Therefore GOV-021, GOV-112 and GOV-114 remain `Not assessed`; GOV-071 remains `Not assessed` pending independent verification of the comparison artifact and actual review evidence; GOV-111 remains `Not assessed`; and GOV-068 remains `Not assessed` because no owner-approved duplicate/canonical-source disposition has been recorded.
+
+### XDOM-002 — Master §23.7 ↔ Governance §§9.5.1–9.5.4
+
+| Accepted parent-policy text/outcome | Governance atomic control | Matrix ID | Verification evidence required by the Matrix |
+|---|---|---|---|
+| Master §23.7: identify one canonical owner for the overlap | Governance §9.5.1: choose one canonical owner | GOV-022 | Canonical-owner decision and duplicate register |
+| Master §23.7: record migration path, affected consumers and compatibility impact | Governance §9.5.2: migrate all affected consumers to the canonical requirement | GOV-072 | Consumer-migration record identifying affected consumers, migration path and compatibility impact |
+| Master §23.7: migration of the duplicate's associated evidence is not stated as a separate parent-policy item | Governance §9.5.2.1: migrate all associated evidence to the canonical requirement | GOV-113 | Evidence-migration record identifying each associated artifact and confirming migration |
+| Master §23.7: record a removal/deprecation plan for the duplicate | Governance §9.5.3: deprecate the non-canonical duplicate | GOV-073 | Deprecation record for the non-canonical duplicate |
+| Master §23.7: overlap is not resolved merely by renaming or moving the duplicate | Governance §9.5.4: cross-links or renaming alone are insufficient | GOV-074 | Review record proving resolution by canonical ownership, consumer/evidence migration and deprecation—not only a rename or cross-link |
+
+**Comparison result:** Governance §§9.5.1–9.5.4 decompose the parent policy into canonical-owner, consumer-migration, deprecation and anti-rename-only controls. Governance §9.5.2.1 adds an explicit evidence-migration outcome that is not separately stated in accepted Master §23.7. This is a specialist process strengthening, not a contradictory acceptance threshold. The accepted Master §23.7 remains normative; proposed Master v1.3.44 turns it into a non-normative Governance cross-reference but is not accepted.
+
+**Unresolved evidence:** No canonical-owner decision, consumer migration record, evidence migration record, deprecation record or proof beyond cross-linking/renaming is recorded. GOV-022, GOV-072, GOV-113, GOV-073 and GOV-074 remain `Not assessed`; GOV-068 duplicate disposition, GOV-071 acceptance/evidence comparison, GOV-111 conflict prevention and GOV-021/GOV-112/GOV-114 responsibility review remain `Not assessed`.
+
+### WB-001 control conclusion
+
+- The static side-by-side comparison for XDOM-001 and XDOM-002 is now recorded in this section. It distinguishes parent-policy outcome from specialist process execution and identifies the additional evidence-migration control.
+- No contradictory acceptance criterion was found in these two specific clause groups. This is not a global GOV-111 closure: the full set of applicable cross-domain relationships and all other acceptance criteria still require conflict review.
+- No duplicate has been declared resolved. The accepted Master v1.3.25 remains authoritative until the Repository/Project Owner accepts proposed Master v1.3.44. The proposed cross-references cannot be treated as effective before that decision.
+- No Matrix requirement status or evidence reference was promoted by this comparison. GOV-021, GOV-068, GOV-071, GOV-111, GOV-112, GOV-114 and the affected XDOM control-specific states remain open pending recorded artifacts, independent review and owner acceptance.
