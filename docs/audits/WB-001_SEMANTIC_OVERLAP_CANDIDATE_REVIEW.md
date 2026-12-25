@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.51  
+**Version:** 1.3.52  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
-**Status:** Current review snapshot: Matrix v1.3.270 (731 unique rows; 700 active `Not assessed`, 31 `Not applicable`); proposed Master Policy v1.3.51 and Governance v1.1.21 remain pending formal acceptance; specialist-standard alignment targets are not yet synchronized to Master v1.3.51. §§149–158 retain the prior findings; §159 reconciles historical and current Source-field parser counts while preserving the GOV-070 semantic-completeness gate. The accepted Master Policy v1.3.25 remains authoritative. No implementation compliance is inferred; WB-001 remains `IN_PROGRESS`.
+**Status:** Current review snapshot: Matrix v1.3.271 (731 unique rows; 700 active `Not assessed`, 31 `Not applicable`); proposed Master Policy v1.3.51 and Governance v1.1.21 remain pending formal acceptance; specialist-standard alignment targets are not yet synchronized to Master v1.3.51. §§149–159 retain the prior findings; §160 checks current Source-pair family presence in XDOM records while excluding the broad document-level XDOM-021 and work-stage edges. The accepted Master Policy v1.3.25 remains authoritative. No implementation compliance is inferred; WB-001 remains `IN_PROGRESS`.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Historical initial Matrix review baseline:** v1.3.230; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 731 unique rows; 700 active rows `Not assessed`; 31 `Not applicable`; 640 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
@@ -4065,3 +4065,49 @@ Between Matrix v1.3.250 and v1.3.269, five existing Source cells changed (DEL-01
 The parser-count discrepancy is resolved: the deterministic all-reference clause-marker rule reproduces both historical and current counts. The current discovery set is 300 candidate rows, 342 pair incidences and 21 pair families. This is a reproducible syntactic discovery inventory, not proof that all semantic relationships have been found or individually classified. Family-level presence in XDOM records does not establish requirement-level completeness; all 300 candidates still require clause-level classification and applicable relationship/acceptance disposition.
 
 GOV-070 remains Not assessed. GOV-111 remains Not assessed because complete relationship-level acceptance-conflict prevention cannot be proven until the semantic inventory and conflict review are complete. No new XDOM ID is justified by this parser correction; DEL-061 is already included in XDOM-031. No Source field, requirement ID, owner, acceptance criterion, classification or compliance status changes in this audit checkpoint. WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
+
+
+
+## 160. GOV-070 XDOM family-presence cross-check excluding document-level and stage records (2026-12-25)
+
+**Exact review base:** live main HEAD b290fbde38947cb27e212fd38ec734e38bd05b16; root tree 01c4482f85af1c10ffa8bf28d5ea9ff4d065e092. Matrix v1.3.270 blob b1e4aeb73532476b5fa356c2874300f1ac8146f4; Audit v1.3.51 blob 21d349b1aa1cfd3b88d035c700c20a8f076ec608.
+
+### A. Method and boundary
+
+The 21 current Source-field standard-pair families from Audit §159 were compared with the standards named in the relationship kind and linked-source fields of the current XDOM register. XDOM-021 was excluded because it is a broad document-owner/delegation/normative-language relationship spanning specialist standards; XDOM-003–005 were excluded because they are work-stage dependencies rather than standard-pair relationships. This prevents those broad or non-standard edges from being used to manufacture technical family coverage.
+
+### B. Family-presence result
+
+All 21 Source-field pair families appear at least once in one or more remaining XDOM source lists:
+
+| Source-pair family | Candidate pair incidences | XDOM source-list records |
+|---|---:|---|
+| Architecture ↔ Governance | 1 | XDOM-019 |
+| Architecture ↔ Master | 27 | XDOM-014, XDOM-029 |
+| Architecture ↔ Quality | 1 | XDOM-014 |
+| Architecture ↔ Security | 2 | XDOM-027 |
+| Delivery ↔ Governance | 2 | XDOM-017, XDOM-018 |
+| Delivery ↔ Master | 38 | XDOM-017, XDOM-025, XDOM-030, XDOM-031 |
+| Delivery ↔ Quality | 4 | XDOM-010, XDOM-030 |
+| Delivery ↔ Security | 3 | XDOM-006, XDOM-007, XDOM-008, XDOM-017, XDOM-031 |
+| Delivery ↔ Testing | 7 | XDOM-020, XDOM-025, XDOM-031 |
+| Governance ↔ Master | 55 | XDOM-001, XDOM-002, XDOM-015, XDOM-017, XDOM-022, XDOM-028 |
+| Governance ↔ Security | 1 | XDOM-015, XDOM-017 |
+| Master ↔ Performance | 20 | XDOM-016 |
+| Master ↔ Quality | 53 | XDOM-014, XDOM-030 |
+| Master ↔ Reliability | 28 | XDOM-016 |
+| Master ↔ Security | 28 | XDOM-015, XDOM-017, XDOM-031 |
+| Master ↔ Testing | 53 | XDOM-025, XDOM-031 |
+| Performance ↔ Reliability | 1 | XDOM-016 |
+| Quality ↔ Security | 6 | XDOM-009, XDOM-024 |
+| Quality ↔ Testing | 2 | XDOM-026 |
+| Reliability ↔ Testing | 7 | XDOM-023 |
+| Security ↔ Testing | 3 | XDOM-011, XDOM-012, XDOM-013, XDOM-031 |
+| **Total** | **342** | **21 families represented** |
+
+### C. Interpretation and limits
+
+- No Source-pair family is absent from the XDOM source lists after excluding XDOM-021 and work-stage edges. This closes only the bounded family-presence check; it does not prove that every candidate requirement row has a direct relationship, that every multi-standard Source co-occurrence is a real pairwise dependency, or that each candidate has an individualized clause-level disposition.
+- A single XDOM record may name three or more standards because it records a shared canonical-source handoff or parent-policy context. Its appearance under more than one pair in this table is source-list co-occurrence, not a claim that every possible pair is a direct dependency. The individual relationship kind and boundary remain controlling.
+- The 300 candidate rows still require per-row semantic classification, canonical-owner/acceptance/evidence review and appropriate direct/transitive disposition. GOV-070 therefore remains Not assessed; GOV-111 remains Not assessed because no global acceptance-conflict proof follows from family presence.
+- No new XDOM ID, requirement ID, Source field, owner, acceptance criterion, classification or compliance status is justified or changed. WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
