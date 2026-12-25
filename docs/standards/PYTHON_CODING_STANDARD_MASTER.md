@@ -1,7 +1,7 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.32  
+**Version:** 1.3.33  
 **Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.30 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
@@ -140,7 +140,7 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 5.2 **Non-normative cross-reference:** The canonical Mypy selection, strict configuration, maintained-source scope, Python target, import discovery, per-module exceptions and second-checker restriction are defined solely in Quality §§1.5 and 3.1–3.6 (MT5HF-QUAL-053–058, MT5HF-QUAL-126 and MT5HF-QUAL-131). CI execution against the complete maintained Python source inventory is defined solely in Delivery §3.1.3 (MT5HF-DEL-045). These references create no separate type-checker, configuration or CI-execution acceptance criterion.
 
-5.3 **Non-normative summary:** The canonical controls for bounded `Any`, complete public API annotations, suppression scope, justification, review, removal conditions and approved file-wide/project-wide ignores are defined in Quality §§3.8–3.15 (MT5HF-QUAL-007, QUAL-060–061, QUAL-120–123 and QUAL-133). This summary creates no separate acceptance criterion.
+5.3 **Non-normative summary:** The canonical controls for bounded `Any`, complete public API annotations, suppression scope, justification, review, removal conditions and approved file-wide/project-wide ignores are defined in Quality §2.15 and §§3.8–3.15 (MT5HF-QUAL-007, QUAL-060–061, QUAL-120–123 and QUAL-133). This summary creates no separate acceptance criterion.
 
 5.4.1 The project SHOULD use the narrowest useful type.
 5.4.2 **Non-normative cross-reference:** Specific guidance for dataclasses, `Protocol`, `TypedDict`, `Enum` and `Literal` is owned by Quality §§4.3–4.6 (MT5HF-QUAL-086–089). This reference creates no separate type-specific acceptance criterion.
