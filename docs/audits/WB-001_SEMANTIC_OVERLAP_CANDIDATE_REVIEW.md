@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.88  
+**Version:** 1.2.89  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
-**Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records); §96 rechecks Matrix v1.3.250 and reconciles the active multi-standard Source-field candidate IDs against the existing audit sections; §97 registers the accepted Master/Architecture ownership-and-contract overlap as XDOM-029 in Matrix v1.3.251 (29 XDOM records). Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight Quality ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.46 remains pending acceptance.
+**Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records); §96 rechecks Matrix v1.3.250 and reconciles the active multi-standard Source-field candidate IDs against the existing audit sections; §97 registers the accepted Master/Architecture ownership-and-contract overlap as XDOM-029 in Matrix v1.3.251 (29 XDOM records); §98 registers the accepted Master/Quality typing-and-quality overlap as XDOM-030 in Matrix v1.3.253 (30 XDOM records). Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight Quality ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.46 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Historical initial Matrix review baseline:** v1.3.230; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 730 unique rows; 699 active rows `Not assessed`; 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
@@ -2336,5 +2336,45 @@ Matrix v1.3.251 therefore adds **XDOM-029**, recording the confirmed accepted-ba
 GOV-070 remains `Not assessed`: XDOM-029 improves the inventory but does not complete the other candidate families or individually disposition all 243 current candidate IDs not explicitly named in XDOM records. The 298/338 versus 299/339 parser-count discrepancy remains unresolved as documented in §§94 and 96.
 
 GOV-111 remains `Not assessed`: XDOM-029 records a confirmed overlap and a proposed de-duplication, not a global conflict-free acceptance-criteria proof or independent owner review. XDOM-001, XDOM-002, XDOM-022 and XDOM-028 retain their separate open owner/overlap dispositions.
+
+No requirement ID, canonical source, applicability, acceptance criterion, accountable owner, Lead Owner, normative class, enforcement class, compliance status, waiver or implementation evidence changed. All 699 active Matrix rows remain `Not assessed`; 31 remain `Not applicable`; zero are `Compliant` and zero are `Waived`. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`. No implementation, build, test, CI workflow, branch-protection change, runtime integration or terminal evidence was generated.
+
+
+## 98. Master–Quality accepted-baseline typing/quality overlap registration and XDOM-030 (2026-12-25)
+
+**Exact review snapshot:** Main HEAD before this audit update: `6ef2e5ea9b472dcba0b0c28aba82593249cb4db0`; Matrix v1.3.253, blob `1721da9b8097fe688db70df74729578187efd43b`; prior Audit v1.2.88, blob `48da34163e9fdf01820493d9efcb572b781c49f4`; accepted Master v1.3.25 blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`; proposed Master v1.3.46 blob `5a0ff028524b5ef05f712de2a6e9835590f7d46a`; Quality and Typing v1.0.26 blob `035d556357daa1f3550dfb2c3b1b320a91eaaeba`; Delivery v1.0.31 blob `cfe5138bd45d2112dd80b4b9e85e1e7ea4d5f70b`.
+
+### A. Current family recheck
+
+A fresh row-level screen of the 699 active Matrix rows finds 53 current Master↔Quality Source-field candidates. This is a discovery set, not 53 confirmed direct relationships: it includes canonical Quality controls, supporting parent-policy context, non-normative references and related Quality/Delivery handoff rows. XDOM-010 already records the specific Quality-to-Delivery Mypy source-scope/CI-execution handoff; XDOM-014 records the separate import-time-side-effect cross-reference. Neither records the accepted Master-to-Quality typing/quality overlap reviewed here.
+
+### B. Ten accepted-baseline control groupings
+
+| Accepted Master source | Specialist canonical control(s) | Requirement IDs | Clause-level distinction |
+|---|---|---|---|
+| §4.2 | Quality §1.1; Delivery §3.1.2 | QUAL-050; DEL-044 | Formatter selection is Quality-owned; formatting automation is Delivery-owned. Preserve Master §4.2.3 review-efficiency guidance (GOV-110). |
+| §§5.1.1–5.1.2 | Quality §§3.8–3.9 | QUAL-060, QUAL-061 | Complete public API parameter and return annotations are Quality-owned. |
+| §5.2 | Quality §§1.5, 3.1–3.6; Delivery §3.1.3 | QUAL-053–058, QUAL-126, QUAL-131; DEL-045 | Quality owns Mypy selection/configuration/scope and second-checker policy; Delivery owns CI execution. XDOM-010 remains the separate Quality/Delivery handoff record. |
+| §5.3 | Quality §2.15 and §§3.8–3.15 | QUAL-007, QUAL-060–061, QUAL-120–123, QUAL-133; supporting evidence/gate rows QUAL-103 and QUAL-042 | Quality owns bounded-`Any`, public annotation and suppression details. The Master summary does not create a second criterion. |
+| §5.4 | Quality §§4.3–4.6 | QUAL-086–089 | Quality owns type-specific dataclass/Protocol/TypedDict/Enum/Literal guidance. Preserve the broader Master narrowest-useful-type recommendation in §5.4.1 (PY-035). |
+| §6.4 | Quality §6.6 | QUAL-098 | Quality owns the detailed duplicate-removal criterion. Preserve Master §6.4.1 design heuristics (PY-041). |
+| §6.9 | Quality §§6.9–6.9.1 | QUAL-129, QUAL-130 | Quality owns complexity-review triggers/records and automated-threshold guidance. |
+| §12.1 | Quality §4.10 | QUAL-128 | Quality owns PEP 257 and consistent docstring convention; preserve the separate useful-public-docstring obligation in Master §12.1.1 (QUAL-029). |
+| §§17.5–17.6 | Quality §3.10 and §§3.11–3.14 | QUAL-007, QUAL-120–123, QUAL-133 | Quality owns bounded-`Any` and detailed type-check/lint suppression controls. |
+| §§17.9, 17.14 | Quality §§5.1, 5.8 | QUAL-004, QUAL-013 | Quality owns the canonical mutable-default and unbounded-recursion prohibitions. |
+
+The accepted Master v1.3.25 clauses were read directly. The current proposed Master v1.3.46 converts these detailed prescriptions into non-normative cross-references or a non-normative summary, while preserving the distinct Master obligations identified above. Proposed §5.3 also adds direct immutable links; it remains non-normative. The current proposed text is not an accepted amendment to v1.3.25.
+
+### C. Relationship registration and disposition
+
+The current XDOM register had no record specifically capturing the accepted Master §§4.2, 5.1–5.4, 6.4, 6.9, 12.1 and 17.5–17.6/17.9/17.14 overlap with the Quality controls listed above. XDOM-010 concerns the Quality/Delivery Mypy handoff; XDOM-014 concerns import-time side effects. Neither substitutes for this relationship.
+
+Matrix v1.3.253 therefore adds **XDOM-030**. It records the accepted-baseline normative/partial overlap, the proposed v1.3.46 de-duplication, the Quality/Delivery ownership split and the distinct parent obligations that must remain. It does not declare the overlap resolved, accept Master v1.3.46, delete or consolidate any requirement, change a canonical source or alter an acceptance criterion or owner.
+
+### D. Disposition and proof limits
+
+GOV-070 remains `Not assessed`: the 53-row family screen and XDOM-030 do not prove that every candidate family or every implicit relationship has been individually dispositioned. The 298/338 versus 299/339 parser-count discrepancy remains unresolved.
+
+GOV-111 remains `Not assessed`: this is a partial static overlap record, not a global conflict-free acceptance-criteria proof or independent owner review. XDOM-001, XDOM-002, XDOM-022, XDOM-028 and XDOM-029 retain their separate open owner/overlap dispositions.
 
 No requirement ID, canonical source, applicability, acceptance criterion, accountable owner, Lead Owner, normative class, enforcement class, compliance status, waiver or implementation evidence changed. All 699 active Matrix rows remain `Not assessed`; 31 remain `Not applicable`; zero are `Compliant` and zero are `Waived`. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`. No implementation, build, test, CI workflow, branch-protection change, runtime integration or terminal evidence was generated.
