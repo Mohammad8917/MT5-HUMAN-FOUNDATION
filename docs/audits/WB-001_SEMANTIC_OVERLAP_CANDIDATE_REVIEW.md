@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.76  
+**Version:** 1.2.77  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
-**Status:** Review snapshot after clause-level triage: Matrix v1.3.233 (blob `63ea9e0ec9346b928a7ad871dedb176ffdbaf1b5`), with 730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records and 296 active multi-standard Source-field rows / 332 pair incidences / 21 pair families. The 28 lexical candidates from the v1.3.231 screen are all classified in §87: fourteen confirmed complementary/overlap relationships (including one already explicitly cross-referenced), fourteen rejected as non-direct semantic links. Six new XDOM records were added; no acceptance criterion, owner, requirement status or waiver changed. Full implicit semantic completeness, owner decisions and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed v1.3.44 remains pending acceptance.
+**Status:** Latest review snapshot after clause-level triage and explicit ID-bearing cross-reference reconciliation: Matrix v1.3.235 (blob `3fba101ed9edc9a93723123b8d49caf0452e0a8a`), with 730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records and 298 active multi-standard Source-field rows / 338 pair incidences / 21 pair families. Section 87 classifies all 28 lexical candidates from the v1.3.231 screen: fourteen complementary/overlap relationships (including one already explicitly cross-referenced), fourteen non-direct links. Section 88 reconciles 152 explicit cross-standard requirement-ID reference occurrences and corrects six missing Source-field mappings across five active rows. Full implicit semantic completeness, owner decisions and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed v1.3.44 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Current Matrix reviewed:** v1.3.230; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 730 unique rows; 699 active rows `Not assessed`; 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
@@ -2027,3 +2027,50 @@ The Source-field screen after the controlled mappings contains 296 active multi-
 **Important boundary:** XDOM-028 is a confirmed overlap signal, not a duplicate-resolution decision. GOV-068, GOV-071 and GOV-111 remain Not assessed; repository-owner approval is still required for any consolidation or policy-source decision. The Reliability/Testing links also do not prove that the required runtime behaviors or tests exist. No tests, builds, CI workflows, GitHub protection settings, runtime paths or broker/terminal integrations were executed.
 
 **Status:** All 699 active Matrix requirements remain `Not assessed`; all 31 `Not applicable` rows remain unchanged; zero `Compliant` and zero `Waived`. GOV-070 remains `Not assessed` because the 28-candidate screen is not proof of semantic completeness. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+## 88. Explicit cross-standard requirement-ID reference reconciliation (2026-12-25)
+
+**Exact review snapshot:** Main HEAD before this reconciliation: `162c3a5c110c12bcbedc567bc33a7e9c1fc10a1f`. Matrix v1.3.234 blob `18d41ffa55b12d2132140174e620bdcbaa63c308`. The nine normative sources were read from that same main snapshot: Master `0cf734619e38958b441e242a9ef25598be81ecf8`; Architecture `ca693fb2ef8ddc241a687abf74d29a17f8a25ea6`; Delivery `5acbaad0c30180ad680537426c66362212fe8872`; Governance `b627c69f66cb52cf534c8417bebc0a964daa9cfb`; Performance `abbb0f84d4eb4918d49362ff74eea8a8dd7f2991`; Quality `035d556357daa1f3550dfb2c3b1b320a91eaaeba`; Reliability `05828f1f0a30c2db7c7edb75bae8df618d29549a`; Security `53c3a9e557f1a30e123cfd03fb2f8c3a892ed2ab`; Testing `6a8ccecc616488899dbb436ab4e9d2557bd206db`.
+
+### A. Method and limits
+
+The nine normative sources were scanned for explicit cross-standard clause references that also name one or more `MT5HF-*` requirement IDs. Each identified ID was resolved to its Matrix row, and the source clause was compared against the row's Source field. The review examined 152 cross-standard requirement-ID reference occurrences. An initial clause-string matcher produced fourteen apparent mismatches; every mismatch was then checked against the exact source text and Matrix row, including dotted child clauses, clause ranges, parent-summary clauses and historical/superseded rows.
+
+This is an inventory of explicit, ID-bearing references. It is not a count of all cross-standard references, does not exhaustively enumerate references without requirement IDs, and cannot prove that every implicit semantic dependency has been discovered. It does not establish implementation, compliance, owner acceptance or WB-001 completion.
+
+### B. Apparent mismatches resolved without a Matrix change
+
+Eight of the fourteen initial parser flags were not missing mappings:
+
+- Master §5.1's summary names QUAL-060, QUAL-061 and QUAL-127; their Matrix Source fields correctly identify the specific operative child clauses Master §§5.1.1, 5.1.2 and 5.1.3 respectively.
+- Master §10.2.2 → SEC-051 is already covered by the Matrix range Master §§10.2.1–10.2.2.
+- Master §24.4 and Master Appendix B §B.1 → GOV-038 are both already represented in the GOV-038 Source field.
+- Master §23.2.2 → ARCH-021 is already covered by Master §§23.2.1–23.2.2 in the ARCH-021 Source field.
+- Master §23.2.4 → ARCH-045 is already covered by Master §§23.2.3–23.2.4 in the ARCH-045 Source field.
+
+These were parser/range/parent-child representation issues, not source-mapping omissions.
+
+### C. Six confirmed missing reference occurrences
+
+The following six explicit references were absent from the active target-row Source fields:
+
+| Source clause | Referenced requirement | Missing Matrix mapping |
+|---|---|---|
+| Master §10.5 | SEC-048 | Master §10.5 was absent from SEC-048 Source. |
+| Master §17.11 | SEC-048 | Master §17.11 was absent from SEC-048 Source. |
+| Master §17.17 | SEC-070 | Master §17.17 was absent from SEC-070 Source. |
+| Quality §1.3 | DEL-055 | Quality §1.3 was absent from DEL-055 Source. |
+| Quality §1.3 | DEL-056 | Quality §1.3 was absent from DEL-056 Source. |
+| Quality §3.7 | DEL-045 | Quality §3.7 was absent from DEL-045 Source. |
+
+The historical/superseded QUAL-052 and QUAL-059 rows preserve their own historical source context, but they do not replace the explicit source attribution on the current canonical Delivery target rows DEL-055, DEL-056 and DEL-045.
+
+### D. Controlled Matrix correction and independent read-back
+
+Matrix v1.3.235 adds only the six missing Source references across five active rows: DEL-045, DEL-055, DEL-056, SEC-048 and SEC-070. The exact current blob is `3fba101ed9edc9a93723123b8d49caf0452e0a8a`. The changes do not add requirement IDs, XDOM records, acceptance criteria or work items; they do not change canonical source clauses, scope, owners, Lead Owner, normative class, enforcement class, verification method, evidence status, waiver or compliance status. All five updated rows were fetched again from GitHub after the write and their Source fields matched the intended content.
+
+The active Source-field recount after the correction is 298 multi-standard rows, 338 distinct-standard pair incidences and 21 pair families. The count is based on the 699 active Matrix rows; it is a discovery inventory, not proof of semantic completeness.
+
+### E. Remaining status
+
+GOV-070 remains `Not assessed`: the explicit ID-bearing reference reconciliation does not prove complete discovery of no-ID or implicit semantic relationships. All 699 active Matrix rows remain `Not assessed`; 31 remain `Not applicable`; zero are `Compliant` and zero are `Waived`. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start. No implementation, build, test, CI workflow, branch-protection change, runtime integration or terminal evidence was generated.
