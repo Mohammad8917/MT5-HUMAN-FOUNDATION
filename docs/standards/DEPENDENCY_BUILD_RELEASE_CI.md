@@ -1,7 +1,7 @@
 # Dependency, Build, Release and CI Standard
 
 **Document ID:** MT5HF-STD-DEL-001  
-**Version:** 1.0.30  
+**Version:** 1.0.31  
 **Status:** Alignment review against proposed Master Policy v1.3.44 is pending; Master Policy v1.3.25 remains the last accepted baseline. This header update records the current review target only; it does not assert semantic alignment, owner acceptance or implementation compliance.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
@@ -63,7 +63,7 @@
 
 3.1.4 CI MUST run unit tests and relevant integration/contract tests for Python-code changes.
 
-3.1.5 **Non-normative summary:** CI enforces separate executable-line and branch coverage gates; both are required and neither substitutes for the other. The atomic CI obligations are specified in §§3.1.5.1 and 3.1.5.2.
+3.1.5 **Non-normative summary:** CI enforces separate executable-line and branch coverage gates; both are required and neither substitutes for the other. The canonical executable-line gate is [MT5HF-DEL-047 (Delivery §3.1.5.1)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/0185def5840cc38da1c9c23e03695479ab0046ea/docs/standards/DEPENDENCY_BUILD_RELEASE_CI.md#L67); the canonical branch-coverage gate is [MT5HF-DEL-054 (Delivery §3.1.5.2)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/0185def5840cc38da1c9c23e03695479ab0046ea/docs/standards/DEPENDENCY_BUILD_RELEASE_CI.md#L68). This summary creates no separate acceptance criterion.
 3.1.5.1 CI MUST publish and enforce 100.0% executable-line coverage as defined by Testing and Verification Standard §6.
 3.1.5.2 CI MUST publish and enforce 100.0% branch coverage as defined by Testing and Verification Standard §6.
 
@@ -91,7 +91,7 @@
 
 4.2 Build inputs, tool versions, lock state and artifact metadata MUST be recorded.
 
-4.3 **Non-normative summary:** Release artifacts use verifiable provenance/attestation and a software bill of materials. Provenance/attestation is governed by §4.3.1; SBOM content and publication are governed by Security and Supply Chain Standard §6.4. This summary creates no separate acceptance criterion.
+4.3 **Non-normative summary:** Release artifacts use verifiable provenance/attestation and a software bill of materials. The canonical provenance/attestation recommendation is [MT5HF-DEL-029 (Delivery §4.3.1)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/0185def5840cc38da1c9c23e03695479ab0046ea/docs/standards/DEPENDENCY_BUILD_RELEASE_CI.md#L95); the canonical SBOM recommendation is [MT5HF-SEC-009 (Security §6.4)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/0185def5840cc38da1c9c23e03695479ab0046ea/docs/standards/SECURITY_AND_SUPPLY_CHAIN.md#L126). This summary creates no separate acceptance criterion.
 4.3.1 Release artifacts SHOULD include verifiable provenance/attestation that binds each artifact to its exact source commit and build environment.
 
 Non-normative clarification: This recommendation is distinct from the MUST-level artifact traceability requirement in §6.2. A release record identifying the exact source commit and build environment satisfies §6.2 but does not, by itself, satisfy the verifiable provenance/attestation recommendation in §4.3.1.
