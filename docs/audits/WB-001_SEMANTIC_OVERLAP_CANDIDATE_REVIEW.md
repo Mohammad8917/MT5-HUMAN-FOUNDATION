@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.33  
+**Version:** 1.3.34  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
 **Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records); §96 rechecks Matrix v1.3.250 and reconciles the active multi-standard Source-field candidate IDs against the existing audit sections; §97 registers the accepted Master/Architecture ownership-and-contract overlap as XDOM-029 in Matrix v1.3.251 (29 XDOM records); §98 registers the accepted Master/Quality typing-and-quality overlap as XDOM-030 in Matrix v1.3.253 (30 XDOM records). §99 records an independently reproduced current Source-field parser comparison (broad 299/339/21; first-mention-per-semicolon-segment 297/337/21); the historical 298/338 result is not adopted because its generating parser is unverified. Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight canonical Quality control ID links plus two supporting evidence/gate ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Section 100 extends Master §5.3 with explicit supporting links to QUAL-103 and QUAL-042 in proposed Master v1.3.47. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; §104 records the Delivery §1.7/DEL-016 compound-verification and specialist-overlap finding; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.47 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -3552,3 +3552,28 @@ No Matrix Source field, XDOM row, Master clause, requirement ID, owner, acceptan
 - No missing Not-applicable rationale or required-field defect was found in this bounded 31-row review.
 - This closes the structural rationale/completeness check for the current Not-applicable rows only. It does not prove that every supersession mapping is semantically correct, that every successor is compliant, or that all active 699 requirements have adequate implementation evidence.
 - No Matrix row, status, requirement ID, owner, criterion, verification method, evidence field or waiver changed. No active requirement was marked Not applicable. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+
+## 143. Lead Owner applicability/assignment completeness audit (2026-12-25)
+
+**Exact review base:** main HEAD `acdfdba89ae6c42ceb8390f6075759a40272c54e`; Matrix v1.3.257 blob `6c928830d453e221d8b77d6aec65eccbb06081b2`.
+
+### A. Current field-state inventory
+
+- All 730 requirement IDs were checked. The 699 active rows have `Lead Owner = Not yet assessed` (699/699); none has an assigned coordination lead and none has a completed `Not applicable` determination.
+- All 31 historical/superseded `Not applicable` rows have `Lead Owner = Not applicable` (31/31), consistent with their recorded supersession/decomposition rationale reviewed in §142.
+- All 299 active multi-standard Source-field candidate rows have `Lead Owner = Not yet assessed` (299/299).
+- Of the 299 candidate requirement IDs, 76 are explicitly named in current XDOM records; all 76 also have `Lead Owner = Not yet assessed`. The remaining 223 are not explicitly named in XDOM rows, but their Lead Owner applicability is still unassessed.
+
+### B. Requirement meaning and debt
+
+- Matrix §1 defines Lead Owner as a separate coordination role, distinct from the single Accountable Requirement Owner. It is to be assigned exactly one coordination lead only where the requirement legitimately spans domains; `Not applicable` is permitted only after a documented determination that the requirement is not cross-domain.
+- Matrix §1 expressly states that `Not yet assessed` means the applicability/assignment review is incomplete and MUST NOT be interpreted as a designation or proof that no Lead Owner is required.
+- Therefore, the current register has a complete Lead Owner assessment gap across all 699 active requirements. This does not prove that all 699 require a lead; it proves that no active row has completed the required applicability decision. The 76 XDOM-named candidate IDs and 299 multi-standard candidates are the highest-priority subset for explicit disposition, but source co-occurrence alone does not determine the correct lead.
+- The Accountable Requirement Owner values (Repository/Project Owner acting domain owner until delegation) do not satisfy or replace the separate Lead Owner decision.
+
+### C. Required owner action and no-change boundary
+
+- For each active requirement, the authorized owner must decide whether cross-domain coordination is genuinely required. If yes, assign exactly one Lead Owner; if no, record `Not applicable` with a rationale. Do not bulk-fill or infer a lead from the Source field, current accountable owner or XDOM relationship.
+- No Lead Owner was assigned or changed in this audit. No Matrix row, source, requirement ID, owner, acceptance criterion, enforcement class, status, XDOM record or waiver changed.
+- This is an open WB-001 governance/ownership debt. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
