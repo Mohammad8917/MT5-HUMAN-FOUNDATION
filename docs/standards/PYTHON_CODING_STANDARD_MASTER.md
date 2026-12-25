@@ -1,8 +1,8 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.41  
-**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.40 are prior proposed/pending review artifacts  
+**Version:** 1.3.42  
+**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.41 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
@@ -236,17 +236,17 @@ This section is a non-optional repository-wide compatibility rule. It is not a s
 
 9.5 Use a monotonic clock for elapsed-time measurement and timeout logic. Wall-clock time MUST NOT be used to measure durations.
 
-9.6.1 Market-data contracts MUST preserve provenance by identifying the data source.
-9.6.2 Market-data contracts MUST preserve the symbol associated with each observation.
-9.6.3 Market-data contracts MUST preserve the timeframe associated with each observation.
-9.6.4 Market-data contracts MUST preserve event time and receive time where available.
-9.6.5 Market-data contracts MUST preserve data validity.
-9.6.6 Missing market data MUST be handled explicitly.
-9.6.7 Stale market data MUST be handled explicitly.
-9.6.8 Delayed market data MUST be handled explicitly.
-9.6.9 Out-of-order market data MUST be handled explicitly.
+9.6.1 **Non-normative cross-reference:** Market-data source provenance is defined solely in Performance §6.5.1 (MT5HF-PERF-027). This reference creates no separate provenance acceptance criterion.
+9.6.2 **Non-normative cross-reference:** Market-data symbol identity is defined solely in Performance §6.5.2 (MT5HF-PERF-047). This reference creates no separate symbol-identity acceptance criterion.
+9.6.3 **Non-normative cross-reference:** Market-data timeframe identity is defined solely in Performance §6.5.3 (MT5HF-PERF-062). This reference creates no separate timeframe acceptance criterion.
+9.6.4 **Non-normative cross-reference:** Distinct event-time and receive-time fields are defined solely in Performance §6.4 (MT5HF-PERF-050). This reference creates no separate timestamp-provenance acceptance criterion.
+9.6.5 **Non-normative cross-reference:** Market-data validity metadata is defined solely in Performance §6.5.9 (MT5HF-PERF-066). This reference creates no separate validity acceptance criterion.
+9.6.6 **Non-normative cross-reference:** Missing/unavailable market-data handling is defined solely in Performance §5.9.1 (MT5HF-PERF-005). This reference creates no separate missing-data acceptance criterion.
+9.6.7 **Non-normative cross-reference:** Stale market-data event detection or explicit contractual tolerance is defined solely in Performance §6.6.1 (MT5HF-PERF-028). This reference creates no separate stale-data acceptance criterion.
+9.6.8 **Non-normative cross-reference:** Delayed market-data event detection or explicit contractual tolerance is defined solely in Performance §6.6.3 (MT5HF-PERF-052). This reference creates no separate delayed-data acceptance criterion.
+9.6.9 **Non-normative cross-reference:** Out-of-order market-data event detection or explicit contractual tolerance is defined solely in Performance §6.6.4 (MT5HF-PERF-053). This reference creates no separate ordering acceptance criterion.
 
-9.7 Algorithms MUST distinguish unavailable data from zero-valued data. Look-ahead bias and accidental use of future information MUST be prevented and tested in historical analysis.
+9.7 **Non-normative cross-reference:** Missing/unavailable data handling and prevention/testing of look-ahead bias are defined solely in Performance §§5.9.1 and 5.11 (MT5HF-PERF-005 and PERF-030). This reference creates no separate missing-data or historical-analysis acceptance criterion.
 
 9.8.1 Numerical algorithms SHOULD include tests for meaningful boundary values and malformed inputs where relevant.
 9.8.2 Numerical algorithms SHOULD include tests for precision behavior where relevant.
