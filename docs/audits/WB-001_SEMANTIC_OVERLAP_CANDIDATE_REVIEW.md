@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.46  
+**Version:** 1.3.47  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
 **Status:** Current review snapshot: Matrix v1.3.264 (731 unique rows; 700 active `Not assessed`, 31 `Not applicable`); proposed Master Policy v1.3.51, Governance v1.1.21, Testing v1.1.28 and Delivery v1.0.33 are pending acceptance/alignment review. §§124–148 retain prior semantic and structural findings; §149 resolves canonical Security/Delivery ownership for dependency security and license assessments; §150 separates dependency review from integration-test acceptance and records the Security-to-Delivery evidence handoff; §151 distinguishes fixture-opacity/autouse guidance from shared mutable-state control; §152 aligns waiver-record, approval and scope/time-boundary ownership across Master and Governance; §153 removes duplicated ownership of owner/approval/scope/expiry fields from GOV-052's technical-content criterion; §154 aligns waiver-control scope, review triggers and supporting-source mapping. The accepted Master Policy v1.3.25 remains authoritative. No implementation compliance is inferred; WB-001 remains `IN_PROGRESS`.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -3870,3 +3870,30 @@ These four cases may still warrant clearer Source-field relationship wording if 
 - These are scope/trigger/source-mapping corrections only. No actual waiver or legacy-exception record, approval, expiry/review, renewal or implementation evidence was found. GOV-006, GOV-052 and GOV-054 remain Not assessed.
 - GOV-006/GOV-052/GOV-054 atomicity, shared-record owner acceptance, GOV-068/GOV-071/GOV-111 disposition and formal Master/Governance acceptance remain open. No compliance status or requirement ID changed. WB-001 remains `IN_PROGRESS`.
 
+
+
+## 155. XDOM-022 expiry-lifecycle completeness and waiver-control atomicity disposition (2026-12-25)
+
+**Exact review base:** main HEAD `0b97d6418e642816182d9ef251119ccf57a46f8d`; Master v1.3.51 blob `43474e75480507a7b09848cbf9442c41c9264579`; Governance v1.1.21 blob `e77f11d5d2999aeedf4fc1cb494a39d239f9b694`; Matrix v1.3.264 blob `014ff5dbca698fb47201c2e5e939a005e165ccf7`; prior Audit v1.3.46 blob `bb43bb72b9579242638bad00c8eb2068286ecbb7`.
+
+### A. Newly confirmed relationship omission
+
+- XDOM-022 previously linked Governance §§5.1–5.2 and 5.4 and GOV-006/GOV-052/GOV-054, but omitted Governance §5.3 / GOV-053.
+- This omission is material: GOV-054 owns the approved expiry/review boundary, while GOV-053 owns the distinct post-expiry transition to Non-compliant. The transition consumes the date/boundary established by GOV-054; neither requirement should absorb the other's acceptance outcome.
+- GOV-053 applies to expired waivers. It must not be generalized to every legacy-exception record unless that record is also a waiver.
+- XDOM-022 is updated to include §5.3/GOV-053 and to state this dependency and applicability boundary. No new XDOM relationship is necessary.
+
+### B. Atomicity disposition for the four waiver controls
+
+- GOV-006, GOV-052, GOV-054 and GOV-053 retain separate IDs because each owns a distinct independently falsifiable outcome: formal record/authority/owner; technical record-content completeness; approved scope/time boundary; and post-expiry status transition.
+- The multiple required fields inside GOV-006, GOV-052 and GOV-054 are treated as attributes of their respective single canonical-record acceptance predicates. They are not separate controls with separate owners, and splitting each field into an ID would duplicate the shared record schema rather than improve responsibility boundaries.
+- GOV-053 remains a separate atomic operational outcome because an otherwise valid waiver can expire without the required status transition. GOV-054 can pass while GOV-053 fails.
+- This is a definition-level decomposition disposition, not implementation or compliance proof. Repository-owner acceptance remains pending.
+
+### C. Verification-evidence refinement and proof limits
+
+- GOV-053's Evidence field now identifies the minimum evidence chain: canonical record and approved expiry/review date; evaluator execution record and evaluation timestamp; auditable transition to Non-compliant with timestamp; and boundary tests proving an expired waiver cannot remain Waived and evaluator failure is surfaced.
+- This refinement makes the verification target falsifiable; it does not claim that an evaluator, waiver registry, automation, test or actual waiver record currently exists.
+- The live repository tree at the reviewed commit contains README and standards/audit documents only. No canonical waiver register/schema, expiry evaluator implementation, test suite or Actions workflow is present in the tree. GOV-006, GOV-052, GOV-053 and GOV-054 remain Not assessed.
+- GOV-068, GOV-071 and GOV-111 dispositions, formal Governance/Master acceptance, owner acceptance, and actual record/approval/expiry evidence remain open.
+- No requirement ID, XDOM ID, accountable requirement owner, normative class, enforcement class or compliance status was added, removed or reassigned. Matrix row count remains 731 unique requirement rows and 31 XDOM relationships; WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
