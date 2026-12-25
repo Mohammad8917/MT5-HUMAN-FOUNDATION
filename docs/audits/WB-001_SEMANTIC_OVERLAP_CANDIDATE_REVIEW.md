@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.64  
+**Version:** 1.2.65  
 **Review type:** Definition-level disposition of lexical candidate components  
 **Status:** Current documented review snapshot against Matrix v1.3.219, Governance v1.1.19, Testing v1.1.26, Delivery v1.0.30, Security v1.1.19, Performance v1.0.18, Reliability v1.0.14, Architecture v1.1.14 and Quality v1.0.26; proposed Master Policy v1.3.44 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot; §§64–72 record the eight Master source families and Delivery–Security; §§73–75 record Quality–Security, Delivery–Quality and Security–Testing; §76 records Architecture–Quality, Governance–Security and Performance–Reliability. The current Source-field screen identifies 276 active multi-standard rows, 292 pair incidences and 15 pair families; all 15 candidate pair families have now received clause-level classification. These 276 rows are discovery candidates, not 276 confirmed relationships. This lexical/source-pair review does not prove GOV-070 completeness, close GOV-111 conflict prevention, or replace responsibility/acceptance/evidence comparison. Implementation evidence and independent acceptance remain open.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -1668,3 +1668,34 @@ Matrix source mappings were corrected for ARCH-021, ARCH-033, ARCH-045 and ARCH-
 - The sixteen XDOM records are a confirmed initial subset. They do not prove all applicable cross-domain relationships have been found. GOV-070 remains Not assessed.
 
 **Remaining boundary:** No log, evidence artifact, secret, retention store, benchmark, runtime deadline, timer or monotonic-clock implementation was executed or inspected. No requirement was promoted to Compliant or Waived. Clause-level classification of the 15 lexical Source-field pair families is complete; GOV-070 relationship-inventory completeness, GOV-111 conflict prevention, GOV-021/GOV-112/GOV-114 responsibility overlap, GOV-071 acceptance/evidence comparison, GOV-068 duplicate disposition, resource/lifecycle ownership proof, and full WB-001 exit evidence remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+## 77. Reproducible row-enumeration coverage reconciliation for all Source-field candidates (2026-12-25)
+
+**Exact review snapshot:** Main HEAD before this report update: `e15da8c8bdb1a04badad585b733959e720d1d30e`. Matrix v1.3.219, blob `1c3e15c6989a2fab6c27979b670ccd68bd37390f`; report v1.2.64, blob `2210af6b42624af0cd53b7a899832115397755af`.
+
+**Reconciliation method:**
+
+- Re-read every active Matrix requirement row from the current Matrix and selected rows whose Source field names more than one normative standard.
+- Recomputed the candidate set from the literal Source field, deduplicating standard names within each row before generating pair incidences.
+- Expanded abbreviated ID ranges in report §§64–76 (for example, `TEST-061–TEST-076`) before comparing them to the candidate IDs. A simple substring search is insufficient because a row ID can be represented as part of a range rather than repeated literally.
+- Compared the complete unique candidate-ID set with the expanded IDs enumerated in §§64–76. No inferred ID, external file or prior report snapshot was substituted.
+
+**Results:**
+
+| Measure | Independently recomputed result |
+|---|---:|
+| Active Matrix requirement rows | 699 |
+| Unique active multi-standard Source-field candidate rows | 276 |
+| Distinct-standard pair incidences | 292 |
+| Distinct pair families | 15 |
+| Candidate IDs enumerated in §§64–76 after range expansion | 276 |
+| Candidate IDs absent from §§64–76 | 0 |
+
+**Interpretation and limits:**
+
+- The 276/276 result proves enumeration coverage: every active multi-standard candidate ID from Matrix v1.3.219 is represented in the review sections, either literally or within an explicitly stated ID range.
+- It does not mean 276 confirmed relationships exist. The pair incidences are discovery signals; a single row may produce multiple pair incidences, and many Master entries are non-normative pointers or supporting parent-policy context.
+- It does not independently prove that every row has a fully individualized inclusion/exclusion rationale, that every applicable relationship outside the Source-field screen has been discovered, or that responsibility, acceptance/evidence and conflict reviews are complete. Those remain governed by GOV-070, GOV-021/GOV-112/GOV-114, GOV-071 and GOV-111.
+- No Matrix requirement status, acceptance criterion, owner, evidence field or source mapping was changed by this reconciliation. No requirement was promoted to Compliant or Waived.
+
+**Status:** Source-field candidate enumeration coverage is verified at 276/276 for the current Matrix snapshot. GOV-070 relationship-inventory completeness, GOV-111 conflict prevention, responsibility-overlap review, acceptance/evidence comparison, duplicate disposition, implementation evidence and independent WB-001 acceptance remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
