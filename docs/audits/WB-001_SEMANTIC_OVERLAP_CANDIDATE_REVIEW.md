@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.30  
+**Version:** 1.3.31  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
 **Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records); §96 rechecks Matrix v1.3.250 and reconciles the active multi-standard Source-field candidate IDs against the existing audit sections; §97 registers the accepted Master/Architecture ownership-and-contract overlap as XDOM-029 in Matrix v1.3.251 (29 XDOM records); §98 registers the accepted Master/Quality typing-and-quality overlap as XDOM-030 in Matrix v1.3.253 (30 XDOM records). §99 records an independently reproduced current Source-field parser comparison (broad 299/339/21; first-mention-per-semicolon-segment 297/337/21); the historical 298/338 result is not adopted because its generating parser is unverified. Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight canonical Quality control ID links plus two supporting evidence/gate ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Section 100 extends Master §5.3 with explicit supporting links to QUAL-103 and QUAL-042 in proposed Master v1.3.47. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; §104 records the Delivery §1.7/DEL-016 compound-verification and specialist-overlap finding; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.47 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -3476,3 +3476,31 @@ No Matrix row, source, requirement ID, owner, acceptance criterion, verification
 
 - Required owner decisions: formally accept/reject Governance v1.1.19 or provide accepted Master coverage for the two universal obligations; confirm GOV-111 atomicity disposition; approve any source/version-qualified Matrix correction and Evidence refresh.
 - GOV-070 and GOV-111 remain Not assessed. No Matrix row, source clause, requirement ID, owner, acceptance criterion, enforcement class, status, XDOM record or waiver changed. No new XDOM ID is justified by this authority comparison. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+
+## 140. Matrix Master-cross-reference proposal consistency scan and accepted-baseline wording correction (2026-12-25)
+
+**Exact review base:** main HEAD `f9e80b0a42ba91dbaf0aae1de8dc81d763b78738`; Matrix v1.3.257 blob `6c928830d453e221d8b77d6aec65eccbb06081b2`; accepted Master v1.3.25 blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`; proposed Master v1.3.47 blob `7a21a02acbe64f877b3aa32b94e799d2e28f3e16`.
+
+### A. Bounded Master non-normative-reference scan
+
+- A current active-row scan found 167 of 699 active Matrix rows containing at least one Master reference explicitly labelled “non-normative cross-reference” or “non-normative pointer,” spanning 109 distinct Master clause numbers.
+- This is expected in part because Matrix v1.3.257 is explicitly an alignment proposal against proposed Master v1.3.47, while accepted Master v1.3.25 remains the last accepted baseline. A proposed Matrix label that matches proposed Master text is not, by itself, a live defect in the accepted baseline; the transition remains pending owner acceptance.
+- A bounded comparison of the 109 referenced clauses against proposed Master v1.3.47 found five active Matrix Source labels that call a Master clause a non-normative cross-reference even though that proposed Master clause still contains an operative normative obligation:
+  1. DEL-020 labels Master §3.7.1 a non-normative cross-reference to PY-012, but proposed Master §3.7.1 still says every newly published stable CPython release MUST trigger a tracked compatibility review.
+  2. ARCH-054 labels Master §6.7 a non-normative cross-reference to ARCH-093, but proposed Master §6.7 still contains the SHOULD-level rule to avoid hidden global state/service locators/implicit dependencies and to pass dependencies explicitly.
+  3. SEC-044 labels Master §7.8 a non-normative cross-reference to SEC-017, but proposed Master §7.8 still requires actionable error context without exposing credentials, tokens, account secrets or unnecessary personal data.
+  4. REL-013 labels Master §8.3.5 a non-normative cross-reference to REL-016, but proposed Master §8.3.5 still requires unsafe cross-thread GUI calls to be considered/tested and platform/thread-affinity constraints documented.
+  5. TEST-050 labels Master §11.2.2 a non-normative cross-reference to TEST-019, but proposed Master §11.2.2 still retains the SHOULD-level recommendation to avoid hidden fixture behavior and excessive global autouse fixtures.
+- In these five cases, the specialist source remains the canonical detailed requirement for its row; the Master clause is still normative supporting parent-policy content in proposed Master v1.3.47. The Matrix's “non-normative cross-reference” label is inconsistent with its stated proposed Master target. The owner must decide whether the proposed Master clause is to be converted to a non-normative pointer or the Matrix source classification is to be changed to supporting parent-policy context. No edit is authorized here.
+
+### B. Correction to §134 and related accepted-baseline findings
+
+- Matrix v1.3.257 is explicitly a proposed alignment register, not an accepted replacement for Matrix/Source authority under the last accepted Master v1.3.25. Accordingly, §134's phrase “confirmed Matrix/XDOM authority-classification defect” is too strong if read as saying the proposed future-state label is already a live error in an accepted register.
+- Correct disposition: accepted Master v1.3.25 §§4.6 and 17.13 remain normative today; proposed Master v1.3.47 recasts them as non-normative Architecture §6.5 cross-references; proposed Matrix/XDOM-014 reflects that future state but the transition is not accepted. The debt is unresolved accepted-baseline overlap plus pending owner acceptance and source-version-qualified evidence—not a proven defect in the proposed Master text.
+- Apply the same distinction to the XDOM-015, XDOM-016 and XDOM-022 findings: accepted Master clauses remain normative until the proposal is accepted; proposed non-normative pointers are future-state classifications. Their unresolved owner/acceptance/evidence obligations remain open.
+- This correction does not remove the five current proposed-Matrix-to-proposed-Master inconsistencies listed in §140.A; those five are mismatches within the proposed target pair itself.
+
+### C. No-change boundary
+
+No Matrix Source field, XDOM row, Master clause, requirement ID, owner, acceptance criterion, normative class, compliance status or waiver changed. No source was silently reclassified as non-normative. The five proposed-target mismatches require owner disposition; the accepted-baseline overlap findings remain open pending formal acceptance/rejection. GOV-070 and GOV-111 remain Not assessed; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
