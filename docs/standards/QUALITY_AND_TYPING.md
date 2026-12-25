@@ -1,8 +1,8 @@
 # Code Quality and Type Safety Standard
 
 **Document ID:** MT5HF-STD-QUAL-001  
-**Version:** 1.0.25  
-**Status:** Alignment review against proposed Master Policy v1.3.31 is pending; Master Policy v1.3.25 remains the last accepted baseline. This header update records the current review target only; it does not assert semantic alignment, owner acceptance or implementation compliance.  
+**Version:** 1.0.26  
+**Status:** Alignment review against proposed Master Policy v1.3.44 is pending; Master Policy v1.3.25 remains the last accepted baseline. This header update records the current review target only; it does not assert semantic alignment, owner acceptance or implementation compliance.  
 **Authority:** Canonical authority for detailed normative requirements and acceptance criteria within the declared domain, subject to applicable Master Policy requirements. Governance owns approval and conflict-resolution processes; the traceability register owns requirement IDs, statuses and evidence records.
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.  
@@ -73,7 +73,7 @@ The canonical quality toolchain is:
 
 4.1 The project SHOULD prefer pathlib for filesystem path manipulation.
 4.2.1 The project SHOULD prefer f-strings for ordinary interpolation.
-4.2.2 **Non-normative security cross-reference:** Safe SQL and command construction is governed by the Security and Supply Chain Standard §§4.1–4.2 and §§5.1–5.2. This reminder creates no separate acceptance criterion.
+4.2.2 **Non-normative security cross-reference:** Safe execution, subprocess invocation, user-controlled argument validation and SQL construction are governed by the Security and Supply Chain Standard §§4.1–4.3 and §§5.1–5.2. This reminder creates no separate acceptance criterion.
 4.3 The project SHOULD use dataclasses for suitable data containers, with frozen/slots choices made deliberately.
 4.4 The project SHOULD use Protocol for behavioral structural interfaces.
 4.5 The project SHOULD use TypedDict for dictionary-shaped typed contracts.
