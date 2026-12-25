@@ -1375,7 +1375,7 @@ The family consists of `DEL-001`, `DEL-003`, `DEL-007`, `DEL-008`, `DEL-011`–`
 
 **Master↔Security family: 25 active source-pair rows**
 
-The exact IDs are `GOV-063`, `SEC-002`, `SEC-003`, `SEC-005`, `SEC-006`, `SEC-007`, `SEC-012`, `SEC-016`, `SEC-018`, `SEC-023`, `SEC-024`, `SEC-025`, `SEC-026`, `SEC-027`, `SEC-033`, `SEC-037`, `SEC-044`, `SEC-046`, `SEC-049`, `SEC-051`, `SEC-057`, `SEC-058`, `SEC-068` and `SEC-069`.
+The exact IDs are `GOV-063`, `SEC-002`, `SEC-003`, `SEC-005`, `SEC-071`, `SEC-006`, `SEC-007`, `SEC-012`, `SEC-016`, `SEC-018`, `SEC-023`, `SEC-024`, `SEC-025`, `SEC-026`, `SEC-027`, `SEC-033`, `SEC-037`, `SEC-044`, `SEC-046`, `SEC-049`, `SEC-051`, `SEC-057`, `SEC-058`, `SEC-068` and `SEC-069`.
 
 - Primary-source classification: 24 rows are Security-primary; GOV-063 is Governance-primary.
 - Master-source annotations: 21 explicit non-normative cross-references and four supporting parent-policy contexts. No Master source in this family is treated as a competing canonical Security acceptance criterion.
