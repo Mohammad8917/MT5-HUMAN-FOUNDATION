@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.26  
+**Version:** 1.3.27  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
 **Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records); §96 rechecks Matrix v1.3.250 and reconciles the active multi-standard Source-field candidate IDs against the existing audit sections; §97 registers the accepted Master/Architecture ownership-and-contract overlap as XDOM-029 in Matrix v1.3.251 (29 XDOM records); §98 registers the accepted Master/Quality typing-and-quality overlap as XDOM-030 in Matrix v1.3.253 (30 XDOM records). §99 records an independently reproduced current Source-field parser comparison (broad 299/339/21; first-mention-per-semicolon-segment 297/337/21); the historical 298/338 result is not adopted because its generating parser is unverified. Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight canonical Quality control ID links plus two supporting evidence/gate ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Section 100 extends Master §5.3 with explicit supporting links to QUAL-103 and QUAL-042 in proposed Master v1.3.47. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; §104 records the Delivery §1.7/DEL-016 compound-verification and specialist-overlap finding; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.47 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -3362,3 +3362,27 @@ No XDOM dependency, stage status, exit criterion, owner, requirement ID, or Matr
 - No dependency-owner register, release-artifact attestation, SBOM, subprocess/SQL security test, strict-Mypy CI run, repository-secret scan, broker Demo/Sandbox identity check, connected-test evidence package or evidence-publication screening run was generated or verified in this review.
 - The eight relationship classifications remain materially correct. This bounded review does not close GOV-070 relationship-register completeness, GOV-071 acceptance/evidence comparison, GOV-068 duplicate disposition or GOV-111 conflict proof. All linked requirements remain Not assessed.
 - No Matrix row, XDOM record, source clause, requirement ID, owner, acceptance criterion, enforcement class, compliance status or waiver changed. No new XDOM ID is justified. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+
+## 136. Reproducible current-Matrix Source-pair family coverage and GOV-070 boundary (2026-12-25)
+
+**Exact review base:** main HEAD `775d8ea7b4b4c9f7ee809fb2aa5c46d3b0ffec27`; Matrix v1.3.257 blob `6c928830d453e221d8b77d6aec65eccbb06081b2`; 30 current XDOM records.
+
+### A. Reproduced active Source-field candidate inventory
+
+- Independent row enumeration found 730 unique requirement IDs: 699 active rows and 31 `Not applicable` rows.
+- Applying the clause-bearing standard-name rule from §99 to active Source fields, and excluding `Not applicable` rows, reproduces 299 multi-standard candidate rows, 339 distinct-standard pair incidences and 21 distinct standard-pair families.
+- The 21 current Source-field pair families are: Architecture↔Governance; Architecture↔Quality; Architecture↔Security; Delivery↔Governance; Delivery↔Quality; Delivery↔Security; Delivery↔Testing; Governance↔Security; Master↔Architecture; Master↔Delivery; Master↔Governance; Master↔Performance; Master↔Quality; Master↔Reliability; Master↔Security; Master↔Testing; Performance↔Reliability; Quality↔Security; Quality↔Testing; Reliability↔Testing; Security↔Testing.
+- A separate explicit-ID mention check found 76 of the 299 candidate requirement IDs named in at least one current XDOM row; 223 are not explicitly named. This is identifier-level coverage only. It does not prove that the 223 are missing relationships, nor does their absence prove that no relationship exists.
+
+### B. XDOM pair-family coverage
+
+- Each of the 21 Source-field pair families has at least one corresponding current XDOM relationship record when the broad document-header-only XDOM-021 is excluded from technical pair coverage. Thus this bounded pair-family screen found no unrepresented Source-field pair family and does not justify a new XDOM ID.
+- XDOM-021 separately records the document-header relationship for specialist Document Owner/normative-language references to Governance. The four Governance↔Performance, Governance↔Quality, Governance↔Reliability and Governance↔Testing header-only pairs remain document-level references, not automatically independent technical relationships.
+- The current XDOM register's family-level coverage is not clause-level completeness. Several XDOM records cover a specific relationship within a pair family; they do not automatically classify every one of the 299 candidate rows or every acceptance-criterion/evidence relationship within that family.
+
+### C. GOV-070/GOV-111 disposition and limits
+
+- GOV-070 remains Not assessed. Closure still requires clause-by-clause classification of all 299 candidates: direct technical relationship, explicit non-normative pointer, supporting parent-policy reference, consumer/dependency handoff, or mere co-occurrence; each disposition must identify canonical owner, acceptance-criterion boundary, verification/evidence allocation and whether an XDOM record is required.
+- GOV-111 remains Not assessed. Pair-family coverage and lexical candidate counts do not prove global absence of duplicate acceptance criteria, conflicting thresholds, contradictory failure predicates or incompatible evidence requirements. The XDOM-014 accepted-Master classification correction in §134 and the XDOM-015 GOV-063 mapping mismatch in §127 remain concrete unresolved examples.
+- No new XDOM ID is justified by this pair-family screen. No Matrix row, XDOM record, source clause, requirement ID, owner, acceptance criterion, enforcement class, compliance status or waiver changed. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
