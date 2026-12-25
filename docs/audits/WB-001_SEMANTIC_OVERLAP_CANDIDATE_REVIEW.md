@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.28  
+**Version:** 1.3.29  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
 **Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records); §96 rechecks Matrix v1.3.250 and reconciles the active multi-standard Source-field candidate IDs against the existing audit sections; §97 registers the accepted Master/Architecture ownership-and-contract overlap as XDOM-029 in Matrix v1.3.251 (29 XDOM records); §98 registers the accepted Master/Quality typing-and-quality overlap as XDOM-030 in Matrix v1.3.253 (30 XDOM records). §99 records an independently reproduced current Source-field parser comparison (broad 299/339/21; first-mention-per-semicolon-segment 297/337/21); the historical 298/338 result is not adopted because its generating parser is unverified. Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight canonical Quality control ID links plus two supporting evidence/gate ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Section 100 extends Master §5.3 with explicit supporting links to QUAL-103 and QUAL-042 in proposed Master v1.3.47. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; §104 records the Delivery §1.7/DEL-016 compound-verification and specialist-overlap finding; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.47 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -3408,3 +3408,40 @@ Applying that rule to the 299 active multi-standard candidate rows identified in
 - A canonical source plus one or more supporting/non-normative references is not, by itself, proof of a direct semantic relationship, duplicate acceptance criterion or need for a separate XDOM record. This explains why 299 syntactic candidate rows do not imply 299 missing relationship records.
 - This check does not compare the semantic meaning of every supporting clause with its canonical criterion, prove that supporting references are accurate, or close the clause-level dispositions required by GOV-070. It also does not prove global conflict absence under GOV-111.
 - No Source field, canonical source, requirement ID, owner, acceptance criterion, enforcement class, compliance status, XDOM record or waiver changed. GOV-070 and GOV-111 remain Not assessed; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+
+## 138. Full active-Matrix exact acceptance-criterion and canonical-source duplicate screen (2026-12-25)
+
+**Exact review base:** main HEAD `97a9fc12e8118422bd21df76cf485baf48e20e99`; Matrix v1.3.257 blob `6c928830d453e221d8b77d6aec65eccbb06081b2`; 699 active requirement rows.
+
+### A. Exact acceptance-criterion screen
+
+- All 699 active Acceptance Criterion cells were normalized by removing Markdown backticks/bold markers, lowercasing and collapsing whitespace, then compared for exact equality.
+- Result: zero exact duplicate Acceptance Criterion groups and zero active rows participating in an exact duplicate group.
+- This is a narrow exact-text screen. It does not detect semantic paraphrases, overlapping subsets, contradictory thresholds expressed differently, or conflicting failure predicates. It is not GOV-111 closure.
+
+### B. Canonical-source reuse screen
+
+- The Matrix single-canonical rule from §137 was applied to the 699 active rows. Normalizing the canonical source segment to its standard/clause reference found one repeated exact canonical-source group: Master §22.2, referenced by GOV-033, GOV-080 and GOV-081.
+- The current Matrix purpose/source descriptions distinguish these as separate propositions: joint reading, policy precedence and specialist-domain authority. This is not an exact duplicate acceptance criterion and remains a bounded legitimate decomposition. No other repeated exact canonical-source segment was found by this screen.
+- This check does not expand all multi-clause ranges or prove that every shared source clause has distinct semantics; it identifies only exact repeated canonical-source segment text.
+
+### C. Shared verification-method screen
+
+Eight exact repeated Verification Method groups cover 60 active rows:
+- PY-012–PY-033: compatibility/configuration scan and exact-matrix CI evidence (22 rows).
+- QUAL-084–QUAL-092: focused API/design review with documented technical exceptions (9 rows).
+- QUAL-093–QUAL-099: quality metric report and review record (7 rows).
+- QUAL-111–QUAL-117: public API documentation review against the applicable contract dimension (7 rows).
+- QUAL-100–QUAL-105: exact-commit quality evidence bundle and applicable inventory (6 rows).
+- QUAL-106–QUAL-110: quality review record and deterministic metric/suppression report (5 rows).
+- GOV-006/GOV-052: complete waiver record and approval evidence (2 rows).
+- PERF-027/PERF-047: market-data schema metadata and contract validation tests (2 rows).
+
+Repeated verification text is not, by itself, duplicated acceptance. The first six groups use a common review or evidence artifact for distinct criteria/dimensions. GOV-006/GOV-052 remains the already-recorded partial waiver-scope overlap and shared-record question in §125. PERF-027/PERF-047 use the same schema-validation artifact type for distinct market-data schema requirements. Each group's criterion and evidence predicates still require relationship-specific verification.
+
+### D. GOV-111 disposition and limits
+
+The exact-text scan found no duplicated acceptance criterion and no unexplained repeated canonical-source segment beyond the known Master §22.2 decomposition. It found shared verification methods, several of which are appropriate evidence reuse and one of which (GOV-006/GOV-052) remains open for owner disposition. This does not establish that all semantic overlaps, thresholds, failure predicates, evidence allocation conflicts or contradictory interpretations have been found or independently reviewed. GOV-111 remains Not assessed.
+
+No Matrix row, source, requirement ID, owner, acceptance criterion, verification method, enforcement class, status, XDOM record or waiver changed. No new XDOM ID is justified by this exact-text screen. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
