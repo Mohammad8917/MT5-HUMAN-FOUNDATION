@@ -1,8 +1,8 @@
 # Python Coding Standard — Master Policy
 
 **Document ID:** MT5HF-STD-PY-001  
-**Version:** 1.3.35  
-**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.34 are prior proposed/pending review artifacts  
+**Version:** 1.3.36  
+**Status:** Proposed amendment — pending repository-owner acceptance; v1.3.25 remains the last accepted baseline; v1.3.26 through v1.3.35 are prior proposed/pending review artifacts  
 **Document Owner:** Repository/Project Owner; delegation, if any, is recorded in the Governance ownership map (see Governance §9.0).
 **Change history:** Authoritative history is maintained by Git commits; no parallel change log is maintained.
 **Applies to:** All Python source code, tests, scripts, tooling, and Python examples maintained in this repository  
@@ -507,7 +507,13 @@ A Python change is ready for review only when the author can answer “yes” to
 
 ## Appendix B — Compliance status vocabulary
 
-**Non-normative summary:** The canonical compliance-status vocabulary and status-assignment rules are defined in [MT5HF-GOV-038 (Governance §3.5)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/main/docs/standards/ENGINEERING_GOVERNANCE_AND_EVIDENCE.md#L59). This appendix is a navigation summary and creates no separate status definition or acceptance criterion.
+**Non-normative summary:** The canonical compliance-status vocabulary and status-assignment rules are defined in [MT5HF-GOV-038 (Governance §3.5)](https://github.com/Mohammad8917/MT5-HUMAN-FOUNDATION/blob/main/docs/standards/ENGINEERING_GOVERNANCE_AND_EVIDENCE.md#L59). This appendix is a navigation summary only and creates no separate status definition or acceptance criterion.
+
+- **Compliant:** Evidence shows the applicable requirement is met.
+- **Non-compliant:** Evidence shows the requirement is violated.
+- **Not assessed:** No adequate review or execution evidence exists.
+- **Not applicable:** The rule does not apply, with a recorded rationale.
+- **Waived:** A valid approved exception exists and has not expired.
 
 B.1 **Non-normative cross-reference:** Missing or unverified implementation/evidence is assigned `Not assessed` under Governance §3.5 (MT5HF-GOV-038). This reference creates no separate status-assignment criterion.
 
