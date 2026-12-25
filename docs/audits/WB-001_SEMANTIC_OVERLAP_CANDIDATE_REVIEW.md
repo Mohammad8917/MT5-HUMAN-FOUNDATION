@@ -1,11 +1,11 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.57  
+**Version:** 1.2.58  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current documented review snapshot against Matrix v1.3.211, Governance v1.1.19, Testing v1.1.26, Delivery v1.0.30, Security v1.1.19 and Performance v1.0.18; proposed Master Policy v1.3.42 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot; §§64–68 record the Master–Quality, Master–Governance, Master–Testing, Master–Delivery and Master–Security families; §69 records the current Master–Performance family. The current 276 multi-standard source rows are discovery candidates, not 276 confirmed relationships. Semantic disposition of the remaining source-pair families, complete relationship-inventory proof, implementation evidence and independent acceptance remain open.  
+**Status:** Current documented review snapshot against Matrix v1.3.212, Governance v1.1.19, Testing v1.1.26, Delivery v1.0.30, Security v1.1.19, Performance v1.0.18 and Reliability v1.0.14; proposed Master Policy v1.3.43 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot; §§64–69 record the Master–Quality, Master–Governance, Master–Testing, Master–Delivery, Master–Security and Master–Performance families; §70 records the current Master–Reliability family. The current 276 multi-standard source rows are discovery candidates, not 276 confirmed relationships. Semantic disposition of the remaining source-pair families, complete relationship-inventory proof, implementation evidence and independent acceptance remain open.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Current Matrix reviewed:** v1.3.211; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
+**Current Matrix reviewed:** v1.3.212; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 730 unique rows; 699 active rows `Not assessed`; 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
@@ -1454,3 +1454,47 @@ Matrix source mappings were updated for all ten affected requirement records. Th
 - Master §9.8.1 remains a general SHOULD-level boundary/malformed-input testing recommendation; it is not used to weaken Performance's mandatory numerical test cases.
 
 **Accepted-baseline boundary:** These are proposed Master corrections. Accepted Master v1.3.25 remains authoritative until the Repository/Project Owner accepts proposed v1.3.42. Performance v1.0.18 remains the current specialist source. No market data, numerical algorithms, benchmarks or runtime behavior were executed or modified by this document audit. All affected requirements remain `Not assessed`; the other nine Source-pair families still require clause-level classification. GOV-070, GOV-111, GOV-021/GOV-112/GOV-114, GOV-071, GOV-068 and full WB-001 exit evidence remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+## 70. Master–Reliability source-pair clause review and lifecycle/concurrency canonicalization (2026-12-25)
+
+**Exact review snapshot:** Main HEAD before this report update: `767031d00efc5b37a15a6f30605e1130719808d0`. Matrix v1.3.212, blob `6bfa0f64b90b18a2408d7b9427a91de6e27b22d6`; proposed Master Policy v1.3.43, blob `6ebd7a2d576b3733986c3949a24754cbf0dd7caf`; Reliability, Concurrency and Observability v1.0.14, blob `7f7eb4de54fb375e9cb08c0a8d0a0194f353b957`; Performance v1.0.18, blob `7c54149c82c36c5abf6de4580211f1d716585f39`; accepted Master baseline v1.3.25, blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`.
+
+**Current integrity, lexical, source and modal-inventory state:**
+
+- Matrix: 730 unique requirement IDs; 699 active `Not assessed`, 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional. All 699 active evidence references remain `Not yet recorded`; all 699 active Lead Owner fields remain `Not yet assessed`.
+- Lexical recomputation over all 699 active rows remains 388 candidate edges (387 within-standard; one cross-standard DEL-045/QUAL-054), 53 components, 204 IDs in components and zero exact acceptance-criterion duplicates. This Master/Source-only revision did not change Matrix acceptance criteria.
+- Current Source-field screen: 276 active multi-standard rows, 292 pair incidences across 15 pairs. The Master↔Reliability family has 26 rows: 24 Reliability-primary, one Master-primary (REL-016) and one Performance-primary (PERF-058). Source co-occurrence is a discovery signal, not proof of 26 direct dependencies.
+- Current source inventory: 762 numbered clause lines containing at least one normative modal token, 86 multi-modal clause lines and zero additional unmodalized imperatives. Per-document modal-bearing counts: Master 180; Architecture 87; Delivery 57; Governance 77; Performance 59; Quality 88; Reliability 61; Security 68; Testing 85. This is syntactic inventory only.
+
+**Master↔Reliability family: 26 active source-pair rows**
+
+The exact IDs are `PERF-058`, `REL-002`, `REL-004`, `REL-005`, `REL-006`, `REL-008`, `REL-009`, `REL-010`, `REL-011`, `REL-012`, `REL-013`, `REL-016`, `REL-020`, `REL-025`, `REL-026`, `REL-027`, `REL-032`, `REL-034`, `REL-035`, `REL-036`, `REL-039`, `REL-041`, `REL-063`, `REL-064`, `REL-065` and `REL-066`.
+
+**Direct duplicate controls normalized in proposed Master v1.3.43:**
+
+| Proposed Master clause | Canonical Reliability clause(s) | Matrix requirement(s) | Disposition |
+|---|---|---|---|
+| §7.5 | §§2.5–2.7 | REL-005, REL-006, REL-041 | Bounded/observable retry, idempotency protection and backoff/jitter are owned by Reliability. |
+| §7.6.1 | §2.1 | REL-004 | Explicit deadlines/timeouts for blocking or external operations are owned by Reliability. |
+| §7.6.2 | §2.3 | REL-039 | Cooperative cancellation propagation is owned by Reliability. |
+| §8.2 and §17.21 | §4.6 | REL-010 | Event-loop blocking prohibition is owned by Reliability. |
+| §8.3.1 | §4.1 | REL-008 | Shared mutable-state ownership/synchronization is owned by Reliability. |
+| §§8.3.2–8.3.4 | §§4.9.1–4.9.3 | REL-012, REL-063, REL-064 | Race, deadlock and lost-update concurrency-test requirements are owned by Reliability. |
+| §8.4 | §§4.3–4.4 | REL-009, REL-032 | Minimal lock scope and lock-ordering/ownership requirements are owned by Reliability. |
+| §8.5 and §17.22 | §§2.3–2.4, 3.1 and 3.3–3.7.3 | REL-002, REL-025, REL-027, REL-039 | Ownership, cancellation, shutdown, supervision and failure propagation for background work are owned by Reliability. |
+| §8.6 | §4.7 | REL-011 | Thread-safe cross-thread/process communication is owned by Reliability. |
+| §9.5 | Reliability §2.1.1 and Performance §6.3 | REL-020, PERF-058 | Monotonic-clock use is split by domain: runtime deadlines/timeouts versus benchmark/performance-duration measurement. |
+
+Matrix source mappings were synchronized for the 18 affected requirement rows, including the dual Reliability/Performance ownership for monotonic-clock measurement. These Master clauses now point to the exact specialist controls and create no second acceptance criterion.
+
+**Distinct parent-policy controls retained:**
+
+- Master §8.3.5 remains the canonical GUI/terminal thread-affinity design-and-test consideration (REL-016); Reliability §4.5 is supporting guidance that GUI/terminal APIs SHOULD NOT be called from unsupported threads and explicitly points back to the Master design/test requirement. This is a deliberate asymmetric ownership boundary, not a duplicate.
+- Master §8.7 remains the broad rule that tests must not depend on execution order or timing luck and that concurrency-sensitive behavior needs dedicated tests. Reliability §§4.9.2–4.9.8 enumerate concrete deadlock, lost-update, cancellation, shutdown, duplicate-work, ordering and partial-failure scenarios; the parent test principle remains supporting context.
+- Master §7.7 remains the deterministic-cleanup coding principle, including context managers and `try/finally`; Reliability §§3.5–3.6 own runtime shutdown resource-release and incomplete-cleanup reporting. The implementation technique and runtime lifecycle outcomes are complementary.
+- Master §8.5 no longer duplicates Reliability ownership/supervision/failure-propagation acceptance; those outcomes are linked through the specialist cross-reference.
+- Master §2.0.5 remains a broader concurrency-safety principle supporting REL-008.
+- Master §17.4 remains a separate prohibition on unbounded retries supporting REL-005.
+- Master §9.5 no longer creates a second clock-source acceptance criterion; Reliability owns runtime timeout/elapsed-time use and Performance owns benchmark-duration use.
+
+**Accepted-baseline boundary:** These are proposed Master corrections. Accepted Master v1.3.25 remains authoritative until the Repository/Project Owner accepts proposed v1.3.43. Reliability v1.0.14 and Performance v1.0.18 remain the current specialist sources. No threads, tasks, locks, timers, event loops, GUI calls, market-data streams, runtime cleanup or concurrency tests were executed or modified by this document audit. All affected requirements remain `Not assessed`; the other eight Source-pair families still require clause-level classification. GOV-070, GOV-111, GOV-021/GOV-112/GOV-114, GOV-071, GOV-068 and full WB-001 exit evidence remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
