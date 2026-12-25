@@ -1,12 +1,12 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.47  
+**Version:** 1.3.48  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
-**Status:** Current review snapshot: Matrix v1.3.264 (731 unique rows; 700 active `Not assessed`, 31 `Not applicable`); proposed Master Policy v1.3.51, Governance v1.1.21, Testing v1.1.28 and Delivery v1.0.33 are pending acceptance/alignment review. §§124–148 retain prior semantic and structural findings; §149 resolves canonical Security/Delivery ownership for dependency security and license assessments; §150 separates dependency review from integration-test acceptance and records the Security-to-Delivery evidence handoff; §151 distinguishes fixture-opacity/autouse guidance from shared mutable-state control; §152 aligns waiver-record, approval and scope/time-boundary ownership across Master and Governance; §153 removes duplicated ownership of owner/approval/scope/expiry fields from GOV-052's technical-content criterion; §154 aligns waiver-control scope, review triggers and supporting-source mapping. The accepted Master Policy v1.3.25 remains authoritative. No implementation compliance is inferred; WB-001 remains `IN_PROGRESS`.
+**Status:** Current review snapshot: Matrix v1.3.266 (731 unique rows; 700 active `Not assessed`, 31 `Not applicable`); proposed Master Policy v1.3.51, Governance v1.1.21, Testing v1.1.28 and Delivery v1.0.33 remain pending formal acceptance/alignment review. §§149–155 retain the current Security/Delivery, Testing and waiver-control findings; §156 records the fresh GOV-068/GOV-071/GOV-111 review against the live `main` baseline, including unresolved duplicate dispositions, partial acceptance/evidence comparisons and the limits of any global conflict-free conclusion. The accepted Master Policy v1.3.25 remains authoritative. No implementation compliance is inferred; WB-001 remains `IN_PROGRESS`.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Historical initial Matrix review baseline:** v1.3.230; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
-**Reviewed Matrix state:** 730 unique rows; 699 active rows `Not assessed`; 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
+**Reviewed Matrix state:** 731 unique rows; 700 active rows `Not assessed`; 31 `Not applicable`; 640 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
 
@@ -3897,3 +3897,48 @@ These four cases may still warrant clearer Source-field relationship wording if 
 - The live repository tree at the reviewed commit contains README and standards/audit documents only. No canonical waiver register/schema, expiry evaluator implementation, test suite or Actions workflow is present in the tree. GOV-006, GOV-052, GOV-053 and GOV-054 remain Not assessed.
 - GOV-068, GOV-071 and GOV-111 dispositions, formal Governance/Master acceptance, owner acceptance, and actual record/approval/expiry evidence remain open.
 - No requirement ID, XDOM ID, accountable requirement owner, normative class, enforcement class or compliance status was added, removed or reassigned. Matrix row count remains 731 unique requirement rows and 31 XDOM relationships; WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
+
+
+
+## 156. Fresh GOV-068 / GOV-071 / GOV-111 disposition and evidence-boundary review (2026-12-25)
+
+**Exact review base:** live `main` HEAD `9828f92c74156a06c490015151a88d98311c43da`; root tree `1092efbdf822f74261c1d18b94e08ac322ec4e46`. Master Policy v1.3.51 blob `43474e75480507a7b09848cbf9442c41c9264579` (proposed; accepted baseline remains v1.3.25); Governance v1.1.21 blob `e77f11d5d2999aeedf4fc1cb494a39d239f9b694` (proposed/pending formal acceptance); Matrix v1.3.265 blob `a5719bb689ad647f6986dfb1ec44228d1f01a57c`; prior Audit v1.3.47 blob `5e3f3eda70bb199e3a652f5cfc2385ed3d27b7bc`; Backlog v1.3.259 blob `4e9c3bb51cff5446e9bd04d3de2cc75350ed611d`.
+
+### A. GOV-068 — duplicate disposition
+
+The current evidence identifies several distinct candidate classes, but does not establish a completed, owner-approved duplicate disposition:
+
+- **XDOM-022 / GOV-006, GOV-052, GOV-053 and GOV-054:** one shared canonical waiver/legacy-exception record is a proposed complementary-scope model. The four controls retain distinct outcomes, but repository-owner acceptance and actual record/approval/expiry evidence are absent (§§152–155).
+- **XDOM-028 / GOV-036 and GOV-051:** accepted Master §21.5 and Governance §4.5 have a confirmed partial policy-history overlap. The record explicitly preserves both pending canonical-source/duplicate/conflict disposition; it does not prove that the overlap has been resolved (§87 and XDOM-028).
+- **XDOM-029 / Master and Architecture; XDOM-030 / Master and Quality:** the accepted Master v1.3.25 contains normative controls overlapping specialist controls. Proposed Master de-duplication/cross-reference changes remain unaccepted; the accepted obligations therefore remain in force. No final canonical-owner/consolidation decision or owner-approved proof-distinct disposition is recorded (§§97–98 and XDOM-029/030).
+
+**Finding:** GOV-068 has useful candidate records and partial dispositions, but its acceptance criterion is not fully met. A documented comparison is not itself the required final disposition. No duplicate is declared resolved, and no consolidation, consumer migration or evidence migration is claimed. GOV-068 remains `Not assessed`.
+
+### B. GOV-071 — acceptance-criterion and verification-evidence comparison
+
+Static side-by-side comparisons exist for selected relationships: accepted Master/Governance outcomes in XDOM-001/002 (§82); waiver/legacy-exception scope and shared verification-method reuse (§83), further refined by the current four-control lifecycle boundary (§155); clause-level lexical candidates (§87); and accepted Master/Architecture and Master/Quality overlap groupings (§§97–98).
+
+These artifacts are materially useful, but they do not prove complete coverage of every confirmed or potential responsibility overlap. In particular:
+- the waiver review now distinguishes record existence/authority, technical record content, scope/expiry and post-expiry transition, but no real record, evaluator output or test evidence exists;
+- XDOM-028/029/030 preserve static source/acceptance distinctions, while canonical-owner/duplicate disposition, independent review and actual operational evidence remain outstanding;
+- the report does not establish that every candidate's complete verification method, evidence producer/consumer, threshold and failure behavior has been independently checked against the current accepted source baseline.
+
+**Finding:** GOV-071 is partially evidenced at definition level, not complete. Its required side-by-side comparison and disposition record is not proven for every applicable overlap, and the independent review gate remains open. GOV-071 remains `Not assessed`.
+
+### C. GOV-111 — cross-domain acceptance-conflict prevention
+
+The targeted 52-pair similarity triage and selected XDOM comparisons found no contradictory threshold or opposite acceptance outcome within the specific reviewed sets (§§82–84, 97–98). That is bounded negative evidence only. It cannot establish the universal GOV-111 condition because:
+- GOV-070 relationship-inventory completeness remains `Not assessed`; the current source-pair parser discrepancy (299/339/21 broad scan versus 297/337/21 segment-first scan, with 298/338 not reproducible from a specified rule) remains unresolved (§§94, 96);
+- XDOM-001/002/022/028/029/030 retain pending canonical-source, duplicate, owner or formal-acceptance decisions;
+- low lexical similarity and relationships not yet identified in the XDOM inventory can still conceal incompatible acceptance outcomes;
+- no complete cross-domain consistency review and independent owner approval covering every identified relationship is recorded.
+
+**Finding:** no global conflict-free conclusion is justified. GOV-111 remains `Not assessed`; unresolved conflicts must continue to block approval/retention rather than being inferred absent.
+
+### D. Controlled disposition and proof limits
+
+- No new requirement ID or XDOM relationship is justified by this recheck. The existing XDOM-001/002/022/028/029/030 records are the relevant relationship set for the cases reviewed.
+- No canonical source, acceptance criterion, owner, normative class, enforcement class or compliance status is changed by this checkpoint.
+- The root tree contains documentation only; no implementation, test suite, waiver registry/evaluator or Actions workflow is present. No runtime, test, CI or compliance proof is claimed.
+- Matrix counts remain 731 unique requirement rows, 700 active `Not assessed`, 31 `Not applicable`, and 31 XDOM relationships. GOV-068, GOV-071 and GOV-111 remain `Not assessed`; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
