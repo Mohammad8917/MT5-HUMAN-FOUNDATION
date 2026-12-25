@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.25  
+**Version:** 1.3.26  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
 **Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records); §96 rechecks Matrix v1.3.250 and reconciles the active multi-standard Source-field candidate IDs against the existing audit sections; §97 registers the accepted Master/Architecture ownership-and-contract overlap as XDOM-029 in Matrix v1.3.251 (29 XDOM records); §98 registers the accepted Master/Quality typing-and-quality overlap as XDOM-030 in Matrix v1.3.253 (30 XDOM records). §99 records an independently reproduced current Source-field parser comparison (broad 299/339/21; first-mention-per-semicolon-segment 297/337/21); the historical 298/338 result is not adopted because its generating parser is unverified. Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight canonical Quality control ID links plus two supporting evidence/gate ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Section 100 extends Master §5.3 with explicit supporting links to QUAL-103 and QUAL-042 in proposed Master v1.3.47. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; §104 records the Delivery §1.7/DEL-016 compound-verification and specialist-overlap finding; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.47 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -3332,3 +3332,33 @@ No XDOM dependency, stage status, exit criterion, owner, requirement ID, or Matr
 - ARCH-007 remains Not assessed. XDOM-014 remains open for accepted-baseline overlap disposition, formal proposed-Master acceptance/rejection, source-version-qualified classification, evidence-provenance refresh and GOV-068/GOV-071/GOV-111 review.
 - No implementation/import-safety test, static import-side-effect scan or exact-commit architecture evidence was generated in this document review. No Matrix row, XDOM record, source clause, requirement ID, owner, acceptance criterion, enforcement class, compliance status or waiver changed.
 - GOV-070 and GOV-111 remain Not assessed; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+
+## 135. XDOM-006 through XDOM-013 current-source semantic and provenance revalidation (2026-12-25)
+
+**Exact review base:** main HEAD `5d001aae0751712aa487a6d05fafd5eab1a5343e`; Matrix v1.3.257 blob `6c928830d453e221d8b77d6aec65eccbb06081b2`; current Delivery v1.0.31 blob `cfe5138bd45d2112dd80b4b9e85e1e7ea4d5f70b`; Security v1.1.19 blob `53c3a9e557f1a30e123cfd03fb2f8c3a892ed2ab`; Testing v1.1.27 blob `271259ceda85a81268bfb04006ac6c78f316fbf6`; Quality v1.0.26 blob `035d556357daa1f3550dfb2c3b1b320a91eaaeba`.
+
+### A. Current-source semantic comparison
+
+- **XDOM-006 — Delivery/Security:** Delivery §1.9 / DEL-018 remains the canonical direct/transitive dependency-ownership requirement. Security §6.5 remains an explicit non-normative pointer and creates no second Security owner-assignment criterion.
+- **XDOM-007 — Delivery/Security:** Delivery §4.3.1 / DEL-029 retains the more specific SHOULD-level release-artifact provenance/attestation recommendation binding the artifact to its exact source commit and build environment. Security §6.7 remains the broader SHOULD-level verifiability principle. The stricter Delivery detail is complementary, not a duplicate or normative conflict.
+- **XDOM-008 — Security/Delivery:** Security §6.4 / SEC-009 remains the canonical SHOULD-level SBOM inclusion criterion. Delivery §4.3.2 remains an explicit non-normative pointer and creates no second SBOM acceptance criterion.
+- **XDOM-009 — Quality/Security:** Quality §4.2.2 remains a non-normative pointer to Security §§4.1–4.3 and 5.1–5.2 for safe execution, subprocess invocation, user-controlled argument validation and SQL construction. Security retains the normative controls; Quality creates no duplicate command/SQL safety criterion.
+- **XDOM-010 — Quality/Delivery:** Quality §§3.2 and 3.7 retain the complete maintained-Python Mypy source scope and the reciprocal non-normative Delivery handoff. Delivery §3.1.3 / DEL-045 retains strict Mypy CI execution against that complete scope. Source-scope ownership and CI execution ownership remain distinct.
+- **XDOM-011 — Testing/Security:** Testing §7.1 / TEST-013 retains synthetic, minimized, deterministic test-data and no-account-identifying-data requirements. Security §3.2 separately prohibits committing secrets to tracked repository files, including test material. Repository-secret exclusion does not replace runtime test-data requirements.
+- **XDOM-012 — Testing/Security:** Testing §5.8.6.3 / TEST-085 retains the specialized pre-connection Demo/Sandbox identity allowlist and mandatory abort-before-authentication gate. Security §2.9 supplies the general fail-closed principle and does not replace the specialized test-harness gate.
+- **XDOM-013 — Testing/Security:** Testing §5.8.6.4 / TEST-086 and §8.2.1 retain connected-test evidence-content and test-layer classification requirements. Security §3.16 retains pre-publication screening for account IDs, tokens, personal data and proprietary payloads. Security screening supplements rather than replaces Testing's evidence-content obligations.
+
+### B. Historical/current clause comparison
+
+- Current Delivery v1.0.31 §§1.9, 3.1.3, 4.3.1 and 4.3.2 are textually unchanged from the previously cited Delivery v1.0.30 snapshot.
+- Current Security v1.1.19 §§2.9, 3.2, 4.1–4.3, 5.1–5.2, 6.4–6.7 and 3.16 are textually unchanged from the previously cited Security v1.1.19 snapshot.
+- Current Testing v1.1.27 §§3.1, 4.2.2–4.2.5, 5.8.6.3–5.8.6.4, 7.1 and 8.2.1 are textually unchanged from the previously cited Testing v1.1.26 snapshots.
+- Current Quality v1.0.26 clauses used by XDOM-009/010 match the cited current Quality blob. No relevant source-clause semantic drift was found.
+- The XDOM Evidence fields retain historical standard and Matrix snapshots and Audit v1.2.70–v1.2.76 clause-review references. Those snapshots remain valid; this current-source revalidation is recorded here without rewriting historical evidence or Matrix fields. The specialist headers' proposed-Master v1.3.44 alignment target remains stale against current proposed Master v1.3.47, as already recorded.
+
+### C. Proof limits and no-change boundary
+
+- No dependency-owner register, release-artifact attestation, SBOM, subprocess/SQL security test, strict-Mypy CI run, repository-secret scan, broker Demo/Sandbox identity check, connected-test evidence package or evidence-publication screening run was generated or verified in this review.
+- The eight relationship classifications remain materially correct. This bounded review does not close GOV-070 relationship-register completeness, GOV-071 acceptance/evidence comparison, GOV-068 duplicate disposition or GOV-111 conflict proof. All linked requirements remain Not assessed.
+- No Matrix row, XDOM record, source clause, requirement ID, owner, acceptance criterion, enforcement class, compliance status or waiver changed. No new XDOM ID is justified. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
