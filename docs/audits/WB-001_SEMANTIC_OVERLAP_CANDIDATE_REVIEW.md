@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.50  
+**Version:** 1.3.51  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
-**Status:** Current review snapshot: Matrix v1.3.269 (731 unique rows; 700 active `Not assessed`, 31 `Not applicable`); proposed Master Policy v1.3.51 and Governance v1.1.21 remain pending formal acceptance; specialist-standard alignment targets are not yet synchronized to Master v1.3.51. §§149–157 retain the prior findings; §158 records current-source revalidation of XDOM-031's dependency-security/Delivery handoff against the latest Master and specialist clauses. The accepted Master Policy v1.3.25 remains authoritative. No implementation compliance is inferred; WB-001 remains `IN_PROGRESS`.
+**Status:** Current review snapshot: Matrix v1.3.270 (731 unique rows; 700 active `Not assessed`, 31 `Not applicable`); proposed Master Policy v1.3.51 and Governance v1.1.21 remain pending formal acceptance; specialist-standard alignment targets are not yet synchronized to Master v1.3.51. §§149–158 retain the prior findings; §159 reconciles historical and current Source-field parser counts while preserving the GOV-070 semantic-completeness gate. The accepted Master Policy v1.3.25 remains authoritative. No implementation compliance is inferred; WB-001 remains `IN_PROGRESS`.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Historical initial Matrix review baseline:** v1.3.230; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 731 unique rows; 700 active rows `Not assessed`; 31 `Not applicable`; 640 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
@@ -4027,3 +4027,41 @@ Current headers read from the same `main` snapshot declare these alignment targe
 - Matrix XDOM-031's Evidence field is refreshed to include this current-source review and exact current Master/Delivery/Security/Testing snapshots. No new XDOM or requirement ID, source ownership, criterion, owner, classification or compliance status is changed.
 - No further source-field addition is justified: Master §§13.7.1–13.7.2 are already captured on the canonical SEC-057/DEL-016 requirement rows and are non-normative pointers.
 - GOV-068/GOV-071/GOV-111 and GOV-070 remain Not assessed. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`. No implementation or CI compliance is claimed.
+
+
+
+## 159. GOV-070 Source-field parser reconciliation and current candidate-count delta (2026-12-25)
+
+**Exact review base:** live main HEAD 60005dfafd1c619e792397eff456e2254517827e; root tree 574813452e635f04a0e68f5dfed1531801bcd83b. Historical Matrix v1.3.245 blob e4d6df261782ed352c962daeba0f2339f89ba807; Matrix v1.3.250 blob 84c81c2062ed33d1d4d508174c01ba5d01d9bc93; current Matrix v1.3.269 blob f49bf0402704ab96a305c3b8eca26c80de26df32; prior Audit v1.3.50 blob 71d3aaa707247bf19b5b52fcb42c3af387ee0f17.
+
+### A. Deterministic parser rule
+
+The Source-field scan was independently rerun against the three exact Matrix snapshots. The reproducible rule is:
+
+1. Include active requirement rows whose status is Not assessed.
+2. Recognize a standard reference only when one of the nine standard names (Master, Architecture, Delivery, Governance, Performance, Quality, Reliability, Security or Testing) is followed by a clause marker § or §§. A bare occurrence of a word such as “Quality” in explanatory prose is not a standard reference.
+3. Scan the entire Source field, including every semicolon-delimited segment, and retain all standard references in each segment. A segment may contain multiple standards joined by “and”; it is incorrect to keep only the first textual standard.
+4. Deduplicate standard names within each requirement row. Count each row with more than one distinct standard once; count each unordered pair of standards in that row as one pair incidence; count distinct unordered pairs as pair families.
+
+### B. Reproduced counts and historical parser variants
+
+| Matrix snapshot | Active rows | Candidate rows | Pair incidences | Pair families |
+|---|---:|---:|---:|---:|
+| v1.3.245 | 699 | 299 | 339 | 21 |
+| v1.3.250 | 699 | 299 | 339 | 21 |
+| v1.3.269 | 700 | 300 | 342 | 21 |
+
+The v1.3.245 and v1.3.250 historical counts are exactly reproduced. The current count increases by one candidate row and three pair incidences because DEL-061 is newly present in the current candidate set and cites Master, Delivery and Testing; its three pair incidences are Master↔Delivery, Master↔Testing and Delivery↔Testing. This candidate is already represented in XDOM-031 and Audit §150.
+
+The earlier parser variants are now explained:
+- The first-textual-standard-per-segment parser yields 297/337/21 on v1.3.245/v1.3.250 and 298/340/21 on v1.3.269. It undercounts because TEST-084 has “Testing §5.8.1 and Master §11.5” in one segment and TEST-086 has “Testing §8.2.1 and Security §3.16” in one segment; both second-standard references are explicit and must be retained.
+- The fixed-priority variant yields the historical 298/338/21 on v1.3.245/v1.3.250 and 299/341/21 on v1.3.269. It selects a standard by parser priority rather than source order or a defined normative rule; it is not adopted.
+- A broad token-only scan is also unsuitable because it can count generic prose such as “Quality gate” as a standard reference. The adopted clause-marker rule avoids that false positive.
+
+Between Matrix v1.3.250 and v1.3.269, five existing Source cells changed (DEL-016, GOV-006, GOV-052, GOV-054 and SEC-057) as recorded in prior audit sections; none changed candidate membership or pair incidence. DEL-061 is the only added candidate ID in the current comparison.
+
+### C. GOV-070 disposition and limits
+
+The parser-count discrepancy is resolved: the deterministic all-reference clause-marker rule reproduces both historical and current counts. The current discovery set is 300 candidate rows, 342 pair incidences and 21 pair families. This is a reproducible syntactic discovery inventory, not proof that all semantic relationships have been found or individually classified. Family-level presence in XDOM records does not establish requirement-level completeness; all 300 candidates still require clause-level classification and applicable relationship/acceptance disposition.
+
+GOV-070 remains Not assessed. GOV-111 remains Not assessed because complete relationship-level acceptance-conflict prevention cannot be proven until the semantic inventory and conflict review are complete. No new XDOM ID is justified by this parser correction; DEL-061 is already included in XDOM-031. No Source field, requirement ID, owner, acceptance criterion, classification or compliance status changes in this audit checkpoint. WB-001 remains IN_PROGRESS; WB-002 and WB-003 remain QUEUED.
