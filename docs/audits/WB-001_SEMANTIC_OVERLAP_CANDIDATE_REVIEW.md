@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.36  
+**Version:** 1.3.37  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
 **Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records); §96 rechecks Matrix v1.3.250 and reconciles the active multi-standard Source-field candidate IDs against the existing audit sections; §97 registers the accepted Master/Architecture ownership-and-contract overlap as XDOM-029 in Matrix v1.3.251 (29 XDOM records); §98 registers the accepted Master/Quality typing-and-quality overlap as XDOM-030 in Matrix v1.3.253 (30 XDOM records). §99 records an independently reproduced current Source-field parser comparison (broad 299/339/21; first-mention-per-semicolon-segment 297/337/21); the historical 298/338 result is not adopted because its generating parser is unverified. Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight canonical Quality control ID links plus two supporting evidence/gate ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Section 100 extends Master §5.3 with explicit supporting links to QUAL-103 and QUAL-042 in proposed Master v1.3.47. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; §104 records the Delivery §1.7/DEL-016 compound-verification and specialist-overlap finding; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.47 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -3613,3 +3613,16 @@ No Matrix Source field, XDOM row, Master clause, requirement ID, owner, acceptan
 - The populated fields and historical audit pointers do not establish implementation, CI, runtime, security, acceptance or independent-review compliance. All 699 active rows correctly remain Not assessed; no false pass was found.
 - The Lead Owner assignment gap remains separate and unresolved: 699/699 active rows are `Not yet assessed` as recorded in §143.
 - No Matrix row, source, ID, owner, criterion, verification method, evidence pointer, status or waiver changed. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+
+## 146. Closed-enum integrity audit for normative class, enforcement class and status (2026-12-25)
+
+**Exact review base:** main HEAD `e4a8cae12133c7bb9bfd46cc9a45393cf0d05929`; Matrix v1.3.257 blob `6c928830d453e221d8b77d6aec65eccbb06081b2`; Governance v1.1.19 §2.1–2.4 blob `15d0e17b5f87117c4ef7d58b82f7c97694a01e42`.
+
+- All 730 Matrix rows were scanned for Normative Class, Enforcement Class and Status values.
+- Normative Class values are exactly `Mandatory`, `Recommended` and `Optional`; no other value appears.
+- The five enforcement tokens used are exactly the Governance §2.1 closed set: `Automated`, `Architecture-enforced`, `Review-enforced`, `Operational` and `Evidence-only`. All 24 stored combinations are composed solely of those exact tokens; no aliases, free-form values or invalid tokens were found.
+- Status values are exactly `Not assessed` and `Not applicable`; no other status appears.
+- This closes the bounded enum-integrity check. It does not prove that the selected enforcement class is substantively correct for each control, that the control actually executes, or that a requirement's Atomic label is justified. The composite-criterion candidates recorded in §§120, 134, 139 and 141 remain open for owner disposition.
+- Governance v1.1.19 remains proposed/pending acceptance; this is a structural check against its stated closed set, not formal acceptance of Governance.
+- No Matrix value, source, requirement ID, owner, criterion, enforcement class, status, XDOM record or waiver changed. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
