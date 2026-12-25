@@ -1,7 +1,7 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.3.38  
+**Version:** 1.3.39  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
 **Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records); §96 rechecks Matrix v1.3.250 and reconciles the active multi-standard Source-field candidate IDs against the existing audit sections; §97 registers the accepted Master/Architecture ownership-and-contract overlap as XDOM-029 in Matrix v1.3.251 (29 XDOM records); §98 registers the accepted Master/Quality typing-and-quality overlap as XDOM-030 in Matrix v1.3.253 (30 XDOM records). §99 records an independently reproduced current Source-field parser comparison (broad 299/339/21; first-mention-per-semicolon-segment 297/337/21); the historical 298/338 result is not adopted because its generating parser is unverified. Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight canonical Quality control ID links plus two supporting evidence/gate ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Section 100 extends Master §5.3 with explicit supporting links to QUAL-103 and QUAL-042 in proposed Master v1.3.47. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; §104 records the Delivery §1.7/DEL-016 compound-verification and specialist-overlap finding; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.47 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
@@ -3652,3 +3652,36 @@ No Matrix Source field, XDOM row, Master clause, requirement ID, owner, acceptan
 ### C. No-change boundary
 
 The 167/109 counts in §140 are superseded by 184/114. The five identified row-level mismatches remain unchanged in count and identity. No Matrix Source field, Master clause, XDOM row, requirement ID, owner, acceptance criterion, enforcement class, status or waiver changed. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+
+
+## 148. Semantic reclassification of §147 Master-reference candidates and fixture-control overlap (2026-12-25)
+
+**Exact review base:** main HEAD `4013924c1d880cf65e67ace0e4cd98a3b1b820b3`; Matrix v1.3.257 blob `6c928830d453e221d8b77d6aec65eccbb06081b2`; proposed Master Policy v1.3.47 blob `7a21a02acbe64f877b3aa32b94e799d2e28f3e16`; Architecture v1.1.15 blob `1afa2e06d3e63e4971d97aef6b6edb882efadfec`; Security v1.1.19 blob `53c3a9e557f1a30e123cfd03fb2f8c3a892ed2ab`; Reliability v1.0.14 blob `05828f1f0a30c2db7c7edb75bae8df618d29549a`; Testing v1.1.27 blob `271259ceda85a81268bfb04006ac6c78f316fbf6`; Delivery v1.0.31 blob `cfe5138bd45d2112dd80b4b9e85e1e7ea4d5f70`.
+
+### A. Reassessment method and correction to §147
+
+- §147 correctly expands the syntactic search to 184 active Matrix rows and 114 distinct Master clause numbers labelled with non-normative cross-reference/process-pointer language. Its five matches are valid candidates for semantic review, but the presence of an operative MUST/SHOULD in a cited Master clause does not, by itself, prove that the referencing Matrix row treats that clause as normative for its own requirement. The clause may be canonical for a different requirement ID.
+- Accordingly, the §147 count of five is retained as a bounded reference-label candidate count, not as five confirmed normative contradictions. The semantic disposition below supersedes §147's characterization of all five as proposed-Matrix/proposed-Master inconsistencies.
+
+### B. Four relationships that are not established as normative conflicts
+
+1. **DEL-020 / PY-012 — distinct outcomes.** Master §3.7.1 is canonical for PY-012 and requires a tracked compatibility review for each newly published stable CPython release. Delivery §2.3 is canonical for DEL-020 and requires the CI support matrix to be updated when a feature series is approved for support. Review initiation and CI-matrix inclusion are separate outcomes. The Master clause's operative MUST belongs to PY-012; it does not establish a duplicate DEL-020 acceptance criterion.
+2. **ARCH-054 / ARCH-093 — deliberate scope and force separation.** Master §6.7 is canonical for ARCH-093's SHOULD-level broad guidance on hidden global state, service locators and implicit dependencies. Architecture §6.4 is canonical for ARCH-054's MUST-level prohibition on secretly instantiating global service graphs. ARCH-093 explicitly delegates secret global service-graph instantiation to ARCH-054. This is a bounded specialist control within broader recommended design guidance, not proof of duplicate ownership or a normative conflict.
+3. **SEC-044 / SEC-017 — disjoint output surfaces.** Master §7.8 is canonical for SEC-017's error-message redaction obligation. Security §3.13 is canonical for SEC-044's redaction of non-log, non-error outputs and evidence. SEC-044 expressly routes error messages to SEC-017 and logs to SEC-018. The Master MUST remains operative for SEC-017; SEC-044 excludes those surfaces. No duplicate acceptance outcome or conflict was established.
+4. **REL-013 / REL-016 — complementary operational and design controls.** Master §8.3.5 is canonical for REL-016's mandatory design/test consideration of unsafe cross-thread GUI calls and documentation of platform/thread-affinity constraints. Reliability §4.5 is canonical for REL-013's Recommended operational policy that GUI/terminal APIs be called only from documented supported threads. REL-016's verification method expressly assigns the supported-thread runtime policy to REL-013. Different normative force and outcomes are intentional; no duplicate acceptance criterion was established.
+
+These four cases may still warrant clearer Source-field relationship wording if the owner wants the referenced Master clause described as canonical for the referenced ID and supporting context for the current row. No such wording change is authorized or necessary to conclude that the clause's operative modal is not automatically a second obligation for the current row.
+
+### C. Remaining semantic-overlap candidate: TEST-019 / TEST-050
+
+- Master §11.2.2 is canonical for TEST-019. Its second sentence retains a SHOULD recommendation to avoid hidden fixture behavior and excessive global `autouse` fixtures.
+- Testing §3.6 is canonical for TEST-050. Its criterion recommends avoiding hidden global state in shared fixtures and test setup unless a documented test-design reason justifies it; it separately sends broad `autouse`-fixture guidance to TEST-019.
+- The two acceptance criteria are not textually identical, but TEST-050's hidden-global-state subset appears to overlap semantically with TEST-019's broader hidden-fixture-behavior recommendation. The existing distinction may be intentional (general fixture opacity/autouse scope versus hidden shared-state behavior), but the current text does not fully prove independent acceptance outcomes.
+- This is the one relationship from the five that remains a concrete semantic-overlap candidate requiring owner disposition. Compare the exact scope, independently observable failure predicates, and evidence expected for each ID. Do not merge, split, delete, weaken, or change either ID/criterion without the owner's decision.
+
+### D. No-change boundary and status
+
+- The expanded syntactic count remains 184 active rows / 114 Master clause numbers. The previous five-item list is retained as a reference-label candidate set, but it is no longer treated as five confirmed normative contradictions.
+- TEST-019/TEST-050 is an additional explicit partial-overlap disposition from that set; it does not justify a new XDOM ID because both requirements are within Testing and the current evidence does not establish a cross-domain relationship.
+- No Matrix Source field, requirement ID, owner, Lead Owner, acceptance criterion, verification method, status, XDOM record, standard clause or waiver changed. No implementation evidence or compliance state was inferred. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
