@@ -1,9 +1,9 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.86  
+**Version:** 1.2.87  
 **Review type:** Definition-level disposition, full-row cross-domain screening and source-mapping reconciliation  
-**Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records). Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight Quality ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.46 remains pending acceptance.
+**Status:** Latest review snapshot after clause-level triage, explicit ID-bearing reference reconciliation and non-normative-summary link/scope audit: Matrix v1.3.248 was the source baseline for §§93–95 (730 unique requirement rows, 699 active `Not assessed`, 31 `Not applicable`, 28 XDOM records); §96 rechecks current Matrix v1.3.250 and reconciles the active multi-standard Source-field candidate IDs against the existing audit sections. Sections 87–88 record lexical-candidate triage and 152 explicit cross-standard requirement-ID reference occurrences; §§89–90 record Delivery/Testing summary links and Master §5.3's eight Quality ID links; §§91–92 record the GOV-122/GOV-008/XDOM/evidence corrections and Architecture §3.2.10 navigation-summary correction; §93 records the original Master §6.10 scope ambiguity; §94 records the XDOM/source-family cross-check and GOV-070/GOV-111 proof limits; §95 records the owner-selected bounded thematic-index disposition and proposed Master v1.3.46 direct-link implementation. Master §6.10's local bounded-versus-exhaustive scope ambiguity is resolved by the owner's selection; global GOV-067/GOV-116/GOV-117 summary inventory and independent acceptance remain open. GOV-070 and GOV-111 remain `Not assessed`; full implicit semantic completeness and implementation evidence remain open. Accepted Master v1.3.25 remains authoritative; proposed Master v1.3.46 remains pending acceptance.
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
 **Historical initial Matrix review baseline:** v1.3.230; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 730 unique rows; 699 active rows `Not assessed`; 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
@@ -2260,3 +2260,42 @@ No requirement ID, canonical source clause, scope, acceptance criterion, account
 **Normative-boundary safeguards:** Master §6.10 remains explicitly non-normative. The replacement text states that the anchors are curated and non-exhaustive, that thematic association creates no new source relationship or dependency, and that no requirement, acceptance criterion or verification obligation is added. Master §2.0.9 and Governance §§9.2.1/23.5 remain referenced for abstraction/duplication restraint. No specialist standard, Matrix Source field, requirement ID, acceptance criterion, owner, classification, enforcement class or compliance status was changed.
 
 **Disposition:** The bounded-versus-exhaustive interpretation blocker for Master §6.10 is resolved by the owner decision and the proposed v1.3.46 edit. This does **not** close the global summary inventory controls: GOV-067 remains open for all applicable explanatory summaries; GOV-116/GOV-117 remain open for global ID/direct-link coverage and independent validation. The proposed Master v1.3.46 is not accepted; Master v1.3.25 remains the accepted baseline until the formal acceptance process is completed. All 699 active Matrix rows remain `Not assessed`; 31 remain `Not applicable`; zero are `Compliant` and zero are `Waived`. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`. No implementation, build, test, CI workflow, branch-protection change, runtime integration or terminal evidence was generated.
+
+
+## 96. Current Source-field candidate enumeration reconciliation (2026-12-25)
+
+**Exact review snapshot:** Main HEAD before this report update: `ebb0cc854f5ef5b5baf9012b1f7c29e250d755b1`; Matrix v1.3.250, blob `84c81c2062ed33d1d4d508174c01ba5d01d9bc93`; prior Audit v1.2.86, blob `45ada364e7cbd100b895650943552259171d7e33`. The current Matrix and audit were fetched directly from `main`.
+
+### A. Recomputed current Source-field candidate set
+
+The active Matrix rows were parsed from the canonical traceability table. A row was included when its Source field contained a clause reference (`§`) to more than one of the nine normative standards: Master, Architecture, Delivery, Governance, Performance, Quality, Reliability, Security and Testing. Standard names were deduplicated within each row before pair incidences were generated.
+
+| Measure | Current result |
+|---|---:|
+| Active Matrix rows | 699 |
+| Active rows with more than one standard in Source | 299 |
+| Distinct-standard pair incidences | 339 |
+| Distinct pair families | 21 |
+| XDOM records in the Matrix | 28 |
+| Candidate IDs explicitly named in XDOM records | 56 |
+| Candidate IDs not explicitly named in XDOM records | 243 |
+
+The broad standard-name token scan therefore reproduces 299/339/21. The narrower semicolon-segment parser and the unresolved historical 298/338 count remain as documented in §94; these figures are not interchangeable. This section does not silently select a new parser rule for the unresolved historical count.
+
+### B. Audit-text enumeration reconciliation
+
+The 299 current candidate IDs were compared with the existing audit text, including explicit identifiers and same-prefix identifier ranges (including ranges whose endpoints are separately backtick-delimited).
+
+- 278 of the current candidate IDs are represented in §§64–76.
+- The remaining 21 are represented in later sections §§77–95: `ARCH-039`, `ARCH-092`, `DEL-004`, `DEL-021`, `DEL-022`, `DEL-026`, `DEL-059`, `GOV-036`, `GOV-051`, `GOV-122`, `PY-004`, `QUAL-070`, `REL-001`, `REL-029`, `REL-050`, `SEC-038`, `SEC-048`, `SEC-064`, `SEC-070`, `TEST-019` and `TEST-030`.
+- No current candidate ID was absent from the existing audit text after range expansion: 299/299 are represented.
+
+The 278/21 split is a retrospective comparison against the current Matrix, not a replacement for §77's historical 276/276 result, which was calculated against Matrix v1.3.219. A candidate being represented in audit text means it is enumerated or discussed there; it does **not** by itself prove an individualized semantic disposition, a direct relationship, or that a separate XDOM record is required.
+
+### C. Limits and disposition
+
+The 243 candidate IDs not explicitly named in XDOM records MUST NOT be described as 243 missing relationships. Source-field co-occurrence is a discovery signal. Some entries are canonical cross-references, some are supporting parent-policy context, some are non-normative navigation/process references, and some may be unrelated or already covered by a broader relationship. Each proposed relationship still requires clause-level scope, acceptance-criterion, owner, verification and duplicate review.
+
+This enumeration reconciliation does not establish GOV-070 relationship-inventory completeness or GOV-111 conflict-free acceptance criteria. XDOM-021's broad document-level relationship does not establish every requirement-level edge. No new XDOM record is created by this section.
+
+No Matrix Source field, requirement ID, canonical source, acceptance criterion, owner, Lead Owner, normative class, enforcement class, Evidence field, status or waiver changed. All 699 active rows remain `Not assessed`; 31 remain `Not applicable`; zero are `Compliant` and zero are `Waived`. No implementation, build, test, CI workflow, branch-protection, runtime or terminal evidence was generated. GOV-070 and GOV-111 remain `Not assessed`; WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
