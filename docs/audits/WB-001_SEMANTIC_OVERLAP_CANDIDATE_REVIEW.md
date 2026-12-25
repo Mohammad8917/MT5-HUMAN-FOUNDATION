@@ -1,11 +1,11 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.51  
+**Version:** 1.2.52  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current documented review snapshot against Matrix v1.3.195, Governance v1.1.17 and Delivery v1.0.30; proposed Master Policy v1.3.31 remains pending acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen. §62 records CI policy/technical ownership resolution; §63 records a fresh lexical recomputation for all 698 active rows, a source-field relationship-candidate screen, and the initial five-record cross-domain relationship register. The 270 multi-standard source rows are discovery candidates, not 270 confirmed relationships. Full clause-level semantic disposition, complete relationship-inventory proof, implementation evidence and independent acceptance remain open.  
+**Status:** Current documented review snapshot against Matrix v1.3.197, Governance v1.1.17 and Delivery v1.0.30; proposed Master Policy v1.3.33 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot. §64 records the current 699-active-row lexical recomputation, updated source-field candidate screen, and clause-level Master–Quality classification/canonical-reference corrections. The current 273 multi-standard source rows are discovery candidates, not 273 confirmed relationships. Semantic disposition of the remaining source-pair families, complete relationship-inventory proof, implementation evidence and independent acceptance remain open.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Current Matrix reviewed:** v1.3.195; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.17 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
+**Current Matrix reviewed:** v1.3.197; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.17 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 729 unique rows; 698 active rows `Not assessed`; 31 `Not applicable`; 639 Mandatory, 87 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
@@ -1104,3 +1104,79 @@ The reproducible counting rule extracts the distinct named normative standards r
 - These facts confirm that repository enforcement and implementation/CI evidence are not currently available. They do not prove a specific runtime defect. WB-002 remains QUEUED and is the governed stage for effective GitHub protection; WB-003 remains QUEUED and is the governed stage for reproducible implementation/CI baseline.
 
 **Status and non-change boundary:** All 698 active Matrix requirements remain `Not assessed`; all 698 active evidence references remain `Not yet recorded`; all 698 Lead Owner applicability/assignment fields remain `Not yet assessed`. No row is `Compliant` or `Waived`. GOV-070 relationship-inventory completeness, GOV-111 acceptance-conflict prevention, GOV-021/GOV-112/GOV-114 responsibility-overlap review, GOV-071 acceptance/evidence comparison, GOV-068 duplicate disposition and independent acceptance remain open. No implementation, tests, CI workflow, runtime behavior, branch-protection setting or ruleset was changed or tested by this review. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
+
+## 64. Master–Quality source-pair clause review and canonical-control correction (2026-12-25)
+
+**Exact review snapshot:** Main HEAD before this report update: `e5c855699efbaa2f39281f47b5e2b12604bc1caa`. Matrix v1.3.197, blob `9121d1491e1a4183c98bf97def1085fd27a48d1b`; proposed Master Policy v1.3.33, blob `0442ff70c70224f12db854eee3d76f83008bbcb4`; Quality and Typing v1.0.25, blob `4320641abb7d59bc58337f1848dfcdc858e7dd97`; Delivery v1.0.30, blob `0afd55e098bef7d2795c952a06b5506acad79466`; Governance v1.1.17, blob `ed0327f2a5daf5c91acabf8ffa36816101c3f757`. Master v1.3.33 is still proposed; accepted Master v1.3.25 remains authoritative until owner acceptance.
+
+**Current Matrix integrity and lexical screen:**
+
+- 730 unique requirement IDs: 699 active `Not assessed`, 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional. All 699 active evidence references remain `Not yet recorded`; all 699 active Lead Owner fields remain `Not yet assessed`.
+- Recomputed over all 699 active rows using the same documented tokenization and Jaccard thresholds as §63: 389 lexical candidate edges (388 within-standard and one cross-standard), 54 connected components containing edges, 206 unique requirement IDs in those components, and zero exact acceptance-criterion duplicates. The sole cross-standard lexical edge remains `MT5HF-DEL-045 / MT5HF-QUAL-054`. This remains a lexical screen, not proof of semantic non-overlap or implementation.
+- Current Source-field screen: 273 active rows reference more than one normative standard; 289 distinct-standard pair incidences across 15 pairs. The previous §63 result of 270 rows / 284 incidences is the valid historical Matrix v1.3.195 snapshot and is superseded as the current count. The increase follows the added, explicitly non-normative cross-reference annotations and the completed source mapping; it does not mean that 273 new semantic dependencies were created.
+
+| Standard pair | Current active-row incidences |
+|---|---:|
+| Architecture ↔ Master | 27 |
+| Architecture ↔ Quality | 1 |
+| Delivery ↔ Master | 31 |
+| Delivery ↔ Quality | 2 |
+| Delivery ↔ Security | 3 |
+| Governance ↔ Master | 50 |
+| Governance ↔ Security | 1 |
+| Master ↔ Performance | 20 |
+| Master ↔ Quality | 50 |
+| Master ↔ Reliability | 26 |
+| Master ↔ Security | 25 |
+| Master ↔ Testing | 45 |
+| Performance ↔ Reliability | 1 |
+| Quality ↔ Security | 4 |
+| Security ↔ Testing | 3 |
+| **Total** | **289** |
+
+**Master ↔ Quality family: 50 rows classified at clause level**
+
+The current 50 rows are `ARCH-007`, `DEL-045`, `SEC-003`, `SEC-023`, `SEC-046`, and the following 45 Quality IDs: `QUAL-004`, `QUAL-007`, `QUAL-009`, `QUAL-010`, `QUAL-013`, `QUAL-016`, `QUAL-040`, `QUAL-050`, `QUAL-051`, `QUAL-053`–`QUAL-058`, `QUAL-060`–`QUAL-062`, `QUAL-065`–`QUAL-068`, `QUAL-086`–`QUAL-089`, `QUAL-093`, `QUAL-094`, `QUAL-098`, `QUAL-103`, `QUAL-105`, `QUAL-119`–`QUAL-123`, `QUAL-126`, `QUAL-128`–`QUAL-131`, `QUAL-133`, `QUAL-042`, `QUAL-044`, and `QUAL-046`.
+
+- Primary-source classification: 45 of these rows have a Quality source as the first/canonical source under Matrix §1; the other five are canonical to Architecture (`ARCH-007`), Delivery (`DEL-045`) or Security (`SEC-003`, `SEC-023`, `SEC-046`). Therefore the pair co-occurrence count of 50 is not 50 direct Master–Quality relationships.
+- Master-source annotation classification: 40 rows now explicitly identify the Master entry as a non-normative cross-reference or summary; 10 retain Master as supporting parent-policy context. No row in this family makes Master the canonical source.
+- Quality-source annotations: 30 rows explicitly mark a Quality clause canonical; 10 additional rows use Quality as the first source and therefore canonical under Matrix §1; eight Quality references are non-normative cross-references; two are supporting context. These annotation categories describe source fields, not independent relationship count.
+
+**Confirmed duplicate-control corrections in proposed Master v1.3.33**
+
+Master v1.3.33 now removes the second normative prescription where the specialist Quality standard already owns the detailed acceptance criterion. The Master clause becomes an explicitly non-normative cross-reference/summary; the Quality requirement ID and acceptance criterion remain canonical:
+
+| Proposed Master clause | Canonical specialist control | Matrix requirement(s) | Correction |
+|---|---|---|---|
+| §4.2.1 | Quality §1.1 | QUAL-050 | Formatter selection is a non-normative cross-reference. Formatting execution remains Delivery §3.1.2 / DEL-044; review-efficiency guidance remains Master §4.2.3 / GOV-110. |
+| §§5.1.1–5.1.2 | Quality §§3.8–3.9 | QUAL-060, QUAL-061 | Public parameter/return annotation controls are non-normative cross-references. |
+| §5.2 | Quality §§1.5, 3.1–3.6; Delivery §3.1.3 | QUAL-053–058, QUAL-126, QUAL-131, DEL-045 | Mypy choice/configuration and second-checker policy are specialist-owned; CI execution remains Delivery-owned. |
+| §5.3 | Quality §2.15 and §§3.8–3.15 | QUAL-007, QUAL-060–061, QUAL-120–123, QUAL-133; related evidence/gate rows QUAL-103 and QUAL-042 | Parent wording is explicitly a non-normative summary; no parallel suppression/typing acceptance criterion is created. |
+| §5.4.2 | Quality §§4.3–4.6 | QUAL-086–089 | Type-specific dataclass/Protocol/TypedDict/Enum guidance is a non-normative cross-reference. The broader narrowest-useful-type recommendation remains in Master §5.4.1 / PY-035. |
+| §6.4.2 | Quality §6.6 | QUAL-098 | Duplicate-removal control is specialist-owned. The distinct SOLID/DRY/KISS/YAGNI design-heuristic recommendation remains Master §6.4.1 / new PY-041. |
+| §6.9 | Quality §§6.9–6.9.1 | QUAL-129, QUAL-130 | Complexity-review trigger/record and automated-threshold recommendation are specialist-owned. |
+| §12.1.2 | Quality §4.10 | QUAL-128 | PEP 257 and consistent docstring convention are specialist-owned. The separate useful-docstring obligation remains Master §12.1.1 / QUAL-029. |
+| §§17.5–17.6 | Quality §3.10 and §§3.11–3.14 | QUAL-007, QUAL-120–123 | Prohibited-practice summaries now explicitly point to canonical bounded-`Any` and suppression controls. |
+| §§17.9, 17.14 | Quality §§5.1, 5.8 | QUAL-004, QUAL-013 | Mutable-default and unbounded-recursion prohibitions are non-normative cross-references, removing exact duplicate prescriptions. |
+
+The edits deliberately preserve independent Master obligations rather than deleting whole mixed-purpose clauses: Master §4.2.3 remains the canonical review-efficiency recommendation (GOV-110); Master §5.4.1 remains the narrowest-useful-type recommendation (PY-035); Master §6.4.1 remains the design-heuristic recommendation (new PY-041); Master §12.1.1 remains the useful-public-docstring requirement (QUAL-029). Delivery §3.1.2 and §3.1.3 remain the canonical CI execution requirements (DEL-044/DEL-045). The parent PR acceptance gates in Master §§15.1–15.3 remain distinct from the detailed CI execution clauses in Delivery §§3.1.2–3.1.3.
+
+**Non-duplicate supporting context retained:**
+
+- `DEL-045`: Delivery §3.1.3 remains canonical for strict Mypy CI execution; Quality §3.2 supplies the complete maintained-source scope; Master §§2.0.7/15.3 provide reproducibility and parent PR-gate context.
+- `QUAL-051`: Quality §1.2 owns canonical Ruff selection; Master §4.5.2 specifies stable import ordering and §14.2 requires tool-configuration review. These are complementary controls.
+- `QUAL-062`, `QUAL-065`–`QUAL-068`: Quality's explicit-contract, deterministic-behavior, input-validation, explicit-error and resource-lifecycle controls remain specialist-owned; Master §§2.0.1, 2.0.4 and 2.0.5 are broader parent-policy principles, not duplicate detailed criteria.
+- `QUAL-105`: Master §14.2 provides tool-exclusion review context; Quality §2.17/§8.6 owns the explicit Ruff exclusion control and evidence.
+- `QUAL-119`: Quality §5.9 owns the uncontrolled-complexity criterion; Master §§2.0.9 and 6.4.1 retain simpler-design and design-heuristic context.
+- `SEC-023` and `SEC-046`: Security remains canonical for subprocess safety and allowlisting. Master §§10.4.1/10.4.3 provide supporting recommendations; Quality §4.2.2 is a non-normative security reminder, not a second command-safety control.
+- `ARCH-007` and `SEC-003`: Architecture/Security remain canonical; Master and Quality entries are explicitly non-normative navigation references.
+
+**New requirement mapping and inventory correction:**
+
+- Master §6.4.1 is now explicitly SHOULD and is mapped to new recommended atomic requirement `PY-041`; this preserves the previously unregistered design-heuristic obligation instead of dropping it while splitting §6.4.
+- Master §4.2 was split without losing its other controls: formatter selection is a Quality cross-reference; formatting automation points to Delivery §3.1.2 / DEL-044; review-efficiency remains Master §4.2.3 / GOV-110.
+- Master §12.1 was split without losing useful-docstring coverage: useful docstrings remain Master §12.1.1 / QUAL-029; formatting convention points to Quality §4.10 / QUAL-128.
+- Current source inventory after the proposed Master revision: 815 modal-bearing numbered clauses, 94 multi-modal clause lines and four unmodalized imperative clauses (Master §§4.4, 5.8, 10.1 and 13.1). Per-document modal-bearing counts: Master 233; Architecture 87; Delivery 57; Governance 77; Performance 59; Quality 88; Reliability 61; Security 68; Testing 85. This is syntactic inventory only.
+- Matrix v1.3.197 records 730 unique IDs, 699 active and 31 not applicable; normative counts are 639 Mandatory, 88 Recommended and 3 Optional. No active requirement or evidence was promoted to compliant.
+
+**Acceptance and effective-authority boundary:** These are proposed-document corrections, not yet accepted policy changes. Master v1.3.25 remains the accepted baseline; until the Repository/Project Owner accepts proposed Master v1.3.33, the accepted Master clauses have not been amended. Matrix v1.3.197 records the proposed alignment and keeps all affected requirements `Not assessed`. The current source-pair classification does not close GOV-070, GOV-111, GOV-021, GOV-071, GOV-068 or the full WB-001 exit criteria. The other 14 source-pair families and the remaining cross-domain candidates still require the same clause-level disposition. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
