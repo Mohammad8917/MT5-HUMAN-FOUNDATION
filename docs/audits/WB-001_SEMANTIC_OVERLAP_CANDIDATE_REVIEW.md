@@ -1,11 +1,11 @@
 # WB-001 Semantic-Overlap Candidate Review
 
 **Report ID:** MT5HF-AUDIT-WB001-OVERLAP-001  
-**Version:** 1.2.54  
+**Version:** 1.2.55  
 **Review type:** Definition-level disposition of lexical candidate components  
-**Status:** Current documented review snapshot against Matrix v1.3.204, Governance v1.1.19, Testing v1.1.26 and Delivery v1.0.30; proposed Master Policy v1.3.38 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot; §64 records the Master–Quality family; §65 records the Master–Governance family; §66 records the current Master–Testing family. The current 275 multi-standard source rows are discovery candidates, not 275 confirmed relationships. Semantic disposition of the remaining source-pair families, complete relationship-inventory proof, implementation evidence and independent acceptance remain open.  
+**Status:** Current documented review snapshot against Matrix v1.3.208, Governance v1.1.19, Testing v1.1.26 and Delivery v1.0.30; proposed Master Policy v1.3.40 remains pending repository-owner acceptance and v1.3.25 remains the accepted baseline. Sections 1–2 preserve the historical 689-row lexical screen; §60 is the historical 695-active-row screen; §63 is the historical Matrix v1.3.195/698-active-row snapshot; §64 records the Master–Quality family; §65 records the Master–Governance family; §66 records the Master–Testing family; §67 records the current Master–Delivery family. The current 276 multi-standard source rows are discovery candidates, not 276 confirmed relationships. Semantic disposition of the remaining source-pair families, complete relationship-inventory proof, implementation evidence and independent acceptance remain open.  
 **Repository:** `Mohammad8917/MT5-HUMAN-FOUNDATION`  
-**Current Matrix reviewed:** v1.3.204; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
+**Current Matrix reviewed:** v1.3.208; v1.3.176 corrected GOV-020's unsupported supporting-source attribution; v1.3.177 narrowed GOV-017 to atomicity; v1.3.178 aligned GOV-001's verification method with its implementation/evidence traceability criterion; v1.3.179 narrowed DEL-012's verification to committed-lockfile presence, leaving consistency and frozen-install checks with DEL-002 and DEL-014; v1.3.180 added the dedicated Lead Owner field; v1.3.181 narrowed GOV-020's criterion to avoid restating Accountable Requirement Owner uniqueness. Governance v1.1.19 defines the role boundaries, separates cross-domain relationship inventory from acceptance-conflict prevention, and now separates required-check policy, failed-check blocking and mandatory-check disablement ownership. Delivery v1.0.30 separates non-mandatory CI exception transparency, anti-suppression behavior and a version-controlled mandatory-gate/status-context inventory. No requirement was removed or weakened.  
 **Reviewed Matrix state:** 730 unique rows; 699 active rows `Not assessed`; 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional; no `Compliant` or `Waived` rows.
 
 ## 1. Reproducible candidate-generation method
@@ -1299,3 +1299,65 @@ The Matrix source fields for TEST-016, SEC-058 and DEL-060 were updated to refle
 - Master §§11.4, 11.5, 11.2.2, 11.8.3 and 17.17 were already explicit non-normative cross-references and remain so.
 
 **Accepted-baseline boundary:** These are proposed Master corrections. Accepted Master v1.3.25 remains authoritative until the Repository/Project Owner accepts proposed v1.3.38. The Testing v1.1.26 changes clarify the canonical test-design exception, but they do not prove any test has run or passed. All affected requirements remain `Not assessed`; no test, CI workflow or runtime evidence was created by this document audit. The other 12 Source-pair families still require clause-level classification. GOV-070, GOV-111, GOV-021, GOV-071, GOV-068 and full WB-001 exit evidence remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
+
+## 67. Master–Delivery source-pair clause review and dependency/CI canonicalization (2026-12-25)
+
+**Exact review snapshot:** Main HEAD before this report update: `6351ce8fa98ab32d40ae2e403776b726f1116d6f`. Matrix v1.3.208, blob `b2b8326a46bf7c28963794c6b88e14b5c977be3d`; proposed Master Policy v1.3.40, blob `59d10233d3904f143c93cc264a74fa7838808ff7`; Delivery v1.0.30, blob `0afd55e098bef7d2795c952a06b5506acad79466`; Governance v1.1.19, blob `c4c1f36162c5f0efd780af71408f0ff4185063cb`; Testing v1.1.26, blob `77b47c4d9add6ead049cf9d1740dfc297277469c`; accepted Master baseline v1.3.25, blob `f2e3cf65e862bd9938f51c5de7c503bf49304745`.
+
+**Current integrity, lexical, source and modal-inventory state:**
+
+- Matrix: 730 unique requirement IDs; 699 active `Not assessed`, 31 `Not applicable`; 639 Mandatory, 88 Recommended and 3 Optional. All 699 active evidence references remain `Not yet recorded`; all 699 active Lead Owner fields remain `Not yet assessed`.
+- Lexical recomputation over all 699 active rows: 389 candidate edges (388 within-standard; one cross-standard DEL-045/QUAL-054), 54 components, 206 IDs in components and zero exact acceptance-criterion duplicates. This is lexical screening, not proof of semantic non-overlap.
+- Current Source-field screen: 276 active multi-standard rows, 292 pair incidences across 15 pairs. The Master↔Delivery family has 32 rows: 28 Delivery-primary, three Master-primary and one Quality-primary (QUAL-054). Co-occurrence does not mean every pair is a direct dependency.
+- Current source inventory: 790 numbered clause lines containing at least one normative modal token, 90 multi-modal clause lines and zero unmodalized imperatives. Per-document modal-bearing counts: Master 208; Architecture 87; Delivery 57; Governance 77; Performance 59; Quality 88; Reliability 61; Security 68; Testing 85. This is syntactic inventory only.
+
+**Master↔Delivery family: 32 active source-pair rows**
+
+The family consists of `DEL-001`, `DEL-003`, `DEL-007`, `DEL-008`, `DEL-011`–`DEL-016`, `DEL-019`, `DEL-020`, `DEL-025`, `DEL-033`, `DEL-044`–`DEL-050`, `DEL-052`, `DEL-053`–`DEL-057`, `DEL-060`, and the related cross-domain `PY-002`, `PY-007`, `PY-012`, `QUAL-054`.
+
+- Primary-source classification: 28 rows are Delivery-primary, three are Master-primary (PY-002, PY-007, PY-012), and one is Quality-primary (QUAL-054).
+- Master-source annotations across this family: 17 explicit non-normative cross-references, 13 supporting parent-policy contexts and two canonical Master-source entries.
+- Delivery-source annotations: 21 explicit canonical markers, six first-source/canonical-by-order entries, four non-normative cross-references and one supporting entry.
+
+**Direct duplicate controls normalized in proposed Master v1.3.40:**
+
+| Proposed Master clause | Canonical Delivery clause | Matrix requirement(s) | Disposition |
+|---|---|---|---|
+| §13.2.2 | §1.3 | DEL-012 | Master no longer repeats the lockfile-commit requirement. |
+| §13.2.3 | §1.5 | DEL-014 | Master no longer repeats the shared dependency-resolution policy for CI/developer workflows. |
+| §13.3.1 | §1.6 | DEL-015 | Master no longer repeats dependency-purpose and material-alternatives recording. |
+| §13.3.3 | §1.4 | DEL-013 | Master no longer repeats runtime/development/test/build dependency separation. |
+| §13.4.2 | §§1.3 and 1.5 | DEL-012, DEL-014 | Lockfile commitment and frozen/reproducible use are owned by Delivery. |
+| §13.4.3 | §1.7 | DEL-016 | Dependency-change review and test evidence are owned by Delivery. |
+| §13.5 | §§4.5.1–4.5.2 | DEL-008, DEL-052 | Stable package-relative imports and working-directory independence are owned by Delivery. |
+| §§13.7.1–13.7.2 | §1.7 | DEL-016 | License and maintenance-health review are part of the canonical dependency-change review. |
+| §13.7.3 | §1.10 | DEL-053 | Explicit approval for abandoned, unmaintained or high-risk dependencies is owned by Delivery. |
+| §15.10 | §3.2.1 | DEL-025 | CI skip/allowed-failure/path-exclusion transparency, scope and review are owned by Delivery. |
+
+**Source-attribution and acceptance-criterion corrections:**
+
+- `DEL-001`: Delivery §1.1 is canonical and requires uv without an alternative-manager exception. Master §13.2.1 retains a general approved-alternative allowance; the Delivery rule is explicitly recorded as stricter within its domain, permitted by Master §1.2.1. The Matrix acceptance criterion was corrected to state that no alternative manager is permitted within Delivery scope.
+- `DEL-003`: Master §13.6 was added as supporting clean-environment command-documentation context.
+- `DEL-011`: Master §13.1 was added as a supporting SHOULD-level project/tool-configuration recommendation; Master §13.4.1 remains the separate dependency-version-constraint context.
+- `DEL-016`: Master §13.7.1 was added as the license-review source; §§13.4.3 and 13.7.2 are now non-normative cross-references to the canonical Delivery review.
+- `DEL-007` and `DEL-033`: Master §15.11 was added as supporting exact-commit CI-evidence context for the delivery evidence bundle and release CI record.
+- `DEL-008` and `DEL-052`: both now point to the same canonical Delivery §4.5.1/§4.5.2 pair through the Master §13.5 cross-reference.
+- `DEL-053`: Master §13.7.3 is now explicitly a non-normative cross-reference to Delivery §1.10.
+- `DEL-025`: Master §15.10 is now explicitly a non-normative cross-reference to Delivery §3.2.1.
+
+**Distinct parent-policy controls retained:**
+
+- Master §13.2.1 remains a broader parent-policy statement with an approved-alternative path; Delivery §1.1 is intentionally stricter and forbids an alternative manager in Delivery scope. This is not a contradictory acceptance criterion because Master §1.2.1 permits stricter specialist controls.
+- Master §13.1 is now an explicit SHOULD-level project/tool configuration recommendation; Delivery §1.2 is the mandatory project-metadata location rule. The specialist rule is stricter for metadata.
+- Master §13.4.1 constrains dependency versions through project metadata; Delivery §1.2 identifies where project metadata is defined. These are complementary.
+- Master §13.6 covers documented/reproducible install, test, lint, type-check and build commands; Delivery §4.1 owns repeatable clean-environment builds.
+- Master §14.2 is the broad policy that tool configuration and exclusions require review; Delivery §3.4 specifies the version-controlled tool configuration and review record for mandatory CI gates.
+- Master §§15.1–15.8 define pull-request acceptance outcomes; Delivery §§3.1.2–3.1.8 define which CI jobs execute those checks. Parent acceptance gates and CI execution are separate responsibilities.
+- Master §15.11 defines the exact-commit/configuration limit of green-CI evidence; Delivery §§6.1.3 and 7.1 require exact-commit CI evidence in release/evidence records. These are complementary.
+- Master §19.2 requires component-level evidence to identify applicable rules, tests and deviations; Delivery §7.1 defines the versioned delivery evidence bundle. Neither replaces the other.
+- Master §3.3 defines the supported CPython range; Delivery §2.1 publishes that range without changing it.
+- Master §3.7.1 owns compatibility review/support approval; Delivery §2.3 owns updating the CI matrix after approval.
+- Master §11.8.2 remains a parent coverage-publication principle; Delivery §§3.1.5.1–3.1.5.2 own executable-line and branch CI execution.
+- Master §17.19 already delegates CI skip/allowed-failure/path-exclusion anti-suppression to Delivery §3.2.2 (DEL-060).
+
+**Accepted-baseline boundary:** These are proposed Master corrections. Accepted Master v1.3.25 remains authoritative until the Repository/Project Owner accepts proposed v1.3.40. The proposed cross-references do not retroactively amend the accepted baseline. Delivery v1.0.30 remains the current canonical specialist source. No dependencies were installed, CI workflows changed, builds executed, artifacts produced or release evidence generated by this document audit. All affected requirements remain `Not assessed`; the other 11 Source-pair families still require clause-level classification. GOV-070, GOV-111, GOV-021/GOV-112/GOV-114, GOV-071, GOV-068 and full WB-001 exit evidence remain open. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED`.
