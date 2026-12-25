@@ -1234,7 +1234,7 @@ The corrections preserve distinct obligations: Master §24.1 remains a parent-po
 
 - Accepted Master v1.3.25 §§23.6–23.7 remain normative and overlap with Governance §§9.5–9.6. Proposed Master v1.3.36 changes those Master clauses to non-normative process cross-references, but it is not accepted. The effective accepted baseline therefore still contains the overlap until the Repository/Project Owner explicitly accepts the proposal.
 - `XDOM-001` and `XDOM-002` remain confirmed source relationships with unresolved acceptance, responsibility-overlap, acceptance/evidence and conflict/duplicate dispositions. `GOV-023`, `GOV-112`, `GOV-114`, `GOV-022`, `GOV-072`, `GOV-113`, `GOV-073` and `GOV-074` are not closed by the proposed text alone.
-- The remaining 14 Source-pair families still require clause-level classification. GOV-070 completeness, GOV-111 conflict prevention, GOV-021/GOV-112/GOV-114 responsibility overlap, GOV-071 acceptance/evidence comparison, GOV-068 duplicate disposition and full WB-001 exit evidence remain open.
+- The remaining 13 Source-pair families still require clause-level classification. GOV-070 completeness, GOV-111 conflict prevention, GOV-021/GOV-112/GOV-114 responsibility overlap, GOV-071 acceptance/evidence comparison, GOV-068 duplicate disposition and full WB-001 exit evidence remain open.
 
 **Status boundary:** No requirement was promoted to `Compliant` or `Waived`; all 699 active requirements remain `Not assessed`, all active evidence references remain `Not yet recorded`, and all Lead Owner fields remain `Not yet assessed`. No GitHub protection, CI workflow, code, tests or runtime behavior was changed or tested. WB-001 remains `IN_PROGRESS`; WB-002 and WB-003 remain `QUEUED` and MUST NOT start.
 
