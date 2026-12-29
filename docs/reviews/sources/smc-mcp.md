@@ -44,3 +44,21 @@ The candidate maps only to Section 1 (Domain Analysis & Evidence), especially Se
 **Destination changes:** none. No source code, test, fixture or dependency has been copied or installed.
 
 Before any transfer, the product contract must define tie policy, confirmation index/time, handling of levels already crossed before confirmation, Decimal price types, input validation and exact event semantics. The destination must then receive independent tests for every branch, invalid input, boundaries, closed-candle behavior, suffix pollution/look-ahead, event ordering, replay determinism and mutation resistance. The MIT copyright and permission notice must be preserved in the legally appropriate distribution material if this source is later copied or adapted.
+
+## Follow-up code-level audit — 2026-12-29
+
+The isolated module was re-read in full at the immutable commit above. Additional limitations were confirmed:
+
+1. `find_swings` requires equal-length highs/lows by implication but does not validate it or validate finite/positive prices and OHLC consistency.
+2. If a single outside candle qualifies as both a swing high and swing low, the `continue` after appending the high suppresses the low. The product contract has not yet selected a dual-pivot policy; this source silently chooses one.
+3. Strict comparisons reject equal-high/equal-low plateaus without a symbol-aware tolerance. Notebook Section 1.1 requires explicit equal-level tolerance based on Tick Size and volatility conditions.
+4. `SwingPoint` exposes only the pivot index; the confirmation index/time is implicit in a separate `lookback` argument to `detect_structure`. The output cannot independently preserve the pivot time and the first knowable/confirmed time.
+5. The first break while trend is `neutral` is labelled `CHoCH` because the implementation uses `BOS if trend == direction else CHoCH`. A CHoCH requires an established prior structure; this initial-break meaning is not defined by the source and must not be inherited silently.
+6. The structure routine consumes the most recent high and low independently; it does not construct and validate the versioned HH/HL/LH/LL alternating structural sequence required by the notebook.
+7. Events contain the break index and level but do not bind themselves to a server timestamp, closed-candle status, snapshot identity, algorithm version or tested-pivot confirmation evidence.
+8. The dataclasses are mutable and price fields are `float`; `to_dict` returns an unparameterized `dict`. These do not meet the destination's strict type-safety and Decimal price contract.
+9. The source test file has seven small hand-built test functions. It does not cover the above invalid-input, dual-pivot, equal-level, initial-break or complete event-lineage contracts, and no CI/coverage report exists in the inspected tree.
+
+The README's claim that the core is free of look-ahead is supported only in the narrow sense that `detect_structure` delays a supplied swing until `pivot.index + lookback <= current_index`. It is not proof of the complete destination contract, nor does it protect other modules automatically.
+
+**Updated disposition:** retain as `ADAPT_CANDIDATE` for the basic causal promotion pattern only. The current review remains `REVIEW_REQUIRED`; no code or tests are approved for transfer.
