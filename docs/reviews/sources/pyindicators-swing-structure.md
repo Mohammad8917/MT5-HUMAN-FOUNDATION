@@ -11,8 +11,8 @@
 | Item | Path | Blob SHA |
 |---|---|---|
 | Manifest | `pyproject.toml` | `dbcfde3b7e7e17fa63797e47f7a4d5843ab53bec` |
-| License | `LICENSE` | `[blob SHA not returned in this review; license text fetched at pinned commit]` |
-| Swing implementation | `pyindicators/indicators/swing_structure.py` | `[blob SHA not returned in this review]` |
+| License | `LICENSE` | `d16ea31bdd6e2f2e4411347b8ae4faff67592e93` |
+| Swing implementation | `pyindicators/indicators/swing_structure.py` | `e6b52f243ed8d70be3f96ac7b461e50484a71dc1` |
 | Test workflow | `.github/workflows/test.yml` | `c4ab4d7d6ec343350dc988d903313a404fb08bcd` |
 
 The repository has an MIT license. The workflow tests Ubuntu, macOS and Windows with Python 3.10, 3.11 and 3.12 only. It runs unittest under Coverage, but the inspected workflow comments out the coverage upload and defines no minimum statement/branch coverage gate. The manifest declares pandas, polars, numpy, scipy, pyarrow and scikit-learn as runtime dependencies, despite the project description claiming no external dependencies. Upstream tests were not run in this review.
