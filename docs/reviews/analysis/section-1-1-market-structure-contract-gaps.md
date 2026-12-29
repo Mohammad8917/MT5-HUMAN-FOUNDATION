@@ -92,3 +92,19 @@ Coverage target is 100% Statement and Branch for testable code under Section 26.
 - Tests run in destination: none; no runtime source exists to test.
 
 Do not create the algorithm or tests until the missing product semantics are approved in the canonical notebook. Do not copy upstream tests as a substitute for independently specified destination behavior. The next valid action is to settle the Section 1.1 contract gaps and then re-evaluate the exact SMC-MCP file against that contract and the central license register.
+
+---
+
+## 6. Status addendum — 2026-12-30
+
+This note remains a historical gap analysis against the destination baseline recorded above; it is not the current product specification and does not override the product notebook or the decision register.
+
+Subsequent controlled documentation changes address part of the previously identified gaps:
+
+- **Data Snapshot ownership:** the product notebook now separates semantic result-to-snapshot binding (Section 1.1), technical Data Snapshot identity/provenance (Section 17.7), and visual Image Snapshot validation (Section 2.2). MS-10 digest/canonicalization and computation-identity details remain unresolved by design.
+- **MS-12 profile ownership:** Section 18.1 now requires explicit, versioned FVG profile fields for the middle-candle direction rule and closed-bar expiration count. No default or allowed direction mode is invented; unset/invalid fields block a definitive FVG result.
+- **MS-12 Sweep:** the decision register records the conservative wick excursion/reclaim conditions, rejects Gap-open cases as wick sweeps, and does not treat BODY_SWEEP as an independently provable OHLC event. Sweep re-arming remains dependent on MS-07.
+- **Approval provenance:** the decision register now marks historical approvals whose exact source reference was not persisted. No synthetic approval IDs, timestamps or references have been created.
+- **Implementation and tests:** implementation remains NOT_STARTED; the new acceptance criteria are requirements for future destination tests, not evidence that tests have run.
+
+Still open and blocking implementation: the unresolved semantic decisions and numeric profile values listed under MS-01–MS-11, MS-03 approval, MS-07 level re-arming, MS-10 digest/computation identity, MS-11 algorithm-by-algorithm temporary-output matrix, and the MS-12 profile values and Sweep lifecycle dependency. The addendum closes documentation ownership gaps only; it does not approve implementation.

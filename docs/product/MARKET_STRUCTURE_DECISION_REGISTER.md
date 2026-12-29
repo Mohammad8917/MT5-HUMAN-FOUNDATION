@@ -22,6 +22,25 @@
 - MS-03 صریحاً تأییدنشده باقی می‌ماند و نباید برای آن رکورد تأیید ایجاد شود.
 - در اصلاحات بعدی، فقط تأییدهای جدید با مرجع دقیق ثبت می‌شوند؛ تکمیل ردپای قدیمی فقط با منبع واقعی انجام می‌شود، نه با تولید شناسه یا timestamp ساختگی.
 
+**وضعیت منشأ تأییدهای موجود در این نسخه:** چون برای تأییدهای تاریخی شناسه پیام/مرجع قابل‌بازیابی در مخزن نگهداری نشده، وضعیت زیر برای هر تصمیم صریحاً ثبت می‌شود. این جدول صرفاً وضعیت provenance ثبت‌شده را نشان می‌دهد و هیچ دامنه تأیید جدیدی ایجاد نمی‌کند.
+
+| تصمیم | وضعیت تأیید | وضعیت منشأ |
+|---|---|---|
+| MS-01 | اصل ثبت‌شده به‌عنوان تأیید تاریخی | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
+| MS-02 | اصل ثبت‌شده به‌عنوان تأیید تاریخی | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
+| MS-03 | تأیید نشده | `NOT_APPROVED` |
+| MS-04 | گزینه C ثبت‌شده به‌عنوان تأیید تاریخی | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
+| MS-05 | اصل ثبت‌شده به‌عنوان تأیید تاریخی | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
+| MS-06 | اصل معنایی ثبت‌شده به‌عنوان تأیید تاریخی | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
+| MS-07 | اصول ثبت‌شده به‌عنوان تأیید تاریخی | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
+| MS-08 | اصل نقش/چرخه عمر ثبت‌شده به‌عنوان تأیید تاریخی | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
+| MS-09 | اصول ثبت‌شده به‌عنوان تأیید تاریخی | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
+| MS-10 | اصل پایه ثبت‌شده به‌عنوان تأیید تاریخی | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
+| MS-11 | گزینه C و شش وضعیت ثبت‌شده به‌عنوان تأیید تاریخی | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
+| MS-12 | دامنه تأیید تاریخی مستقل قابل اثبات نیست؛ قواعد فعلی در دفتر به‌عنوان ثبت/پیشنهاد اصلاحی نگهداری می‌شوند | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
+
+تا زمان بازیابی مرجع واقعی، فیلدهای `approval_id`، `approval_reference` و `approval_timestamp` برای این رکوردهای تاریخی خالی/نامعلوم باقی می‌مانند؛ شناسه یا زمان جایگزین تولید نمی‌شود.
+
 ## 2. فهرست وضعیت تصمیم‌ها
 
 | شناسه | موضوع | وضعیت |
