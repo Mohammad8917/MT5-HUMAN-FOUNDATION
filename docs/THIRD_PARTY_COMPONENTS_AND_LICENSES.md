@@ -93,9 +93,8 @@ based on the Application, and not on the Linked Version.
 
   The "Corresponding Application Code" for a Combined Work means the
 object code and/or source code for the Application, including any data
-and utility programs needed for reproducing the Combined Work from
-the Application, but excluding the System Libraries of the Combined
-Work.
+and utility programs needed for reproducing the Combined Work from the
+Application, but excluding the System Libraries of the Combined Work.
 
   1. Exception to Section 3 of the GNU GPL.
 
@@ -146,12 +145,12 @@ the following:
    the Library is used in it and that the Library and its use are
    covered by this License.
 
-   b) Accompany the object code with a copy of the GNU GPL and this license
+   b) Accompany the Combined Work with a copy of the GNU GPL and this license
    document.
 
    c) For a Combined Work that displays copyright notices during
-   execution, include the copyright notice for the Library among these
-   notices, as well as a reference directing the user to the
+   execution, include the copyright notice for the Library among
+   these notices, as well as a reference directing the user to the
    copies of the GNU GPL and this license document.
 
    d) Do one of the following:
@@ -177,11 +176,11 @@ the following:
    necessary to install and execute a modified version of the
    Combined Work produced by recombining or relinking the
    Application with a modified version of the Linked Version. (If
-   you use option 4d0, the Installation Information must accompany the
-   Minimal Corresponding Source and Corresponding Application Code. If
-   you use option 4d1, you must provide the Installation Information
-   in the manner specified by section 6 of the GNU GPL for conveying
-   Corresponding Source.)
+   you use option 4d0, the Installation Information must accompany
+   the Minimal Corresponding Source and Corresponding Application
+   Code. If you use option 4d1, you must provide the Installation
+   Information in the manner specified by section 6 of the GNU GPL
+   for conveying Corresponding Source.)
 
   5. Combined Libraries.
 
@@ -221,6 +220,7 @@ whether future versions of the GNU Lesser General Public License shall
 apply, that proxy's public statement of acceptance of any version is
 permanent authorization for you to choose that version for the
 Library.
+
 ```
 
 ## 5. Per-component review template
