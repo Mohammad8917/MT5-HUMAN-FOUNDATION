@@ -442,6 +442,25 @@ The exact C source documents RSI's Wilder gain/loss smoothing and ATR's Wilder a
 | Current decision | `REJECTED` for source, test, fixture and dependency transfer at this stage |
 | Reason | Decimal, provenance, validation, Python matrix, Windows CI and product-contract gaps. MIT permission exists but does not override technical incompatibility. No source code, tests or dependencies copied or installed. |
 
+### 3.18 kayasolomon/market-structure-engine — causal structure reference; source transfer rejected
+
+| Field | Recorded value |
+|---|---|
+| Repository | https://github.com/kayasolomon/market-structure-engine |
+| Exact inspected commit | `426b99fe9bfd09a09544759b99f5c77c82246e05` |
+| Package version | `0.1.0` |
+| Manifest / blob SHA | `package.json` / `c7e262793a37a040d11cb126c26873588b85cceb` |
+| License / blob SHA | `LICENSE` / `34ccb48b0b39c1e95e99542681ee68f411429aec` (MIT) |
+| Selected implementation | `src/fractals.ts` / `80d1ecb36f88caf2dd51485236f041ee36c7ddac`; `src/engine.ts` / `a8d7424810200735888612d6d6cc2523c215e47e`; `src/types.ts` / `1d5643c5987ce67fa3149bd90e9ea70b54287811` |
+| Selected tests | `test/fractals.test.ts` / `723ceab260a2879ab2bc29b4d71b882116a5bb0d`; `test/engine.test.ts` / `9a5d7e4fa168ac9ce360579d5c6817cf246e04eb`; `test/invariants.test.ts` / `17366beb2135d2db43765efe6ac7a87dff9026db` |
+| Runtime | TypeScript / Node >=20; no Python or Windows CI workflow in inspected tree |
+| Dependencies | Runtime implementation is dependency-free; TypeScript/Vitest are development tooling |
+| Technical strengths | Explicit pivot index/time and confirmation index; incremental API; batch/incremental parity; prefix invariance tests; first break from undetermined is BOS; one-break-per-level; detector can emit both high and low for a wide candle |
+| Material limitations | JavaScript `number`, not Decimal; incomplete OHLC/time/Snapshot validation; no confirmation timestamp or source lineage; strict plateau policy is unapproved; dual-pivot output has no ambiguity marker and engine processes high then low; wickMode uses candle direction to resolve dual-level pierces; no complete protected-swing or product event lifecycle contract |
+| Intended method | `REFERENCE_ONLY` for causal confirmation, state-transition and invariant-test patterns |
+| Current decision | `REJECTED` for source, test, fixture and dependency transfer |
+| Reason | TypeScript rather than Python, numeric and provenance gaps, unresolved product semantics and no relevant Python/Windows validation evidence. MIT permission does not override technical mismatch. No code/tests/dependencies copied or installed. |
+
 ## 4. Captured upstream license text
 
 The following text is copied verbatim from NautilusTrader's root `LICENSE` file at the source commit recorded above. It is preserved as source evidence; do not edit the license text.
