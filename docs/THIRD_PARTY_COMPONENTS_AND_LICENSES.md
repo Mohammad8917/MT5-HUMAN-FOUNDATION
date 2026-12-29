@@ -104,6 +104,59 @@ All paths below were inspected at source commit `5972a4229e8fe4f0db8a4334172ff48
 
 **Review boundary:** These records document source inspection and technical disposition only. They do not approve LGPL use, do not approve a dependency, and do not authorize copying. No upstream implementation or test file has been copied. Destination implementation and tests remain absent.
 
+### 3.5 Indicator dependency-closure review — RSI / ATR / EMA
+
+| Path | Blob SHA | Why inspected |
+|---|---|---|
+| `crates/indicators/Cargo.toml` | `51c147994c9c6341263aafb5bbc2e5030cf908f2` | Crate dependency and feature boundary |
+| `crates/indicators/src/indicator.rs` | `90eded2b42964a68cca0cfb9c2b86beddc45360c` | Shared Indicator / MovingAverage traits; includes broad Nautilus model data types |
+| `crates/indicators/src/average/mod.rs` | `1744cab2e474d28dc41c93b6686fb08ad9256145` | MovingAverageType and factory |
+| `crates/indicators/src/average/rma.rs` | `b01a7a391dd2a3fc60e5e77ac8b72a51964a5cee` | Wilder/RMA smoother used by RSI and ATR defaults |
+| `crates/indicators/src/average/sma.rs` | `f75af1b7e2e31b5d4cccedccd415637c1d58513e` | Factory-supported smoother |
+| `crates/indicators/src/support/mod.rs` | `2876f2cabfa83253c77c941389e04660e324dd8f` | Shared period limit and validation helpers |
+| `crates/indicators/LICENSE` | `30cff7403da04711c46979a06f6bf8eb10ee088a` | Crate-level LGPL-3.0 text |
+| `crates/indicators/README.md` | `60b8adfe7b210eb26cb7815fdd95b26ada09bc93` | Declared scope and crate feature description |
+
+**Dependency findings:**
+- The manifest's direct non-optional dependencies include `nautilus-core`, `nautilus-model`, `anyhow`, and `strum`; Python bindings add optional `pyo3` and `pyo3-stub-gen`. Tests use `proptest` and `rstest`.
+- All three selected algorithms are coupled to Nautilus `Indicator` / `MovingAverage` traits and model types (`Bar`, `QuoteTick`, `TradeTick`, `PriceType`). The source crate is not a drop-in standalone algorithm package.
+- RSI and ATR use `MovingAverageFactory`. The inspected factory exposes Simple, Exponential, DoubleExponential, Wilder and Hull implementations; retaining the full factory expands the copied source closure beyond the selected RSI/ATR files. A narrower Wilder-only adaptation would change the upstream API/behavioral scope and still requires an independent license decision for every derived source file.
+- EMA's raw update recurrence is more isolated, but its source file still imports Nautilus correctness/model contracts and the shared indicator trait. It is not approved as a literal file drop-in.
+- `support/mod.rs` declares additional private modules; copying that module merely to reuse `MAX_PERIOD` would pull unrelated support code. Do not copy it for that constant alone.
+- No dependency package, crate, source file or upstream test has been added to the destination. No transitive dependency closure is approved.
+
+**Current technical disposition:** EMA is the narrowest algorithm-level adaptation candidate; RSI and ATR remain adaptation candidates only if the product explicitly chooses the smoother variants and defines product-native candle/input contracts. This is not a ranking of indicator usefulness and is not transfer approval. All three remain `REVIEW_REQUIRED` for licensing.
+
+### 3.6 NautilusTrader fixed-risk position sizing — isolated function candidate
+
+| Field | Recorded value |
+|---|---|
+| Source commit | `5972a4229e8fe4f0db8a4334172ff487b19e6f24` |
+| Implementation path / blob SHA | `crates/risk/src/sizing.rs` / `ae614f5635223d00ddc35fb4e561c91dd87dd058` |
+| Crate manifest / blob SHA | `crates/risk/Cargo.toml` / `8918ae8f4b9712f12c5b06e14fa18c42ec2c8592` |
+| Crate README / blob SHA | `crates/risk/README.md` / `d1c37da936ca194f97832fad789d121044e07a4b` |
+| Crate license / blob SHA | `crates/risk/LICENSE` / `30cff7403da04711c46979a06f6bf8eb10ee088a` |
+| Named unit test functions | 19 (parameterized cases add further executions; this is not a coverage figure) |
+| Function responsibility | Pure fixed-risk position-size calculation; no order submission or execution side effect in this function |
+| Observed capabilities | Entry/stop distance, equity and risk fraction, commission, exchange-rate conversion, contract multiplier, inverse instrument handling, hard limit, unit batching/round-down, max quantity and precision-aware quantity conversion |
+| Direct source imports | `nautilus_core::correctness`, `nautilus_model::{Instrument, InstrumentAny, Money, Price, Quantity}`, `rust_decimal` |
+| Crate dependency warning | The whole risk crate manifest additionally depends on `nautilus-common`, `nautilus-execution`, `nautilus-portfolio`, `nautilus-model`, `nautilus-core` and other packages. Do not transfer the risk crate as a whole; the candidate is only the isolated sizing function and the minimum necessary semantics. |
+| Product owner | Notebook section 5 (Risk & Policy). It must not own execution lifecycle, order routing or reconciliation, which remain in section 21. |
+| Test evidence | Source tests exercise inverse and linear instruments, long/short, currencies, multiplier, commission, hard limits, batching, invalid values and arithmetic overflow. No verified 100% statement/branch coverage report was obtained. |
+| Current disposition | `ADAPT_CANDIDATE`; not approved for copy or adaptation |
+| License decision | `REVIEW_REQUIRED`; exact LGPL obligations for this selected file and product distribution model remain unresolved |
+| Destination changes | None |
+
+**Required product-specific safety changes before any possible adaptation:**
+1. Distinguish an unavailable/unknown exchange rate from a real numeric zero. The source returns zero quantity for an exchange rate of zero; the product must fail closed on missing conversion data and must not silently interpret missing data as zero.
+2. Define and validate a bounded risk fraction under the product's explicit Risk & Policy configuration. The inspected function checks that risk is positive but does not impose a product-level upper bound.
+3. Map MT5 symbol contract size, tick size/value, digits, account/deposit currency, quote/base currency conversion, volume minimum, volume maximum and volume step using verified terminal-visible/broker-provided specifications allowed by the product notebook. Do not assume Nautilus instrument fields map one-to-one.
+4. Define the semantics of `unit_batch_size`, rounding direction, minimum tradable volume and quantity precision explicitly. Verify that the result never exceeds the configured loss budget after rounding.
+5. Reject stale, missing, contradictory or invalid account/instrument inputs. A zero result must be distinguishable from an invalid/unavailable calculation and must never itself authorize an order.
+6. Keep this component as a calculation only. It cannot grant live-trading permission, choose the trading mode, bypass Risk & Policy, activate Emergency Stop, or call the Execution Gateway.
+
+**Boundary decision:** This candidate belongs only to Risk & Policy section 5. It is not an execution adapter, order manager, broker connector or permission engine. No order execution is implied or approved by this record.
+
 ## 4. Captured upstream license text
 
 The following text is copied verbatim from NautilusTrader's root `LICENSE` file at the source commit recorded above. It is preserved as source evidence; do not edit the license text.
