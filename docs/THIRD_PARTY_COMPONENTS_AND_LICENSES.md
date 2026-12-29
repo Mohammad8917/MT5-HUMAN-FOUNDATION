@@ -51,6 +51,59 @@
 
 **Candidate RSI / ATR / EMA code and tests:** no files are approved by this entry. Each exact implementation file, corresponding test file, copyright notice, license applicability and dependency closure requires a separate component record before any copy/adaptation.
 
+### 3.2 NautilusTrader analysis crate — reviewed for chart-analysis ownership
+
+| Field | Recorded value |
+|---|---|
+| Component | `nautilus-analysis` crate |
+| Source commit | `5972a4229e8fe4f0db8a4334172ff487b19e6f24` |
+| README path / blob SHA | `crates/analysis/README.md` / `65ec8c57a3b57b714841ee6192c2a9d7ecaa536a` |
+| Cargo manifest / blob SHA | `crates/analysis/Cargo.toml` / `be6e1a65f0f8c5efa18abcace91ad7830030036d` |
+| License sidecar / blob SHA | `crates/analysis/LICENSE` / `30cff7403da04711c46979a06f6bf8eb10ee088a` |
+| Observed responsibility | Portfolio analysis and performance statistics (return-based, PnL-based and risk measurements); not chart-structure recognition |
+| Direct manifest dependencies | `nautilus-core`, `nautilus-model`, `ahash`, `anyhow`, `indexmap`, `log`, `rust_decimal`; optional Python bindings via `pyo3` and `pyo3-stub-gen`; test dependency `rstest` |
+| Product ownership comparison | Product chart/market-structure analysis belongs to notebook section 1; risk policy belongs to section 5. Portfolio performance statistics do not establish ownership of Swing/BOS/CHoCH/support/resistance detection. |
+| Technical disposition | `REFERENCE_ONLY` for selected statistical concepts pending a specific product requirement; reject wholesale transfer into chart-analysis engine |
+| License decision | `REVIEW_REQUIRED`; no code or dependency approved |
+| Coverage evidence | No source-repository 100% statement/branch coverage report was established for this crate during this review |
+| Destination changes | None |
+
+### 3.3 NautilusTrader RSI / ATR / EMA — algorithm candidates, not approved for transfer
+
+All paths below were inspected at source commit `5972a4229e8fe4f0db8a4334172ff487b19e6f24`. Their implementation files and corresponding Python tests contain explicit LGPL-3.0 license headers. The crate license sidecar is `crates/indicators/LICENSE`, blob SHA `30cff7403da04711c46979a06f6bf8eb10ee088a`; crate manifest `crates/indicators/Cargo.toml`, blob SHA `51c147994c9c6341263aafb5bbc2e5030cf908f2`.
+
+| Candidate | Implementation path / blob SHA | Upstream test path / blob SHA | Named Rust unit tests | Named Python tests |
+|---|---|---|---:|---:|
+| RSI | `crates/indicators/src/momentum/rsi.rs` / `b8db1e7eca131a866a19890303650b267bfc7f65` | `python/tests/unit/indicators/test_rsi.py` / `fc3c4bd51d90a4af59de2ac245856f27a7951aca` | 17 | 13 |
+| ATR | `crates/indicators/src/volatility/atr.rs` / `194461876e28888be00ad91b061afd982fb6fdb6` | `python/tests/unit/indicators/test_atr.py` / `2740a69a445bd745486e60ab68250d8dcc26766` | 20 | 16 |
+| EMA | `crates/indicators/src/average/ema.rs` / `cebe75fb54bea0dd3c8c19850c6e9ae8c068e759` | `python/tests/unit/indicators/test_ema.py` / `2c0df05c846a9a3f481ad03a6de1a33b4410f63d` | 14 | 12 |
+
+| Field | Recorded value |
+|---|---|
+| Observed technical value | Established rolling-indicator implementations with tests for initialization, updates, reset and selected edge cases; ATR includes OHLC true-range handling, RSI includes configurable moving-average plumbing, EMA includes lifecycle and numerical edge tests |
+| Product ownership | Candidate indicators belong under the product's analysis owner in notebook section 1; timeframe-specific parameter profiles belong to section 18. They must not be merged into Risk & Policy or chart-geometry ownership. |
+| Adaptation concerns | Source APIs use NautilusTrader Rust/model types and internal indicator traits/factories. The crate also depends on `nautilus-core`, `nautilus-model`, `anyhow`, and `strum`; optional Python binding dependencies include `pyo3` and `pyo3-stub-gen`. The complete selected dependency closure and a product-native input contract have not been approved. |
+| Test handling | Upstream tests are evidence for behavior only. Do not copy upstream test code into the destination; create independent destination tests. No provenance/license metadata is to be duplicated in destination tests. Legally required notices remain subject to the applicable license. |
+| Coverage evidence | The named test counts above are inventory counts only. They are not statement/branch coverage percentages and do not prove 100% coverage or mutation resistance. |
+| Technical disposition | `ADAPT_CANDIDATE` for individual algorithms after independent contract, numerical, edge-case and ownership review; not a whole-crate transfer decision |
+| License decision | `REVIEW_REQUIRED`; file-specific notices and LGPL distribution/relinking obligations have not been cleared for the product's packaging/distribution model |
+| Destination changes | No implementation, tests, dependency or build configuration copied/added |
+
+### 3.4 NautilusTrader Swings indicator — direct transfer rejected for the notebook's confirmed-swing contract
+
+| Field | Recorded value |
+|---|---|
+| Source path / blob SHA | `crates/indicators/src/momentum/swings.rs` / `c60e0ba0f6ac886299e44959774df2e8f69d5cc9` |
+| Source commit | `5972a4229e8fe4f0db8a4334172ff487b19e6f24` |
+| Upstream test inventory | 14 named Rust unit tests in the inspected file |
+| Product requirement | Notebook section 1.1 requires Swing High/Low confirmation from explicit left/right windows and closed-candle confirmation; provisional points must remain provisional until confirmation |
+| Mismatch | Inspected implementation tracks swing direction/length and bounded history; it does not implement the required explicit left/right-window confirmation contract |
+| Technical disposition | `REJECTED` for direct transfer; concepts may be studied without copying implementation or tests |
+| License decision | `REVIEW_REQUIRED` for any future derivative use; no code or tests approved |
+| Destination changes | None |
+
+**Review boundary:** These records document source inspection and technical disposition only. They do not approve LGPL use, do not approve a dependency, and do not authorize copying. No upstream implementation or test file has been copied. Destination implementation and tests remain absent.
+
 ## 4. Captured upstream license text
 
 The following text is copied verbatim from NautilusTrader's root `LICENSE` file at the source commit recorded above. It is preserved as source evidence; do not edit the license text.
