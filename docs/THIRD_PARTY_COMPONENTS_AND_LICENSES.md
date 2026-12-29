@@ -276,6 +276,31 @@ The exact C source documents RSI's Wilder gain/loss smoothing and ATR's Wilder a
 
 **Comparative conclusion:** The current best path is to continue evaluating the official TA-Lib Python wrapper as a BSD-licensed dependency candidate, not to copy NautilusTrader's LGPL implementation by default. This is a technical shortlist only. The wrapper remains unapproved until Windows wheel/runtime evidence, full dependency closure, product data contracts, global-state isolation and destination acceptance tests are complete.
 
+### 3.10 `nardew/talipp` — comparative incremental-indicator candidate, reference-only
+
+| Field | Recorded value |
+|---|---|
+| Repository | https://github.com/nardew/talipp |
+| Exact inspected commit / date | `f65d5460d61e32ea3e3ae265d3b8fc4c664b06b5` / 2025-09-09 |
+| Package version | `2.7.0` |
+| License / blob SHA | `LICENSE` / `8703aafc4fed20663e2193155aaf750ec179f557` (MIT) |
+| Package setup / blob SHA | `setup.py` / `978938c31435f9b8c615788a72f3f50dee3ff3f7` |
+| Runtime dependencies | `requirements.txt` is empty at the inspected commit |
+| EMA implementation / blob SHA | `talipp/indicators/EMA.py` / `123ef42148652a5f23533e3dd93981e414fcf38d` |
+| ATR implementation / blob SHA | `talipp/indicators/ATR.py` / `142864b6630ff9f037ffe38673ddb7f7560bcf76` |
+| RSI implementation / blob SHA | `talipp/indicators/RSI.py` / `c2a9fc72e963605934f08c3c804f248742069f3f` |
+| Test paths / blob SHAs | EMA `test/test_EMA.py` / `7ea10a9be6a06950777db9fef59e664e0e6f822e`; ATR `test/test_ATR.py` / `f50320f07485bd1be732140bf16faa3ec10fd821`; RSI `test/test_RSI.py` / `0555e014d500ee25e09f00ed406aab1a82182767` |
+| CI / blob SHA | `.github/workflows/unit_testing.yml` / `8e311c1db285752590a354db928156bba9b31175` |
+| CI coverage | Windows, Linux and macOS matrix with Python through 3.13; Python 3.14 and 3.15 are not in the inspected matrix. No statement/branch coverage gate is configured. |
+| Observed strengths | Pure-Python incremental indicator base; update/delete/purge behavior; no declared runtime dependency; individual tests for EMA, ATR and RSI |
+| Observed limitations | Algorithm inputs/outputs are typed as `float`; shared base uses `Any`; no Decimal-native contract. The three indicator test files each contain four named tests, largely numeric smoke and generic lifecycle assertions, not a demonstrated 100% statement/branch suite. |
+| Formula differences requiring caution | ATR seeds its first True Range from the first bar's high-low and emits on a different warm-up boundary than TA-Lib's previous-close-based lookback. RSI's initialization sequence also differs from the TA-Lib C implementation. Do not treat outputs as interchangeable without an independent formula decision and differential tests. |
+| Technical disposition | `REFERENCE_ONLY` for incremental update/lifecycle concepts; no direct copy or dependency approved |
+| License decision | MIT text captured as evidence only; no component approved |
+| Destination changes | None |
+
+**Decision:** Talipp is a useful comparison for pure-Python incremental state handling, but its float-only contract, older Python test matrix, limited per-indicator assertions and formula/warm-up differences make it weaker than the current TA-Lib dependency candidate for production indicator calculations. It is not selected for transfer.
+
 ## 4. Captured upstream license text
 
 The following text is copied verbatim from NautilusTrader's root `LICENSE` file at the source commit recorded above. It is preserved as source evidence; do not edit the license text.
