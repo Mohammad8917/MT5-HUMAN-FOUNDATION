@@ -157,6 +157,92 @@ All paths below were inspected at source commit `5972a4229e8fe4f0db8a4334172ff48
 
 **Boundary decision:** This candidate belongs only to Risk & Policy section 5. It is not an execution adapter, order manager, broker connector or permission engine. No order execution is implied or approved by this record.
 
+### 3.7 TA-Lib Python wrapper — strongest Python-runtime dependency candidate found in this comparison
+
+| Field | Recorded value |
+|---|---|
+| Component | TA-Lib Python wrapper |
+| Repository | https://github.com/TA-Lib/ta-lib-python |
+| Exact source commit | `a3567beb2e8b2763aa6356edc4a5e82ce8a79226` |
+| Package version in `pyproject.toml` | `0.8.4` |
+| License file / blob SHA | `LICENSE` / `bac52bae9c40e69c198372b87b7e22b410c06b64` |
+| License identifier | BSD-2-Clause (verified from the file text) |
+| Project manifest / blob SHA | `pyproject.toml` / `bb32ce0d35daae5d7f45a40c6b589bf2894d01e9` |
+| Build script / blob SHA | `setup.py` / `4e457b9c6043cf2d9dafcca08e6c3cb071861cae` |
+| Runtime dependency | NumPy |
+| Build dependencies | setuptools, Cython, NumPy and CMake |
+| Python support evidence | Manifest declares Python `>=3.9` and classifiers through 3.15; main test workflow runs Python 3.13, 3.14 and 3.15 (also 3.14t/3.15t) on Ubuntu |
+| Windows evidence | Wheel workflow defines Windows x64, x86 and ARM64 build jobs; however, CPython wheel tests are skipped on Windows (`CIBW_TEST_SKIP: cp*`). Therefore Windows wheel build configuration exists, but this review has not established passing Windows runtime tests. |
+| Algorithm API | EMA, RSI, ATR and other indicators through NumPy arrays; optional pandas/Polars wrappers; streaming handles are provided for supported functions |
+| Product owner | Analysis algorithms belong to section 1; timeframe-specific parameter profiles belong to section 18. This dependency must not own screenshot acquisition, visual interpretation, risk policy or order execution. |
+| Technical disposition | `DEPENDENCY_CANDIDATE`; no dependency approved or installed |
+| License decision | `REVIEW_REQUIRED` pending final dependency and distribution review |
+| Destination changes | None |
+
+**Pinned C-library dependency and its separate license record:**
+
+| Field | Recorded value |
+|---|---|
+| Component | TA-Lib C library, bundled and statically built by the Python wrapper |
+| Exact release tag / commit | `v0.8.4` / `999194af94408cd9399193e9f68b10d9440514f1` |
+| Root license path / blob SHA | `LICENSE` / `59655ee2b5b40e6f298768e94955ef1c08596baf` |
+| License identifier | BSD-3-Clause (verified from exact release license text) |
+| Source archive integrity pin in wrapper | SHA-256 `e8f8f5a61e6b0981d2314485d5151660735828ba461fbd7ebced1d1312edcae3` |
+| Build behavior | Wrapper's setup script downloads the pinned C source release when no local source is supplied, verifies the SHA-256, builds static C libraries, and links them into the extension. A final product build must use a pinned, pre-fetched source/wheel so the user's installation is not dependent on a network fetch. |
+
+**Upstream test inventory (named test functions only):**
+
+| Test file | Blob SHA | Named functions |
+|---|---|---:|
+| `tests/test_func.py` | `d40a442845e6b20f4a0fc087438019ef4b63f42d` | 28 |
+| `tests/test_stream.py` | `223e30f6938289c80b21b77e7c574de11a327c4d` | 19 |
+| `tests/test_threads.py` | `aa6a27295bd9cf350ebfc9e4d18073e6daa1880d` | 9 |
+| `tests/test_abstract.py` | `b6729a1853e933b1fd4c4f8b2c080fb7b7e7a46e` | 23 |
+
+The inspected tests include function binding/input validation, NaN and empty-input handling, RSI/EMA behavior, unstable-period mapping, streaming-vs-batch comparisons, streaming warm-up/peek/update/advance/copy boundaries, multi-output behavior, concurrency and settings changes. ATR is included in parameterized unstable-period and streaming coverage. These counts are not a statement/branch coverage report.
+
+**Important review findings and remaining gates:**
+1. The wrapper is a closer runtime match than the Rust-only candidates because the product's notebook defines a Windows desktop product with Python 3.13–3.15 as its production runtime. The notebook explicitly excludes Android as a product target.
+2. The wrapper's main test workflow runs on Ubuntu, not Windows. Windows wheel build jobs exist, but CPython tests are skipped there. Before approval, the exact wheel must be installed and exercised on each supported Windows/Python version in the destination CI.
+3. The wheel workflow excludes tests matching `RSI` and `threading` in its wheel-test command. The separate Linux main test workflow runs the full test suite, but the reason and impact of this wheel-test exclusion must remain visible; do not describe the wheel workflow as a full Windows or full RSI validation.
+4. The C library exposes global unstable-period settings. The wrapper has concurrency tests and tests that prevent unsafe settings changes while live stream handles exist. Product integration must not mutate process-global unstable-period settings during normal multi-symbol/multi-timeframe operation. Use explicit per-call parameters and a controlled initialization policy; verify concurrency and lifecycle boundaries independently.
+5. The library calculates values from caller-supplied arrays; it does not provide MT5 data, read hidden terminal state, or submit orders. It may only be called after the product's permitted chart/data acquisition path has supplied validated inputs.
+6. No upstream 100% statement/branch coverage report was identified. The destination must still implement its own 100% statement and branch coverage, strong assertions, edge/error tests and mutation checks as required by sections 13 and 26.
+7. Do not copy upstream tests into the destination. Use them as behavior evidence and write independent destination tests. Preserve both BSD license notices in the product's legally appropriate distribution materials if the dependency is eventually approved.
+
+**Decision:** This is the current leading dependency candidate for EMA/RSI/ATR because it fits the Python runtime and uses permissive BSD licenses. It is still `REVIEW_REQUIRED`, not approved. No source code, package, wheel, C library or test has been copied or installed.
+
+### 3.8 `greyblake/ta-rs` — comparative candidate rejected for product integration
+
+| Field | Recorded value |
+|---|---|
+| Repository | https://github.com/greyblake/ta-rs |
+| Exact inspected commit / date | `ecd65d85def675e578ddd3c7187fff2b6fad28fc` / 2022-10-21 |
+| Package version / license | `ta 0.5.0` / MIT |
+| Manifest / blob SHA | `Cargo.toml` / `08b4107c399dff0262b81d9d63b4c24bd57cae25` |
+| License / blob SHA | `LICENSE` / `af938af00c3159e088c38b7c3a672d6569d26be7` |
+| CI / blob SHA | `.travis.yml` / `53f7090ac4100839293be8c6ee5b55f0eef8ec2c` |
+| RSI / ATR / EMA implementation SHAs | RSI `5da5d1fc48862dd0d85bef0bc5d954c38a59f61f`; ATR `2892ef517da80bf40c20b168f12ab7d0b582ebc2`; EMA `3cfa1a3839e8c75ec0880c7c3ac43797d5595f2d` |
+| Test evidence | Indicator-local tests exist, but `tests/test.rs` says integration tests are TODO and contains only a serde smoke test; CI is legacy Travis and does not establish modern destination compatibility or 100% coverage |
+| Technical mismatch | RSI seeds gains/losses with artificial 0.1 values and uses EMA; EMA seeds from the first input; ATR uses EMA smoothing. These initialization/smoothing semantics differ from the selected Nautilus Wilder-default behavior and must not be silently treated as equivalent. |
+| Decision | `REJECTED` for direct dependency/copy in the current product; no code or dependency approved |
+
+### 3.9 `bukosabino/ta` — comparative candidate rejected for current runtime baseline
+
+| Field | Recorded value |
+|---|---|
+| Repository | https://github.com/bukosabino/ta |
+| Exact inspected commit / date | `a890410710a6e483c9ba08da7f3dd5089e4b9dff` / 2026-03-18 |
+| Package version / license | `ta 0.11.0` / MIT |
+| Manifest / blob SHA | `setup.py` / `1ca4f56dd3e16248569fc943df65d8acf72ca8e1` |
+| License / blob SHA | `LICENSE` / `96fbf93fe23a71129c9b78befb8364ce125b3093` |
+| Runtime dependencies | NumPy and pandas |
+| Compatibility evidence | Setup classifiers only declare Python 3.6 and 3.7; test requirements pin NumPy 1.21.5 and pandas 1.3.5; CircleCI's active workflow runs Python 3.6 while newer Python jobs are commented out |
+| Test evidence | Unit tests compare indicator outputs against stored CSV reference data, but the inspected CI does not prove Python 3.13–3.15 compatibility or 100% statement/branch coverage |
+| Decision | `REJECTED` as a current production dependency; no code or dependency approved |
+
+**Comparative conclusion:** The current best path is to continue evaluating the official TA-Lib Python wrapper as a BSD-licensed dependency candidate, not to copy NautilusTrader's LGPL implementation by default. This is a technical shortlist only. The wrapper remains unapproved until Windows wheel/runtime evidence, full dependency closure, product data contracts, global-state isolation and destination acceptance tests are complete.
+
 ## 4. Captured upstream license text
 
 The following text is copied verbatim from NautilusTrader's root `LICENSE` file at the source commit recorded above. It is preserved as source evidence; do not edit the license text.
