@@ -421,6 +421,27 @@ The exact C source documents RSI's Wilder gain/loss smoothing and ATR's Wilder a
 | Current decision | `REJECTED` for code/test/dependency transfer |
 | Reason | No license permission established; module scope and source domain are not suitable for direct transplant. No code, tests, fixtures or dependencies copied. |
 
+### 3.17 Khaymat/pyvsmc — causal swing/structure reference; source transfer rejected
+
+| Field | Recorded value |
+|---|---|
+| Repository | https://github.com/Khaymat/pyvsmc |
+| Exact inspected commit | `47f39c53a80635c94c78401a6f6c4ab4007f177c` |
+| Package version | `0.3.7` |
+| Manifest / blob SHA | `pyproject.toml` / `654f32484e50bb38bff77f7322e0b1d1c6a5cd5d` |
+| License / blob SHA | `LICENSE` / `c559a8d9ecf8aaaec029df671444f9ec6d7b805c` (MIT) |
+| Selected implementation | `src/pyvsmc/swings.py` / `8abfd9aec8aee869e557a114f825a8f7a6562a2a`; `src/pyvsmc/structure.py` / `45d4592a10b86ca27fa1e41b75b3a5ce0cd61b80` |
+| Selected tests | `tests/test_causality.py` / `06b2443c0053e8a5aa75ec8a91c4203846cc9321`; `tests/test_swings.py` / `9f83ec968fad6d32dd4383a8fedeec1ff340f91b`; `tests/test_structure.py` / `4477ba26a6044de522f37e00acc39b8019da72b2` |
+| Runtime declaration | Python `>=3.10`; classifiers through Python 3.13 only |
+| CI evidence | No `.github/workflows` workflow in the inspected recursive tree; no Python 3.14/3.15 or Windows CI proof |
+| Runtime dependencies | NumPy `>=1.24.0`, Polars `>=0.20.0` |
+| Technical strengths | Delayed swing consumption via `confirm_lag`; prefix/suffix causality tests compare full-history output at bar `t` with prefix output through `t` for several analysis outputs |
+| Material limitations | Float64 coercion; no Decimal-native price contract; no full candle/Snapshot/timeframe provenance in result records; incomplete product-grade OHLC/time validation; injected swing masks have a different confirmation-lag default and require care; upstream tests are not proof of full statement/branch coverage |
+| Product overlap | Only confirmation-lag and prefix-invariance test concepts map to Section 1.1 and Section 26; bundled FVG/liquidity/order-block/zones/Polars features must not create parallel owners |
+| Intended method | `REFERENCE_ONLY` for causal promotion and prefix-invariance test design |
+| Current decision | `REJECTED` for source, test, fixture and dependency transfer at this stage |
+| Reason | Decimal, provenance, validation, Python matrix, Windows CI and product-contract gaps. MIT permission exists but does not override technical incompatibility. No source code, tests or dependencies copied or installed. |
+
 ## 4. Captured upstream license text
 
 The following text is copied verbatim from NautilusTrader's root `LICENSE` file at the source commit recorded above. It is preserved as source evidence; do not edit the license text.
