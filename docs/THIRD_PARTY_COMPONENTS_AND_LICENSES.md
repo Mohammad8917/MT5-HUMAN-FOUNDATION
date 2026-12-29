@@ -163,7 +163,7 @@ All paths below were inspected at source commit `5972a4229e8fe4f0db8a4334172ff48
 |---|---|
 | Component | TA-Lib Python wrapper |
 | Repository | https://github.com/TA-Lib/ta-lib-python |
-| Exact source commit | `a3567beb2e8b2763aa6356edc4a5e82ce8a79226` |
+| Exact source commit | Release tag `v0.8.4` resolves to `47f855c53b4174350a369e3bc4722f15a888ed29`; the later inspected `master` commit is `a3567beb2e8b2763aa6356edc4a5e82ce8a79226`. All selected manifest, license, setup, workflow and test file blob SHAs were verified identical at the release tag and inspected master commit. |
 | Package version in `pyproject.toml` | `0.8.4` |
 | License file / blob SHA | `LICENSE` / `bac52bae9c40e69c198372b87b7e22b410c06b64` |
 | License identifier | BSD-2-Clause (verified from the file text) |
