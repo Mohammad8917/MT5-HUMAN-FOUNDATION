@@ -1,0 +1,94 @@
+# Section 1.1 market-structure contract gaps — review note, not an approved product specification
+
+**Review date:** 2026-12-29  
+**Destination baseline:** `main` at the commit immediately before this note's creation  
+**Notebook authority:** `docs/product/PRODUCT_CAPABILITIES_NOTEBOOK.md`, blob `ec43d2ae851bcf6cd38bb9cf99ef54c25a65fbc1`  
+**Scope:** Section 1.1, with ownership cross-check against Sections 11.1, 18, 20.1, 26.1–26.3 and Appendix A.5–A.7.
+
+> This is a gap-analysis and test-planning note only. It does not amend the product notebook, settle unspecified trading semantics, approve a third-party component, or authorize implementation. The product notebook remains the sole authority.
+
+## 1. Confirmed notebook requirements
+
+Section 1.1 requires:
+- Every analytical result to bind to a specific terminal/broker/symbol/timeframe Snapshot, with receive time, candle time, candle-closed state, field provenance and algorithm/parameter version.
+- Swing High/Low to use explicit left/right confirmation windows; a point remains provisional until the required right-side candles close.
+- HH/HL/LH/LL and trend/Range to be derived from confirmed, versioned structural points using explicit rules.
+- BOS/CHoCH to retain reference level, prior structure, direction, event time and break rule; close-through must be distinguished from wick-only movement.
+- Equal High/Low tolerance to be explicit and appropriate to symbol Tick Size and volatility.
+- Liquidity Sweep to be described as a possible price pattern, not proof of hidden orders or actual liquidity.
+- FVG and zones to have explicit versioned definitions and event-traceable lifecycle.
+- Later data must not change what was knowable at an earlier decision time; anti-look-ahead and repaint tests are required.
+- Insufficient, conflicting or invalid evidence must produce uncertainty/No-Signal, not fabricated certainty.
+
+Ownership cross-check:
+- Section 1.1 owns analysis semantics, swing confirmation and anti-look-ahead rules.
+- Section 18 owns timeframe-specific profiles and parameters; it must not redefine the base algorithm.
+- Section 20.1 consumes the analytical point and preserves its geometry, Snapshot and confirmation status; it must not define another swing algorithm.
+- Section 26 owns test methods, coverage and evidence; it does not own the analytical semantics.
+- Section 11.1 confirms these boundaries. No new analysis engine, geometry engine or timeframe owner should be introduced.
+
+## 2. Unresolved contract decisions before implementation
+
+| ID | Contract gap | Why it blocks safe implementation | Required product decision |
+|---|---|---|---|
+| MS-01 | Left/right pivot windows and defaults | A pivot's first knowable time depends on the exact right window. | Define the base rule in Section 1.1; let Section 18 supply versioned per-timeframe values without changing the base meaning. |
+| MS-02 | Equal-high/equal-low tolerance | Exact float equality or a fixed pixel threshold is not symbol-aware. | Define tolerance using verified Tick Size plus a documented volatility component; define rounding and boundary behavior. |
+| MS-03 | Same-candle dual pivot / outside bar | OHLC does not reveal whether the high or low occurred first. Silently keeping one side invents an order. | Choose whether to preserve both as ambiguous and exclude them from ordered structure, or another explicit deterministic policy. Never infer intrabar order from OHLC alone. |
+| MS-04 | Plateau/tie handling | Strict inequalities can reject all equal plateaus; asymmetric rules can choose one bar. | Define whether a plateau creates no pivot or a deterministic representative, and how the equal-level tolerance applies. |
+| MS-05 | Consecutive same-kind pivots | HH/HL/LH/LL requires a stable rule for replacing or retaining consecutive highs/lows. | Define replacement, ordering and confirmation-time behavior before deriving the alternating chain. |
+| MS-06 | Initial structure break | A first break while no trend is established cannot automatically be called a CHoCH. | Define an initial-break/unknown-state result separately; CHoCH must require an established prior structure if that is the intended meaning. |
+| MS-07 | BOS threshold and event de-duplication | “Close beyond level” needs exact equality/tick boundary and repeated-close behavior. | Define strict/inclusive boundary, any tick/volatility buffer, tested pivot identity, level consumption/re-arming and one-event-per-break semantics. |
+| MS-08 | Protected swing for CHoCH | A generic last-low/last-high is not necessarily the protected pivot of an established trend. | Define which confirmed pivot is protected, when it changes, and how opposite BOS is distinguished from CHoCH. |
+| MS-09 | Closed-candle and timestamp semantics | Bar index alone is not a stable event identity and an unfinished candle can repaint. | Define server-time convention, unique ordered bar identity, closed-candle gate, pivot time and confirmation time. |
+| MS-10 | Historical Snapshot and algorithm lineage | A price level without data/version lineage cannot be replayed or audited. | Bind each result to Snapshot/data identity, terminal/broker/symbol/timeframe, algorithm version, profile version and parameter set. |
+| MS-11 | No-data/invalid-data behavior | Empty, unequal, unordered or malformed OHLC can create false structure or runtime errors. | Define fail-closed validation and explicit No-Signal/invalid-evidence result. |
+| MS-12 | FVG and Sweep as-of lifecycle | Retrospective fill/sweep labeling can leak later bars into earlier outputs. | Define detection/confirmation/mitigation event times and ensure each state is computed only as of the requested Snapshot. |
+
+## 3. Source comparison — implications
+
+### SMC-MCP
+
+The isolated `structure.py` is the strongest currently reviewed *licensed* source candidate for a small causal promotion pattern. Its `detect_structure` delays a supplied swing until `pivot.index + lookback <= current_index`. It is not a ready-made product algorithm: it uses float, omits explicit confirmation metadata in the swing record, suppresses a same-candle low if the same candle is a high, lacks complete input validation and labels an initial break from neutral as CHoCH. The adjacent liquidity module uses a prior pivot based on pivot index without delaying use until confirmation. Only the narrow structure file remains an adaptation candidate; no package, adapter, MCP server, data feed or adjacent module is selected.
+
+### CLA223 and PerryAlex trading-bot
+
+These sources provide useful examples of confirmation-index modeling and tests for dual pivots, plateaus, BOS threshold transitions and future-bar append invariance. Neither has a license file or manifest license declaration in the inspected immutable revision. Their code and tests are therefore not transferable. Their product-specific thresholds and specifications are not requirements for this project.
+
+### NautilusTrader and TA-Lib
+
+NautilusTrader remains `REVIEW_REQUIRED` under LGPL-3.0-only; no user decision authorizing that license has been made. TA-Lib remains a candidate for indicator calculation/reference only, with unresolved NumPy license closure, Windows runtime proof and Decimal precision boundary. Neither is needed to define the Section 1.1 market-structure contract.
+
+## 4. Independent destination test plan — to be specified before code
+
+The destination tests must be written against the approved product contract, not copied from upstream tests. Minimum cases:
+
+1. Valid pivot with exact left/right boundaries; insufficient history; first and last eligible indices.
+2. Confirmation is unavailable before the rightmost required candle closes and available exactly at its close.
+3. Appending future candles does not alter any previously confirmed pivot/event; changing only bars after a historical decision time cannot change that decision.
+4. Open/in-progress candle is excluded from confirmed output.
+5. Equal highs/lows: below, at and above tolerance; tick-size changes; volatility-boundary changes; Decimal quantization boundaries.
+6. Flat plateaus and repeated equal levels according to the approved policy.
+7. Same-candle dual pivot/outside bar according to the approved ambiguity policy.
+8. Consecutive highs/lows, replacement, confirmation ordering and alternating-chain invariants.
+9. HH/HL, LH/LL, mixed structure and insufficient evidence; UNKNOWN/No-Signal must remain explicit.
+10. Initial break with no established trend; bullish/bearish BOS; CHoCH only against an established protected structure.
+11. Close-through versus wick-only break; exact threshold equality; gap-through; repeated closes beyond a consumed level; re-arming after a new confirmed level.
+12. Multiple candidate levels, duplicate/contradictory inputs and event ordering.
+13. Unequal array lengths, empty input, invalid lookback, NaN/Infinity, non-positive prices where prohibited, invalid OHLC ordering, duplicate/out-of-order timestamps and malformed bar identity.
+14. Decimal-only price boundary: reject float ingress where the product contract requires Decimal; preserve exact tick quantization and avoid hidden float round-trips.
+15. Deterministic replay from the same Snapshot and algorithm/profile versions.
+16. Snapshot, broker, symbol, timeframe, candle timestamp, closed state, pivot time, confirmation time and tested-level identity remain attached to every emitted event.
+17. Property-based and mutation tests for comparison direction, boundary conditions, confirmation lag, event de-duplication and fail-closed paths.
+
+Coverage target is 100% Statement and Branch for testable code under Section 26.1; no hidden exclusions. Coverage is not a substitute for meaningful assertions, property tests, mutation tests or replay evidence. CI must use actual Python 3.13, 3.14 and 3.15 runtimes, plus the separate 3.16 pre-release lane; Windows-specific evidence is required where relevant.
+
+## 5. Current disposition and stop conditions
+
+- Product contract: `INCOMPLETE` — decisions MS-01 through MS-12 are not all specified in the notebook.
+- SMC-MCP source: `REVIEW_REQUIRED` — adaptation candidate only; not approved for copy.
+- CLA223 / PerryAlex: `REJECTED` for source/test transfer due to missing license permission.
+- Implementation: `NOT_STARTED`.
+- Third-party code/dependencies copied in this work stage: none.
+- Tests run in destination: none; no runtime source exists to test.
+
+Do not create the algorithm or tests until the missing product semantics are approved in the canonical notebook. Do not copy upstream tests as a substitute for independently specified destination behavior. The next valid action is to settle the Section 1.1 contract gaps and then re-evaluate the exact SMC-MCP file against that contract and the central license register.
