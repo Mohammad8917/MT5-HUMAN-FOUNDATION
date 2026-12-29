@@ -593,6 +593,34 @@ Library.
 
 ```
 
+### 4.2 SMC-MCP — MIT License text (source evidence only; component not approved)
+
+Source: `AkhileshSelvan/smc-mcp`, immutable commit `719862b404ec4bd4d52b3bfa4c39ef0c034bb654`, root `LICENSE`, blob SHA `2e5e3445f3e2c13942c396c4d1478f39474c61e9`. The following text was retrieved verbatim. Recording it does not approve copying or adaptation; Section 3.14 remains `REVIEW_REQUIRED`.
+
+```text
+MIT License
+
+Copyright (c) 2026 Akhilesh
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## 5. Per-component review template
 
 Create one record per independently selected component or inseparable component group. Do not use a repository-wide approval as a substitute.
