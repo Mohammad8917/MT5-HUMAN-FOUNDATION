@@ -301,6 +301,85 @@ The exact C source documents RSI's Wilder gain/loss smoothing and ATR's Wilder a
 
 **Decision:** Talipp is a useful comparison for pure-Python incremental state handling, but its float-only contract, older Python test matrix, limited per-indicator assertions and formula/warm-up differences make it weaker than the current TA-Lib dependency candidate for production indicator calculations. It is not selected for transfer.
 
+### 3.11 DaruFinance Quant Research Framework — rejected for direct product transfer; research reference only
+
+| Field | Recorded value |
+|---|---|
+| Repository | https://github.com/DaruFinance/quant-research-framework |
+| Exact inspected commit | `9418295328632fbd73759b895cf137eed43f8303` |
+| Release / package version at inspected commit | `0.7.6` |
+| Root license / blob SHA | `LICENSE` / `510b65ff8a535ccf8e648c3135f77a5e2cf3680d` (Apache-2.0) |
+| Project manifest / blob SHA | `pyproject.toml` / `7b20595ba2bcd455c98ff7dc448f914c9e5293d3` |
+| CI workflow / blob SHA | `.github/workflows/parity.yml` / `6bc185e8fb1d4a65534a38c3e0385cb310126950` |
+| CI Python matrix | Python 3.10, 3.11 and 3.12 on Ubuntu, macOS and Windows; no evidence in this workflow for the product's Python 3.13–3.15 production matrix |
+| Indicator reference / blob SHA | `backtester/indicators.py` / `e963d5227485c2b0dfda3b0364884dad73744009` |
+| Look-ahead test infrastructure / blob SHA | `backtester/invariants.py` / `b3ae62ab056d46dfe12897716b0cc58cc90ddace`; property tests `tests/test_invariants_property.py` / `4eee2306d4c15f7533920aeb5c534f66675ab981` |
+| Runtime dependencies | pandas, numpy, scipy, matplotlib, numba, pytz and requests; optional extras add xarray, pyarrow and statsmodels |
+| Observed strengths | Walk-forward evaluation, robustness scenarios, paired Python/Rust parity checks, and a suffix-pollution pattern for testing registered functions against future-data leakage |
+| Material limitations | Main engine is concentrated in a very large `backtester/__init__.py`; indicator helpers use pandas/float semantics; the invariant registry is global mutable state and uses `Any`; CI does not match the product's Python baseline. The suffix-pollution harness only covers registered functions and does not itself prove every algorithm causal. No destination-relevant 100% statement/branch coverage evidence was identified. |
+| Product overlap | Backtesting/execution/optimisation is not a new owner in the current notebook scope; research validation concepts may inform Section 26, but must not create a second Analysis or Execution owner |
+| Intended method | Reference-only for selected research/testing concepts; no source code, tests or dependencies copied |
+| Current decision | `REJECTED` for direct/adapted product integration at this time |
+| Reason | Runtime matrix mismatch, broad dependency footprint, oversized monolithic engine and lack of a directly transferable component that fits the product's ownership boundaries. |
+
+### 3.12 ArtemVeremienko MT5Kit — incompatible operational integration
+
+| Field | Recorded value |
+|---|---|
+| Repository | https://github.com/ArtemVeremienko/mt5kit |
+| Exact inspected commit | `871e5fd11aabbd2d1f691f7f305706b6e4887055` |
+| Project manifest / blob SHA | `pyproject.toml` / `dab042b7d332a0c7bc34759062722ace16403985` |
+| Root license / blob SHA | `LICENSE` / `595c42edfd7bed80ab0e1a34484fb87379b3c962` (MIT) |
+| Runtime declaration | `requires-python = ">=3.14"`; manifest pins `metatrader5==5.0.6090` |
+| Direct MT5 adapter inspected | `be_analyzer/mt5_data.py` / `2bc84d07510b566796da4a6112132831612e00a8` |
+| Isolated tick-statistics candidate | `tick_size_calculator/calculator.py` / `a58c78f7972c39edaa6c058e9f7442b0a80ca178`; tests `tick_size_calculator/test_tick_size_calculator.py` / `1ac433571a385d181dbe420c42ac4c7d7c1110a8` |
+| Observed conflict | The adapter imports `MetaTrader5` and invokes `initialize`, `symbol_info`, `symbols_get`, `copy_ticks_range`, `copy_rates_range` and related APIs. This is incompatible with the notebook's visible-GUI-only MT5 access boundary. |
+| Isolated algorithm assessment | The tick-statistics function still lives in a module importing MetaTrader5, NumPy and pandas; it calculates average daily tick-volume divided by preset candle counts, not broker tick size or a verified price/geometry tick. It uses float conversions, weak input validation and mock-heavy tests. It does not satisfy a distinct product requirement or justify extracting a new dependency. |
+| Intended method | No operational use; no code, tests or dependencies copied |
+| Current decision | `INCOMPATIBLE` for product integration |
+| Reason | Direct conflict with the approved MT5 access boundary; the apparently isolated tick-statistics helper is not a suitable independent component. |
+
+### 3.13 joshyattridge/smart-money-concepts — rejected for causal market-structure use
+
+| Field | Recorded value |
+|---|---|
+| Repository | https://github.com/joshyattridge/smart-money-concepts |
+| Exact inspected commit | `1b62fd6c41e1f508e7ed76831a039fa4c82d42f6` |
+| Package version | `0.0.27` |
+| Root license / blob SHA | `LICENSE` / `f9dd4604dfcd3994e35dd78db3c405b802325995` (MIT text; copyright line names NeuralNine) |
+| Package setup / blob SHA | `setup.py` / `1fde03e03eb481221af38ad374877edbc5721c73`; setup author names Joshua Attridge, so copyright/ownership provenance requires clarification before any use |
+| Main implementation / blob SHA | `smartmoneyconcepts/smc.py` / `110759cc8e063773f4905d437f15932534e7f3b4` |
+| Test / blob SHA | `tests/unit_tests.py` / `464540b1793c1d402f3a8fa7960a7c51565fe724` |
+| CI workflow / blob SHA | `.github/workflows/unittest.yaml` / `4df79b242755fcf7ccc52cbc3f95ab643c25d1f7` |
+| Runtime dependencies | pandas >=2.0.2, numpy >=1.24.3 and numba >=0.58.1 |
+| CI evidence | Ubuntu only, Python 3.8; setup labels project status as Planning. No product-runtime or 100% statement/branch coverage evidence. |
+| Algorithm finding | Swing detection uses a symmetric window containing future candles and writes the pivot label at the historical pivot index. BOS/CHoCH logic scans later candles and backfills events to earlier indices. This is retrospective output, not a causal live-event stream. |
+| Test evidence | Tests compare batch outputs against stored EURUSD CSV result files and include a short early-data check; they do not prove that events become available only at their real confirmation candle. |
+| Intended method | Rejected as a source for live product integration; algorithm concepts may be compared, not copied |
+| Current decision | `REJECTED` |
+| Reason | Non-causal/backfilled output conflicts with Section 1.1's confirmed closed-candle and anti-look-ahead requirements; runtime CI is obsolete for this product and ownership evidence is inconsistent. |
+
+### 3.14 AkhileshSelvan/smc-mcp — market-structure algorithm adaptation candidate; not approved
+
+| Field | Recorded value |
+|---|---|
+| Repository | https://github.com/AkhileshSelvan/smc-mcp |
+| Exact inspected commit | `719862b404ec4bd4d52b3bfa4c39ef0c034bb654` |
+| Package version | `0.1.0` |
+| Root license / blob SHA | `LICENSE` / `2e5e3445f3e2c13942c396c4d1478f39474c61e9` (MIT; Copyright (c) 2026 Akhilesh) |
+| Project manifest / blob SHA | `pyproject.toml` / `011d4efc25e237d3649a65a8ff3d15ce68a9e2fe` |
+| Selected market-structure implementation / blob SHA | `src/smc_mcp/smc/structure.py` / `389f90f1c8e09f81e9f13786b5a03260d7c9c4b6` |
+| Test file / blob SHA | `tests/test_smc.py` / `e78a72d2d011c9af79174a08f6a2ec2482c53857` |
+| Runtime dependencies declared by package | mcp[cli], yfinance, pandas and numpy; the selected `structure.py` implementation itself imports only Python standard-library modules |
+| CI / coverage evidence | No CI workflow appears in the inspected repository tree. The test file contains seven small hand-built tests; no Python 3.13–3.15 matrix or statement/branch coverage report was identified. |
+| Technical strengths | Pure-Python symmetric fractal swing detection; `detect_structure` promotes a swing only after `pivot_index + lookback <= current_index`, and records the break at the current confirmation candle rather than backdating the event. This is a useful causal design pattern for the Section 1.1 contract. |
+| Required adaptation | Convert price types and outputs to the product's Decimal-native price contract; validate equal input lengths, finite/valid OHLC values, lookback bounds, swing ordering/index/type and event invariants; make confirmed-at time/index explicit; resolve ties and same-candle high/low policy; add closed-candle and suffix-pollution tests, edge/error tests, property tests and mutation testing. |
+| Non-transferable adjacent modules | `find_liquidity_sweeps` currently considers a prior pivot without delaying its use until fractal confirmation; `find_fair_value_gaps` scans future bars to report retrospective fill state. Neither may be copied as a live causal implementation without redesign. |
+| Overlap assessment | Only the base structure algorithm belongs under Section 1. It must not own Snapshot acquisition (2.2), timeframe profiles (18), visual tool selection (19), geometry (20), risk (5) or execution (21). |
+| Intended method | `ADAPT_CANDIDATE` for the isolated structure algorithm only; no dependency or adjacent SMC module selected |
+| Current decision | `REVIEW_REQUIRED` |
+| Reason | Technical promise is established for further adaptation study, but exact product input/output contracts, complete destination tests, file-specific rights review and required MIT notice placement are not yet implemented. No source code, tests or package has been copied or installed. |
+
 ## 4. Captured upstream license text
 
 The following text is copied verbatim from NautilusTrader's root `LICENSE` file at the source commit recorded above. It is preserved as source evidence; do not edit the license text.
