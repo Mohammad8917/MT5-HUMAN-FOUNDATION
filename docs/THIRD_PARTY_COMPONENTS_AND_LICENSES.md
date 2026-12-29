@@ -222,6 +222,27 @@ The inspected tests include function binding/input validation, NaN and empty-inp
 
 The exact C source documents RSI's Wilder gain/loss smoothing and ATR's Wilder averaging. EMA's default initialization uses an SMA seed; the library also exposes a separate first-bar seed variation. These are distinct calculation contracts and must be fixed in the product's indicator specification before comparing expected values. The source paths and reference tests are evidence only; none are approved for copying.
 
+### 3.7.1 NumPy runtime dependency of the TA-Lib Python wrapper — dependency closure not yet cleared
+
+| Field | Recorded value |
+|---|---|
+| Component | NumPy runtime dependency (candidate version for compatibility review only; not selected or locked) |
+| Repository | https://github.com/numpy/numpy |
+| Exact release tag / commit | `v2.6.0` / `58ae584403051dcd2056843dab10787c4647df74` |
+| Release date | 2026-12-28 |
+| Root license / blob SHA | `LICENSE.txt` / `25784aa10df37635b7f6a1f87781b767dabcff4d` |
+| Project manifest / blob SHA | `pyproject.toml` / `3215eca83b93a958147d0f788133560354be3a99` |
+| Declared license expression for source-built wheel | `BSD-3-Clause AND 0BSD AND MIT AND CC0-1.0` |
+| Runtime role | NumPy arrays and C API required by TA-Lib Python wrapper |
+| Python support declared | `>=3.12`, with classifiers for Python 3.13, 3.14 and 3.15 |
+| Current decision | `REVIEW_REQUIRED`; no NumPy version selected, locked, installed or approved |
+
+**Bundled-wheel license warning:** NumPy's own manifest states that PyPI wheels include vendored OpenBLAS under BSD-3-Clause and BSD-3-Clause-Attribution, and libgfortran under GPL-3.0-with-GCC-exception (with a platform-specific exception noted by NumPy). The source-built wheel license expression alone therefore does not describe the complete license set of a PyPI wheel. The exact Windows wheel's bundled-library inventory and all included license texts must be inspected before the product bundles or redistributes it.
+
+**Compatibility warning:** The TA-Lib Python wrapper's release wheel is built separately from the NumPy version chosen by the destination. ABI compatibility with the final locked NumPy version must be tested on Python 3.13, 3.14 and 3.15 on Windows. The existence of a TA-Lib wheel does not prove that every future NumPy wheel version is compatible.
+
+**Decision:** NumPy is a necessary runtime dependency of the TA-Lib Python-wrapper candidate, but its exact version and binary license closure remain open. This record is not an approval to install or distribute it.
+
 ### 3.8 `greyblake/ta-rs` — comparative candidate rejected for product integration
 
 | Field | Recorded value |
