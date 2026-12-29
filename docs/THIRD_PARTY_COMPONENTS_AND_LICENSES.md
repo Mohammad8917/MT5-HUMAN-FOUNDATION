@@ -380,6 +380,47 @@ The exact C source documents RSI's Wilder gain/loss smoothing and ATR's Wilder a
 | Current decision | `REVIEW_REQUIRED` |
 | Reason | Technical promise is established for further adaptation study, but exact product input/output contracts, complete destination tests, file-specific rights review and required MIT notice placement are not yet implemented. No source code, tests or package has been copied or installed. |
 
+### 3.15 PerryAlex-hub/trading-bot — causal pivot design reference; code transfer rejected
+
+| Field | Recorded value |
+|---|---|
+| Repository | https://github.com/PerryAlex-hub/trading-bot |
+| Exact inspected commit | `105fe231b9e625cc89bae8fac4d2a1fe0c2e9060` |
+| Manifest package version | `0.1.0` |
+| Manifest / blob SHA | `pyproject.toml` / `8212859c76e015be54cf025a5399b5b0bc5ccc27` |
+| CI workflow / blob SHA | `.github/workflows/ci.yml` / `7a3cc475647b60eeed9e80489fc028e60b67c753` |
+| Selected implementation / blob SHA | `src/tradingbot/analysis/structure.py` / `71d6651392e6ae193cb85248ef9b10a6b3de1ff5` |
+| Selected tests / blob SHA | `tests/test_structure_patterns.py` / `14882d2c76ee27857d9c10b9554c0db4e86fd073` |
+| License evidence | No root `LICENSE` file or license declaration was found in the inspected tree/manifest; permission to copy/adapt/distribute is not established. |
+| Runtime / CI | Python `>=3.11`; inspected CI runs Python 3.12 on Ubuntu only. |
+| Technical strengths | Swing object separates pivot index from confirmation index; a separate `confirmed_swings` accessor prevents use before confirmation; relevant test module exercises structure patterns and delayed confirmation. |
+| Limitations | Float price model; NumPy/Pandas and project indicator/model dependencies; no matching 3.13–3.15 production matrix or Windows CI evidence. |
+| Destination mapping | Confirmation-time design is relevant to Section 1.1; no source code/test transfer allowed without a verified license. |
+| Intended method | Reference-only for the pivot-time versus confirmation-time concept |
+| Current decision | `REJECTED` for code/test transfer |
+| Reason | No license permission established; numeric and runtime contracts do not match the destination. No code, tests or dependencies copied. |
+
+### 3.16 aeyea59ai-hub/CLA223 — Decimal-native structural-analysis reference; code transfer rejected
+
+| Field | Recorded value |
+|---|---|
+| Repository | https://github.com/aeyea59ai-hub/CLA223 |
+| Exact inspected commit | `f17a24b2b8f549c45d922803f82aa37ee268bd66` |
+| Branch at inspection | `claude/compassionate-noether-3wx3dv` |
+| Manifest package version | `0.1.0-M4` |
+| Manifest / blob SHA | `pyproject.toml` / `cc9be8b86e837f16f3b77654bcb1796c4aac1a00` |
+| CI workflow / blob SHA | `.github/workflows/ci.yml` / `adc1e434bd95b4e993425698daa5f3b26c77cc4d` |
+| Selected implementation / blob SHA | `packages/analytics/structure.py` / `45c82563cd519bc2e230787663dbc7bf19f888b4` |
+| Selected tests / blob SHA | `tests/unit/test_structure.py` / `d5c76afa84834bb92a52f1632452e477d11aad9f` |
+| License evidence | No root `LICENSE` file or license declaration was found in the inspected tree/manifest; permission to copy/adapt/distribute is not established. |
+| Runtime / CI | No declared runtime dependencies; pytest is a test extra. CI matrix is Python 3.11 and 3.12 on Ubuntu only. |
+| Technical strengths | Decimal pivot prices, immutable/slotted records, separate confirmation index, explicit dual-pivot ambiguity, and focused tests for plateau ties, delayed confirmation, same-bar dual pivots, BOS crossing, established-structure CHoCH and future-bar append invariance. |
+| Limitations | Broad multi-feature module (pivots, BOS/CHoCH, displacement, OB, FVG, sweeps, Fibonacci); domain-specific crypto futures rules and thresholds; Python matrix does not match product. The commit message's test count is not a statement/branch coverage report. |
+| Destination mapping | Selected test *concepts* can inform an independently authored Section 1.1 suite; its implementation and business thresholds are not product requirements. |
+| Intended method | Reference-only for independent test design concepts |
+| Current decision | `REJECTED` for code/test/dependency transfer |
+| Reason | No license permission established; module scope and source domain are not suitable for direct transplant. No code, tests, fixtures or dependencies copied. |
+
 ## 4. Captured upstream license text
 
 The following text is copied verbatim from NautilusTrader's root `LICENSE` file at the source commit recorded above. It is preserved as source evidence; do not edit the license text.
