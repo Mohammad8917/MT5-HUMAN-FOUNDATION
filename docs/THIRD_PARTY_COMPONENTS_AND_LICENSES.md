@@ -461,6 +461,24 @@ The exact C source documents RSI's Wilder gain/loss smoothing and ATR's Wilder a
 | Current decision | `REJECTED` for source, test, fixture and dependency transfer |
 | Reason | TypeScript rather than Python, numeric and provenance gaps, unresolved product semantics and no relevant Python/Windows validation evidence. MIT permission does not override technical mismatch. No code/tests/dependencies copied or installed. |
 
+### 3.19 coding-kitties/PyIndicators — swing-structure implementation rejected
+
+| Field | Recorded value |
+|---|---|
+| Repository | https://github.com/coding-kitties/PyIndicators |
+| Exact inspected commit | `f4c0d26548e37c187e01f199072817231738622f` |
+| Package version | `0.22.0` |
+| Manifest / blob SHA | `pyproject.toml` / `dbcfde3b7e7e17fa63797e47f7a4d5843ab53bec` |
+| License / blob SHA | `LICENSE` / `d16ea31bdd6e2f2e4411347b8ae4faff67592e93` (MIT) |
+| Selected implementation / blob SHA | `pyindicators/indicators/swing_structure.py` / `e6b52f243ed8d70be3f96ac7b461e50484a71dc1` |
+| Test workflow / blob SHA | `.github/workflows/test.yml` / `c4ab4d7d6ec343350dc988d903313a404fb08bcd` |
+| CI matrix | Ubuntu, macOS and Windows; Python 3.10, 3.11 and 3.12 only |
+| Runtime dependencies | pandas, polars, numpy, scipy, pyarrow, scikit-learn |
+| Concrete defects | Docstring says strict extrema, implementation uses `>= max` / `<= min`, so plateaus may generate multiple pivots; same-row high and low can both be true but one shared structure label is overwritten by the later low branch; prices are cast to float |
+| Coverage evidence | Workflow runs Coverage but comments out coverage upload and has no 100% statement/branch gate |
+| Intended method | `REJECTED` for source, test and dependency transfer |
+| Reason | Confirmed implementation/documentation mismatch, dual-pivot label collision, float conversion, broad dependencies and Python-version matrix gap. MIT permission does not override technical defects. No code/tests/dependencies copied or installed. |
+
 ## 4. Captured upstream license text
 
 The following text is copied verbatim from NautilusTrader's root `LICENSE` file at the source commit recorded above. It is preserved as source evidence; do not edit the license text.
