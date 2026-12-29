@@ -212,6 +212,16 @@ The inspected tests include function binding/input validation, NaN and empty-inp
 
 **Decision:** This is the current leading dependency candidate for EMA/RSI/ATR because it fits the Python runtime and uses permissive BSD licenses. It is still `REVIEW_REQUIRED`, not approved. No source code, package, wheel, C library or test has been copied or installed.
 
+**Exact TA-Lib C algorithm and reference-test paths at release commit `999194af94408cd9399193e9f68b10d9440514f1`:**
+
+| Algorithm | Canonical C implementation / blob SHA | C reference test / blob SHA |
+|---|---|---|
+| RSI | `src/ta_func/ta_RSI.c` / `0d17ff328bc094aa57bf3a272dd10b3b9315243c` | `src/tools/ta_regtest/ta_test_func/test_rsi.c` / `f0dd0cf0cf055f0bb11b65aab5c859676f346077` |
+| ATR | `src/ta_func/ta_ATR.c` / `435bd44466cc66a13ac818b5739ab1f132fe2813` | C regression harness uses the release's general TA function/regression suite; no separate ATR-only test file was selected in this review |
+| EMA | `src/ta_func/ta_EMA.c` / `bf467515086309d0b02bf66211eccec5055433a0` | `src/tools/ta_regtest/ta_test_func/test_ema_variation.c` / `d8e1c92011256d345d6d4e6ef00e811a73421712` |
+
+The exact C source documents RSI's Wilder gain/loss smoothing and ATR's Wilder averaging. EMA's default initialization uses an SMA seed; the library also exposes a separate first-bar seed variation. These are distinct calculation contracts and must be fixed in the product's indicator specification before comparing expected values. The source paths and reference tests are evidence only; none are approved for copying.
+
 ### 3.8 `greyblake/ta-rs` — comparative candidate rejected for product integration
 
 | Field | Recorded value |
