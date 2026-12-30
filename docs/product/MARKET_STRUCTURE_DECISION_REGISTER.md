@@ -33,7 +33,7 @@
 | MS-05 | اصل ثبت‌شده به‌عنوان تأیید تاریخی | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
 | MS-06 | اصل معنایی ثبت‌شده به‌عنوان تأیید تاریخی | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
 | MS-07 | اصول ثبت‌شده به‌عنوان تأیید تاریخی | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
-| MS-08 | اصل نقش/چرخه عمر ثبت‌شده به‌عنوان تأیید تاریخی | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
+| MS-08 | اصل نقش و اصول کلی چرخه عمر ثبت‌شده به‌عنوان تأیید تاریخی؛ جزئیات انتقال‌ها/وضعیت‌ها در MS08-L باز است | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
 | MS-09 | اصول ثبت‌شده به‌عنوان تأیید تاریخی | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
 | MS-10 | اصل پایه ثبت‌شده به‌عنوان تأیید تاریخی | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
 | MS-11 | گزینه C و شش وضعیت ثبت‌شده به‌عنوان تأیید تاریخی | `HISTORICAL_APPROVAL_RECORDED_REFERENCE_NOT_PERSISTED` |
