@@ -200,21 +200,22 @@ No “strongest”, latest-pivot or extremity-based replacement policy can be in
 5. Historical corrections create traceable revisions; they do not silently rewrite prior decisions.
 6. Section 18 supplies values only after Section 1.1 has defined the base semantics and boundary cases.
 
-### 9.5 Acceptance-criteria gap
+### 9.5 Acceptance-criteria status — corrected against the canonical notebook
 
-Section 26.3 has explicit detailed cases for MS-01, MS-02, MS-03, MS-07, MS-10 and MS-12, but not equivalent explicit MS-04/MS-05 criteria. The test plan in Section 4 of this review note is not a substitute for canonical notebook acceptance criteria.
+The previous statement that Section 26.3 lacked MS-04/MS-05 acceptance criteria is stale and is superseded by the current canonical notebook. Section 26.3 now contains explicit MS-04 and MS-05 obligations, including Plateau membership/interval preservation, exact Tick equality, confirmation boundaries, no automatic Plateau-to-Swing conversion, same-kind evidence retention, occurrence-versus-confirmation ordering, comparison labels, consumer-specific Swing ID use, revision handling, prefix stability and batch/incremental parity.
 
-Before implementation, tests must cover Plateau member preservation, equality and length boundaries, right-side confirmation, simultaneous High/Low, adjacent/overlapping cases, no implicit EQH/EQL tolerance reuse, and no duplicate Swing emission. MS-05 tests must cover preservation of less/equal/more-extreme successors, occurrence versus confirmation ordering, representative behavior only after approval, dual-pivot ambiguity, Plateau lineage, revision behavior and prefix/replay invariance. Unresolved semantic cases must remain undecided in expected results until product approval.
+The canonical notebook also records MS-03's currently approved no-inferred-order constraint and a limited acceptance obligation. This does not constitute approval of the complete MS-03 event/identity/Snapshot contract. The expanded MS-03 test obligations in this revision are still acceptance requirements, not executed tests or approved semantics.
 
-### 9.6 Disposition
+### 9.6 Disposition — corrected
 
-- MS-03: NOT_APPROVED; only the interim no-inferred-order constraint is approved.
-- MS-04: recorded Plateau-separation constraints remain usable; full Option C scope is not independently reconstructable from persisted approval provenance.
-- MS-05: evidence preservation is recorded; representative selection and alternating structural projection remain open.
-- MS-01: no numeric profile values before Plateau/tie semantics are settled.
+- MS-03: NOT_APPROVED for the full semantic contract; only the interim no-inferred-intrabar-order constraint is approved.
+- MS-04: the current semantic direction is selected and defined in Notebook Section 1.1; the missing historical Option C approval reference remains a provenance limitation, not a reason to describe the current written contract as undefined.
+- MS-05: the current evidence-preservation and no-global-representative contract is selected and defined. Consumer-specific selection, especially Protected Swing selection, remains with MS-08.
+- MS-01: numeric profile values remain open; Plateau uses the already-owned MS-01 windows and introduces no independent Plateau profile parameter.
+- Section 26.3: MS-04/MS-05 acceptance obligations are present; no execution evidence is claimed.
 - Implementation: NOT_STARTED. No code or executable tests are authorized by this audit.
 
-Next boundary: complete a decision-neutral MS-04/MS-05 contract map and trace it through Sections 1.1, 18 and 26.3 plus MS-03/MS-09/MS-10. Do not invent the missing Option C meaning or a representative algorithm.
+Next boundary: complete the MS-03 semantic decision and cross-contract dependency review. Do not reopen already-defined MS-04/MS-05 decisions unless a concrete MS-03 contradiction is demonstrated.
 
 
 ## 10. Deep research and selected MS-04 / MS-05 contract — 2026-12-30
@@ -270,3 +271,58 @@ These are acceptance obligations, not evidence of executed tests. Implementation
 - Section 26.3: explicit acceptance obligations added; no tests are claimed as run.
 - MS-03 remains NOT_APPROVED; this work does not resolve dual-pivot ordering.
 - Implementation remains NOT_STARTED; no code, dependencies or third-party tests were copied.
+
+
+## 11. MS-03 dependency audit and decision boundary — 2026-12-30
+
+This section reconciles MS-03 with the current canonical MS-04/MS-05 text. It is a dependency and acceptance audit, not approval of unresolved product semantics and not implementation authorization.
+
+### 11.1 Dependency classification
+
+| Contract | Relationship to MS-03 | Current disposition | Required action |
+|---|---|---|---|
+| MS-04 Plateau | Dependent at shared High/Low membership and same-candle identity boundaries; its core exact-Tick run, member preservation, interval and confirmation rules do not require invented intrabar order. | Defined semantic direction; implementation remains blocked where dual-pivot identity, overlapping membership or Snapshot lineage is required. | Preserve independent High-Plateau/Low-Plateau identities and shared candle membership; do not infer order or merge identities. Resolve any ambiguous boundary through MS-03/MS-09/MS-10 before consuming it as a single event. |
+| MS-05 same-kind Swing evidence | Dependent when a dual-pivot candle could be mistaken for two same-kind events, or when ordering of same-kind occurrences is not established. | Evidence-preservation and comparison rules are defined; no global representative. | Keep same-kind ordering based on provable occurrence order. Do not add a dual High/Low candle as two sequential same-kind events by assumption. Preserve unresolved relations where order/identity is not proven. |
+| MS-08 Protected Swing | Consumer dependency: it requires a selected Swing ID and a lifecycle/bootstrap rule; MS-03 can affect candidate identity/order but does not itself select Protected. | Selection, bootstrap and related lifecycle questions remain open in MS-08. | MS-08 must name the exact eligible Swing ID and its as-of availability; abstain when MS-03 leaves required identity/order unresolved. Do not place selection logic in MS-03 or MS-05. |
+| MS-09 candle/time identity | Foundational dependency for proving candle identity, occurrence ordering and separation of occurrence/observation/confirmation/revision time. | Core principles recorded; temporal basis, precision, conversion and correction detection remain open. | Resolve canonical candle/time basis and revision semantics before claiming reliable cross-candle order or LTF alignment. MS-03 must not invent a timestamp convention. |
+| MS-10 Snapshot/calculation identity | Foundational dependency for recording dual observations, Snapshot membership, revisions and deterministic replay. | Base principles recorded; digest components, state distinctions and dual-candle representation remain open. | Define canonical representation and lineage without conflating Observation, Event, Candle, Snapshot or Calculation identity. Do not invent digest/identifier format in MS-03. |
+
+### 11.2 What remains valid without reopening MS-04/MS-05
+
+1. Plateau remains an independent interval entity; exact Tick equality and member preservation are not replaced by an intrabar ordering rule.
+2. High-Plateau and Low-Plateau may share one or more candle members without being merged. Their shared membership does not prove which intrabar extreme occurred first.
+3. Confirmed same-kind Swing evidence remains preserved; this does not authorize creating two sequential same-kind events from the High and Low roles of one candle.
+4. Occurrence ordering and confirmation/availability ordering remain distinct. Arrival and processing order are not substitutes for either.
+5. A consumer that requires one selected Swing ID or a total order must abstain when the required relation is unresolved.
+6. Prefix/replay and as-of stability are acceptance properties; they do not decide what constitutes an Event.
+
+### 11.3 MS-03 decision sequence
+
+The MS-03 decision must be completed in this order to avoid circular definitions:
+
+1. Define the observation model and the identity of each High/Low role, including source field provenance and Candle ID.
+2. Define the mapping constraints between observations, pivot candidates and domain events; explicitly decide which cases may yield zero, one or multiple events, without assuming that two observations imply two events.
+3. Define candidate confirmation and availability in relation to MS-01, while preserving occurrence time separately.
+4. Define dual-pivot handling and the shared-candle cases for Plateau and same-kind Swing evidence.
+5. Define whether and under what evidence a lower timeframe may resolve ambiguity; specify temporal coverage, source alignment, completeness and invalidation conditions. Until approved, lower-timeframe data must not be treated as an automatic resolver.
+6. Define consumer behavior when identity or order remains unresolved, including explicit abstention for MS-08 and any projection requiring a total order.
+7. Define revision and Snapshot lineage in coordination with MS-09/MS-10; historical as-of outputs must not be silently rewritten.
+8. Add acceptance cases whose expected results are fully specified only for approved constraints; unresolved product choices must remain explicitly unresolved.
+
+### 11.4 Minimum acceptance matrix
+
+| Case | Required invariant | Status of expected result |
+|---|---|---|
+| One candle has High and Low pivot candidates | Both observations remain traceable; no intrabar order is inferred. | Interim invariant approved; event mapping open. |
+| Dual-pivot candle participates in High- and Low-Plateau | Plateau identities remain distinct; shared member does not create ordering or merge. | MS-04 direction defined; MS-03 identity interface open. |
+| Dual-pivot candle is considered by MS-05 | No automatic two-event or sequential same-kind interpretation. | Evidence rules defined; event mapping open. |
+| A consumer requires ordered events or one selected Swing | No deterministic dependent output until the required relation/selection is proven. | Abstention principle required; consumer-specific rule remains open. |
+| Lower timeframe is offered to resolve order | Resolution only with approved, aligned, complete and valid evidence. | Open; no automatic LTF resolution. |
+| Arrival/processing order differs from occurrence order | Arrival/processing order cannot replace market occurrence order. | Interim invariant approved. |
+| Historical candle is corrected | Revision/lineage is explicit; prior as-of output is not silently mutated. | Principles recorded; MS-09/MS-10 details open. |
+| Prefix/replay/batch/incremental runs | Approved outputs are causal, deterministic and stable for identical inputs/versions. | Acceptance property; execution not performed. |
+
+### 11.5 Stop conditions and implementation gate
+
+MS-03 remains NOT_APPROVED until its observation/event mapping, dual-pivot behavior, LTF ambiguity-resolution conditions, consumer abstention, temporal model and Snapshot/revision representation are explicitly decided and cross-checked against MS-04, MS-05, MS-08, MS-09 and MS-10. A test plan or a documented proposal is not product approval. No implementation, dependency addition or code transfer is authorized by this audit. No test execution is claimed.
+
