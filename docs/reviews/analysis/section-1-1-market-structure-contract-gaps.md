@@ -133,6 +133,8 @@ This addendum records source learning, not source approval or code transfer. The
 
 ### 7.2 Current contract disposition
 
+The MS-07 dependency statement in Section 6 is a historical snapshot of the earlier review state. It is superseded by this addendum and the current canonical MS-12 text: MS-07 owns Swing break lifecycle only; each other level family owns its own validity cycle. No global MS-07 dependency remains.
+
 - MS-02 now has a deterministic proposed Decimal/Tick/ATR tolerance formula, a fixed-anchor non-chaining cluster rule, and explicit ambiguity handling. Numeric profile values and product approval remain open.
 - MS-07 now has a deterministic proposed Swing break threshold formula, exact boundary comparison and a distinct Swing validity cycle. Numeric profile values and product approval remain open.
 - MS-12 now explicitly excludes the FVG creation candle from post-creation lifecycle evidence; defines FVG direction-rule enum semantics and expiration counting; enumerates Sweep-eligible point-level families and excluded zones; replaces ambiguous direction with sweep_side; and defines a logical cycle-consumption key.
