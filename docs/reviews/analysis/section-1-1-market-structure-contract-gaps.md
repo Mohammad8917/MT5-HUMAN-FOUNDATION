@@ -142,3 +142,16 @@ The MS-07 dependency statement in Section 6 is a historical snapshot of the earl
 - MS-03 remains NOT_APPROVED. No intrabar order is inferred from OHLC.
 - The formulas and family lifecycle rules added here are proposals for product approval, not retroactive approvals. No numeric parameter values have been fabricated.
 - Implementation remains NOT_STARTED; no destination tests were run. The acceptance criteria are requirements for future implementation and test evidence, not proof of execution.
+
+
+## 8. Documentation alignment follow-up — 2026-12-30
+
+This addendum records a narrow documentation alignment update. It does not close MS-03, approve numerical profile values, or authorize implementation.
+
+- Section 1.1 now states the confirmed conservative constraint: when intrabar order is not evidenced, no order is inferred and dependent structural/event outputs remain unresolved.
+- Section 18.1 now names the two independent MS-01 profile keys, `swing_left_window_bars` and `swing_right_window_bars`, as required positive integers with no hidden defaults or cross-timeframe fallback. Their numeric values remain open.
+- Section 26.3 now includes explicit acceptance cases for MS-01 profile validation, MS-02 anchor ambiguity and the limited MS-03 no-inferred-order constraint. These remain test requirements; no implementation or test execution is claimed.
+- MS-02 now blocks deterministic cluster formation and Anchor selection when the temporal order of its required initial pair cannot be established. Confirmed swings remain independent seeds pending evidence.
+- The MS-03 status wording now distinguishes the confirmed interim no-order constraint from the still-unapproved full semantic contract. Event identity, Snapshot representation and any ambiguity-resolution mechanism remain open.
+
+No algorithm, numeric default, canonical digest, identifier format, third-party code or dependency was added. Implementation remains NOT_STARTED.
