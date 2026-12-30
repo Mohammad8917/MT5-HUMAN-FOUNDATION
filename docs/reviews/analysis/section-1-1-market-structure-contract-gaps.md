@@ -155,3 +155,63 @@ This addendum records a narrow documentation alignment update. It does not close
 - The MS-03 status wording now distinguishes the confirmed interim no-order constraint from the still-unapproved full semantic contract. Event identity, Snapshot representation and any ambiguity-resolution mechanism remain open.
 
 No algorithm, numeric default, canonical digest, identifier format, third-party code or dependency was added. Implementation remains NOT_STARTED.
+
+
+## 9. Cross-contract audit — MS-03 / MS-04 / MS-05 — 2026-12-30
+
+This is a documentation audit only. It does not choose unresolved product semantics or authorize implementation.
+
+### 9.1 MS-04 — Option C provenance and scope
+
+The decision register says “Option C approved” but also records that the historical approval reference was not persisted. The current MS-04 entry does not define Option C as a named/versioned option with a recoverable source. The explicit bullets in the register can be treated as the constraints currently recorded (Plateau remains a separate structure; member evidence and start/end times are retained; no immediate conversion to one Swing; no duplicate Swing from one Plateau). They do not independently prove the complete historical scope of Option C.
+
+Do not infer additional semantics from the label “Option C approved”. Equality, minimum/maximum length, representative timestamp, confirmation time, merge/split behavior and simultaneous High/Low behavior remain open.
+
+### 9.2 MS-04 — unresolved interfaces
+
+- Plateau equality must be specified independently. MS-02 EQH/EQL tolerance must not silently become the Plateau equality rule.
+- High-plateau, Low-plateau and simultaneous High/Low cases need explicit representation rules.
+- Adjacent/overlapping plateaus need a merge/identity rule or an explicit unresolved state.
+- Occurrence/representative time must be distinct from the time at which right-side evidence confirms the plateau.
+- Any future Plateau-to-Swing conversion must preserve member lineage and confirmation time and must not emit duplicate or retrospectively available Swing evidence.
+
+Until these boundaries are defined, MS-01 cannot safely consume plateau/tie cases as ordinary single-bar pivots. A timeframe profile value cannot repair missing semantics.
+
+### 9.3 MS-05 — evidence preservation is not sequence selection
+
+The recorded invariant that every confirmed same-kind Swing remains in the evidence layer is clear. It does not define the downstream alternating structural projection. Still open:
+
+- whether a representative is required;
+- if required, its measurable selection and tie-break rule;
+- behavior when a later same-kind Swing is less extreme, equal or more extreme;
+- how an opposite-kind Swing closes or changes a pending same-kind group;
+- occurrence order versus confirmation order when confirmations arrive in a different order;
+- interaction with dual pivots and Plateau-derived pivots without inventing intrabar order;
+- revision/supersession behavior without mutating earlier as-of results.
+
+No “strongest”, latest-pivot or extremity-based replacement policy can be inferred. Retaining evidence does not approve a representative-selection algorithm.
+
+### 9.4 Cross-contract invariants
+
+1. Occurrence time and confirmation time remain separate; output must be causal and as-of the decision time.
+2. A shared candle/Snapshot does not prove shared event identity, separate level identity or separate validity cycles.
+3. Evidence retention and sequence/representative selection are separate responsibilities.
+4. OHLC field order, array order, processing order and arrival order cannot resolve unknown intrabar order.
+5. Historical corrections create traceable revisions; they do not silently rewrite prior decisions.
+6. Section 18 supplies values only after Section 1.1 has defined the base semantics and boundary cases.
+
+### 9.5 Acceptance-criteria gap
+
+Section 26.3 has explicit detailed cases for MS-01, MS-02, MS-03, MS-07, MS-10 and MS-12, but not equivalent explicit MS-04/MS-05 criteria. The test plan in Section 4 of this review note is not a substitute for canonical notebook acceptance criteria.
+
+Before implementation, tests must cover Plateau member preservation, equality and length boundaries, right-side confirmation, simultaneous High/Low, adjacent/overlapping cases, no implicit EQH/EQL tolerance reuse, and no duplicate Swing emission. MS-05 tests must cover preservation of less/equal/more-extreme successors, occurrence versus confirmation ordering, representative behavior only after approval, dual-pivot ambiguity, Plateau lineage, revision behavior and prefix/replay invariance. Unresolved semantic cases must remain undecided in expected results until product approval.
+
+### 9.6 Disposition
+
+- MS-03: NOT_APPROVED; only the interim no-inferred-order constraint is approved.
+- MS-04: recorded Plateau-separation constraints remain usable; full Option C scope is not independently reconstructable from persisted approval provenance.
+- MS-05: evidence preservation is recorded; representative selection and alternating structural projection remain open.
+- MS-01: no numeric profile values before Plateau/tie semantics are settled.
+- Implementation: NOT_STARTED. No code or executable tests are authorized by this audit.
+
+Next boundary: complete a decision-neutral MS-04/MS-05 contract map and trace it through Sections 1.1, 18 and 26.3 plus MS-03/MS-09/MS-10. Do not invent the missing Option C meaning or a representative algorithm.
