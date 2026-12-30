@@ -2,10 +2,12 @@
 
 **Review date:** 2026-12-29  
 **Destination baseline:** `main` at the commit immediately before this note's creation  
-**Notebook authority:** `docs/product/PRODUCT_CAPABILITIES_NOTEBOOK.md`, blob `ec43d2ae851bcf6cd38bb9cf99ef54c25a65fbc1`  
+**Notebook authority at destination baseline:** `docs/product/PRODUCT_CAPABILITIES_NOTEBOOK.md`, blob `0a95dc8963f19c2093aff198ce336a89490c92e9` (commit `3fa7625d76cc468cf29b61e4b18c3e59505ef592`)  
 **Scope:** Section 1.1, with ownership cross-check against Sections 11.1, 18, 20.1, 26.1–26.3 and Appendix A.5–A.7.
 
 > This is a gap-analysis and test-planning note only. It does not amend the product notebook, settle unspecified trading semantics, approve a third-party component, or authorize implementation. The product notebook remains the sole authority.
+
+> **Historical-scope notice:** Sections 1–4 record the initial review and source/test analysis as of the 2026-12-29 review baseline. Their unresolved-decision labels and proposed next steps are historical, not statements of current product status or current blockers. Subsequent decisions and corrections are recorded in Sections 6–12. For current product semantics and decision status, the Notebook and Decision Register are authoritative; this note must not be used by itself to infer current implementation readiness.
 
 ## 1. Confirmed notebook requirements
 
@@ -267,7 +269,7 @@ Rationale: prevent evidence loss, avoid a hidden global policy that biases diffe
 
 Destination tests must cover: two-bar minimum versus one-bar pivot; exact Tick equality versus one-Tick difference; independent High/Low plateaus on shared candles; asymmetric confirmation windows; confirmation only after the final required right bar closes; open Plateau at Snapshot boundary; member and interval preservation; no midpoint/first/last representative; no auto Plateau-to-Swing conversion or duplicate Swing; separated equal-price runs remain distinct; no implicit merge; malformed/missing/out-of-order bars; dual-pivot ambiguity; weaker/equal/stronger same-kind Swing retention; occurrence order versus confirmation/arrival order; strict/equal/unresolved comparison relation; consumer-specific Swing ID selection; prefix stability; batch/incremental parity; and historical correction via revision/supersession without mutating prior as-of output.
 
-These are acceptance obligations, not evidence of executed tests. Implementation remains NOT_STARTED until dependent contracts (including MS-03, MS-08, MS-09 and MS-10 where applicable) are complete and independently accepted.
+These are acceptance obligations, not evidence of executed tests. They gate only the capabilities, outputs and tests that materially depend on an unresolved contract (including MS-03, MS-08, MS-09 or MS-10, as applicable). Independent work and validation may proceed where its own contracts are approved and its dependencies are satisfied. No dependent capability may infer or fill an unresolved semantic rule; implementation authorization remains capability-specific and must come from the current authoritative product decisions.
 
 ### 10.6 Disposition
 
