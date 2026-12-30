@@ -82,16 +82,20 @@ The destination tests must be written against the approved product contract, not
 
 Coverage target is 100% Statement and Branch for testable code under Section 26.1; no hidden exclusions. Coverage is not a substitute for meaningful assertions, property tests, mutation tests or replay evidence. CI must use actual Python 3.13, 3.14 and 3.15 runtimes, plus the separate 3.16 pre-release lane; Windows-specific evidence is required where relevant.
 
-## 5. Current disposition and stop conditions
+## 5. Historical disposition at the 2026-12-29 review baseline — superseded
 
-- Product contract: `INCOMPLETE` — decisions MS-01 through MS-12 are not all specified in the notebook.
-- SMC-MCP source: `REVIEW_REQUIRED` — adaptation candidate only; not approved for copy.
-- CLA223 / PerryAlex: `REJECTED` for source/test transfer due to missing license permission.
-- Implementation: `NOT_STARTED`.
-- Third-party code/dependencies copied in this work stage: none.
-- Tests run in destination: none; no runtime source exists to test.
+> **Historical record only.** Every status and stop condition in this section describes the destination baseline reviewed on 2026-12-29, as identified in the review metadata above. None of these entries states the current product contract, current source approval, current implementation status, or current next action. Later controlled changes are recorded in Sections 6–9. For current product semantics and decision status, the canonical Product Capabilities Notebook and Market Structure Decision Register take precedence. This section must not be used by itself to assess present implementation readiness.
 
-Do not create the algorithm or tests until the missing product semantics are approved in the canonical notebook. Do not copy upstream tests as a substitute for independently specified destination behavior. The next valid action is to settle the Section 1.1 contract gaps and then re-evaluate the exact SMC-MCP file against that contract and the central license register.
+**Statuses at that historical baseline:**
+
+- Product contract: `INCOMPLETE` — at that baseline, decisions MS-01 through MS-12 were not all specified in the notebook.
+- SMC-MCP source: `REVIEW_REQUIRED` — at that baseline, it was an adaptation candidate only and was not approved for copying.
+- CLA223 / PerryAlex: `REJECTED` for source/test transfer because license permission was missing in the reviewed revisions.
+- Implementation: `NOT_STARTED` at that baseline.
+- Third-party code/dependencies copied in this review work stage: none.
+- Tests run in the destination at that baseline: none; no runtime source was available to test.
+
+**Historical stop rule:** At the reviewed baseline, implementation and executable acceptance tests for behavior with unresolved product semantics were blocked until the corresponding semantics were approved in the canonical notebook. This was a baseline-specific restriction, not a permanent prohibition after later approvals. Test planning and review of independently specified behavior could continue. This report does not itself authorize implementation; present readiness must be assessed per capability against the current canonical documents and the applicable explicit approvals.
 
 ---
 
@@ -107,7 +111,7 @@ Subsequent controlled documentation changes address part of the previously ident
 - **Approval provenance:** the decision register now marks historical approvals whose exact source reference was not persisted. No synthetic approval IDs, timestamps or references have been created.
 - **Implementation and tests:** implementation remains NOT_STARTED; the new acceptance criteria are requirements for future destination tests, not evidence that tests have run.
 
-Still open and blocking implementation: the unresolved semantic decisions and numeric profile values listed under MS-01–MS-11, MS-03 approval, MS-07 level re-arming, MS-10 digest/computation identity, MS-11 algorithm-by-algorithm temporary-output matrix, and the MS-12 profile values and Sweep lifecycle dependency. The addendum closes documentation ownership gaps only; it does not approve implementation.
+Implementation remains `NOT_STARTED` for the work recorded in this review. This is not a claim that every MS-01–MS-12 contract remains incomplete: later decisions have closed some previously identified gaps, as detailed in Sections 7–9. Remaining blockers are capability-specific and are exactly those still marked open in their owning entries in the canonical Market Structure Decision Register; the full semantic contract of MS-03 remains `NOT_APPROVED`. This addendum records documentation alignment only and does not authorize implementation.
 
 
 ## 7. Public-source research and contract refinement — 2026-12-30
