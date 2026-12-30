@@ -339,7 +339,29 @@ MS-06 مقرر می‌کند سطح مبنای شکست باید Swing تأیی�
 
 #### D. جزئیات قراردادی C1–C10
 
-**C1 — علت توقف و بازفعال‌سازی (PROPOSED):** علت توقف باید کددار باشد. توقف موقت/محدودیت مصرف، مشکل شواهد، خروج از Currentness بر اثر replacement و END معانی جدا دارند. بازفعال‌سازی همان Assignment فقط در صورت مجازبودن صریح علت توقف طبق سیاست نسخه‌دار مجاز است؛ در غیر این صورت Assignment جدید لازم است. END همیشه غیرقابل‌بازگشت است. taxonomy علت‌ها و جدول علت×اجازه بازفعال‌سازی هنوز باید تصویب شود.
+**C1 — علت توقف و قاعده بازفعال‌سازی (CONTRACT RULE DEFINED; MS-11 DATA-RECOVERY DEPENDENCY REMAINS):**
+
+C1 اصطلاح «توقف» را به‌تنهایی یک رویداد یا وضعیت چرخه عمر نمی‌داند. هر رخداد باید به یکی از طبقات زیر منتسب شود؛ اگر طبقه/علت یا اثر موردنیاز قابل‌اثبات نباشد، نتیجه UNRESOLVED است و هیچ تغییر حدسی در Lifecycle یا Currentness مجاز نیست.
+
+| Cause class | معنای قراردادی و مالک | اثر بر Assignment Lifecycle | اثر بر Currentness / Consumability | قاعده بازفعال‌سازی |
+|---|---|---|---|---|
+| `END` | خاتمه صریح و مجاز همان Assignment؛ مالک چرخه Protected در MS-08 | terminal؛ Assignment برای همیشه پایان‌یافته است | دیگر Current یا قابل‌مصرف برای تصمیم جاری نیست؛ تاریخچه حفظ می‌شود | بازفعال‌سازی همان Assignment مطلقاً ممنوع؛ شروع مجدد فقط با Assignment ID جدید |
+| `REPLACEMENT` | ایجاد Assignment جایگزین و ثبت lineage؛ مالک انتقال در C3 | به‌خودی‌خود Lifecycle تخصیص قبلی را END نمی‌کند؛ قبلی Active باقی می‌ماند مگر END مستقل ثبت شود | انتقال Currentness فقط طبق شروط و زمان مؤثر C3؛ پس از انتقال، قبلی non-Current است. مصرف تاریخی فقط در صورت سیاست صریح و نسخه‌دار مجاز است؛ برای تصمیم جاری مصرف نمی‌شود | «بازفعال‌سازی» تخصیص قبلی به‌عنوان راه برگشت از replacement مجاز فرض نمی‌شود. تخصیص/نقش جدید باید با Assignment جدید و شروط مستقل ایجاد شود؛ هر تغییر Currentness تابع C3 و یکتایی Scope در C7/C8 است |
+| `BREACHED` | رخداد نقض تأییدشده با نوع و Scope مشخص؛ اثر بر اساس C4 | هیچ تغییر Lifecycle خودکار؛ BREACHED برابر END یا Suspension نیست | فقط ماتریس C4 می‌تواند اثر NON_BLOCKING، CONSUMPTION_BLOCKING یا CURRENTNESS_BLOCKING را تعیین کند | بازفعال‌سازی موضوعیت ندارد مگر یک Lifecycle transition مستقل و مجاز ثبت شود؛ رفع/اصلاح breach به‌تنهایی رویداد Activation نیست |
+| `EVIDENCE_INVALIDATED_OR_REVISED` | ابطال/revision/retract/supersede شواهد Swing؛ MS-05 مالک شواهد و MS-01 مالک هویت/تأیید Swing؛ MS-08 مالک assessment اثر بر مصرف Protected | هیچ تغییر خودکار Lifecycle؛ رخداد assessment جدید و append-only لازم است | یکی از USABLE، UNUSABLE، RESTRICTED یا UNRESOLVED طبق C5/C6؛ Currentness فقط با قاعده مستقل و صریح تغییر می‌کند | Activation مجدد راه‌حل نقص شواهد نیست. پس از assessment، اگر Assignment هنوز Active و واجد شرایط باشد، مصرف طبق نتیجه و سایر شروط ارزیابی می‌شود؛ اگر تخصیص تازه لازم شود، Assignment جدید ساخته می‌شود |
+| `DATA_QUALITY_OR_AVAILABILITY` | شش وضعیت داده و recovery؛ مالک MS-11 | هیچ‌یک از وضعیت‌های داده به‌تنهایی END یا Lifecycle stop ایجاد نمی‌کند؛ خطای پردازش نباید به No-Signal تبدیل شود | مجازبودن/ممنوعیت مصرف و امکان recovery فقط طبق ماتریس نسخه‌دار MS-11؛ وضعیت نامعلوم یا ورودی/نسخه مفقود = UNRESOLVED و غیرقابل‌مصرف | رفع مشکل داده «بازفعال‌سازی Assignment» نیست. مصرف فقط پس از recovery/assessment مجاز طبق MS-11 از سر گرفته می‌شود؛ هیچ Activation Event مصنوعی ثبت نمی‌شود |
+| `CONSUMPTION_RESTRICTION` | محدودیت تصمیم/Snapshot مشخص بدون تغییر چرخه؛ مالک اثر مصرف در MS-08 و سیاست مربوط | بدون تغییر؛ Assignment می‌تواند Active بماند | فقط در دامنه محدودیت، RESTRICTED یا غیرقابل‌مصرف؛ خارج از دامنه فقط در صورت اثبات مجاز است | Activation مجدد لازم یا مجاز نیست؛ رفع محدودیت با assessment/policy جدید ثبت می‌شود |
+| `CAUSE_OR_POLICY_UNRESOLVED` | علت، مالک، رابطه Scope یا policy لازم نامعلوم/متعارض | بدون mutation؛ هیچ STOP/END ضمنی ساخته نمی‌شود | UNRESOLVED و غیرقابل‌مصرف برای تصمیم وابسته | هیچ بازفعال‌سازی انجام نمی‌شود تا علت و اختیار/قاعده معتبر روشن شود |
+
+**قیود تکمیلی:**
+1. تنها END صریح و مجاز، Lifecycle را terminal می‌کند. خروج از Currentness، BREACHED، INVALIDATED، revision شواهد و محدودیت مصرف به‌خودی‌خود پایان Lifecycle نیستند.
+2. واژگان عمومی `STOPPED`، `PAUSED` یا `SUSPENDED` بدون cause code، مالک، دامنه اثر و transition قراردادی مستقل مجاز نیستند. این‌ها نباید به‌عنوان وضعیت میان‌راهی پیش‌فرض برای پوشاندن تفاوت Lifecycle و Consumability استفاده شوند.
+3. فعال‌سازی اولیه/مجدد فقط با مبنای صریح یا شرط از پیش تعریف‌شده و نسخه‌دار طبق A3 و D انجام می‌شود. هر Activation واقعی Episode مستقل دارد؛ retry همان درخواست با همان idempotency identity رخداد تازه نمی‌سازد. END استثنا ندارد.
+4. برای هر cause، رکورد باید حداقل cause code، Assignment/Role/Scope ID، رخداد و شواهد مرجع، مالک قرارداد، policy/contract version، occurrence/awareness/decision/effective timestamps، اثر جداگانه بر Lifecycle/Currentness/Consumability، و تصمیم بازفعال‌سازی (ALLOWED_SAME_ASSIGNMENT / NEW_ASSIGNMENT_REQUIRED / NOT_APPLICABLE / UNRESOLVED) را نگه دارد.
+5. C1 اثر دقیق شش وضعیت MS-11 بر مصرف و recovery را بازتعریف نمی‌کند. تا تصویب ماتریس الگوریتم × وضعیت و recovery در MS-11، نتیجه وابسته به آن ماتریس UNRESOLVED و غیرقابل‌مصرف باقی می‌ماند؛ این وابستگی، مجوز توقف یا END خودکار Assignment نیست.
+6. هر تغییر بعدی در cause assessment یا policy با رخداد جدید append-only و lineage ثبت می‌شود؛ رخداد قبلی حذف یا بازنویسی نمی‌شود.
+
+**وضعیت:** taxonomy علل و مرز Lifecycle در برابر Currentness/Consumability در مالکیت MS-08 تعریف شد؛ C1 در سطح قرارداد MS-08 بسته است. وابستگی بیرونی به ماتریس داده/recovery در MS-11 همچنان باز و مسدودکننده هر نتیجه مصرفی وابسته است، نه مجوزی برای بازکردن/تغییر خودکار Lifecycle. سازگاری با کد و اجرای آزمون‌ها هنوز احراز نشده است.
 
 **C2 — Event Identity و Idempotency (PROPOSED):** مالک معنایی رخداد Protected، MS-08 است؛ ذخیره‌سازی/تمامیت با MS-11 و هویت Snapshot/Calculation با MS-10 هماهنگ می‌شود. درخواست تکراری با همان کلید و payload معادل باید همان رخداد/نتیجه قبلی را برگرداند؛ همان کلید با payload متفاوت باید conflict و بدون mutation باشد. Event ID از request key، Assignment ID و Activation Episode ID مستقل است. دامنه یکتایی و تولید شناسه باید با ذخیره‌سازی واقعی تطبیق داده شود.
 
@@ -446,8 +468,15 @@ MS-06 مقرر می‌کند سطح مبنای شکست باید Swing تأیی�
 | T18b | تصمیم مالک پروژه در حدود اختیار با رکورد کامل | رخداد تصمیم append-only با همه فیلدهای C10 ثبت؛ فقط دامنه/زمان مجاز اثر می‌پذیرد؛ شواهد فنی نامعلوم همچنان UNRESOLVED می‌مانند. |
 | T19 | چهار timestamp متفاوت | occurrence، awareness/availability، decision و application/effective مستقل ثبت می‌شوند. |
 | T20 | یک Role با چند Assignment تاریخی | Role ID ثابت؛ هر Assignment ID و تاریخچه مستقل؛ lineage جایگزینی حفظ می‌شود. |
+| T21 | END و تلاش برای بازفعال‌سازی همان Assignment | رد قطعی؛ هیچ Activation Episode جدید یا تغییر Projection رخ نمی‌دهد؛ Assignment جدید لازم است. |
+| T22 | Replacement با Assignment جدید و Activation ناموفق/ناموجود | قبلی END نمی‌شود؛ انتقال Currentness فقط طبق C3؛ هیچ بازفعال‌سازی خودکار یا mutation خارج از شروط replacement رخ نمی‌دهد. |
+| T23 | BREACHED یا CURRENTNESS_BLOCKING و سپس رفع/اصلاح شواهد نقض | رخداد BREACHED تاریخچه‌اش حفظ می‌شود؛ رفع آن Activation نیست؛ اثر جدید فقط طبق policy/assessment نسخه‌دار ثبت می‌شود و Lifecycle خودکار تغییر نمی‌کند. |
+| T24 | INVALIDATED/revision شواهد با Assignment غیر-END | assessment جدید و یکی از چهار نتیجه C5/C6؛ بدون Lifecycle transition یا Activation مصنوعی؛ مصرف طبق assessment و سایر شروط. |
+| T25 | هر یک از شش وضعیت MS-11 یا recovery نامشخص | هیچ END/STOP/Activation خودکار؛ Consumability فقط طبق ماتریس MS-11؛ در نبود نتیجه مصوب، UNRESOLVED و غیرقابل‌مصرف. |
+| T26 | محدودیت مصرف موقت بدون Lifecycle cause | Assignment Active باقی می‌ماند؛ محدودیت فقط در دامنه صریح اعمال می‌شود؛ رفع محدودیت Activation محسوب نمی‌شود. |
+| T27 | cause code یا policy لازم مفقود/متعارض | بدون mutation؛ Projection/Consumability وابسته UNRESOLVED؛ هیچ پیش‌فرض STOP/END/REACTIVATE اعمال نمی‌شود. |
 
-**دروازه بستن MS08-L:** C4 در سطح قرارداد اثر و fallback با ماتریس فوق بسته شد؛ نگاشت نوع‌های تخصصی BREACH به policy باید در Scope Policy نسخه‌دار موجود باشد و نبود آن طبق T8d به UNRESOLVED می‌انجامد. C10 نیز با اتکا به پیوست A.7، تعیین مرجع انسانی، حدود اختیار، منع تفویض ضمنی و قالب رخداد تصمیم بسته شد. taxonomy علت توقف در C1، قرارداد نهایی شناسه/idempotency در C2، انواع replacement در C3، ontology/مرزهای Scope در C7 و نسخه‌های دقیق replay در C9 نیازمند تطبیق و تصویب جزئیات‌اند. expected resultهای وابسته به این موارد مشروط‌اند. **MS08-L همچنان باز و مسدودکننده پیاده‌سازی است.** این ثبت، سازگاری با کد یا پذیرش اجرایی را اثبات نمی‌کند.
+**دروازه بستن MS08-L:** C4 در سطح قرارداد اثر و fallback با ماتریس فوق بسته شد؛ نگاشت نوع‌های تخصصی BREACH به policy باید در Scope Policy نسخه‌دار موجود باشد و نبود آن طبق T8d به UNRESOLVED می‌انجامد. C10 نیز با اتکا به پیوست A.7، تعیین مرجع انسانی، حدود اختیار، منع تفویض ضمنی و قالب رخداد تصمیم بسته شد. C1 از نظر taxonomy علت‌ها و مرز Lifecycle در مالکیت MS-08 بسته شد؛ اثر دقیق وضعیت‌های داده بر recovery/Consumability همچنان تابع ماتریس باز MS-11 است. قرارداد نهایی شناسه/idempotency در C2، انواع replacement در C3، ontology/مرزهای Scope در C7 و نسخه‌های دقیق replay در C9 همچنان نیازمند تطبیق و تصویب جزئیات‌اند. expected resultهای وابسته به این موارد مشروط‌اند. **MS08-L همچنان باز و مسدودکننده پیاده‌سازی است.** این ثبت، سازگاری با کد یا پذیرش اجرایی را اثبات نمی‌کند.
 
 **MS08-E — ابهام در رابطه قراردادی و ترتیب Bootstrap میان INITIAL_STRUCTURE_BREAK و نقش Protected (بحرانی و باز):**
 
