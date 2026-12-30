@@ -345,7 +345,44 @@ MS-06 مقرر می‌کند سطح مبنای شکست باید Swing تأیی�
 
 **C3 — انتقال Currentness در Replacement (PROPOSED):** ساخت Assignment جایگزین به‌تنهایی Currentness را منتقل نمی‌کند. پس از Activation معتبر و تحقق شروط نوع replacement، انتقال منطقی Currentness به‌صورت اتمیک انجام می‌شود؛ جایگزین Current و قبلی non-Current می‌شود، بدون END خودکار و با حفظ lineage. اگر Activation کامل نشود، قبلی تا وقتی سیاست صریح نوع replacement خروجش را مقرر نکرده Current می‌ماند. انواع replacement و زمان مؤثر هرکدام باید نسخه‌دار شوند.
 
-**C4 — BREACHED × Policy (OPEN):** اثر BREACHED بر Currentness و Consumability باید از ماتریس نسخه‌دار «نوع نقض × سیاست Scope × وضعیت شواهد × Snapshot تصمیم» تعیین شود. انواع نقض و پیامدهایشان از ۳۳ انتخاب قابل استخراج نیست؛ فهرست یا اثر قطعی جعل نمی‌شود. تا تصویب ماتریس، مورد وابسته به طبقه‌بندی ناموجود UNRESOLVED و برای تصمیم وابسته غیرقابل‌مصرف است؛ BREACHED خودکار END نمی‌شود.
+**C4 — BREACHED × Scope Policy (CONTRACT RULE DEFINED):**
+
+این بند قرارداد اثر رخداد BREACHED را در MS-08 تعیین می‌کند؛ تعریف هندسه/معیار وقوع نوع تخصصی نقض در مالک الگوریتم تولیدکننده آن رخداد باقی می‌ماند و MS-08 نباید الگوریتم تشخیص موازی بسازد. ورودی این ماتریس فقط رخداد BREACHED تأییدشده، نسخه‌دار و متصل به Assignment/Structural Scope و Snapshot/Calculation مشخص است. نام/کد نوع تخصصی نقض باید از مالک تولیدکننده رخداد بیاید؛ MS-08 مجاز به حدس‌زدن یا تبدیل رخداد نامعتبر به BREACHED نیست.
+
+**طبقه‌بندی ارتباط رخداد با Scope:**
+- `IN_SCOPE_CONFIRMED`: تعلق رخداد به همان Structural Scope تخصیص به‌طور قطعی احراز شده است.
+- `OUT_OF_SCOPE_CONFIRMED`: رخداد به Scope مستقل دیگری تعلق دارد و هیچ رابطه هم‌پوشانی مؤثرِ مصوب با Scope تخصیص ندارد.
+- `SCOPE_RELATION_UNRESOLVED`: تعلق، مرز، هم‌پوشانی یا ارتباط رخداد با Scope تخصیص قطعی نیست.
+- `BREACH_EVIDENCE_UNRESOLVED`: خود وقوع/اعتبار رخداد یا شواهد لازم برای ارزیابی آن قطعی نیست؛ در این حالت رخداد قطعی BREACHED ساخته نمی‌شود و وضعیت داده/شواهد طبق MS-11 و Evidence Assessment ثبت می‌شود.
+
+**مقادیر مجاز Scope Policy برای رخداد IN_SCOPE_CONFIRMED:**
+- `NON_BLOCKING`: رخداد به‌تنهایی Currentness را تغییر نمی‌دهد و مانع مصرف نیست؛ Consumability همچنان باید برای تصمیم/Snapshot مشخص و با تمام شروط دیگر ارزیابی شود.
+- `CONSUMPTION_BLOCKING`: Currentness بدون تغییر می‌ماند، اما مصرف در دامنه تصمیم‌هایی که policy صریحاً پوشش می‌دهد ممنوع است.
+- `CURRENTNESS_BLOCKING`: تخصیص از زمان مؤثر تعیین‌شده در policy از Currentness خارج می‌شود؛ Assignment همچنان Active می‌ماند مگر اینکه رخداد END مستقل و صریحی ثبت شود؛ مصرف آن برای تصمیم‌های جاری ممنوع است.
+- `UNRESOLVED` یا نبود/عدم‌اعتبار policy mapping: Currentness به‌طور خودکار تغییر نمی‌کند؛ Consumability برای تصمیم وابسته `UNRESOLVED` و غیرمجاز است.
+
+**ماتریس قطعی اثر:**
+
+| ارتباط BREACHED با Scope | Scope Policy | اثر بر Currentness | اثر بر Consumability |
+|---|---|---|---|
+| IN_SCOPE_CONFIRMED | NON_BLOCKING | بدون تغییر | فقط در صورت عبور از سایر شروط، قابل‌مصرف |
+| IN_SCOPE_CONFIRMED | CONSUMPTION_BLOCKING | بدون تغییر | برای تصمیم‌های مشمول، غیرقابل‌مصرف |
+| IN_SCOPE_CONFIRMED | CURRENTNESS_BLOCKING | خروج از Currentness از زمان مؤثر policy | غیرقابل‌مصرف برای تصمیم‌های جاری |
+| IN_SCOPE_CONFIRMED | UNRESOLVED/مفقود/نامعتبر | بدون تغییر خودکار | UNRESOLVED؛ غیرقابل‌مصرف |
+| OUT_OF_SCOPE_CONFIRMED | هر policy محلی | بدون تغییر | بدون اثر بر این Assignment؛ سایر شروط مستقل برقرارند |
+| SCOPE_RELATION_UNRESOLVED | هر policy | بدون تغییر خودکار | UNRESOLVED؛ غیرقابل‌مصرف تا رفع ابهام |
+| BREACH_EVIDENCE_UNRESOLVED | هر policy | هیچ رخداد قطعی BREACHED/تغییر Currentness ایجاد نمی‌شود | ارزیابی طبق MS-11؛ خروجی نامعلوم غیرقابل‌مصرف |
+
+**قیود اجرایی و زمانی:**
+1. هر mapping باید برای `(breach_type, structural_scope_id, scope_policy_version)` یکتا، صریح و قابل‌بازیابی باشد؛ policy باید دامنه تصمیم‌های مشمول، زمان مؤثر، نسخه و provenance را ثبت کند. مقدار پیش‌فرض برای policy مجاز نیست.
+2. اگر یک `breach_type` برای Scope مشخص mapping ندارد یا چند mapping متعارض دارد، ردیف UNRESOLVED اعمال می‌شود؛ ترتیب دریافت/پردازش یا شدت حدسی جایگزین policy نمی‌شود.
+3. رخداد خارج از Scope مستقل هیچ اثر جانبی بر تخصیص این Scope ندارد. در تداخل/ادغام Scopeها، تا احراز رابطه و policy معتبر، نتیجه UNRESOLVED است.
+4. BREACHED به‌تنهایی هرگز `END`، حذف Assignment، بازفعال‌سازی، ایجاد Assignment جایگزین یا تغییر خودکار Role Identity تولید نمی‌کند. END فقط با رخداد END مستقل و مجاز انجام می‌شود.
+5. خروج از Currentness، پایان Lifecycle نیست: Assignment می‌تواند Active ولی non-current باقی بماند.
+6. رخداد، شواهد، Snapshot/Calculation و policy version به‌صورت append-only و قابل‌ردیابی نگهداری می‌شوند. اصلاح بعدی، رخداد قبلی را بازنویسی نمی‌کند؛ ارزیابی/رخداد اصلاحی جدید با lineage لازم ثبت می‌شود. تصمیم تاریخی بر مبنای policy و Snapshot مؤثر همان زمان بازسازی می‌شود.
+7. نوع تخصصی BREACH و اعتبار آن باید از مالک الگوریتم مربوط تأمین شود؛ این بند فقط اثر چرخه عمر و مصرف Protected را مالک است و هیچ معنای جدیدی برای Wick/Close/Break در MS-01/MS-06/MS-07/MS-12 تصویب نمی‌کند.
+
+**وضعیت:** ماتریس تصمیم و رفتار fallback در سطح قرارداد MS-08 تعریف شده است. نگاشت هر نوع تخصصی نقض به policy مشخص، داده پیکربندی/قرارداد Scope است و تا زمانی که برای Scope و نسخه مربوط ثبت نشده، مصرف وابسته UNRESOLVED می‌ماند؛ این محدودیت به‌معنی بازبودن خود ماتریس C4 نیست.
 
 **C5 — لایه و مالک Evidence Assessment (PROPOSED):** MS-05 شواهد و revision/retract/supersede را نگهداری می‌کند؛ MS-01 هویت/تأیید Swing را مالک است؛ MS-08 اثر شواهد بر مصرف نقش Protected را برای تصمیم مشخص ارزیابی می‌کند. ورودی حداقلی: Assignment ID، Swing ID و revision شواهد، Snapshot/Calculation مرجع، زمان تصمیم، نسخه قرارداد و سیاست Scope. ارزیابی جدید تاریخچه قبلی را بازنویسی نمی‌کند.
 
@@ -381,7 +418,11 @@ MS-06 مقرر می‌کند سطح مبنای شکست باید Swing تأیی�
 | T5 | END سپس ACTIVATE | رد قطعی؛ Assignment جدید لازم؛ تاریخچه قبلی حفظ می‌شود. |
 | T6 | Replacement ساخته شده ولی Activation معتبر ندارد | قبلی END نمی‌شود؛ انتقال Currentness فقط طبق سیاست نوع replacement و زمان مؤثر مصوب. |
 | T7 | Replacement پس از Activation معتبر | انتقال Currentness طبق C3؛ قبلی non-Current و non-END؛ lineage حفظ می‌شود. |
-| T8 | BREACHED بدون policy mapping | رخداد ثبت؛ بدون END/تغییر خودکار Currentness؛ Consumability وابسته UNRESOLVED. |
+| T8a | BREACHED در همان Scope با NON_BLOCKING | رخداد و policy version ثبت؛ Currentness بدون تغییر؛ Consumability فقط پس از عبور از سایر شروط مجاز است. |
+| T8b | BREACHED در همان Scope با CONSUMPTION_BLOCKING | رخداد و policy version ثبت؛ Currentness بدون تغییر؛ مصرف در تصمیم‌های مشمول رد می‌شود. |
+| T8c | BREACHED در همان Scope با CURRENTNESS_BLOCKING | از زمان مؤثر policy، Currentness=false؛ Assignment همچنان Active و non-END؛ مصرف جاری رد می‌شود. |
+| T8d | BREACHED بدون mapping، با mapping متعارض یا Scope نامعلوم | Currentness بدون تغییر خودکار؛ نتیجه مصرف UNRESOLVED و غیرقابل‌مصرف؛ هیچ END یا mutation حدسی رخ نمی‌دهد. |
+| T8e | BREACHED متعلق به Scope مستقل و بدون هم‌پوشانی مؤثر | هیچ اثر بر Currentness/Consumability این Assignment؛ ارزیابی سایر شروط مستقل ادامه می‌یابد. |
 | T9 | INVALIDATED/retract/supersede شواهد Swing | assessment جدید؛ بدون تغییر خودکار Lifecycle؛ مصرف Snapshot جدید طبق assessment و MS-11. |
 | T10 | درخواست Current دوم در Scope | رد قبل از commit؛ وضعیت معتبر قبلی حفظ می‌شود. |
 | T11 | دو Current متعارض در تاریخچه/replay | هر دو حفظ؛ Projection=UNRESOLVED؛ بدون حذف/انتخاب خودکار. |
@@ -395,7 +436,7 @@ MS-06 مقرر می‌کند سطح مبنای شکست باید Swing تأیی�
 | T19 | چهار timestamp متفاوت | occurrence، awareness/availability، decision و application/effective مستقل ثبت می‌شوند. |
 | T20 | یک Role با چند Assignment تاریخی | Role ID ثابت؛ هر Assignment ID و تاریخچه مستقل؛ lineage جایگزینی حفظ می‌شود. |
 
-**دروازه بستن MS08-L:** C4 و C10 بازند. taxonomy علت توقف در C1، قرارداد نهایی شناسه/idempotency در C2، انواع replacement در C3، ontology/مرزهای Scope در C7 و نسخه‌های دقیق replay در C9 نیازمند تطبیق و تصویب جزئیات‌اند. expected resultهای وابسته به این موارد مشروط‌اند. **MS08-L همچنان باز و مسدودکننده پیاده‌سازی است.** این ثبت، سازگاری با کد یا پذیرش اجرایی را اثبات نمی‌کند.
+**دروازه بستن MS08-L:** C4 در سطح قرارداد اثر و fallback با ماتریس فوق بسته شد؛ نگاشت نوع‌های تخصصی BREACH به policy باید در Scope Policy نسخه‌دار موجود باشد و نبود آن طبق T8d به UNRESOLVED می‌انجامد. C10 باز است. taxonomy علت توقف در C1، قرارداد نهایی شناسه/idempotency در C2، انواع replacement در C3، ontology/مرزهای Scope در C7 و نسخه‌های دقیق replay در C9 نیازمند تطبیق و تصویب جزئیات‌اند. expected resultهای وابسته به این موارد مشروط‌اند. **MS08-L همچنان باز و مسدودکننده پیاده‌سازی است.** این ثبت، سازگاری با کد یا پذیرش اجرایی را اثبات نمی‌کند.
 
 **MS08-E — ابهام در رابطه قراردادی و ترتیب Bootstrap میان INITIAL_STRUCTURE_BREAK و نقش Protected (بحرانی و باز):**
 
