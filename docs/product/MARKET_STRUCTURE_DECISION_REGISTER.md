@@ -264,23 +264,98 @@ MS-06 مقرر می‌کند سطح مبنای شکست باید Swing تأیی�
 
 **معیار رفع یافته:** قرارداد MS-08 باید بتواند علت انتخاب یا عدم انتخاب هر Swing واجد بررسی را بر اساس شواهد و نسخه قرارداد مشخص کند؛ بدون انتخاب ضمنی و بدون استنتاج تعداد Protectedهای مجاز از اصل حفظ Swingهای متعدد در MS-05.
 
-**MS08-L — ابهام در قرارداد چرخه عمر مستقل نقش Protected (باز و مسدودکننده):**
+**MS08-L — قرارداد چرخه عمر مستقل نقش Protected (پیش‌نویس یکپارچه؛ باز و مسدودکننده):**
 
-اصل MS-08 فقط اتصال نقش Protected به Swing ID و لزوم چرخه عمر صریح و قابل‌بازپخش را تأیید می‌کند. متن فعلی قرارداد انتقال‌ها و معنای وضعیت‌های چرخه عمر را تعریف نکرده است. این یافته مستقل از انتخاب نامزد در MS08-A و مستقل از رابطه Bootstrap در MS08-E است؛ هیچ‌یک نباید با دیگری ادغام یا از آن استنتاج شود.
+**وضعیت:** اصول رفتاری مبتنی بر ۳۳ انتخاب کاربر ثبت شده‌اند. جزئیات C1–C10 در ادامه تفکیک شده‌اند؛ پیشنهادها با تصمیم قطعی خلط نمی‌شوند. سازگاری با کد هنوز احراز نشده است.
 
-مواردی که قرارداد MS-08 باید بدون پیش‌فرض‌گذاری روشن کند:
-- هر یک از `ACTIVATION`، `REPLACEMENT` و `END` دقیقاً از چه نوعی است: رویداد دامنه‌ای، وضعیت، نتیجه تخصیص/محاسبه یا اقدام چرخه عمر؛ و هویت/شناسه و شواهد لازم برای ثبت آن چیست.
-- `BREACHED` و `INVALIDATED` چه معنای مستقل و شرط وقوعی دارند؛ آیا هرکدام وضعیت، رویداد یا نتیجه‌اند؛ چه شواهدی آن‌ها را اثبات می‌کند؛ و آیا/چگونه نقش را خاتمه می‌دهند یا مصرف جاری را محدود می‌کنند.
-- آیا فعال‌سازی برای هر تخصیص فقط یک‌بار رخ می‌دهد یا چند activation در چرخه/تخصیص مجاز است؛ تکرار، لغو یا اصلاح activation چگونه ثبت می‌شود.
-- آیا یک نقش می‌تواند در طول عمر خود به بیش از یک Swing ID متصل شود؛ در صورت جایگزینی، آیا هویت نقش/تخصیص حفظ می‌شود یا تخصیص جدید با lineage به قبلی ساخته می‌شود؛ و آیا دو نقش/تخصیص می‌توانند هم‌زمان فعال باشند.
-- معنای دقیق END و terminal بودن آن؛ اینکه پایان، فقط چرخه تاریخی را می‌بندد یا مصرف‌پذیری در Snapshotهای بعدی را نیز محدود می‌کند؛ و اینکه آیا فعال‌سازی مجدد مجاز است یا نیازمند تخصیص مستقل است.
-- رابطه BREACHED/INVALIDATED با REPLACEMENT و END، از جمله تقدم یا تعارض رویدادهای هم‌زمان، بدون فرض اولویت یا ترتیب پردازشی.
-- زمان‌های occurrence شواهد، confirmation/availability منبع، assignment، activation، breach/invalidation، replacement، end و revision باید در حد لازم برای بازسازی تصمیم از هم متمایز باشند؛ زمان دریافت/پردازش جایگزین زمان وقوع نیست.
-- اصلاح یا retract/supersede شدن Swing منبع و شواهد آن باید از رخدادهای چرخه عمر نقش جدا بماند؛ مشخص شود آیا revision موجب ارزیابی مجدد/نتیجه جدید می‌شود، اما نباید به‌صورت خودکار BREACHED، INVALIDATED یا END تعبیر شود.
+**مرز مالکیت:** بخش ۱.۱ مالک معنای نقش Protected، تخصیص، چرخه عمر، محدوده ساختاری و مصرف‌پذیری است. MS-01 مالک تشخیص/تأیید Swing و هویت منشأ آن؛ MS-05 مالک حفظ و revision شواهد Swingهای هم‌نوع؛ MS-06 مالک INITIAL_STRUCTURE_BREAK؛ MS-10 مالک هویت Snapshot/Calculation و بازتولید محاسبه؛ MS-11 مالک وضعیت داده ناقص/نامعتبر/متعارض/کهنه و بازیابی است. MS-07 فقط چرخه شکست Swing را مالک است، نه چرخه Protected. بخش ۱۷ فقط زمینه زمان/داده و provenance را طبق نقشه مالکیت تأمین می‌کند. مالکیت Structural Scope به MS-01 نسبت داده نمی‌شود.
 
-این یافته هیچ مدل state machine، تعداد نقش/activation، قاعده انتقال، شرط terminal، سیاست مصرف پس از END یا سیاست replacement را تصویب نمی‌کند. مالک همه این معانی MS-08 است؛ MS-01 مالک هویت/تأیید Swing، MS-05 مالک حفظ شواهد هم‌نوع، MS-06 مالک INITIAL_STRUCTURE_BREAK، MS-10 مالک هویت Snapshot/Calculation و MS-11 مالک سیاست داده نامعتبر/ناقص و بازیابی باقی می‌مانند.
+#### A. اصول قطعی حاصل از ۳۳ انتخاب
 
-**معیار رفع یافته:** قرارداد نسخه‌دار MS-08 باید نوع و هویت هر مفهوم، پیش‌شرط و شاهد وقوع، انتقال‌های مجاز/ممنوع، multiplicity، قواعد تعارض و تقدم، terminality، اثر بر مصرف در Snapshot جاری، lineage جایگزینی و زمان‌های لازم را تعریف کند. آزمون‌ها باید چرخه کامل و تمام مرزهای اصلاح/replay را با expected result مصوب اثبات کنند؛ تا پیش از تصویب، نتیجه قطعی برای این رفتارها قابل ادعا نیست.
+1. **Role Identity و Assignment Identity مستقل‌اند:** نقش Protected هویت پایدار دارد؛ هر تخصیص از لحظه ایجاد شناسه و تاریخچه مستقل دارد.
+2. **Active با Activated یکی نیست:** ACTIVE یعنی تخصیص هنوز با END خاتمه نیافته است؛ تخصیص تازه‌ساخته‌شده و END‌نشده Active است، حتی اگر Activation نداشته باشد. ACTIVATION_RECORDED یک واقعیت تاریخی است و پس از END نیز در تاریخچه باقی می‌ماند؛ به معنی Active بودن فعلی نیست.
+3. **Activation Episode مستقل است:** هر فعال‌سازی واقعی رخداد/دوره مستقل با شناسه و مبنای مشخص دارد؛ درخواست تکراری همان رخداد قبلی است.
+4. **END terminal است:** تخصیص END‌شده هرگز دوباره فعال نمی‌شود؛ شروع دوباره فقط با Assignment جدید ممکن است.
+5. **Currentness و Consumability جدا هستند:** CURRENT یعنی تخصیص جاری شناخته‌شده برای Scope و مجاز برای ورود به تصمیم‌های جاری؛ Consumability ارزیابی جداگانه قابلیت مصرف در تصمیم/Snapshot مشخص است.
+6. **BREACHED رخداد است، نه پایان خودکار:** به‌تنهایی END، خروج از Currentness یا عدم‌مصرف را نتیجه نمی‌دهد.
+7. **INVALIDATED درباره شواهد است:** نامعتبرشدن شواهد Swing به‌خودی‌خود چرخه عمر تخصیص را تغییر نمی‌دهد؛ ارزیابی مجدد لازم است.
+8. **Replacement تخصیص جدید می‌سازد:** تخصیص قبلی حفظ می‌شود، خودکار END نمی‌شود و رابطه جایگزینی ثبت می‌شود.
+9. **حداکثر یک Current در هر Structural Scope:** محدوده‌های مستقل می‌توانند هرکدام یک تخصیص Current داشته باشند.
+10. **تاریخچه append-only است:** رخداد قبلی حذف/بازنویسی نمی‌شود؛ اصلاح با رخداد و رابطه جدید ثبت می‌شود. Projection وضعیت فعلی جدا و قابل‌بازتولید است.
+11. **تعارض با ترتیب نامعلوم UNRESOLVED است:** ترتیب دریافت/پردازش جایگزین occurrence time نیست؛ حل مورد نامعلوم نیازمند تصمیم مجاز و مستند است.
+12. **چهار زمان مستقل‌اند:** occurrence، system-awareness/availability، decision و application/effective time جدا ثبت می‌شوند.
+
+#### B. تعاریف عملیاتی
+
+- **Protected Role:** هویت معنایی پایدار نقش؛ نه Swing کپی‌شده.
+- **Protected Assignment:** رابطه مستقل و شناسه‌دار Protected Role با Swing ID و Structural Scope.
+- **Assignment Lifecycle:** چرخه تخصیص؛ فقط END آن را terminal می‌کند.
+- **Activation Event/Episode:** رخداد/دوره فعال‌سازی با مبنای تأیید یا شرط از پیش تعریف‌شده.
+- **Currentness:** مجازبودن تخصیص به‌عنوان جاری برای Scope مشخص.
+- **Evidence Assessment:** ارزیابی نسخه‌دار شواهد برای تصمیم مشخص؛ خروجی یکی از USABLE، UNUSABLE، RESTRICTED، UNRESOLVED.
+- **Consumability:** قابلیت مصرف همان تخصیص در تصمیم/Snapshot مشخص.
+- **Structural Scope:** محدوده ساختاری با هویت و مرز مستقل.
+- **Current State Projection:** نمای فعلی مشتق از تاریخچه و نسخه‌های ورودی/قرارداد؛ نه منبع حقیقت تاریخی.
+
+#### C. جزئیات قراردادی C1–C10
+
+**C1 — علت توقف و بازفعال‌سازی (PROPOSED):** علت توقف باید کددار باشد. توقف موقت/محدودیت مصرف، مشکل شواهد، خروج از Currentness بر اثر replacement و END معانی جدا دارند. بازفعال‌سازی همان Assignment فقط در صورت مجازبودن صریح علت توقف طبق سیاست نسخه‌دار مجاز است؛ در غیر این صورت Assignment جدید لازم است. END همیشه غیرقابل‌بازگشت است. taxonomy علت‌ها و جدول علت×اجازه بازفعال‌سازی هنوز باید تصویب شود.
+
+**C2 — Event Identity و Idempotency (PROPOSED):** مالک معنایی رخداد Protected، MS-08 است؛ ذخیره‌سازی/تمامیت با MS-11 و هویت Snapshot/Calculation با MS-10 هماهنگ می‌شود. درخواست تکراری با همان کلید و payload معادل باید همان رخداد/نتیجه قبلی را برگرداند؛ همان کلید با payload متفاوت باید conflict و بدون mutation باشد. Event ID از request key، Assignment ID و Activation Episode ID مستقل است. دامنه یکتایی و تولید شناسه باید با ذخیره‌سازی واقعی تطبیق داده شود.
+
+**C3 — انتقال Currentness در Replacement (PROPOSED):** ساخت Assignment جایگزین به‌تنهایی Currentness را منتقل نمی‌کند. پس از Activation معتبر و تحقق شروط نوع replacement، انتقال منطقی Currentness به‌صورت اتمیک انجام می‌شود؛ جایگزین Current و قبلی non-Current می‌شود، بدون END خودکار و با حفظ lineage. اگر Activation کامل نشود، قبلی تا وقتی سیاست صریح نوع replacement خروجش را مقرر نکرده Current می‌ماند. انواع replacement و زمان مؤثر هرکدام باید نسخه‌دار شوند.
+
+**C4 — BREACHED × Policy (OPEN):** اثر BREACHED بر Currentness و Consumability باید از ماتریس نسخه‌دار «نوع نقض × سیاست Scope × وضعیت شواهد × Snapshot تصمیم» تعیین شود. انواع نقض و پیامدهایشان از ۳۳ انتخاب قابل استخراج نیست؛ فهرست یا اثر قطعی جعل نمی‌شود. تا تصویب ماتریس، مورد وابسته به طبقه‌بندی ناموجود UNRESOLVED و برای تصمیم وابسته غیرقابل‌مصرف است؛ BREACHED خودکار END نمی‌شود.
+
+**C5 — لایه و مالک Evidence Assessment (PROPOSED):** MS-05 شواهد و revision/retract/supersede را نگهداری می‌کند؛ MS-01 هویت/تأیید Swing را مالک است؛ MS-08 اثر شواهد بر مصرف نقش Protected را برای تصمیم مشخص ارزیابی می‌کند. ورودی حداقلی: Assignment ID، Swing ID و revision شواهد، Snapshot/Calculation مرجع، زمان تصمیم، نسخه قرارداد و سیاست Scope. ارزیابی جدید تاریخچه قبلی را بازنویسی نمی‌کند.
+
+**C6 — RESTRICTED در برابر UNRESOLVED (PROPOSED):** RESTRICTED فقط وقتی مجاز است که نوع محدودیت و دامنه مصرف مجاز معلوم و قابل‌اثبات باشد؛ مصرف فقط در تصمیم سازگار با محدودیت مجاز است. UNRESOLVED وقتی است که شواهد/ترتیب/تعارض یا سیاست لازم کافی نیست؛ مصرف وابسته به نتیجه نامعلوم ممنوع است. فقدان اطلاعات نباید به RESTRICTED تبدیل شود.
+
+**C7 — مالک Structural Scope (مالک معنایی تعیین شد؛ جزئیات باز):** طبق ردیف Market Level & Zone Semantics and Lifecycle در §11.1، مالک معنای مرز و ارتباط Structural Scope با ساختار بازار، بخش ۱.۱ است. MS-08 فقط تعریف و مصرف Scope را برای Protected مشخص می‌کند و مالک عمومی همه ساختارهای بازار نیست. انتساب این مالکیت به MS-01 مجاز نیست. ontology و قواعد ایجاد/ادغام Scope هنوز باید در قرارداد نسخه‌دار شوند؛ مرز مبهم UNRESOLVED است.
+
+**C8 — نقض قاعده یک Current در هر Scope (PROPOSED):** درخواست جدیدی که پیش از commit باعث Current دوم در همان Scope می‌شود رد می‌شود و mutation متناقض commit نمی‌شود. اگر دو Current در تاریخچه/replay/ادغام Scope کشف شوند، هر دو حفظ و Projection برابر UNRESOLVED می‌شود؛ هیچ‌کدام خودکار حذف یا انتخاب نمی‌شود. Scopeهای مستقل هرکدام می‌توانند Current داشته باشند.
+
+**C9 — ورودی‌های Replay (PROPOSED):** replay به تاریخچه append-only، Role/Assignment/Scope identity، شناسه و revision شواهد Swing، Snapshot/Calculation و provenance، event/request IDs و lineage، چهار زمان، نسخه قرارداد MS-08، نسخه سیاست Scope و نسخه‌های لازم MS-10/MS-11 نیاز دارد. ترتیب فقط از causal relation و occurrence/effective semantics قابل‌اثبات حاصل می‌شود؛ arrival/processing order تقدم نمی‌سازد. ورودی/نسخه مفقود یا ترتیب نامعلوم یعنی INCOMPLETE/UNRESOLVED، نه حدس.
+
+**C10 — مرجع مجاز تصمیم انسانی (OPEN):** حل UNRESOLVED فقط توسط مرجع صریحاً مجاز در حاکمیت پروژه انجام می‌شود؛ تصمیم باید نقش/هویت تصمیم‌گیرنده، دامنه اختیار، مبنا، زمان و اثر را ثبت کند. §11.1 مالک معنایی را تعیین می‌کند، نه اختیار تصویب محصول؛ انتساب خودکار اختیار به MS-01، MS-08 یا MS-10 مجاز نیست. تا تعیین مرجع و دامنه اختیار در پیوست A/ثبت حاکمیت، حل انسانی تعارض مسدود است.
+
+#### D. انتقال‌ها و Projection
+
+- CREATE شناسه Assignment را می‌سازد و آن را Active می‌کند، اما به‌تنهایی Activation، Currentness یا Consumability نمی‌سازد.
+- ACTIVATE فقط با تأیید صریح یا شرط از پیش نسخه‌دار و ثبت مبنا مجاز است؛ تکرار idempotent و فعال‌سازی واقعاً جدید Episode مستقل دارد.
+- REPLACE Assignment جدید و lineage می‌سازد؛ قبلی را END نمی‌کند؛ انتقال Currentness تابع C3 است.
+- BREACHED رخداد است؛ اثر فقط طبق C4.
+- INVALIDATED/revision شواهد assessment جدید می‌سازد؛ تغییر خودکار Lifecycle ممنوع است.
+- END تخصیص را terminal می‌کند؛ فعال‌سازی پس از آن رد می‌شود.
+- Current دوم در Scope واحد در Projection معتبر ممنوع است؛ تعارض تاریخی/replay به UNRESOLVED می‌انجامد.
+- ادغام Scopeها هیچ Assignmentی را خودکار حذف، END یا جایگزین نمی‌کند؛ بدون قاعده روشن نتیجه UNRESOLVED است.
+
+#### E. آزمون‌ها و expected results
+
+| ID | سناریو | Expected result |
+|---|---|---|
+| T1 | CREATE بدون شرط/تأیید Activation | Assignment دارای ID و Active؛ Activation Recorded=false؛ Currentness/Consumability خودکار ایجاد نمی‌شود. |
+| T2 | CREATE سپس ACTIVATE معتبر | Activation event/episode ثبت؛ Assignment Active می‌ماند؛ Currentness طبق Scope و سیاست مصوب تعیین می‌شود. |
+| T3 | Activation تکراری با همان کلید و payload | همان رخداد/نتیجه قبلی؛ بدون event/episode دوم. |
+| T4 | همان کلید با payload متفاوت | conflict؛ بدون mutation. |
+| T5 | END سپس ACTIVATE | رد قطعی؛ Assignment جدید لازم؛ تاریخچه قبلی حفظ می‌شود. |
+| T6 | Replacement ساخته شده ولی Activation معتبر ندارد | قبلی END نمی‌شود؛ انتقال Currentness فقط طبق سیاست نوع replacement و زمان مؤثر مصوب. |
+| T7 | Replacement پس از Activation معتبر | انتقال Currentness طبق C3؛ قبلی non-Current و non-END؛ lineage حفظ می‌شود. |
+| T8 | BREACHED بدون policy mapping | رخداد ثبت؛ بدون END/تغییر خودکار Currentness؛ Consumability وابسته UNRESOLVED. |
+| T9 | INVALIDATED/retract/supersede شواهد Swing | assessment جدید؛ بدون تغییر خودکار Lifecycle؛ مصرف Snapshot جدید طبق assessment و MS-11. |
+| T10 | درخواست Current دوم در Scope | رد قبل از commit؛ وضعیت معتبر قبلی حفظ می‌شود. |
+| T11 | دو Current متعارض در تاریخچه/replay | هر دو حفظ؛ Projection=UNRESOLVED؛ بدون حذف/انتخاب خودکار. |
+| T12 | دو Scope مستقل با یک Current در هرکدام | مجاز، مشروط به احراز استقلال Scopeها. |
+| T13 | ادغام دو Scope با دو Current و بدون قاعده | UNRESOLVED؛ هیچ Assignment خودکار حذف یا جایگزین نمی‌شود. |
+| T14 | رخدادهای متعارض با occurrence order نامعلوم | UNRESOLVED؛ ترتیب دریافت/پردازش تقدم نمی‌سازد. |
+| T15 | اصلاح رخداد تاریخی | رخداد قبلی immutable؛ رخداد اصلاحی جدید با ارجاع و lineage. |
+| T16 | replay با تاریخچه و نسخه‌های یکسان | Projection دقیقاً بازتولید می‌شود؛ تفاوت، شکست replay است. |
+| T17 | replay با ورودی/نسخه لازم مفقود | INCOMPLETE/UNRESOLVED؛ بدون مقدار پیش‌فرض/نتیجه قطعی. |
+| T18 | RESTRICTED در برابر UNRESOLVED | RESTRICTED فقط در دامنه مجاز صریح قابل‌مصرف؛ UNRESOLVED برای تصمیم وابسته غیرقابل‌مصرف. |
+| T19 | چهار timestamp متفاوت | occurrence، awareness/availability، decision و application/effective مستقل ثبت می‌شوند. |
+| T20 | یک Role با چند Assignment تاریخی | Role ID ثابت؛ هر Assignment ID و تاریخچه مستقل؛ lineage جایگزینی حفظ می‌شود. |
+
+**دروازه بستن MS08-L:** C4 و C10 بازند. taxonomy علت توقف در C1، قرارداد نهایی شناسه/idempotency در C2، انواع replacement در C3، ontology/مرزهای Scope در C7 و نسخه‌های دقیق replay در C9 نیازمند تطبیق و تصویب جزئیات‌اند. expected resultهای وابسته به این موارد مشروط‌اند. **MS08-L همچنان باز و مسدودکننده پیاده‌سازی است.** این ثبت، سازگاری با کد یا پذیرش اجرایی را اثبات نمی‌کند.
 
 **MS08-E — ابهام در رابطه قراردادی و ترتیب Bootstrap میان INITIAL_STRUCTURE_BREAK و نقش Protected (بحرانی و باز):**
 
