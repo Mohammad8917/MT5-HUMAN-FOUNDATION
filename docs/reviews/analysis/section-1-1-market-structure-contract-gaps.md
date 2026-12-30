@@ -108,3 +108,35 @@ Subsequent controlled documentation changes address part of the previously ident
 - **Implementation and tests:** implementation remains NOT_STARTED; the new acceptance criteria are requirements for future destination tests, not evidence that tests have run.
 
 Still open and blocking implementation: the unresolved semantic decisions and numeric profile values listed under MS-01–MS-11, MS-03 approval, MS-07 level re-arming, MS-10 digest/computation identity, MS-11 algorithm-by-algorithm temporary-output matrix, and the MS-12 profile values and Sweep lifecycle dependency. The addendum closes documentation ownership gaps only; it does not approve implementation.
+
+
+## 7. Public-source research and contract refinement — 2026-12-30
+
+This addendum records source learning, not source approval or code transfer. The destination remains documentation-only for this work item; no third-party implementation, dependency, or test file was copied.
+
+| Public source | Inspected revision / files | Useful engineering lesson | Limit / disposition |
+|---|---|---|---|
+| [joshyattridge/smart-money-concepts](https://github.com/joshyattridge/smart-money-concepts) | 1b62fd6c41e1f508e7ed76831a039fa4c82d42f6; smartmoneyconcepts/smc.py, tests/unit_tests.py, README | Common FVG geometry, EQH/EQL and previous-period level terminology; reference datasets for deterministic output comparison. | MIT, but the swing routine uses forward-window data to identify pivots and the tests compare full-series outputs; this is not by itself proof of causal as-of behavior. REFERENCE_ONLY; no direct copy. |
+| [kayasolomon/market-structure-engine](https://github.com/kayasolomon/market-structure-engine) | 426b99fe9bfd09a09544759b99f5c77c82246e05; src/engine.ts, src/fractals.ts, test/invariants.test.ts, test/engine.test.ts | Explicit confirmation lag, closed-bar updates, prefix-property tests and batch/incremental equivalence. | MIT, but a young, low-adoption repository; its chosen market semantics are not product requirements. REFERENCE_ONLY. |
+| [kayasolomon/poi-liquidity-detector](https://github.com/kayasolomon/poi-liquidity-detector) | 951304b33c71ad6fedcabf957de6ab40134d5670; src/fvg.ts, src/detector.ts, test/fvg.test.ts, test/sweeps.test.ts, test/invariants.test.ts | Exact creation-bar exclusion, closed-bar lifecycle tests, sweep-versus-break cases, prefix property, and batch/incremental parity. | MIT, but new and low-adoption; detector state mutates existing objects and its lifecycle is simpler than this product contract. Test-design reference only; no direct copy. |
+| [weston-boyd/quant-backtest-engine](https://github.com/weston-boyd/quant-backtest-engine) | 4c7a908a1f7c647a53c1d6e17dd2c6ef188283e1; docs/architecture.md, engine.py, fills.py | OHLC intrabar ambiguity is explicit; conservative ERROR is preferable to silently inventing an order/path. Deterministic execution assumptions are documented. | MIT; it is an execution simulator, not a market-structure authority. REFERENCE_ONLY. |
+| [weston-boyd/market-data-toolkit](https://github.com/weston-boyd/market-data-toolkit) | c72a3f80ea31916b38bd8e07bad1de7ac1ce03fe; validation, integrity and normalization modules | Input validation, timestamp ordering, duplicate detection and explicit data-quality errors. | MIT; repository is small and contains generated cache artifacts in its tree. REFERENCE_ONLY; no source transfer. |
+
+### 7.1 Rules adopted from the research
+
+- A detector's output must be prefix-stable: a run truncated at bar n must equal the full run's outputs knowable by bar n. This is a destination acceptance property, not evidence that any upstream repository proves our product.
+- Batch and incremental processing must produce equivalent event histories for the same ordered closed-bar input and exact profile.
+- A creation/confirmation bar must not also be treated as a later lifecycle observation for the entity it creates.
+- OHLC does not reveal the order of High and Low or a continuous path between them. Ambiguous cases remain ambiguous; they are not resolved using a guessed path.
+- Public SMC definitions and parameter defaults are examples only. No public repository's ATR multiplier, swing window, tolerance, expiration count, or Sweep semantics are imported as a product default.
+- Source test results, repository popularity and MIT licensing do not prove compatibility, correctness, or acceptance in the destination. No code was copied, so no dependency or third-party code registration was created by this addendum.
+
+### 7.2 Current contract disposition
+
+- MS-02 now has a deterministic proposed Decimal/Tick/ATR tolerance formula, a fixed-anchor non-chaining cluster rule, and explicit ambiguity handling. Numeric profile values and product approval remain open.
+- MS-07 now has a deterministic proposed Swing break threshold formula, exact boundary comparison and a distinct Swing validity cycle. Numeric profile values and product approval remain open.
+- MS-12 now explicitly excludes the FVG creation candle from post-creation lifecycle evidence; defines FVG direction-rule enum semantics and expiration counting; enumerates Sweep-eligible point-level families and excluded zones; replaces ambiguous direction with sweep_side; and defines a logical cycle-consumption key.
+- MS-10 still owns final canonicalization/serialized identifiers. No hash or identifier format was invented.
+- MS-03 remains NOT_APPROVED. No intrabar order is inferred from OHLC.
+- The formulas and family lifecycle rules added here are proposals for product approval, not retroactive approvals. No numeric parameter values have been fabricated.
+- Implementation remains NOT_STARTED; no destination tests were run. The acceptance criteria are requirements for future implementation and test evidence, not proof of execution.
