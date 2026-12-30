@@ -215,3 +215,58 @@ Before implementation, tests must cover Plateau member preservation, equality an
 - Implementation: NOT_STARTED. No code or executable tests are authorized by this audit.
 
 Next boundary: complete a decision-neutral MS-04/MS-05 contract map and trace it through Sections 1.1, 18 and 26.3 plus MS-03/MS-09/MS-10. Do not invent the missing Option C meaning or a representative algorithm.
+
+
+## 10. Deep research and selected MS-04 / MS-05 contract — 2026-12-30
+
+This section records the research comparison, selected destination contract, ownership alignment and remaining gates. It does not claim that code or tests have been implemented or executed.
+
+### 10.1 Sources compared
+
+- **SciPy signal.find_peaks** ([official API](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.find_peaks.html)): exposes plateau size and left/right edges; for flat peaks its conventional returned index is the midpoint (rounded down for even width). This establishes that a flat top can be represented as an interval with measurable edges. The midpoint is a library convention, not a financial-market rule; importing it would discard member-candle evidence and invent a representative timestamp. REFERENCE_ONLY.
+- **SciPy peak_prominences** ([official API](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.peak_prominences.html)): defines prominence relative to surrounding contour/base and warns that a bounded window can produce local rather than global prominence. This supports keeping strength separate from Plateau identity and avoiding an unqualified “strongest pivot” selector. It does not define a trading Swing lifecycle. REFERENCE_ONLY.
+- **kayasolomon/market-structure-engine** ([repository](https://github.com/kayasolomon/market-structure-engine)): documents strict fractal inequalities, rejects exact-tie plateaus as swings, records pivot and confirmation indices separately, and describes prefix-stable batch/streaming output. Useful comparator for causal confirmation, but its strict-inequality choice omits plateaus and cannot satisfy the destination's independent Plateau requirement. The repository currently displays 0 stars and 5 commits; design example, not authority/adoption evidence. REFERENCE_ONLY.
+- **TradingView ZigZag** ([official support page](https://www.tradingview.com/support/solutions/43000591664-zigzag-indicator/)): documents confirmation lag and that the latest ZigZag leg can be removed/redrawn. This demonstrates why a visually convenient alternating projection must not be confused with immutable confirmed evidence. REFERENCE_ONLY; repainting behavior is not adopted.
+- **TradingView repainting documentation** ([Pine Script docs](https://www.tradingview.com/pine-script-docs/concepts/repainting/)): distinguishes historical/realtime behavior and explains why unconfirmed bars can change. Supports as-of and closed-bar requirements; not a market-structure definition. REFERENCE_ONLY.
+
+No third-party source code, dependency or test was copied. No external source determines destination parameters or product semantics.
+
+### 10.2 Selected contract — MS-04
+
+Represent a Plateau as an independent maximal contiguous run of at least two valid closed bars whose relevant High or Low is exactly equal after symbol Tick normalization. The adjacent MS-01 left/right confirmation windows around the run must satisfy the strict side condition. Preserve every member and the occurrence interval; store confirmation time separately; do not choose a representative timestamp; do not auto-convert the Plateau to one or more Swings.
+
+Rationale: preserve all evidence; avoid arbitrary midpoint/first/last selection; use deterministic exact Tick equality rather than leaking MS-02 tolerance; reuse the already-owned MS-01 confirmation windows without adding profile knobs; retain independent High/Low identities; and avoid inventing a maximum length. An unfinished run at an incomplete Snapshot boundary remains provisional.
+
+### 10.3 Selected contract — MS-05
+
+Preserve every confirmed same-kind Swing; do not create a global representative or “strongest/latest” replacement. Order same-kind evidence by occurrence time, while confirmation time controls only when each item becomes available. Compare each item with its immediately preceding same-kind item only when occurrence order is provable. Strict price relations remain strict; exact equality is represented as EQUAL_TO_PREVIOUS_SAME_KIND, not forced into HH/LH/HL/LL and not silently reclassified as EQH/EQL. Consumer-specific selection belongs to the consumer contract; MS-08 must explicitly select a Protected Swing by Swing ID before that role can be used.
+
+Rationale: prevent evidence loss, avoid a hidden global policy that biases different consumers, keep MS-08 ownership intact, and make occurrence-vs-confirmation causality explicit. A consumer requiring one selected Swing must abstain until its own selection contract is approved.
+
+### 10.4 Canonical ownership alignment
+
+| Concern | Sole owner | Boundary |
+|---|---|---|
+| Plateau/Swing semantics, occurrence and confirmation rules | Notebook Section 1.1 / MS-04 / MS-05 | No duplicate semantic definitions elsewhere |
+| Snapshot identity, revision and field provenance | Section 17.7 / MS-10 | Supplies evidence identity; does not decide Plateau/Swing meaning |
+| Left/right windows and future profile values | Section 18.1 / MS-01 | Existing independent values only; no new Plateau profile knob |
+| Price/time geometry and display | Section 20 | Preserve Plateau interval/member lineage; cannot choose semantic midpoint |
+| Acceptance criteria and execution evidence | Section 26.3 | Tests prove contract; do not invent expected behavior for unresolved MS-03 |
+| Protected Swing selection | MS-08 | Consumer-specific selection; MS-05 creates no global representative |
+| Intrabar order | MS-03 | No order inferred from OHLC, field order, arrival order or processing order |
+| EQH/EQL tolerance and clustering | MS-02 | Never reused as Plateau equality |
+
+### 10.5 Required cross-contract test obligations
+
+Destination tests must cover: two-bar minimum versus one-bar pivot; exact Tick equality versus one-Tick difference; independent High/Low plateaus on shared candles; asymmetric confirmation windows; confirmation only after the final required right bar closes; open Plateau at Snapshot boundary; member and interval preservation; no midpoint/first/last representative; no auto Plateau-to-Swing conversion or duplicate Swing; separated equal-price runs remain distinct; no implicit merge; malformed/missing/out-of-order bars; dual-pivot ambiguity; weaker/equal/stronger same-kind Swing retention; occurrence order versus confirmation/arrival order; strict/equal/unresolved comparison relation; consumer-specific Swing ID selection; prefix stability; batch/incremental parity; and historical correction via revision/supersession without mutating prior as-of output.
+
+These are acceptance obligations, not evidence of executed tests. Implementation remains NOT_STARTED until dependent contracts (including MS-03, MS-08, MS-09 and MS-10 where applicable) are complete and independently accepted.
+
+### 10.6 Disposition
+
+- MS-04: semantic direction selected and defined in the canonical notebook; historical Option C provenance remains unrecoverable and no extra scope is inferred from that label.
+- MS-05: semantic direction selected and defined; no global representative exists; consumer selection remains owned by MS-08 or another explicit consumer contract.
+- Section 18.1: no new Plateau parameter is added; existing MS-01 windows govern confirmation.
+- Section 26.3: explicit acceptance obligations added; no tests are claimed as run.
+- MS-03 remains NOT_APPROVED; this work does not resolve dual-pivot ordering.
+- Implementation remains NOT_STARTED; no code, dependencies or third-party tests were copied.
