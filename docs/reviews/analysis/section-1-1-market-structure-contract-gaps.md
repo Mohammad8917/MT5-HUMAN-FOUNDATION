@@ -86,7 +86,7 @@ Coverage target is 100% Statement and Branch for testable code under Section 26.
 
 ## 5. Historical disposition at the 2026-12-29 review baseline — superseded
 
-> **Historical record only.** Every status and stop condition in this section describes the destination baseline reviewed on 2026-12-29, as identified in the review metadata above. None of these entries states the current product contract, current source approval, current implementation status, or current next action. Later controlled changes are recorded in Sections 6–9. For current product semantics and decision status, the canonical Product Capabilities Notebook and Market Structure Decision Register take precedence. This section must not be used by itself to assess present implementation readiness.
+> **Historical record only.** Every status and stop condition in this section describes the destination baseline reviewed on 2026-12-29, as identified in the review metadata above. None of these entries states the current product contract, current source approval, current implementation status, or current next action. Later controlled changes are recorded in Sections 6–12. For current product semantics and decision status, the canonical Product Capabilities Notebook and Market Structure Decision Register take precedence. This section must not be used by itself to assess present implementation readiness.
 
 **Statuses at that historical baseline:**
 
