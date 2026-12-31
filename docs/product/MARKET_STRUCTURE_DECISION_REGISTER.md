@@ -480,7 +480,7 @@ C1 اصطلاح «توقف» را به‌تنهایی یک رویداد یا و�
 | T3 | Activation تکراری با همان کلید و payload | همان رخداد/نتیجه قبلی؛ بدون event/episode دوم. |
 | T4 | همان کلید با payload متفاوت | conflict؛ بدون mutation. |
 | T5 | END سپس ACTIVATE | رد قطعی؛ Assignment جدید لازم؛ تاریخچه قبلی حفظ می‌شود. |
-| T6 | Replacement ساخته شده ولی Activation معتبر ندارد | قبلی END نمی‌شود؛ انتقال Currentness فقط طبق سیاست نوع replacement و زمان مؤثر مصوب. |
+| T6 | Replacement ساخته شده ولی Activation معتبر ندارد | وضعیت Lifecycle و Currentness predecessor مطابق وضعیت معتبر پیش از Replacement حفظ می‌شود؛ شکست Activation به‌تنهایی Currentness را ایجاد/بازنمی‌گرداند یا Assignment را END نمی‌کند. هر transition مستقل تابع C8 است. |
 | T7 | Replacement پس از Activation معتبر | انتقال Currentness طبق C3؛ قبلی non-Current و non-END؛ lineage حفظ می‌شود. |
 | T8a | BREACHED در همان Scope با NON_BLOCKING | رخداد و policy version ثبت؛ Currentness بدون تغییر؛ Consumability فقط پس از عبور از سایر شروط مجاز است. |
 | T8b | BREACHED در همان Scope با CONSUMPTION_BLOCKING | رخداد و policy version ثبت؛ Currentness بدون تغییر؛ مصرف در تصمیم‌های مشمول رد می‌شود. |
@@ -502,7 +502,7 @@ C1 اصطلاح «توقف» را به‌تنهایی یک رویداد یا و�
 | T19 | چهار timestamp متفاوت | occurrence، awareness/availability، decision و application/effective مستقل ثبت می‌شوند. |
 | T20 | یک Role با چند Assignment تاریخی | Role ID ثابت؛ هر Assignment ID و تاریخچه مستقل؛ lineage جایگزینی حفظ می‌شود. |
 | T21 | END و تلاش برای بازفعال‌سازی همان Assignment | رد قطعی؛ هیچ Activation Episode جدید یا تغییر Projection رخ نمی‌دهد؛ Assignment جدید لازم است. |
-| T22 | Replacement با Assignment جدید و Activation ناموفق/ناموجود | قبلی END نمی‌شود؛ انتقال Currentness فقط طبق C3؛ هیچ بازفعال‌سازی خودکار یا mutation خارج از شروط replacement رخ نمی‌دهد. |
+| T22 | Replacement با Assignment جدید و Activation ناموفق/ناموجود | وضعیت معتبر predecessor پیش از Replacement (از جمله Active/Current، Active/non-current یا END) حفظ می‌شود؛ شکست Activation به‌تنهایی Currentness را ایجاد/بازنمی‌گرداند یا END نمی‌کند؛ transition مستقل تابع C8 است. |
 | T23 | BREACHED/CURRENTNESS_BLOCKING و سپس رفع واقعی نقض، اثبات نامعتبر بودن BREACH یا تغییر Policy | رخداد و شواهد قبلی append-only حفظ می‌شوند؛ رفع علت، assessment اصلاحی یا تغییر Policy به‌تنهایی Currentness را بازنمی‌گرداند و Activation نمی‌سازد. Restoration فقط با رخداد مستقل و مجاز C4، مجوز صریح Policy، هویت Scope قطعی، رعایت C2/C3/C8 و شرایط همان Assignment ممکن است؛ فیلد بازفعال‌سازی C1 به‌تنهایی مجوز نیست. در نبود هر شرط، Assignment Active/non-current و غیرقابل‌مصرف برای تصمیم جاری می‌ماند یا نتیجه UNRESOLVED است. |
 | T24 | INVALIDATED/revision شواهد با Assignment غیر-END | assessment جدید و یکی از چهار نتیجه C5/C6؛ بدون Lifecycle transition یا Activation مصنوعی؛ مصرف طبق assessment و سایر شروط. |
 | T25 | هر یک از شش وضعیت MS-11 یا recovery نامشخص | هیچ END/STOP/Activation خودکار؛ Consumability فقط طبق ماتریس MS-11؛ در نبود نتیجه مصوب، UNRESOLVED و غیرقابل‌مصرف. |
